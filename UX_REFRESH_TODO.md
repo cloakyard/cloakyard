@@ -29,6 +29,7 @@ The separately requested Drop installer now uses Air.
 
 - [x] Install the circular web marks and square launchers for the six products and the parent mark. Update the three layered Mac projects and the seven social previews.
 - [x] Inspect the production builds at phone, tablet, laptop and desktop widths in both appearances, and record browser, installed-asset and native icon evidence. [Builds and visual verification](docs/air/evidence/air-icons-2026-12-01/README.md)
+- [x] Restore the IMG and Resume header positions, align the PDF standalone tools, and compare the public content and all three editor widths with the builds before the refresh. [Responsive layout measurements](docs/air/evidence/air-icons-2026-12-01/README.md#web-header-alignment-and-page-width)
 
 ## Air Finder installers — 2026-12-01
 

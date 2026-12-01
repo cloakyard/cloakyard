@@ -24,6 +24,14 @@ The [mounted installer windows](finder.png) show CloakDrop, CloakRoll and CloakT
 
 Each read-only disk image preserved the guide text, its custom-icon flag and the exact icon resource attached to the staged document. The mounted app bundle, volume icon and Applications link were also checked. TextEdit opened the mounted CloakTools guide and displayed its complete contents. These local Apple silicon Release builds use ad hoc signing.
 
+## Web header alignment and page width
+
+CloakIMG and CloakResume were placing the mark 24 px inside the public content gutter. Their theme-specific image sources were participating separately in the header layout. Keeping each picture together restores the original leading edge. CloakPDF’s seven standalone tools now use the branded Home action, clearing a duplicate button that displaced the mark by 48 px. [Phone comparison](web-header-alignment.png)
+
+Chromium and WebKit compared the corrected pages with builds from immediately before each product’s icon refresh. The 25 public routes covered all seven sites, both appearances and all eleven Air viewport sizes. Across 1,100 paired layouts, 37,840 measurements of region positions and widths matched within 0.1 CSS px. This included the header, footer, main content and section widths. The usable public frame measures 358 px at a 390 px viewport, 720 px at 768 px, and 1,200 px from the 1,280 px laptop through the 1,920 px desktop. PDF, IMG and Resume also retained their previous workspace, panel and document or canvas widths.
+
+`scripts/test-air-family.mjs` now measures the painted image element’s position against the content gutter, the actual gap to the wordmark, the compact target width and the centred page width. The suite passed 756 landing layouts and 336 secondary layouts at normal and enlarged text sizes. The pre-existing device acceptance work is tracked in the refresh TODO.
+
 ## Reproduction
 
 Use the icon and social commands in each product’s asset guide. For the directory, follow [Product brand assets](../../../brand-assets.md). To review a native rendition, open the product’s editable project in Icon Composer, or use its command-line export with `--platform macOS --design-generation 27` and the desired rendition. The three native projects contain four (Drop), seven (Roll), and five (Tools) editable foreground layers. Use the built site and the host’s own launcher or Finder mask when judging size and edge treatment.
