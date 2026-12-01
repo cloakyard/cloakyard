@@ -140,15 +140,29 @@ function inspectShell(p) {
   };
   const mark = brand.querySelector("img"),
     word = brand.querySelector("span");
-  check(near(style(mark).width, 36) && near(style(mark).height, 36), "canonical 36px mark");
-  check(getComputedStyle(brand).gap === "12px", "brand gap");
+  const icon = mark.getBoundingClientRect(),
+    target = brand.getBoundingClientRect(),
+    header = frame.getBoundingClientRect();
+  check(near(icon.width, 36) && near(icon.height, 36), "canonical 36px mark");
+  check(
+    near(icon.left, header.left + parseFloat(getComputedStyle(frame).paddingLeft)) &&
+      near(icon.left, target.left),
+    "brand mark starts at the public content gutter",
+  );
+  check(
+    near(icon.top + icon.height / 2, target.top + target.height / 2),
+    "brand mark centred vertically",
+  );
   if (visible(word)) {
+    const label = word.getBoundingClientRect();
+    check(near(label.left - icon.right, 12), "rendered mark-to-wordmark gap");
+    check(near(target.right, label.right), "brand target fits the wordmark");
     const w = style(word);
     check(
       near(w.size, 1.125 * root) && w.weight === "500" && near(w.tracking, -0.03 * w.size),
       "wordmark typography",
     );
-  }
+  } else check(near(target.width, 44), "compact icon-only brand target width");
   const footer = document.querySelector("footer"),
     fs = getComputedStyle(footer);
   // Firefox serializes the WebKit alias as its native "grayscale" keyword.
@@ -443,7 +457,13 @@ try {
               s = getComputedStyle(frame);
             const expectedGutter = innerWidth <= 40 * root ? 16 : innerWidth <= 60 * root ? 24 : 32;
             check(parseFloat(s.paddingLeft) === expectedGutter, "page gutter");
-            check(header.width <= 1264.1, "page maximum width");
+            const viewport = document.documentElement.clientWidth;
+            const expectedWidth = Math.min(viewport, 1264);
+            check(
+              near(header.width, expectedWidth) &&
+                near(header.left, (viewport - expectedWidth) / 2),
+              "public page fills the available width up to its centred maximum",
+            );
             const source = document.querySelector(p.source);
             check(
               Boolean(source && visible(source)) === !(menu && visible(menu)),
@@ -704,8 +724,7 @@ try {
         });
       }
       if (index > 0) {
-        // IMG deliberately recovers unknown routes to its start page; others ship a 404 shell.
-        const route = index === 5 ? "/missing-air-page" : "/404.html";
+        const route = "/404.html";
         await page.goto(urls[index] + route, { waitUntil: "networkidle0" });
         const routeShell = [2, 4, 5].includes(index)
           ? product
