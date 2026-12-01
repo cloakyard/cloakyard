@@ -18,8 +18,14 @@ The web checks exercised phone, tablet, laptop and desktop layouts in light and 
 
 The independent [social preview sheet](social.png) uses the seven final 1200 × 630 PNGs from the production builds. Their 36 px marks matched the approved circular light artwork at every RGB channel. Open Graph and Twitter image metadata passed the standalone checks across 22 generated HTML documents. [Measured results](results.json)
 
+## Finder installers
+
+The [mounted installer windows](finder.png) show CloakDrop, CloakRoll and CloakTools with their actual app bundles, Applications links and Install Guide text files. The [help document at three sizes](guide.png) was extracted from the custom icon. Its folded corner, graphite question mark and two lines of text remain distinguishable at Finder’s 96 pt size and in the 32 px preview.
+
+Each read-only disk image preserved the guide text, its custom-icon flag and the exact icon resource attached to the staged document. The mounted app bundle, volume icon and Applications link were also checked. TextEdit opened the mounted CloakTools guide and displayed its complete contents. These local Apple silicon Release builds use ad hoc signing.
+
 ## Reproduction
 
 Use the icon and social commands in each product’s asset guide. For the directory, follow [Product brand assets](../../../brand-assets.md). To review a native rendition, open the product’s editable project in Icon Composer, or use its command-line export with `--platform macOS --design-generation 27` and the desired rendition. The three native projects contain four (Drop), seven (Roll), and five (Tools) editable foreground layers. Use the built site and the host’s own launcher or Finder mask when judging size and edge treatment.
 
-This record covers local production web builds, Mac builds and rendered assets. Public deployment, signing, notarization and physical iOS/Android home-screen installation are separate release checks.
+This record covers local production web builds, Mac builds and rendered assets. Public deployment, Developer ID signing, notarization and physical iOS/Android home-screen installation are separate release checks.

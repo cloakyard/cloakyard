@@ -5,6 +5,8 @@ after the user-authorized review on 2026-10-13. Product adoption and feature/dev
 evidence remain separate.
 See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
+The [Finder installer sources](installer/guidance.md) provide the shared Air background and document icon for the three Mac products. `node scripts/sync-air-design.mjs --bundle` puts editable copies in each native checkout; each product supplies its own installer configuration and app icon.
+
 This directory in **cloakyard/cloakyard is the canonical source** for every Air web
 app and landing page. Other repositories derive pinned, standalone copies from it.
 They may add domain rules; they may not maintain alternate component designs.

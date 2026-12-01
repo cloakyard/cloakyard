@@ -8,6 +8,9 @@ const roots = resolve(repository, "..");
 const check = process.argv.includes("--check");
 const bundle = process.argv.includes("--bundle");
 const sourceRepository = "https://github.com/cloakyard/cloakyard";
+const nativeProducts = new Set(["cloakdrop", "cloakroll", "cloaktools"]);
+const installer = resolve(repository, "design/air/installer");
+const installerGuidance = (await readFile(resolve(installer, "guidance.md"), "utf8")).trim();
 const products = [
   ["cloakyard", "Cloakyard", ["DESIGN.md"]],
   ["cloakpdf", "CloakPDF", ["DESIGN.md"]],
@@ -53,12 +56,25 @@ ${contract}
 
 <!-- END CLOAKYARD AIR CONTRACT -->
 
-${appendix}
+${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
 `;
   for (const destination of destinations) {
     await sync(resolve(roots, slug, destination), content);
   }
   if (bundle) {
+    if (nativeProducts.has(slug)) {
+      for (const file of [
+        "background.swift",
+        "cloakyard-mark.svg",
+        "guide-icon.swift",
+        "install-guide.svg",
+      ]) {
+        await sync(
+          resolve(roots, slug, "apps/macos/scripts/dmg", file),
+          await readFile(resolve(installer, file), "utf8"),
+        );
+      }
+    }
     const css = await readFile(resolve(repository, "design/air/air.css"), "utf8");
     const cssHash = createHash("sha256").update(css).digest("hex");
     const pagesHash = createHash("sha256")
@@ -67,7 +83,7 @@ ${appendix}
     const filesHash = createHash("sha256")
       .update(await readFile(resolve(repository, "design/air/files.mjs")))
       .digest("hex");
-    const cssPath = `${["cloakdrop", "cloakroll", "cloaktools"].includes(slug) ? "apps/site/" : ""}src/styles/air.css`;
+    const cssPath = `${nativeProducts.has(slug) ? "apps/site/" : ""}src/styles/air.css`;
     const overlayHash = createHash("sha256")
       .update(await readFile(resolve(repository, "design/air/assets/air-overlays.js")))
       .digest("hex");

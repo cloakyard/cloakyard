@@ -30,6 +30,10 @@ The separately requested Drop installer now uses Air.
 - [x] Install the circular web marks and square launchers for the six products and the parent mark. Update the three layered Mac projects and the seven social previews.
 - [x] Inspect the production builds at phone, tablet, laptop and desktop widths in both appearances, and record browser, installed-asset and native icon evidence. [Builds and visual verification](docs/air/evidence/air-icons-2026-12-01/README.md)
 
+## Air Finder installers — 2026-12-01
+
+- [x] Apply the shared folded-paper help icon to the Install Guide text file and update the background. Verified the app, Applications link and help document in all three [mounted Finder windows](docs/air/evidence/air-icons-2026-12-01/finder.png).
+
 ## Web app icons — 2026-11-24
 
 - [x] Draw two Cloakyard proposals from the rendered homepage animation. **Room to grow** uses its settled arrangement of six cubes and the open seventh cell. **Touchdown** freezes the fifth cube in flight above four, at full ink so its silhouette holds at tab size. The board includes frames captured from the running animation.
