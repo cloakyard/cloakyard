@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" role="img" aria-labelledby="name description">
+  <title id="name">Cloakyard · Square</title>
+  <desc id="description">Six indigo cubes build the yard; the open seventh cell is cast in pale blue frost.</desc>
+  <defs>
+    <clipPath id="tile-clip">
+      <path d="M 51.144 2 L 76.856 2 C 97.449 2 107.138 2 116.569 11.431 C 126 20.862 126 30.551 126 51.144 L 126 76.856 C 126 97.449 126 107.138 116.569 116.569 C 107.138 126 97.449 126 76.856 126 L 51.144 126 C 30.551 126 20.862 126 11.431 116.569 C 2 107.138 2 97.449 2 76.856 L 2 51.144 C 2 30.551 2 20.862 11.431 11.431 C 20.862 2 30.551 2 51.144 2 Z" transform="matrix(1.032258065 0 0 1.032258065 -2.06451613 -2.06451613)" />
+    </clipPath>
+    <linearGradient id="glass-edge" x1="0.12" y1="0" x2="0.62" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.94" />
+      <stop offset="0.67" stop-color="#d7edef" stop-opacity="0.52" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.9" />
+    </linearGradient>
+    <filter id="fine" filterUnits="userSpaceOnUse" x="-50" y="-50" width="228" height="228" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.25" />
+    </filter>
+    <linearGradient id="top" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#DFE9FE" stop-opacity="1" class="air-tone-14" />
+      <stop offset="1" stop-color="#96BAFF" stop-opacity="1" class="air-tone-15" />
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#709CF9" stop-opacity="1" class="air-tone-17" />
+      <stop offset="0.25" stop-color="#3975F6" stop-opacity="1" class="air-tone-18" />
+      <stop offset="0.78" stop-color="#3975F6" stop-opacity="1" class="air-tone-19" />
+      <stop offset="1" stop-color="#376EE6" stop-opacity="1" class="air-tone-20" />
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#376EE6" stop-opacity="1" class="air-tone-22" />
+      <stop offset="1" stop-color="#263FA4" stop-opacity="1" class="air-tone-23" />
+    </linearGradient>
+    <g id="pigment">
+      <path d="M64 43.5 84.6 53.8 64 64.1 43.4 53.8Z" fill="url(#top)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M43.4 53.8 64 64.1V87.39999999999999L43.4 77.1Z" fill="url(#left)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M64 64.1 84.6 53.8V77.1L64 87.39999999999999Z" fill="url(#right)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M42.8 54.1 63.4 64.4 42.8 74.7 22.199999999999996 64.4Z" fill="url(#top)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M22.199999999999996 64.4 42.8 74.7V98.0L22.199999999999996 87.7Z" fill="url(#left)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M42.8 74.7 63.4 64.4V87.7L42.8 98.0Z" fill="url(#right)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M85.2 54.1 105.80000000000001 64.4 85.2 74.7 64.6 64.4Z" fill="url(#top)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M64.6 64.4 85.2 74.7V98.0L64.6 87.7Z" fill="url(#left)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M85.2 74.7 105.80000000000001 64.4V87.7L85.2 98.0Z" fill="url(#right)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M64 64.7 84.6 75.0 64 85.30000000000001 43.4 75.0Z" fill="url(#top)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M43.4 75.0 64 85.30000000000001V108.60000000000001L43.4 98.3Z" fill="url(#left)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M64 85.30000000000001 84.6 75.0V98.3L64 108.60000000000001Z" fill="url(#right)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M64 19 84.6 29.3 64 39.6 43.4 29.3Z" fill="url(#top)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M43.4 29.3 64 39.6V62.900000000000006L43.4 52.6Z" fill="url(#left)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M64 39.6 84.6 29.3V52.6L64 62.900000000000006Z" fill="url(#right)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M42.8 29.6 63.4 39.900000000000006 42.8 50.2 22.199999999999996 39.900000000000006Z" fill="url(#top)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M22.199999999999996 39.900000000000006 42.8 50.2V73.5L22.199999999999996 63.2Z" fill="url(#left)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+      <path d="M42.8 50.2 63.4 39.900000000000006V63.2L42.8 73.5Z" fill="url(#right)" stroke="#ccd9ff" stroke-width=".74" stroke-linejoin="round" />
+    </g>
+    <path id="pane" d="M85.2 29.6 105.8 39.9v23.3l-20.6 10.3-20.6-10.3V39.9Z" />
+    <clipPath id="pane-clip">
+      <use href="#pane" />
+    </clipPath>
+    <linearGradient id="frost" x1="0" y1="0" x2=".28" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.62" />
+      <stop offset="0.34" stop-color="#bdd9ff" stop-opacity="0.27" />
+      <stop offset="0.69" stop-color="#d4e7ff" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#f3f8ff" stop-opacity="0.69" />
+    </linearGradient>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .air-tone-14 { stop-color: #C9EBFF; }
+        .air-tone-15 { stop-color: #99CEEE; }
+        .air-tone-17 { stop-color: #99D7FE; }
+        .air-tone-18 { stop-color: #6FC3FF; }
+        .air-tone-19 { stop-color: #6FC3FF; }
+        .air-tone-20 { stop-color: #5795C1; }
+        .air-tone-22 { stop-color: #5795C1; }
+        .air-tone-23 { stop-color: #355269; }
+        .air-tone-53 { fill: #232830; }
+        .air-tone-54 { stroke: #363D48; }
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#tile-clip)">
+    <g id="field">
+      <rect width="128" height="128" fill="#F0F2F6" class="air-icon-field air-tone-53" />
+      <path d="M 51.144 2 L 76.856 2 C 97.449 2 107.138 2 116.569 11.431 C 126 20.862 126 30.551 126 51.144 L 126 76.856 C 126 97.449 126 107.138 116.569 116.569 C 107.138 126 97.449 126 76.856 126 L 51.144 126 C 30.551 126 20.862 126 11.431 116.569 C 2 107.138 2 97.449 2 76.856 L 2 51.144 C 2 30.551 2 20.862 11.431 11.431 C 20.862 2 30.551 2 51.144 2 Z" transform="matrix(1.032258065 0 0 1.032258065 -2.06451613 -2.06451613)" class="air-icon-contour air-tone-54" fill="none" stroke="#E1E5EB" stroke-width="1.65" />
+    </g>
+    <g id="motif">
+      <use href="#pigment" />
+      <use href="#pane" fill="#dce8f6" />
+      <g clip-path="url(#pane-clip)">
+        <g transform="translate(1 0.85)" opacity="0.89" filter="url(#fine)">
+          <use href="#pigment" />
+        </g>
+      </g>
+      <use href="#pane" fill="url(#frost)" />
+      <use href="#pane" fill="none" stroke="#788dab" stroke-opacity=".38" stroke-width="1.45" stroke-linejoin="round" />
+      <use href="#pane" fill="none" stroke="url(#glass-edge)" stroke-width=".87" stroke-linejoin="round" />
+      <path d="M85.2 29.6 105.80000000000001 39.900000000000006 85.2 50.2 64.6 39.900000000000006Z" fill="#f7faff" opacity=".36" />
+      <path d="M85.2 50.2 105.80000000000001 39.900000000000006V63.2L85.2 73.5Z" fill="#92afe6" opacity=".17" />
+      <path d="M64.6 39.9 85.2 50.2 105.8 39.9M85.2 50.2v22.7" fill="none" stroke="#ffffff" stroke-opacity=".90" stroke-width="1.15" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

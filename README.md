@@ -103,8 +103,9 @@ Read [DESIGN.md](DESIGN.md) before UI changes. The [refresh ledger](UX_REFRESH_T
 ```text
 cloakyard/
 ├── public/
-│   ├── cloakyard-mark.svg     # Circular mark from the settled landing animation
-│   ├── favicon.svg            # Browser-tab drawing
+│   ├── cloakyard-mark.svg     # Circular Air mark with six cubes and an open seventh cell
+│   ├── cloakyard-app-icon.svg # Square launcher and home-screen source
+│   ├── favicon.svg            # Circular browser-tab mark
 │   ├── og.png                 # 1200×630 social preview
 │   ├── robots.txt
 │   └── sitemap.xml

@@ -1,3 +1,4 @@
+import { ProductMark } from "./ProductMark";
 import { ArrowUpRight, GitBranch } from "lucide-react";
 import type { ProductivityTool } from "../data/tools";
 
@@ -5,7 +6,7 @@ export function ToolEntry({ tool }: { tool: ProductivityTool }) {
   return (
     <article className="tool-entry" data-air-reveal="">
       <div className="tool-heading">
-        <img className="tool-logo" src={tool.logo} alt="" width="36" height="36" />
+        <ProductMark src={tool.logo} className="tool-logo" />
         {tool.status !== "Live" && <span className="tool-status">{tool.status}</span>}
       </div>
       <h3 translate="no">{tool.name}</h3>

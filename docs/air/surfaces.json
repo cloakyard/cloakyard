@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contractVersion": "1.8.3",
+  "contractVersion": "1.8.4",
   "note": "Presence in this inventory is not audit or validation. Preserve evidence when updating.",
   "surfaces": [
     {
@@ -293,6 +293,17 @@
       "viewports": [],
       "evidence": ["evidence/privacy-2026-10-29/policies.json.gz"],
       "notes": " Air 1.2.5 public privacy/navigation software audit passes; policy meaning/dates and editor work preserved. Full product/device gates remain separate."
+    },
+    {
+      "path": "src/components/ProductMark.tsx",
+      "kind": "app-surface",
+      "sourceReviewed": true,
+      "airImplemented": true,
+      "validated": true,
+      "states": ["light", "dark", "live appearance change"],
+      "viewports": ["390x844", "844x390", "768x1024", "1280x800", "1440x960"],
+      "evidence": ["docs/air/evidence/air-icons-2026-12-01/README.md"],
+      "notes": "The decorative mark was measured against the approved circular drawing on the directory, privacy and recovery surfaces in Chromium and WebKit."
     },
     {
       "path": "src/components/ToolEntry.tsx",

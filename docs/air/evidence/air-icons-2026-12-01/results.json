@@ -1,0 +1,121 @@
+{
+  "web": {
+    "cloakyard": {
+      "observations": 90,
+      "routesOrStates": ["directory", "privacy", "recovery"],
+      "engines": ["chromium", "webkit"]
+    },
+    "cloakpdf": {
+      "observations": 43,
+      "routesOrStates": ["/", "/404.html", "/editor", "/privacy", "/standalone"],
+      "engines": ["chromium", "webkit"]
+    },
+    "cloakresume": {
+      "observations": 36,
+      "routesOrStates": ["editor", "landing", "live-switch", "privacy", "recovery"],
+      "engines": ["chromium", "webkit"]
+    },
+    "cloakimg": {
+      "observations": 44,
+      "routesOrStates": ["batch", "editor", "landing", "live-switch", "privacy", "recovery"],
+      "engines": ["chromium", "webkit"]
+    },
+    "cloakdrop": {
+      "observations": 48,
+      "routesOrStates": ["/", "/404.html", "/privacy/"],
+      "engines": ["chromium", "webkit"]
+    },
+    "cloakroll": {
+      "observations": 48,
+      "routesOrStates": ["/", "/404.html", "/privacy/"],
+      "engines": ["chromium", "webkit"]
+    },
+    "cloaktools": {
+      "observations": 59,
+      "routesOrStates": [
+        "/",
+        "/404.html",
+        "/install/",
+        "/license/",
+        "/privacy/",
+        "/source/",
+        "/support/"
+      ],
+      "engines": ["chromium", "webkit"]
+    }
+  },
+  "social": [
+    {
+      "app": "Cloakyard",
+      "source": "public/og.png",
+      "size": [1200, 630],
+      "meanAbsoluteRgbError": 0,
+      "maxError": 0,
+      "bytes": 57033
+    },
+    {
+      "app": "CloakPDF",
+      "source": "public/icons/og-image.png",
+      "size": [1200, 630],
+      "meanAbsoluteRgbError": 0,
+      "maxError": 0,
+      "bytes": 69447
+    },
+    {
+      "app": "CloakResume",
+      "source": "public/icons/og-image.png",
+      "size": [1200, 630],
+      "meanAbsoluteRgbError": 0,
+      "maxError": 0,
+      "bytes": 66422
+    },
+    {
+      "app": "CloakIMG",
+      "source": "public/icons/og-image.png",
+      "size": [1200, 630],
+      "meanAbsoluteRgbError": 0,
+      "maxError": 0,
+      "bytes": 54488
+    },
+    {
+      "app": "CloakDrop",
+      "source": "assets/social/og.png",
+      "size": [1200, 630],
+      "meanAbsoluteRgbError": 0,
+      "maxError": 0,
+      "bytes": 49707
+    },
+    {
+      "app": "CloakRoll",
+      "source": "assets/social/og.png",
+      "size": [1200, 630],
+      "meanAbsoluteRgbError": 0,
+      "maxError": 0,
+      "bytes": 60495
+    },
+    {
+      "app": "CloakTools",
+      "source": "assets/social/og.png",
+      "size": [1200, 630],
+      "meanAbsoluteRgbError": 0,
+      "maxError": 0,
+      "bytes": 58573
+    }
+  ],
+  "native": {
+    "designGeneration": 27,
+    "Xcode": "27.2",
+    "layerCounts": {
+      "CloakDrop": 4,
+      "CloakRoll": 7,
+      "CloakTools": 5
+    },
+    "appearances": ["Default", "Dark", "ClearLight", "ClearDark", "TintedLight", "TintedDark"]
+  },
+  "familyShells": {
+    "home": 756,
+    "secondary": 336,
+    "deviations": 0,
+    "browserErrors": 0
+  }
+}

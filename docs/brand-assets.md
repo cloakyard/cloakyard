@@ -1,21 +1,28 @@
 # Product brand assets
 
-The directory uses the actual product marks, copied byte-for-byte from each product
-repository. These are brand artwork, not UI palette definitions. Render at 36×36px
-with their native aspect ratio, no tint, filter, added frame or animation. The adjacent
-product heading supplies the accessible name; the image has an empty alt attribute.
+The directory displays each product’s circular mark at 36 × 36 CSS pixels. The
+adjacent heading supplies its accessible name. The circle and square share the
+same foreground geometry, product colours and frosted detail on an Air surface.
 
-| Local asset                          | Canonical product source                             |
-| ------------------------------------ | ---------------------------------------------------- |
-| `public/brands/cloakpdf-mark.svg`    | `cloakyard/cloakpdf:public/cloakpdf-mark.svg`        |
-| `public/brands/cloakresume-mark.svg` | `cloakyard/cloakresume:public/cloakresume-mark.svg`  |
-| `public/brands/cloakimg-mark.svg`    | `cloakyard/cloakimg:public/cloakimg-mark.svg`        |
-| `public/brands/cloakdrop-mark.svg`   | `cloakyard/cloakdrop:assets/logo/cloakdrop-mark.svg` |
+| Mark        | Product checkout and circular master            |
+| ----------- | ----------------------------------------------- |
+| Cloakyard   | `cloakyard/public/cloakyard-mark.svg`           |
+| CloakPDF    | `cloakpdf/public/cloakpdf-mark.svg`             |
+| CloakResume | `cloakresume/public/cloakresume-mark.svg`       |
+| CloakIMG    | `cloakimg/public/cloakimg-mark.svg`             |
+| CloakDrop   | `cloakdrop/assets/logo/cloakdrop-mark.svg`      |
+| CloakRoll   | `cloakroll/apps/site/public/cloakroll-mark.svg` |
+| CloakTools  | `cloaktools/assets/logo/cloaktools-mark.svg`    |
 
-Cloakyard’s 64 px header and social mark and its 16 px favicon use the settled landing animation. The export reads the face paths, light and dark paints, cell positions and stacking order from the rendered hero. Both icons retain the family’s circular enamel field. The small drawing strengthens the open cell’s outline. [Compare the animation and logo](air/evidence/web-logos-2026-11-24/settled-cubes.png)
+Keep the adaptive product SVGs and the corresponding fixed dark drawings in
+`public/brands/`. The header, directory and recovery page use a picture source
+for dark mode so the marks repaint when the system appearance changes. Each app
+ships its own copies. Cloakyard’s circular mark also identifies its tab and
+social card. The square master in `public/cloakyard-app-icon.svg` supplies the
+opaque 180 px home-screen bookmark.
 
-After changing the registry or the hero, run `vp run build` and `vp preview`. With the preview running, run `node scripts/render-yard-logo.mjs`. Set `SITE_URL` if the preview uses a port other than 4173 and `PUPPETEER_MODULE` if Puppeteer is installed externally. Use `--check` to verify the checked-in SVGs. Copy the full mark to CloakIMG’s `public/icons/cloakyard.svg`, regenerate the Cloakyard social card with `vp run generate:og` and rebuild.
-
-When a product mark changes, copy its canonical SVG here and verify both themes and
-all directory layouts. Local copies avoid runtime cross-origin dependencies. KERR
-retains its requested text exploration link; no screenshot or simulated preview.
+After editing Cloakyard’s masters, run `node scripts/render-yard-logo.mjs` to
+export the favicon and home-screen PNG. Add `--check` to compare the checked-in
+exports. The script uses the same Chrome and `PUPPETEER_MODULE` settings as
+the [social preview renderer](air/social-previews.md). Build once, run
+`vp run generate:og`, and rebuild to check the new card and crawler metadata.

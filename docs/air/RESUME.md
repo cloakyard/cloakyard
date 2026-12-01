@@ -1,11 +1,15 @@
 # Air refresh — current handoff
 
-## Start here in a new conversation — saved 2026-11-24
+## Start here in a new conversation — saved 2026-12-01
 
 This section is the current entry point. The dated checkpoints below preserve the
 implementation history and evidence. Older “Next” suggestions are historical;
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
+
+### Air family icons — 2026-12-01
+
+The six products and family directory now ship circular web marks and square launcher artwork in their local builds. The [visual verification](evidence/air-icons-2026-12-01/README.md) covers web navigation, PWA exports, layered native icons and social cards.
 
 ### Post-release web UI audit — 2026-11-24
 

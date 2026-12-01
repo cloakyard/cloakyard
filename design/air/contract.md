@@ -1,6 +1,6 @@
 # Cloakyard Air design contract
 
-Version: **1.8.3 — compact editor export** · Direction: **Air** · Updated: **2026-11-24**
+Version: **1.8.4 — family and product marks** · Direction: **Air** · Updated: **2026-12-01**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -126,6 +126,15 @@ quiet blue indicator. It does not depend on a framework's default component skin
   10px inner corner. Do not accumulate unrelated radii or padded card layers.
 - Icon art uses the existing Lucide family at 1.6 stroke for 18–24px UI icons;
   preserve original family/product marks. No decorative icon backplates everywhere.
+
+### Family and product marks
+
+Use the circular mark in browser headers, tabs, the directory and social cards.
+Installed apps and home-screen bookmarks use the square launcher artwork. The
+field uses Air’s soft surface in each appearance. The product’s own colours
+belong to its foreground drawing, including its frosted or refractive layers.
+On macOS, retain the editable Icon Composer layers and export native renditions
+from that project. Keep both vector masters in the product checkout.
 
 ### A restrained, ownable blue signature
 
