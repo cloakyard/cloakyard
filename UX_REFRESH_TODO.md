@@ -2259,3 +2259,7 @@ full family refresh remain unfinished. Local commits only; no push/deployment.
 - [x] Approve the combined wipe, fade and lift at 520ms with 240ms between blocks.
 - [x] Verify directory cards, curiosity, principles and invitation across phone, landscape, tablet, laptop and desktop in light and dark. Exercise fast scroll, focus, fragment navigation, history traversal, reduced motion, forced colours and print. [Coverage and rendered samples](docs/air/landing-reveals-2026-11-23.md).
 - [x] Review each sibling landing page and verify the family rollout. [Product reveal checks](docs/air/product-landing-reveals-2026-11-24.md).
+
+## Family audit — December 2, 2026
+
+- [x] Recheck public shells, editor tools, native workspaces, web and native reduced motion, dead code and dependencies. Record per-product evidence and keep physical-device gates explicit. [Verification and coverage](docs/air/family-audit-2026-12-02.md)

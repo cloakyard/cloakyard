@@ -12,11 +12,11 @@ const check = process.argv.includes("--check");
 // Air registers one custom generator directly, with no media/natural-size nodes.
 // Exclude that unused catalog, while preserving the unmodified renderer/std code.
 // A dependency upgrade must review this exact module and its exported interface.
-const catalog = resolve(root, "node_modules/shaders/dist/core/shaderRegistry-D2rb4WWr.js");
+const catalog = resolve(root, "node_modules/shaders/dist/core/shaderRegistry-BRMMTubA.js");
 const catalogSource = await readFile(catalog, "utf8");
 if (
   createHash("sha256").update(catalogSource).digest("hex") !==
-  "62d90cf715e4f27cd182380013b9153403f8e0c427efbeec25d2aa88cfa56389"
+  "4e5a9a47b1acea526e2533f73801d561a14ef72d36921f28edf9ee672d1ea2d0"
 )
   throw new Error("Shaders catalog changed; review the pinned custom-only adapter");
 if (
@@ -34,7 +34,7 @@ const result = await build({
     {
       name: "air-custom-generator-only",
       load(id) {
-        if (id.endsWith("/shaders/dist/core/shaderRegistry-D2rb4WWr.js"))
+        if (id.endsWith("/shaders/dist/core/shaderRegistry-BRMMTubA.js"))
           return "export const a={}; export const i=()=>[]; export const n=()=>undefined; export const r=()=>[]; export const t=()=>[];";
       },
     },
@@ -51,7 +51,7 @@ const output = (Array.isArray(result) ? result[0] : result).output;
 if (output.length !== 1 || output[0].type !== "chunk")
   throw new Error("Expected one self-contained shader bundle");
 const code =
-  "/* Air light / Shaders 4.0.7. Generated; see THIRD_PARTY_LICENSES.txt. */\n" + output[0].code;
+  "/* Air light / Shaders 5.0.0. Generated; see THIRD_PARTY_LICENSES.txt. */\n" + output[0].code;
 const compressed = gzipSync(code).byteLength;
 // Measured custom-only engine floor is ~371 kB. This is a lazy design-study
 // ceiling, not a waiver of production startup/device-performance validation.

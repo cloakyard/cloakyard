@@ -20,24 +20,24 @@
     "check:og": "node docs/air/check-social.mjs"
   },
   "dependencies": {
-    "lucide-react": "1.79.0",
+    "lucide-react": "1.86.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@base-ui/react": "1.9.0",
-    "@types/node": "26.6.6",
-    "@types/react": "19.3.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
-    "shaders": "4.0.7",
+    "shaders": "5.0.0",
     "typescript": "7.0.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "wrangler": "4.167.0"
+    "wrangler": "4.170.0"
   },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.25.1"
 }

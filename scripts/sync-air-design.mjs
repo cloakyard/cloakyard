@@ -41,9 +41,9 @@ for (const [slug, name, destinations] of products) {
   ).trim();
   const content = `---
 name: ${name} — Cloakyard Air
-version: 1.8.4
+version: 1.8.5
 status: approved
-date: 2026-12-01
+date: 2026-12-02
 scope: complete-web-product
 source-repository: ${sourceRepository}
 source-directory: design/air
@@ -160,7 +160,7 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
       studyAssets[asset] = createHash("sha256").update(content).digest("hex");
     }
     const manifest = {
-      version: "1.8.4",
+      version: "1.8.5",
       source: {
         repository: sourceRepository,
         directory: "design/air",

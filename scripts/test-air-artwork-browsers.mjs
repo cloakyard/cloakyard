@@ -11,15 +11,17 @@ const urls = (
   process.env.AIR_FAMILY_URLS ||
   "http://127.0.0.1:8350,http://127.0.0.1:8351,http://127.0.0.1:8352,http://127.0.0.1:8354,http://127.0.0.1:8356,http://127.0.0.1:8357,http://127.0.0.1:8358"
 ).split(",");
-const names = [
-  "cloakyard",
-  "cloakpdf",
-  "cloakdrop",
-  "cloakresume",
-  "cloakroll",
-  "cloakimg",
-  "cloaktools",
+const products = [
+  "Cloakyard",
+  "CloakPDF",
+  "CloakDrop",
+  "CloakResume",
+  "CloakRoll",
+  "CloakIMG",
+  "CloakTools",
 ];
+const names = products.map((name) => name.toLowerCase());
+assert.equal(urls.length, products.length, "Supply one URL for each family member");
 const sizes =
   process.env.AIR_SMOKE === "1"
     ? [[390, 844]]
@@ -167,7 +169,7 @@ try {
         try {
           const initial = await art.getAttribute("data-art-state");
           const button = art.getByRole("button", {
-            name: `Replay ${["Cloakyard", "CloakPDF", "CloakDrop", "CloakResume", "CloakRoll", "CloakIMG"][index]} animation`,
+            name: `Replay ${products[index]} animation`,
           });
           await art.scrollIntoViewIfNeeded();
           await state(page, "playing");
