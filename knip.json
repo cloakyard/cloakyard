@@ -1,4 +1,10 @@
 {
-  "entry": ["index.html", "scripts/**/*.mjs", "design/air/*.mjs", "design/air/*.tsx"],
+  "entry": [
+    "index.html",
+    "scripts/**/*.mjs",
+    "design/air/*.mjs",
+    "design/air/*.tsx",
+    "design/air/pwa-updates.ts"
+  ],
   "project": ["src/**/*.{ts,tsx,mjs}", "scripts/**/*.mjs", "design/air/*.{mjs,ts,tsx}"]
 }
