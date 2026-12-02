@@ -5,7 +5,7 @@ const { chromium, webkit } = await import(process.env.PLAYWRIGHT_MODULE || "play
 const out = process.env.AIR_EVIDENCE_DIR || "/tmp/air-presence";
 const urls = (
   process.env.AIR_FAMILY_URLS ||
-  "http://127.0.0.1:8470,http://127.0.0.1:8471,http://127.0.0.1:8472,http://127.0.0.1:8473,http://127.0.0.1:8474,http://127.0.0.1:8475"
+  "http://127.0.0.1:8470,http://127.0.0.1:8471,http://127.0.0.1:8472,http://127.0.0.1:8473,http://127.0.0.1:8474,http://127.0.0.1:8475,http://127.0.0.1:8476"
 ).split(",");
 await mkdir(out, { recursive: true });
 const results = [],
@@ -162,7 +162,7 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
     }
     for (const [width, height] of profiles)
       for (const theme of ["light", "dark"]) {
-        // Public navigation remains native and exposes the same Air animation in all six products.
+        // Public navigation remains native and exposes the same Air animation across the family.
         if (width <= 430)
           for (let app = 0; app < urls.length; app++) {
             const p = await browser.newPage({
@@ -175,13 +175,27 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
             await p.goto(urls[app]);
             const menu = p.locator("header details").first();
             const summary = menu.locator("summary");
+            // Sample inside the browser's opening event. Automation round trips can
+            // outlast this transition on a busy machine or after a touch tap.
+            const opening = menu.evaluate(
+              (element) =>
+                new Promise((resolve) => {
+                  element.addEventListener(
+                    "toggle",
+                    () => {
+                      const style = getComputedStyle(element, "::details-content");
+                      resolve({ opacity: Number(style.opacity), time: style.transitionDuration });
+                    },
+                    { once: true },
+                  );
+                }),
+            );
             await summary.tap();
-            await p.waitForTimeout(50);
-            const entry = await menu.evaluate((e) => ({
-              opacity: Number(getComputedStyle(e, "::details-content").opacity),
-              time: getComputedStyle(e, "::details-content").transitionDuration,
-            }));
-            assert(entry.opacity < 1, "Disclosure entered abruptly");
+            const entry = await opening;
+            assert(
+              entry.opacity < 1,
+              `Disclosure entered abruptly: ${engine} ${urls[app]} ${width} ${theme}`,
+            );
             await settle(p);
             assert.equal(
               await menu.evaluate((e) => getComputedStyle(e, "::details-content").opacity),

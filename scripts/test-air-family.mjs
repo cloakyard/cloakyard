@@ -360,6 +360,8 @@ try {
             height,
             ...(engine === "chrome" ? { hasTouch: width <= 1100 } : {}),
           });
+          // Changing touch emulation can reload the page between viewport samples.
+          await page.waitForSelector(product.frame);
           await page.evaluate(async (size) => {
             document.documentElement.style.fontSize = `${size}px`;
             document.querySelectorAll("header details").forEach((d) => (d.open = false));

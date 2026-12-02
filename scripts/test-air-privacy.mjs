@@ -53,6 +53,8 @@ try {
       for (const font of [16, 32])
         for (const [width, height] of sizes) {
           await page.setViewport({ width, height, hasTouch: width < 1100 });
+          // Changing touch emulation can reload the page between viewport samples.
+          await page.waitForSelector(".air-policy .air-prose");
           await page.evaluate(async (font) => {
             document.documentElement.style.fontSize = `${font}px`;
             scrollTo(0, 0);
@@ -163,6 +165,7 @@ try {
             await page.screenshot({ path: `${out}/${app}-${width}-${theme}.png` });
         }
       await page.setViewport({ width: 390, height: 844 });
+      await page.waitForSelector(".air-policy .air-contents");
       await page.evaluate(() => (document.documentElement.style.fontSize = "16px"));
       if (!(await page.$eval(".air-contents", (node) => node.open)))
         await page.click(".air-contents summary");
