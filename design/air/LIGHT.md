@@ -28,13 +28,14 @@ Serve the checkout over local HTTP and point `SITE_URL` at `docs/air/components.
 Run `node scripts/test-air-light-renderer.mjs` with `PUPPETEER_MODULE` to check
 actual GPU drawing, still mode and offscreen disposal in both appearances.
 
-The build is pinned to Shaders 5.0.0. Its core imports the full built-in catalog
-for media sizing; Air uses one custom generator and no media. The build adapter
+The build is pinned to Shaders 5.0.0. Its core registers a built-in preset catalog.
+Air registers one custom generator. The build adapter
 excludes that catalog after checking its exact SHA-256 and export interface.
-The published renderer/std code is bundled without local edits. Review this adapter on every dependency upgrade;
-do not relax its guard to make an unfamiliar version build. Hosted presets and
-the Shaders editor are not used. The local bundle includes license notices
-for Shaders, TypeGPU, tinyest, tsover-runtime and typed-binary.
+The pnpm patch simplifies the color-function matcher in the embedded Color.js
+0.7.1 parser. A single nonempty argument capture preserves the CSS function
+syntax. Review the patch and catalog guard when upgrading Shaders. The local
+bundle carries the Color.js notice alongside the notices for Shaders, TypeGPU,
+tinyest, tsover-runtime and typed-binary.
 
 The approximately 371 kB gzip payload is lazy and separate from the product build.
 The 400 kB build ceiling is a study constraint; production adoption still requires

@@ -194,6 +194,9 @@ overrides:
   miniflare>ws: 8.23.1
   vite@*: npm:@voidzero-dev/vite-plus-core@8.3.8001
 
+patchedDependencies:
+  shaders@5.0.0: 191baf21cad232bc3df29c9b156d6fe65dbd03b00b77b725bf2d39095e3f14f2
+
 importers:
 
   .:
@@ -225,7 +228,7 @@ importers:
         version: 6.3.0(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.2)(typescript@7.0.2))
       shaders:
         specifier: 5.0.0
-        version: 5.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 5.0.0(patch_hash=191baf21cad232bc3df29c9b156d6fe65dbd03b00b77b725bf2d39095e3f14f2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -3166,7 +3169,7 @@ snapshots:
 
   semver@7.8.6: {}
 
-  shaders@5.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  shaders@5.0.0(patch_hash=191baf21cad232bc3df29c9b156d6fe65dbd03b00b77b725bf2d39095e3f14f2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       typegpu: 0.12.11
     optionalDependencies:

@@ -8,9 +8,8 @@ import { createRequire } from "node:module";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
-// The published core uses the entire built-in catalog for media-size lookup.
-// Air registers one custom generator directly, with no media/natural-size nodes.
-// Exclude that unused catalog, while preserving the unmodified renderer/std code.
+// The core registers its built-in preset catalog. Air registers one custom
+// generator directly and omits that unused catalog from the portable build.
 // A dependency upgrade must review this exact module and its exported interface.
 const catalog = resolve(root, "node_modules/shaders/dist/core/shaderRegistry-BRMMTubA.js");
 const catalogSource = await readFile(catalog, "utf8");
@@ -89,6 +88,8 @@ for (const packagePath of packages) {
   const metadata = JSON.parse(await readFile(packagePath, "utf8"));
   licenses += `${metadata.name} ${metadata.version} (${metadata.license})\n${await readFile(resolve(dirname(packagePath), "LICENSE"), "utf8")}\n\n`;
 }
+// Shaders embeds Color.js in its published transformations module.
+licenses += `colorjs.io 0.7.1 (MIT)\n${await readFile(resolve(root, "design/air/licenses/colorjs.io-0.7.1.txt"), "utf8")}`;
 licenses = `${licenses.trimEnd()}\n`;
 const licensePath = resolve(root, "design/air/assets/THIRD_PARTY_LICENSES.txt");
 if (check) {

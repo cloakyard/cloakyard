@@ -32,7 +32,7 @@ The three Astro sites update navigation attributes when the selected section cha
 
 ## Dependencies
 
-Refreshed the web lockfiles and package-manager and CI pins. The three Astro sites use Astro 7.4.14, Sitemap 3.7.7 and Wrangler 4.170.0. Their checker declares TypeScript 5 or 6 support and they use 6.0.3. Wrangler and Miniflare share their upstream-pinned workerd build. The preview emulator uses patched ws 8.23.1. All seven package audits returned zero known advisories. The central Shaders 5.0.0 bundle passed its source guard, license generation, 400 kB gzip ceiling and real WebGPU lifecycle test. It is a lazy reference asset.
+Refreshed the web lockfiles and package-manager and CI pins. The three Astro sites use Astro 7.4.14, Sitemap 3.7.7 and Wrangler 4.170.0. Their checker declares TypeScript 5 or 6 support and they use 6.0.3. Wrangler and Miniflare share their upstream-pinned workerd build. The preview emulator uses patched ws 8.23.1. All seven package audits returned zero known advisories. The central Shaders 5.0.0 bundle passed its source guard, license generation, 400 kB gzip ceiling and real WebGPU lifecycle test. GitHub code scanning found an inefficient matcher in the embedded Color.js parser. A version-pinned source patch simplifies the matcher, and the regenerated bundle carries the Color.js license. It is a lazy reference asset.
 
 Drop and Roll use GRDB 7.12.1. The current official yt-dlp bundle includes older copies of Python, OpenSSL, SQLite and certifi. CloakDrop retains the maintainer-approved upstream distribution and verifies its archive. Compiler frameworks and OS libraries follow the SDK or operating system.
 
