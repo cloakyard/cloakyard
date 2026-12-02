@@ -2263,3 +2263,7 @@ full family refresh remain unfinished. Local commits only; no push/deployment.
 ## Family audit — December 2, 2026
 
 - [x] Recheck public shells, editor tools, native workspaces, web and native reduced motion, dead code and dependencies. Record per-product evidence and keep physical-device gates explicit. [Verification and coverage](docs/air/family-audit-2026-12-02.md)
+
+## Installed web apps — December 2, 2026
+
+- [x] Audit all seven origins for installation support. Verify manifest identity, update consent, retry, cross-tab work protection, offline launch and current install screenshots in all three PWAs. [PWA verification](docs/air/pwa-audit-2026-12-02.md)

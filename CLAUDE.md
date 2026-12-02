@@ -1,6 +1,6 @@
 # Repository guidance
 
-Read `AGENTS.md` and the complete `DESIGN.md` before visible changes. Air 1.8.5 is
+Read `AGENTS.md` and the complete `DESIGN.md` before visible changes. Air 1.8.6 is
 the implementation baseline. `design/air/` in this repository owns the family
 contract; products receive self-contained, pinned copies.
 
@@ -35,6 +35,7 @@ Shared design commands:
   `AIR_EVIDENCE_DIR`; use `AIR_BROWSER=firefox AIR_THEME=light` (then `dark`)
   for Firefox, otherwise Chrome covers both themes. Profiles are disposable.
 - `node scripts/test-air-privacy.mjs` compares all seven public policies, explicit home/contents navigation, theme and text reflow. Set `AIR_PRIVACY_URLS` in the same product order and `PUPPETEER_MODULE` for external tooling.
+- `node scripts/check-air-pwa-manifests.mjs` checks the three built install manifests, launcher icons, narrow/wide screenshot labels and dimensions, and precache exclusions. Pass a family checkout directory to use other builds.
 - `node scripts/test-air-notices.mjs` compares built PDF/Resume/IMG PWA notices with real
   disposable workers across all eleven required viewport sizes, themes and enlarged
   text, including exact cross-app screenshot comparisons. Set `PUPPETEER_MODULE`

@@ -133,17 +133,20 @@ async function capture(page, path) {
 try {
   for (const app of ["cloakpdf", "cloakresume", "cloakimg"]) {
     const server = await serve(app);
-    for (const state of ["offline", "update", "updating"])
+    for (const state of ["offline", "update", "updating", "error"])
       for (const coarse of [true, false]) {
         const context = await browser.createBrowserContext(),
           page = await context.newPage();
         page.on("pageerror", (e) => errors.push({ app, state, message: e.message }));
         // Capture-only timers hold transient states; product lifecycle suites test real timing.
-        await page.evaluateOnNewDocument(() => {
+        await page.evaluateOnNewDocument((noticeState) => {
           const timeout = window.setTimeout.bind(window);
-          window.setTimeout = (fn, delay, ...args) =>
-            [1500, 4000].includes(delay) ? timeout(() => {}, delay) : timeout(fn, delay, ...args);
-        });
+          window.setTimeout = (fn, delay, ...args) => {
+            if (delay === 4000 || (delay === 15_000 && noticeState === "updating"))
+              return timeout(() => {}, delay);
+            return timeout(fn, delay === 15_000 && noticeState === "error" ? 100 : delay, ...args);
+          };
+        }, state);
         await page.setViewport({ width: coarse ? 390 : 1280, height: 720, hasTouch: coarse });
         await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
         server.state.hold = false;
@@ -152,14 +155,14 @@ try {
         await page.waitForSelector('.air-update[data-state="offline"]');
         if (state !== "offline") {
           server.state.version++;
-          server.state.hold = state === "updating";
+          server.state.hold = state === "updating" || state === "error";
           await page.evaluate(async () => {
             await (await navigator.serviceWorker.ready).update();
           });
           await page.waitForSelector('.air-update[data-state="update"]');
-          if (state === "updating") {
+          if (state === "updating" || state === "error") {
             await page.click('[aria-label="Update and reload"]');
-            await page.waitForSelector('.air-update[data-state="updating"]');
+            await page.waitForSelector(`.air-update[data-state="${state}"]`);
           }
         }
         for (const theme of ["light", "dark"])
