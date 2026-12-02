@@ -32,7 +32,9 @@
   Keep the desktop filename alone beside the mark; the page selector owns the count.
 - Editor widths follow 768/1024px. Below 1024px, a height under 500px uses the
   working sheet to avoid a shallow three-pane layout. A 1280×720 laptop keeps
-  its desktop rail. The phone picker uses full-name rows and persistent search.
+  its desktop rail. At rest, the compact drawer shows Annotate, Sign,
+  Fill form and All tools. All tools opens the full-name catalogue and its
+  search field.
 - Split the phone workspace evenly between preview and controls. Portrait stacks
   them vertically. Landscape uses adjacent columns from 536px wide below 500px high. Reserve at least
   40% for paper. Give the inspector 320px when space allows.
@@ -41,9 +43,14 @@
   Back to tools preserves the draft, query and focused result. Apply or Cancel ends
   the edit and returns focus to Tools. Use the shared 48px actions and a labelled
   Close for inspection.
-- The page count opens Go to page. Keep previous and next page available in the
-  toolbar. Enter or Go navigates to a valid whole page and restores focus to the
-  count. Closing the dialog preserves the current page and the active tool draft.
+- The page count opens Go to page. Accept physical page numbers, printed page
+  labels and bookmark titles. Show the current page once and distinguish
+  ambiguous matches by their physical page. Keep the query stationary while
+  people browse or filter the list. A completed jump restores focus to the page
+  count. Closing preserves the current page and active tool draft.
+- The optional final PDF preview uses the prepared download bytes. Keep the
+  inspected page visible and its page controls, zoom and Download reachable
+  on short landscape screens and at enlarged text sizes.
 - A new tool search scrolls the best match into view. While an input method is
   composing text, keep the existing results and allow the keyboard to confirm
   its candidate before submitting a search.
@@ -97,6 +104,9 @@
 - Fit invisible OCR text to word boxes in the cropped, rotated physical page frame.
   Missing positions or unencodable characters must fail explicitly and retain the
   preview for copy/retry; never report success after silently dropping words.
+- When reviewing uncertain OCR words, show the original scan beside the
+  correction workflow. Preserve corrected words and the review position if
+  recognition is retried and fails for the same document.
 
 - Preview failure must not discard readable PDF bytes or represent missing content
   as a blank page. Name unavailable previews across the canvas and page collections;
