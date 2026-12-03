@@ -6,7 +6,7 @@ date: 2026-12-02
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: 8820935816a15787c6ccfd0d55bcdca96c3ef954dd5b6669480cb000142ef396
+family-contract-sha256: 11a692b9406443f74319bf901200f953c278250b6ec6cc7899941ebadb5416f2
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
@@ -851,10 +851,11 @@ An accurate product screenshot may remain in the following feature section.
   object or use the keyboard to nudge it. Ordinary page scrolling takes the
   objects to their shelves. Each stays in its app row as the reader continues
   down the page. Scrolling back past its landing point reverses the handoff.
-  The principles folio opens to the selected principle. Its engraved glass
+  The principles folio opens at a fixed spine. The cover opens first, then
+  the illustrated leaf turns to reveal the final spread. Its engraved glass
   leaves, the landing header mark and the invitation carry the soft finish
-  of the mobile. The invitation assembles its own six cubes and open seventh
-  cell once, entirely inside the mark.
+  of the mobile. At the invitation, the six cubes arrive one by one and the
+  open seventh cell lands last. The completed mark supports explicit replay.
   Keep the static composition and the real product links usable throughout.
   The mobile rests between interactions and uses the static artwork policy below.
 - **PDF:** five white pages start as a compact stack. The four rear sheets spread
@@ -1499,7 +1500,8 @@ journeys across all apps; it is not inferred from the pilot alone.
 - Keep a landed object in its app row and its nudge available as the reader
   scrolls farther. Carry the glass finish through the principles folio, the
   36px homepage mark and the invitation. The invitation assembles its own
-  cells within its artwork bounds.
+  cells within its artwork bounds. Keep the sun and mountain ridges on the
+  CloakIMG slide distinct at the smallest hanger size.
 - Keep the animation optional. Its Three.js transforms load separately from
   the directory and the entry stays below 85 kB gzip. The browser's document
   scroll, anchor navigation and text remain independent of the animation.

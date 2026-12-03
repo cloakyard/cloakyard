@@ -54,7 +54,7 @@ exploration links render from that registry. KERR is a text exploration link,
 with no screenshot or simulated preview. Native macOS interfaces are outside scope.
 
 `src/App.tsx` composes header, hero, products, curiosity, principles and footer.
-Hash navigation preserves `#tools`, `#experiments`, `#principles` and the skip
+Hash navigation preserves `#tools`, `#experiments`, `#principles`, `#invitation` and the skip
 link's `#main`; targets are focusable and malformed fragments fail safely.
 `Header` uses a native in-flow details disclosure. Escape closes it and returns
 focus. A complete product-link directory in `index.html` survives disabled JS.

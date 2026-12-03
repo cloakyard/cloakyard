@@ -1,6 +1,6 @@
 import { ClosingGlassMark } from "./GlassMark";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { paperMotionRestriction, watchPaperMotionRestriction } from "./mobile/motion-preferences";
 import "../styles/principles.css";
 
@@ -43,7 +43,21 @@ function PaperPortfolio() {
         <span className="portfolio-board" />
         <span className="portfolio-binding" />
         <span className="portfolio-sheet portfolio-sheet-back" />
-        <span className="portfolio-sheet portfolio-sheet-middle" />
+        <span className="portfolio-sheet portfolio-sheet-middle">
+          <svg className="portfolio-plate" viewBox="0 0 100 132" focusable="false">
+            <g fill="none" stroke="currentColor" strokeLinecap="round">
+              <path strokeWidth="2.5" d="M12 13h32" />
+              <path d="M12 18h48m-48 4h23m-23 88h75m-75 5h21m4 0h11m28 0h11" />
+              <path d="M18 39v-5h5m54 0h5v5M18 88v5h5m54 0h5v-5" />
+              <path
+                strokeWidth="1.7"
+                d="M47 77c-14-2-18-15-12-25 4-7 11-13 20-14 7 7 8 19 3 29-3 6-7 9-11 10Zm0 0c0 5 2 9 6 13"
+              />
+              <path d="M47 76q-8-20 8-38m-8 36q7-15 8-32m-1 4c16 3 19 12 17 21-8 6-14 6-21 3m5-24q9 11 16 21" />
+              <path d="M25 102h50m-48-2v4m8-3v2m8-3v4m8-3v2m8-3v4m8-3v2m7-3v4" />
+            </g>
+          </svg>
+        </span>
         <span className="portfolio-sheet portfolio-sheet-front">
           <svg className="portfolio-plate" viewBox="0 0 100 132" focusable="false">
             <g fill="none" stroke="currentColor">
@@ -54,6 +68,7 @@ function PaperPortfolio() {
             <g transform="translate(17 32) scale(.81)">{ginkgo}</g>
           </svg>
         </span>
+        <span className="portfolio-sheet-edge" />
         <span className="portfolio-cover">
           <span className="portfolio-cover-outside">
             <svg className="portfolio-ex-libris" viewBox="0 0 82 88" focusable="false">
@@ -62,72 +77,100 @@ function PaperPortfolio() {
           </span>
           <span className="portfolio-cover-inside" />
         </span>
+        <span className="portfolio-cover-edge" />
       </div>
     </div>
   );
 }
 
+function readingPosition(group: HTMLElement) {
+  const middle = window.innerHeight / 2;
+  const rows = group.querySelectorAll<HTMLElement>("[data-principle-index]");
+  let index = 0;
+  for (let i = 1; i < rows.length; i++) {
+    if (rows[i].getBoundingClientRect().top > middle) break;
+    index = i;
+  }
+  return { index, scrollY: window.scrollY, groupTop: group.getBoundingClientRect().top };
+}
+
 export function Principles() {
   const portfolio = useRef<HTMLDivElement>(null);
-  const manualPosition = useRef<{ scrollY: number; groupTop: number } | null>(null);
+  const manualPosition = useRef<ReturnType<typeof readingPosition> | null>(null);
+  const requestedPose = useRef(0);
   const [selected, setSelected] = useState(0);
+
+  const showPrinciple = useCallback((index: number) => {
+    const group = portfolio.current;
+    // Scroll and click can run before React commits either pose to the DOM.
+    if (!group || requestedPose.current === index) return;
+    requestedPose.current = index;
+    const book = group.querySelector<HTMLElement>(".portfolio-book");
+    if (book && group.hasAttribute("data-folio-motion")) {
+      const current = Number(getComputedStyle(book).getPropertyValue("--folio-turn"));
+      book.style.setProperty("--folio-distance", String(Math.abs(index - current)));
+    }
+    setSelected(index);
+  }, []);
 
   function choosePrinciple(index: number) {
     const group = portfolio.current;
-    if (group) {
-      manualPosition.current = {
-        scrollY: window.scrollY,
-        groupTop: group.getBoundingClientRect().top,
-      };
-    }
-    setSelected(index);
+    if (group) manualPosition.current = readingPosition(group);
+    showPrinciple(index);
   }
 
   useEffect(() => {
     const group = portfolio.current;
     if (!group) return;
-    let observer: IntersectionObserver | undefined;
-    const cards = group.querySelectorAll<HTMLElement>("[data-principle-index]");
+    let frame = 0;
 
-    function observeReadingLine() {
-      observer?.disconnect();
-      observer = undefined;
+    function syncReadingPosition() {
+      frame = 0;
+      if (!group) return;
+      const position = readingPosition(group);
+      const manual = manualPosition.current;
+      // Preserve the chosen plate through a rebuilt viewport or browser scroll
+      // anchoring. Scrolling within the same principle also keeps that choice.
+      if (position.index === manual?.index) return;
+      if (
+        manual &&
+        (position.scrollY === manual.scrollY || Math.abs(position.groupTop - manual.groupTop) < 1)
+      ) {
+        manualPosition.current = position;
+        return;
+      }
+      manualPosition.current = null;
+      showPrinciple(position.index);
+    }
+
+    function queueReadingPosition() {
+      if (!frame) frame = requestAnimationFrame(syncReadingPosition);
+    }
+
+    function watchReadingPosition() {
       if (!group) return;
       const motion = !paperMotionRestriction() && !document.hidden;
       group.toggleAttribute("data-folio-motion", motion);
-      if (!motion || !window.IntersectionObserver) return;
-      const middle = Math.floor(window.innerHeight / 2);
-      observer = new IntersectionObserver(
-        (changes, source) => {
-          const row = changes.find((change) => change.isIntersecting);
-          if (!row || source !== observer) return;
-          // A new observer reports the row already on the reading line. Chromium
-          // can also anchor the section in place while its document offset changes.
-          const manual = manualPosition.current;
-          if (
-            manual &&
-            (window.scrollY === manual.scrollY ||
-              group.getBoundingClientRect().top === manual.groupTop)
-          )
-            return;
-          manualPosition.current = null;
-          setSelected(Number((row.target as HTMLElement).dataset.principleIndex));
-        },
-        { rootMargin: `-${middle}px 0px -${Math.max(0, window.innerHeight - middle - 2)}px 0px` },
-      );
-      cards.forEach((card) => observer?.observe(card));
+      window.removeEventListener("scroll", queueReadingPosition);
+      window.removeEventListener("resize", queueReadingPosition);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (!motion) return;
+      window.addEventListener("scroll", queueReadingPosition, { passive: true });
+      window.addEventListener("resize", queueReadingPosition);
+      queueReadingPosition();
     }
 
-    const unsubscribe = watchPaperMotionRestriction(observeReadingLine);
-    window.addEventListener("resize", observeReadingLine);
-    document.addEventListener("visibilitychange", observeReadingLine);
+    const unsubscribe = watchPaperMotionRestriction(watchReadingPosition);
+    document.addEventListener("visibilitychange", watchReadingPosition);
     return () => {
-      observer?.disconnect();
       unsubscribe();
-      window.removeEventListener("resize", observeReadingLine);
-      document.removeEventListener("visibilitychange", observeReadingLine);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queueReadingPosition);
+      window.removeEventListener("resize", queueReadingPosition);
+      document.removeEventListener("visibilitychange", watchReadingPosition);
     };
-  }, []);
+  }, [showPrinciple]);
 
   return (
     <section
@@ -169,11 +212,9 @@ export function Principles() {
           ))}
         </div>
       </div>
-      <div className="open-invitation" data-air-reveal="">
-        <div className="paper-close-mark" data-paper-close="" aria-hidden="true">
-          <ClosingGlassMark />
-        </div>
-        <div className="invitation-copy">
+      <div className="open-invitation" id="invitation" tabIndex={-1}>
+        <ClosingGlassMark />
+        <div className="invitation-copy" data-air-reveal="">
           <p>
             A small family.
             <br />
@@ -187,8 +228,8 @@ export function Principles() {
           >
             Build with us <ArrowUpRight size={16} aria-hidden="true" />
           </a>
+          <span className="air-reveal-veil" aria-hidden="true" />
         </div>
-        <span className="air-reveal-veil" aria-hidden="true" />
       </div>
     </section>
   );

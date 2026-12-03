@@ -30,7 +30,7 @@ The portable specification and generated bundle were checked using `scripts/sync
 
 ## Frosted glass and scroll handoff
 
-The revised homepage uses seven transparent WebP cutouts, including the glass tag for future apps. The same cutout, physical proportions and shadow carry from the mobile to the app row. The piece retains its angle when a drag turns into a scroll. The wires fade as the glass leaves, and the gesture hint clears before the first piece passes it.
+The revised homepage uses six transparent WebP cutouts, including the glass tag for future apps, and a vector landscape slide for CloakIMG. The same cutout, physical proportions and shadow carry from the mobile to the app row. The piece retains its angle when a drag turns into a scroll. The wires fade as the glass leaves, and the gesture hint clears before the first piece passes it.
 
 In the original desktop crossing, the background behind “Open in your browser” cut a horizontal band through the blue page, and the app description clipped the parcel. The text now has a transparent background. Each desktop card reserves space beside its copy for passing glass. Tablet rows give the glass a separate right column. Phone rows keep it on the left. Farther pieces leave first, and the compact layout spreads them vertically before the first app reaches its resting position.
 

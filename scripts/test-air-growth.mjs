@@ -273,6 +273,121 @@ async function verifyPaperHandoffs(page) {
   });
 }
 
+/** Check the hinge and both page turns, including the journey between poses. */
+async function verifyBook(page) {
+  const book = page.locator(".principle-portfolio");
+  await book.evaluate(async (el) => {
+    const choices = el.querySelectorAll(".principle-choice");
+    const binding = el.querySelector(".portfolio-binding");
+    const leaf = el.querySelector(".portfolio-sheet-front");
+    const cover = el.querySelector(".portfolio-cover");
+    const middle = (node) => {
+      const r = node.getBoundingClientRect();
+      return r.x + r.width / 2;
+    };
+    const frame = () => new Promise(requestAnimationFrame);
+    scrollTo({ top: 0, behavior: "instant" });
+    await frame();
+    await frame();
+    choices[0].click();
+    await frame();
+    // Click on the same frame as the reading-line update, before React can
+    // commit its automatic selection of the middle row.
+    await new Promise((done) => {
+      window.addEventListener(
+        "scroll",
+        () =>
+          requestAnimationFrame(() => {
+            choices[0].click();
+            done();
+          }),
+        { once: true },
+      );
+      choices[1].closest(".principle").scrollIntoView({ block: "center", behavior: "instant" });
+    });
+    await frame();
+    await frame();
+    if (choices[0].getAttribute("aria-pressed") !== "true")
+      throw new Error("A pending scroll selection replaced the reader's book choice");
+    const spine = middle(binding);
+    for (const pose of [0, 1, 2, 0]) {
+      choices[pose].click();
+      await frame();
+      do {
+        await frame();
+        if (Math.abs(middle(binding) - spine) > 2)
+          throw new Error("The bound spine slides while its cover or page is turning");
+      } while (
+        el
+          .querySelector(".portfolio-book")
+          .getAnimations({ subtree: true })
+          .some((effect) => effect.playState === "running")
+      );
+      const coverOnLeft = middle(cover) < spine;
+      const pageOnLeft = middle(leaf) < spine;
+      if (coverOnLeft !== pose > 0 || pageOnLeft !== (pose === 2))
+        throw new Error(`Cover or illustrated page landed on the wrong side in book pose ${pose}`);
+    }
+  });
+}
+
+/** Require a visible, staged assembly on entry and on explicit replay. */
+async function verifyCubeAssembly(page, url, direct) {
+  await page.goto("about:blank");
+  await page.goto(direct ? new URL("#invitation", url).href : url);
+  const mark = page.locator("[data-paper-close]");
+  if (!direct) {
+    await mark.evaluate(async (el) => {
+      const box = el.getBoundingClientRect();
+      scrollTo({ top: scrollY + box.top - innerHeight + box.height * 0.55, behavior: "instant" });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const painted = [...el.querySelectorAll("[data-paper-cell]")].some(
+        (cell) => Number(getComputedStyle(cell).opacity) > 0,
+      );
+      if (painted) throw new Error("The assembled mark flashed before the first cube arrived");
+    });
+    await mark.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  }
+  const replay = mark.getByRole("button", { name: /Replay Cloakyard/i });
+  for (const action of ["arrival", "replay"]) {
+    if (action === "replay") await replay.press("Enter");
+    await page.waitForFunction(
+      () => {
+        const cells = [...document.querySelectorAll("[data-paper-cell]")];
+        const styles = cells.map((cell) => getComputedStyle(cell));
+        const moving = styles.some((style) => {
+          const { e, f } = new DOMMatrixReadOnly(
+            style.transform === "none" ? undefined : style.transform,
+          );
+          return Number(style.opacity) > 0.1 && Math.hypot(e, f) > 2;
+        });
+        return moving && styles.some((style) => Number(style.opacity) < 0.1);
+      },
+      undefined,
+      { timeout: 6000 },
+    );
+    const sequence = await mark.evaluate((el) =>
+      el
+        .getAnimations({ subtree: true })
+        .filter((animation) => animation.effect.target.hasAttribute("data-paper-cell"))
+        .map(({ effect }) => [effect.target.dataset.paperCell, effect.getTiming().delay])
+        .sort((a, b) => a[1] - b[1]),
+    );
+    assert.equal(sequence.length, 7);
+    assert.equal(sequence.at(-1)[0], "open", "The hollow cell lands last");
+    assert.equal(new Set(sequence.map(([, delay]) => delay)).size, 7, "Each cube enters in turn");
+    await mark.locator('button[aria-disabled="false"]').waitFor();
+    assert.ok(
+      await mark
+        .locator("[data-paper-cell]")
+        .evaluateAll(
+          (cells) =>
+            cells.length === 7 && cells.every((cell) => getComputedStyle(cell).opacity === "1"),
+        ),
+    );
+  }
+}
+
 export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
   const result = { layouts: [], handoffs: [], fallbacks: [], errors: [] };
   if (out) await mkdir(out, { recursive: true });
@@ -450,6 +565,10 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
           });
       }
       result.layouts.push({ width, height, colorScheme });
+      if (width === 390 || width === 1440) {
+        await verifyBook(page);
+        await verifyCubeAssembly(page, url, width === 390);
+      }
     }
     await context.close();
   }
@@ -486,7 +605,12 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
     await page.waitForSelector(".paper-transit-layer", { state: "detached" });
     assert.equal(await page.getByRole("button", { name: /^Nudge / }).count(), 0);
     assert.equal(await page.locator(".tool-name").count(), productivityTools.length);
+    await page.locator("[data-paper-close]").evaluate(async (el) => {
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
     assert.equal(await page.locator("[data-paper-close] [data-paper-cell]").count(), 7);
+    assert.equal(await page.getByRole("button", { name: /Replay Cloakyard/i }).count(), 0);
     assert.ok(
       await page
         .locator("[data-paper-close] [data-paper-cell]")

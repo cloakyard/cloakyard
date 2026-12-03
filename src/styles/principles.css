@@ -101,10 +101,14 @@
   max-inline-size: 26rem;
   aspect-ratio: 1.37;
   pointer-events: none;
-  perspective: 1050px;
-  transform-style: preserve-3d;
+}
+@property --folio-turn {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 .portfolio-book {
+  --folio-turn: 0;
   --folio-ice: color-mix(in srgb, white 90%, var(--air-light-cloakyard));
   --folio-body: light-dark(
     color-mix(in srgb, var(--air-light-cloakyard) 38%, var(--air-paper-line)),
@@ -123,12 +127,12 @@
   --folio-radius: min(var(--air-radius-check), 4%) min(var(--air-radius-chip), 6%)
     min(var(--air-radius-chip), 6%) min(var(--air-radius-check), 4%);
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 55%;
+  left: 46%;
   width: 38%;
   aspect-ratio: 82 / 106;
-  transform-style: preserve-3d;
-  transform: translate(-52%, -48%) rotateX(34deg) rotateY(-17deg) rotateZ(-13deg);
+  transform-origin: 5% 50%;
+  transform: translate(-3%, -46%) rotate(-9deg) skewY(-2deg) scaleY(0.84);
 }
 .portfolio-book span {
   position: absolute;
@@ -136,8 +140,7 @@
   display: block;
 }
 .portfolio-board,
-.portfolio-cover-outside,
-.portfolio-cover-inside {
+.portfolio-cover {
   border-radius: var(--folio-radius);
   border: 1px solid var(--folio-rim);
   background:
@@ -169,8 +172,9 @@
       color-mix(in srgb, var(--air-paper-ink) 18%, transparent);
 }
 .portfolio-book .portfolio-binding {
-  inset: 0 auto 0 -2%;
-  width: 9%;
+  inset: 0 auto 0 3%;
+  width: 4%;
+  z-index: 6;
   border: 1px solid var(--folio-rim);
   border-radius: var(--folio-radius);
   background: linear-gradient(
@@ -180,10 +184,10 @@
     var(--folio-body) 56%,
     var(--folio-deep)
   );
-  transform: translateZ(calc(3 * var(--folio-ply)));
+  transform: translateY(calc(-1.3 * var(--folio-ply)));
 }
 .portfolio-book .portfolio-sheet {
-  inset: 3% 4% 4% 5%;
+  inset: 3% 4% 3% 5%;
   border: 1px solid var(--folio-rim);
   border-radius: var(--folio-radius);
   background:
@@ -202,22 +206,14 @@
     0 var(--folio-ply) 0 color-mix(in srgb, var(--folio-body) 76%, var(--folio-deep)),
     1px calc(1.4 * var(--folio-ply)) 0 var(--folio-ice);
 }
+/* The section is viewed from one fixed angle. These two resting plates
+   establish the thickness of the page block on the right of the spine. */
 .portfolio-sheet-back {
-  transform: translateZ(var(--folio-ply));
+  transform: translateY(calc(-0.5 * var(--folio-ply)));
 }
 .portfolio-sheet-middle {
-  transform: translateZ(calc(2.6 * var(--folio-ply)));
-}
-.portfolio-sheet-front {
-  transform: translateZ(calc(4.3 * var(--folio-ply)));
-}
-.portfolio-sheet-middle::after {
-  content: "";
-  position: absolute;
-  inset: 15% 14% 27%;
-  border-top: 2px solid var(--folio-etch);
-  background: repeating-linear-gradient(0deg, transparent 0 10%, var(--folio-etch) 10% 11%);
-  opacity: 0.35;
+  z-index: 1;
+  transform: translateY(calc(-1.4 * var(--folio-ply)));
 }
 .portfolio-plate,
 .portfolio-ex-libris {
@@ -238,37 +234,72 @@
 .portfolio-leaf-veins {
   stroke-width: 0.95;
 }
-.portfolio-cover {
-  transform-origin: 1.5% 50%;
-  transform-style: preserve-3d;
-  transform: translateZ(calc(6.5 * var(--folio-ply)));
+/* Project both plates about the same hinge. Each half of the turn drives
+   one plate. The other stays at rest, including during a rapid reversal. */
+.portfolio-cover,
+.portfolio-cover-edge {
+  --turn-fraction: clamp(0, var(--folio-turn), 1);
+  --turn-limit: 175deg;
+  --face-depth: 2.5;
+  --hinge: 5%;
+  z-index: calc(5 - 4 * clamp(0, (var(--folio-turn) - 0.95) * 20, 1));
 }
-.portfolio-cover-outside,
-.portfolio-cover-inside {
-  backface-visibility: hidden;
+.portfolio-sheet-front,
+.portfolio-sheet-edge {
+  --turn-fraction: clamp(0, var(--folio-turn) - 1, 1);
+  --turn-limit: 169deg;
+  --face-depth: 1.4;
+  --hinge: 0%;
+  z-index: 3;
 }
-.portfolio-cover::before,
-.portfolio-cover::after {
-  content: "";
-  position: absolute;
-  transform-origin: 0 0;
-  background: linear-gradient(
-    var(--folio-rim),
-    var(--folio-body) 39%,
-    var(--folio-deep) 65%,
-    var(--folio-rim)
+.portfolio-cover,
+.portfolio-sheet-front,
+.portfolio-cover-edge,
+.portfolio-sheet-edge {
+  --angle: calc(
+    var(--turn-limit) * var(--turn-fraction) * var(--turn-fraction) * (3 - 2 * var(--turn-fraction))
   );
+  --sine: sin(var(--angle));
+  --cosine: cos(var(--angle));
+  /* Project the page's width axis and local depth into the screen plane. */
+  --face-x: calc(var(--cosine) - 0.09 * var(--sine));
+  --face-y: calc(-0.51 * var(--sine));
+  --depth-x: calc(-1 * var(--sine) - 0.09 * var(--cosine));
+  --depth-y: calc(-0.51 * var(--cosine));
+  --shift-x: calc(var(--folio-ply) * var(--face-depth) * var(--depth-x));
+  --shift-y: calc(var(--folio-ply) * (-1.4 + var(--face-depth) * var(--depth-y)));
+  transform-origin: var(--hinge) 50%;
+  transform: translate(var(--shift-x), var(--shift-y))
+    matrix(var(--face-x), var(--face-y), 0, 1, 0, 0);
 }
-.portfolio-cover::before {
-  inset: 98.8% 3% auto;
-  height: var(--folio-ply);
-  transform: rotateX(-90deg);
+.portfolio-book .portfolio-sheet-edge {
+  inset: 3% 4% 3% 5%;
 }
-.portfolio-cover::after {
-  inset: 4% auto 4% 99.5%;
-  width: var(--folio-ply);
-  transform: rotateY(90deg);
-  background: linear-gradient(90deg, var(--folio-rim), var(--folio-deep) 58%, var(--folio-body));
+/* Paint the fore-edge independently; its cut glass remains visible when the
+   plate turns edge-on. The y offset uses the width/height ratio of the panel. */
+.portfolio-cover-edge,
+.portfolio-sheet-edge {
+  --reach: calc(100% - var(--hinge));
+  --panel-ratio: calc(82 / 106);
+  --thickness: 0.016;
+  background: linear-gradient(90deg, var(--folio-ice), var(--folio-body) 46%, var(--folio-deep));
+  transform-origin: 0 50%;
+  transform: translate(
+      calc(var(--shift-x) + var(--hinge) + var(--reach) * var(--face-x)),
+      calc(var(--shift-y) + var(--reach) * var(--panel-ratio) * var(--face-y))
+    )
+    matrix(
+      calc(-1 * var(--thickness) * var(--depth-x)),
+      calc(-1 * var(--thickness) * var(--depth-y)),
+      0,
+      1,
+      0,
+      0
+    );
+}
+.portfolio-sheet-edge {
+  --panel-ratio: calc(82 * 0.91 / (106 * 0.94));
+  --thickness: 0.01;
 }
 .portfolio-cover-outside::before,
 .portfolio-cover-inside::before {
@@ -301,22 +332,14 @@
   width: 64%;
 }
 .portfolio-cover-outside {
-  transform: translateZ(0.15px);
-}
-/* WebKit can composite both sides of a translucent 3D plane. Fade the
-   engraving on its way around the hinge so the closed cover stays legible. */
-[data-portfolio="0"] .portfolio-cover-inside,
-[data-portfolio]:not([data-portfolio="0"]) .portfolio-cover-outside {
-  opacity: 0;
-}
-[data-folio-motion] :is(.portfolio-cover-inside, .portfolio-cover-outside) {
-  transition: opacity var(--air-motion-press) var(--air-ease-out);
+  /* The engraving can be seen in reverse through the satin back face. */
+  opacity: clamp(0.15, 0.4 + 0.6 * var(--cosine), 1);
 }
 .portfolio-cover-inside {
-  transform: rotateY(180deg) translateZ(var(--folio-ply));
+  opacity: clamp(0, 0 - var(--cosine), 1);
 }
 .portfolio-cover-inside::before {
-  inset-inline: auto 1.5%;
+  inset-inline: 1.5% auto;
 }
 .portfolio-cover-inside::after {
   content: "";
@@ -334,25 +357,13 @@
   box-shadow: inset 0 -1px 0 var(--folio-rim);
 }
 [data-portfolio="1"] .portfolio-book {
-  transform: translate(1%, -41%) rotateX(26deg) rotateY(-9deg) rotateZ(-9deg);
+  --folio-turn: 1;
 }
 [data-portfolio="2"] .portfolio-book {
-  transform: translate(-1%, -47%) rotateX(34deg) rotateY(-9deg) rotateZ(-9deg);
+  --folio-turn: 2;
 }
-[data-portfolio="1"] .portfolio-cover {
-  transform: translateZ(calc(6.5 * var(--folio-ply))) rotateY(-152deg);
-}
-[data-portfolio="2"] .portfolio-cover {
-  transform: translateZ(calc(6.5 * var(--folio-ply))) rotateY(-170deg);
-}
-[data-portfolio="1"] .portfolio-sheet-middle {
-  transform: translateZ(calc(2.6 * var(--folio-ply))) rotateY(-16deg) rotateZ(2deg);
-}
-[data-portfolio="1"] .portfolio-sheet-front {
-  transform: translateZ(calc(4.3 * var(--folio-ply))) rotateY(-47deg) skewY(-8deg) rotateZ(-6deg);
-}
-[data-folio-motion] :is(.portfolio-book, .portfolio-sheet, .portfolio-cover) {
-  transition: transform var(--air-motion-dialog) var(--air-ease-in-out);
+[data-folio-motion] .portfolio-book {
+  transition: --folio-turn calc(var(--air-motion-dialog) * var(--folio-distance, 1)) linear;
 }
 @container (max-width: 40em) {
   .principles {
@@ -393,14 +404,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
-  [data-folio-motion]
-    :is(
-      .portfolio-book,
-      .portfolio-sheet,
-      .portfolio-cover,
-      .portfolio-cover-inside,
-      .portfolio-cover-outside
-    ) {
+  [data-folio-motion] .portfolio-book {
     transition: none;
   }
 }

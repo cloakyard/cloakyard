@@ -3,7 +3,7 @@ export interface PaperMaterial {
   label: string;
   width: number;
   height: number;
-  /** Attachment point within the transparent bitmap, in source pixels. */
+  /** Attachment point within the transparent artwork, in source coordinates. */
   pinX: number;
   pinY: number;
   mass: number;
@@ -48,5 +48,6 @@ export function paperMaterial(slug: string): PaperMaterial {
 }
 
 export function paperImage(slug: string): string {
-  return `/glass/${paperMaterial(slug).key}.webp`;
+  const { key } = paperMaterial(slug);
+  return key === "img" ? "/glass/img.svg" : `/glass/${key}.webp`;
 }

@@ -154,6 +154,42 @@ async function sampleGlass(page, element, file) {
   );
 }
 
+async function checkPhoneLandscape(page, colorScheme) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seek(page, 0);
+  const slide = page.locator(stages.hero("img"));
+  const painted = await slide.screenshot({ scale: "css" });
+  const luminance = await page.evaluate(
+    async (bytes) => {
+      const image = await createImageBitmap(
+        new Blob([new Uint8Array(bytes)], { type: "image/png" }),
+      );
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0);
+      image.close();
+      function patch(x, y) {
+        const left = Math.round(x * (canvas.width - 1)) - 1;
+        const top = Math.round(y * (canvas.height - 1)) - 1;
+        const { data } = ctx.getImageData(left, top, 3, 3);
+        let light = 0;
+        for (let i = 0; i < data.length; i += 4)
+          light += 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+        return light / 9;
+      }
+      return [patch(0.245, 0.3), patch(0.39, 0.28), patch(0.68, 0.52), patch(0.44, 0.82)];
+    },
+    [...painted],
+  );
+  const [sun, sky, far, near] = luminance;
+  assert.ok(
+    sun - sky >= 18 && sky - far >= 20 && far - near >= 20,
+    `CloakIMG's sun, sky and two ridges should be distinct at phone size in ${colorScheme}: ${luminance}`,
+  );
+}
+
 const driver = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
 const engine = process.env.AIR_BROWSER || "chromium";
 const browser = await driver[engine].launch(
@@ -218,6 +254,7 @@ try {
           );
       }
     }
+    await checkPhoneLandscape(page, colorScheme);
     await page.close();
   }
   assert.equal(failures.length, 0, failures.join("\n"));

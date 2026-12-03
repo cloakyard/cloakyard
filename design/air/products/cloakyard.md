@@ -22,7 +22,8 @@
 - Keep a landed object in its app row and its nudge available as the reader
   scrolls farther. Carry the glass finish through the principles folio, the
   36px homepage mark and the invitation. The invitation assembles its own
-  cells within its artwork bounds.
+  cells within its artwork bounds. Keep the sun and mountain ridges on the
+  CloakIMG slide distinct at the smallest hanger size.
 - Keep the animation optional. Its Three.js transforms load separately from
   the directory and the entry stays below 85 kB gzip. The browser's document
   scroll, anchor navigation and text remain independent of the animation.

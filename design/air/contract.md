@@ -838,10 +838,11 @@ An accurate product screenshot may remain in the following feature section.
   object or use the keyboard to nudge it. Ordinary page scrolling takes the
   objects to their shelves. Each stays in its app row as the reader continues
   down the page. Scrolling back past its landing point reverses the handoff.
-  The principles folio opens to the selected principle. Its engraved glass
+  The principles folio opens at a fixed spine. The cover opens first, then
+  the illustrated leaf turns to reveal the final spread. Its engraved glass
   leaves, the landing header mark and the invitation carry the soft finish
-  of the mobile. The invitation assembles its own six cubes and open seventh
-  cell once, entirely inside the mark.
+  of the mobile. At the invitation, the six cubes arrive one by one and the
+  open seventh cell lands last. The completed mark supports explicit replay.
   Keep the static composition and the real product links usable throughout.
   The mobile rests between interactions and uses the static artwork policy below.
 - **PDF:** five white pages start as a compact stack. The four rear sheets spread

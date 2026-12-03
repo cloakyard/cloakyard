@@ -42,8 +42,9 @@ Product copy, destinations, status, and icons live in one registry: [`src/data/t
 A wire mobile holds one frosted glass object in each app’s primary colour.
 Etched details distinguish each tool. Tug a piece or nudge it with the keyboard,
 then scroll to follow it to its shelf, where it stays as you read on. A glass
-folio opens to each of the three principles. The closing invitation assembles
-its own glass version of the Cloakyard mark. Each branch holds six objects.
+folio opens to each of the three principles. At the closing invitation, the
+Cloakyard mark assembles one cube at a time. Select the finished mark to replay
+it. Each branch holds six objects.
 A new registry entry can colour the glass tag with `artworkPigment` until its
 own illustration is available.
 
