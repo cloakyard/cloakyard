@@ -190,35 +190,72 @@ summary:focus-visible {
   min-inline-size: 0;
 }
 .tool-sculpture {
+  --shelf-height: clamp(9rem, 13vw, 12rem);
+  --mark-diameter: min(83%, 0.74 * var(--shelf-height));
+  --stand-width: min(93%, 1.02 * var(--shelf-height));
+  --stand-depth: clamp(7px, 0.95vw, 13px);
+  --stand-edge: clamp(3px, 0.35vw, 5px);
+  --stand-light: color-mix(in srgb, var(--air-surface) 70%, var(--air-line-control));
+  --stand-shade: color-mix(in oklab, var(--air-line-control) 80%, var(--air-light-cloakyard));
   position: relative;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: end center;
-  padding-block-end: var(--air-space-8);
+  --resting-edge: calc(var(--stand-edge) + 0.4 * var(--stand-depth));
+  padding-block-end: var(--resting-edge);
   grid-column: 1;
   grid-row: 1;
   inline-size: 100%;
-  --shelf-height: clamp(9rem, 13vw, 12rem);
   block-size: var(--shelf-height);
 }
+/* A shallow glass ledge, seen from slightly above. The disc sits in its centre groove. */
+.tool-sculpture::before,
 .tool-sculpture::after {
   content: "";
   position: absolute;
   pointer-events: none;
-  inset: auto 0 0;
-  height: 3px;
-  border-block-start: 1px solid color-mix(in srgb, var(--air-ink-secondary) 32%, var(--air-page));
-  background: linear-gradient(to bottom, var(--air-surface), var(--air-line));
-  box-shadow: 0 2px 2px color-mix(in srgb, var(--air-ink) 8%, transparent);
+  inline-size: var(--stand-width);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+.tool-sculpture::before {
+  bottom: 0;
+  block-size: calc(var(--stand-edge) + 1px);
+  border-radius: 0 0 var(--stand-edge) var(--stand-edge);
+  background: linear-gradient(
+    95deg,
+    var(--stand-light),
+    color-mix(in srgb, var(--stand-shade) 65%, var(--air-surface-soft)) 24%,
+    var(--air-line) 69%,
+    var(--stand-shade)
+  );
+  box-shadow:
+    inset 0 -1px 0 color-mix(in srgb, var(--air-line-control) 60%, transparent),
+    0 3px 4px -1px color-mix(in srgb, var(--air-paper-ink) 22%, transparent);
+}
+.tool-sculpture::after {
+  bottom: var(--stand-edge);
+  block-size: var(--stand-depth);
+  border-radius: var(--air-radius-chip) / var(--stand-edge);
+  background:
+    radial-gradient(ellipse 25% 20% at 50% 52%, var(--stand-shade), transparent),
+    linear-gradient(125deg, var(--stand-light), var(--air-surface-soft) 50%, var(--stand-light));
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--air-line-control) 38%, var(--air-surface));
+  transform: perspective(40px) rotateX(38deg);
+  transform-origin: bottom;
 }
 .tool-sculpture picture {
   display: contents;
 }
 .tool-paper {
+  position: relative;
+  z-index: 1;
   display: block;
-  inline-size: calc(min(83%, 0.74 * var(--shelf-height)) * var(--mark-scale, 1));
+  inline-size: calc(var(--mark-diameter) * var(--mark-scale, 1));
   block-size: auto;
-  transform-origin: 50% 0;
+  /* Compensate for the transparent margin in the CloakDrop master. */
+  margin-block-end: calc(var(--mark-diameter) * (1 - var(--mark-scale, 1)) / 2);
+  transform-origin: 50% calc(50% + 50% / var(--mark-scale, 1));
 }
 .tool-nudge {
   display: none;
@@ -226,12 +263,17 @@ summary:focus-visible {
 [data-paper-interactive] .tool-nudge {
   display: block;
   position: absolute;
-  inset: 0;
+  z-index: 1;
+  inset-inline-start: 50%;
+  bottom: var(--resting-edge);
+  translate: -50% 0;
+  inline-size: var(--mark-diameter);
+  aspect-ratio: 1;
   border: 0;
   padding: 0;
-  border-radius: var(--air-radius-control);
+  border-radius: 50%;
   background: transparent;
-  cursor: grab;
+  cursor: pointer;
 }
 .tool-nudge:focus-visible {
   outline: 2px solid var(--air-accent);
@@ -364,9 +406,7 @@ summary:focus-visible {
   .tool-sculpture {
     align-self: center;
     --shelf-height: clamp(6rem, 23vw, 10.5rem);
-  }
-  .tool-paper {
-    inline-size: calc(min(94%, 0.83 * var(--shelf-height)) * var(--mark-scale, 1));
+    --mark-diameter: min(94%, 0.83 * var(--shelf-height));
   }
   .tool-info {
     grid-column: 2;
@@ -464,6 +504,9 @@ summary:focus-visible {
   }
 }
 @media (forced-colors: active) {
+  .tool-sculpture::after {
+    border-block-end: 1px solid GrayText;
+  }
   .air-button--primary {
     border-color: ButtonText;
   }

@@ -127,8 +127,9 @@
   );
   --folio-cut-paper: color-mix(in oklab, var(--folio-paper) 73%, tan);
   --folio-fold: color-mix(in oklab, var(--folio-paper) 67%, var(--air-paper-ink));
-  --folio-ink: color-mix(in oklab, var(--air-paper-ink) 67%, var(--folio-stock));
-  --folio-mid-ink: color-mix(in oklab, var(--folio-ink) 61%, var(--folio-paper));
+  --folio-ink: color-mix(in oklab, var(--air-paper-ink) 88%, var(--folio-stock));
+  --folio-seal: color-mix(in oklab, var(--air-paper-ink) 55%, var(--air-paper-accent));
+  --folio-mid-ink: color-mix(in oklab, var(--folio-ink) 70%, var(--folio-paper));
   --folio-wash: color-mix(in oklab, var(--folio-ink) 20%, var(--folio-paper));
   --folio-sheet-tone: color-mix(in oklab, var(--folio-paper) 90%, var(--folio-ink));
   --folio-rim: color-mix(in oklab, var(--folio-ice) 77%, transparent);
@@ -176,21 +177,21 @@
 }
 .portfolio-cover {
   border: 0.6px solid color-mix(in oklab, var(--folio-silver) 35%, transparent);
+  /* Frost gathers at the ground edge; the flat centre transmits the printed page. */
   background:
     radial-gradient(
-      ellipse at 75% 97%,
-      color-mix(in oklab, var(--folio-tint) 33%, transparent),
-      transparent 65%
+      ellipse at 108% 105%,
+      color-mix(in oklab, var(--folio-tint) 59%, transparent),
+      transparent 47%
     ),
     linear-gradient(
-      127deg,
-      color-mix(in oklab, var(--folio-ice) 48%, transparent),
-      color-mix(in oklab, var(--folio-ice) 27%, transparent) 27%,
-      color-mix(in oklab, var(--folio-ice) 34%, transparent) 44%,
-      color-mix(in oklab, var(--folio-body) 17%, transparent) 65%,
-      color-mix(in oklab, var(--folio-body) 43%, transparent)
+      124deg,
+      color-mix(in oklab, var(--folio-ice) 72%, transparent),
+      color-mix(in oklab, var(--folio-ice) 25%, transparent) 18%,
+      color-mix(in oklab, var(--folio-ice) 5%, transparent) 39%,
+      color-mix(in oklab, var(--folio-ice) 7%, transparent) 71%,
+      color-mix(in oklab, var(--folio-tint) 29%, transparent)
     );
-  backdrop-filter: blur(0.45px);
   box-shadow:
     inset 1px 1px 1.5px var(--folio-ice),
     inset 0 -1px 1px color-mix(in oklab, var(--folio-silver) 65%, transparent),
@@ -238,8 +239,14 @@
 }
 .portfolio-page-title {
   fill: var(--folio-ink);
-  font: 8.7px var(--air-font);
+  font: 500 10.4px var(--air-font);
   letter-spacing: -0.018em;
+}
+.portfolio-title-lead {
+  font:
+    400 13.8px Georgia,
+    "Times New Roman",
+    serif;
 }
 .portfolio-sheet-first .portfolio-plate,
 .portfolio-sheet-front .portfolio-plate {

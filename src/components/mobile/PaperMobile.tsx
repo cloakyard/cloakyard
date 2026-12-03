@@ -29,7 +29,7 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
   const active = items?.find((tool) => tool.slug === activeSlug);
   const interactive = motion === null;
   const caption = active
-    ? `${active.name} · ${active.platform}`
+    ? `${active.name} · ${active.hangerCaption ?? active.platform}`
     : "Tug a logo, then follow it down.";
 
   useEffect(() => watchPaperMotionRestriction(setMotion), []);

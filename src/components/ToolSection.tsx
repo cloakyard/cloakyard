@@ -3,7 +3,7 @@ import { ToolEntry } from "./ToolEntry";
 
 const platformGroups = [
   { type: "web", title: "Web apps", description: "Open in your browser." },
-  { type: "macos", title: "macOS apps", description: "Native apps for your Mac." },
+  { type: "macos", title: "macOS apps", description: "Native Swift apps for macOS\u00a027." },
 ] as const;
 
 export function ToolSection({ tools }: { tools: ProductivityTool[] }) {

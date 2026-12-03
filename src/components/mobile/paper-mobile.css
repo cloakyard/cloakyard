@@ -36,8 +36,8 @@
   vector-effect: non-scaling-stroke;
 }
 .paper-wires [data-wire="cords"] {
-  stroke: var(--air-line-control);
-  stroke-width: max(0.75px, 0.09cqw);
+  stroke: color-mix(in srgb, var(--air-line-control) 52%, var(--air-ink-secondary));
+  stroke-width: max(1px, 0.09cqw);
 }
 .paper-wires [data-wire="rods"] {
   stroke: color-mix(in srgb, var(--air-ink-secondary) 62%, var(--air-line-control));
@@ -127,6 +127,12 @@
     display: grid;
     grid-template-columns: auto minmax(0, max-content);
     min-height: max(2.25rem, calc(2lh + 2 * var(--air-space-8)));
+  }
+}
+/* At phone width with enlarged text, the longest app caption wraps to three lines. */
+@container (width < 10.5em) {
+  .paper-caption {
+    min-height: calc(3lh + 2 * var(--air-space-8));
   }
 }
 @container (max-width: 510px) {

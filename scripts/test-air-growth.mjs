@@ -816,22 +816,31 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
           JSON.stringify({ width, height, colorScheme, font, geometry }),
         );
       }
-      if (width === 390) {
-        const directoryTops = await hero.evaluate(async (stage) => {
+      if (width === 320 || width === 390) {
+        const { positions, captions } = await hero.evaluate(async (stage) => {
           const directory = document.querySelector("#tools");
+          const status = document.querySelector(".paper-caption [role=status]");
           const top = () => directory.getBoundingClientRect().top + scrollY;
           const positions = [top()];
+          const captions = {};
           for (const grip of stage.querySelectorAll("[data-paper-grip]")) {
             grip.focus({ preventScroll: true });
             await new Promise(requestAnimationFrame);
             positions.push(top());
+            captions[grip.dataset.paperGrip] = status.textContent;
           }
           document.activeElement.blur();
-          return positions;
+          return { positions, captions };
         });
+        for (const tool of productivityTools.filter((entry) => entry.slug in captions)) {
+          const platform = ["drop", "roll", "tools"].includes(tool.slug)
+            ? "Native Swift app for macOS 27"
+            : (tool.hangerCaption ?? tool.platform);
+          assert.equal(captions[tool.slug], `${tool.name} · ${platform}`);
+        }
         assert.ok(
-          Math.max(...directoryTops) - Math.min(...directoryTops) < 1,
-          "Changing the focused ornament at 200% text must not shift the directory",
+          Math.max(...positions) - Math.min(...positions) < 1,
+          "Focusing each app at 200% text must keep the directory in place",
         );
       }
       await page.evaluate(() => document.documentElement.style.removeProperty("font-size"));

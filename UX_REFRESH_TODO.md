@@ -2281,3 +2281,4 @@ full family refresh remain unfinished. Local commits only; no push/deployment.
 - [x] Redesign the family homepage around layered glass, from the hanging objects through the app shelves, principles and invitation. [Layered-glass review](docs/air/layered-directory-2026-12-03.md).
 - [x] Remove the spare hanger hook and simplify CloakDrop and CloakTools to a single action each. [Hanger detail and branch checks](docs/air/layered-directory-2026-12-03.md#hanger-refinement).
 - [x] Use official marks from hanger to shelf, illustrate KERR’s scroll and print each principle on its own paper leaf under a frosted cover. [Directory review](docs/air/directory-app-marks-2026-12-03.md).
+- [x] Refine the glass stands, closed-book legibility and shared native Swift captions. Check where all six logos settle and how each focus target fits. [Shelf and book review](docs/air/directory-app-marks-2026-12-03.md#shelves-and-captions).

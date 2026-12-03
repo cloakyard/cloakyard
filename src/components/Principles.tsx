@@ -23,6 +23,8 @@ const principles = [
 ];
 
 function PrinciplePlate({ index }: { index: 0 | 1 | 2 }) {
+  const title = principles[index].title;
+  const firstSpace = title.indexOf(" ");
   return (
     <svg
       className="portfolio-plate"
@@ -50,26 +52,36 @@ function PrinciplePlate({ index }: { index: 0 | 1 | 2 }) {
             stroke="var(--folio-ink)"
             strokeWidth="1.8"
           />
-          <circle cx="50" cy="63" r="7.8" fill="var(--folio-ink)" />
+          <path
+            d="M50 54.8c2.4-.4 3.5.7 5 1.4 2.5 1.1 2.4 3.1 3 5.2.5 2.4-.4 4.3-1.6 6.2-1.1 1.7-3.3 2.1-5.6 2.7-2 .5-4.1-.7-5.8-1.6-2.1-1.1-2.2-3.2-2.7-5.5-.5-2.1.5-3.9 1.5-5.5 1.1-1.7 3.8-2.4 6.2-2.9Z"
+            fill="var(--folio-seal)"
+          />
+          <path
+            d="M44.8 61a5.4 5.4 0 0 1 5.3-4.5"
+            fill="none"
+            stroke="var(--folio-wash)"
+            strokeOpacity=".64"
+            strokeWidth=".9"
+          />
           <path d="M47 66q-1-7 7-9-1 8-7 9Z" fill="var(--folio-wash)" />
         </g>
       ) : index === 1 ? (
         <g strokeLinejoin="round" strokeLinecap="round">
           <path
-            d="m16 42 21-9 26 8 20-8v43l-20 9-26-8-21 8Z"
+            d="M17 42 32 34q1.3-.6 2.7-.2L66 41l15-7q2-1 2 1v40q0 1.2-1.1 1.7L66 84l-33-7-15 7q-2 .9-2-1V44q0-1.4 1-2Z"
             fill="var(--folio-sheet-tone)"
             stroke="var(--folio-mid-ink)"
             strokeWidth="1.5"
           />
-          <path d="M37 34v42l26 8V42Z" fill="var(--folio-wash)" />
+          <path d="M33 34v42l33 7V42Z" fill="var(--folio-wash)" />
           <path
-            d="M37 34v42m26-34v42"
+            d="M33 34v42m33-34v41"
             fill="none"
             stroke="var(--folio-mid-ink)"
             strokeWidth="1.15"
           />
           <path
-            d="m44 52-7 7 7 7m13-14 7 7-7 7m-5-16-5 18"
+            d="m44 53-6 6 6 6m13-12 6 6-6 6m-5-15-5 18"
             fill="none"
             stroke="var(--folio-ink)"
             strokeWidth="2.5"
@@ -77,7 +89,12 @@ function PrinciplePlate({ index }: { index: 0 | 1 | 2 }) {
         </g>
       ) : (
         <g strokeLinecap="round" strokeLinejoin="round">
-          <path d="M18 49q13-3 27 1v35q-13-4-27-1Z" fill="var(--folio-wash)" />
+          <path
+            d="M18 49q13-3 27 1v35q-13-4-27-1Z"
+            fill="var(--folio-wash)"
+            stroke="var(--folio-mid-ink)"
+            strokeWidth="1.1"
+          />
           <path
             d="M45 50q13-7 27-5v33q-14-1-27 7Z"
             fill="var(--folio-sheet-tone)"
@@ -95,7 +112,7 @@ function PrinciplePlate({ index }: { index: 0 | 1 | 2 }) {
             d="M49 55c4-5 7-8 6-13-1-4-6-6-6-10 0-5 7-7 12-5 5 2 7 6 10 9"
             fill="none"
             stroke="var(--folio-ink)"
-            strokeWidth="1.65"
+            strokeWidth="1.9"
           />
           <path
             fill="var(--folio-ink)"
@@ -104,8 +121,13 @@ function PrinciplePlate({ index }: { index: 0 | 1 | 2 }) {
           />
         </g>
       )}
-      <text className="portfolio-page-title" x="50" y="103" textAnchor="middle">
-        {principles[index].title}
+      <text className="portfolio-page-title" textAnchor="middle">
+        <tspan className="portfolio-title-lead" x="50" y="101">
+          {title.slice(0, firstSpace)}
+        </tspan>
+        <tspan x="50" dy="13">
+          {title.slice(firstSpace)}
+        </tspan>
       </text>
     </svg>
   );

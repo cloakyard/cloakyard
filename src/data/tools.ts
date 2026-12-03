@@ -9,12 +9,16 @@ export interface YardProject {
 export interface ProductivityTool extends YardProject {
   platformType: "web" | "macos";
   platform: string;
+  /** Optional selected-caption copy. The directory platform lists installation requirements. */
+  hangerCaption?: string;
   privacy: string;
   status: "Live" | "Beta" | "Preview";
   logo: string;
   /** Transparent inset on each side of the circular master, as a fraction of the image. */
   logoInset?: number;
 }
+
+const nativeSwiftCaption = "Native Swift app for macOS 27";
 
 export const productivityTools: ProductivityTool[] = [
   {
@@ -62,7 +66,8 @@ export const productivityTools: ProductivityTool[] = [
     href: "https://drop.cloakyard.com",
     repo: "https://github.com/cloakyard/cloakdrop",
     platformType: "macos",
-    platform: "macOS · Native",
+    hangerCaption: nativeSwiftCaption,
+    platform: "macOS 26+ · Apple silicon",
     privacy: "Zero telemetry",
     status: "Beta",
     logo: "/brands/cloakdrop-mark.svg",
@@ -76,6 +81,7 @@ export const productivityTools: ProductivityTool[] = [
     href: "https://roll.cloakyard.com",
     repo: "https://github.com/cloakyard/cloakroll",
     platformType: "macos",
+    hangerCaption: nativeSwiftCaption,
     platform: "macOS 26+ · Apple silicon",
     privacy: "Originals stay yours",
     status: "Beta",
@@ -89,6 +95,7 @@ export const productivityTools: ProductivityTool[] = [
     href: "https://tools.cloakyard.com",
     repo: "https://github.com/cloakyard/cloaktools",
     platformType: "macos",
+    hangerCaption: nativeSwiftCaption,
     platform: "macOS 27+ · Apple silicon",
     privacy: "Files stay local",
     status: "Preview",
