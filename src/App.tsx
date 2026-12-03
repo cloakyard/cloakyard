@@ -46,13 +46,16 @@ export default function App() {
         // A malformed URL fragment must not break the directory.
       }
     };
-    if (saved && Number.isFinite(saved.top)) {
-      const focus = saved.link
-        ? [...document.links].find((link) => link.href === saved.link)
-        : saved.focusId && document.getElementById(saved.focusId);
+    function restorePosition(position: LandingPosition) {
+      const focus = position.link
+        ? [...document.links].find((link) => link.href === position.link)
+        : position.focusId && document.getElementById(position.focusId);
       if (focus) focus.focus({ preventScroll: true });
-      const top = saved.atEnd ? document.documentElement.scrollHeight : saved.top;
+      const top = position.atEnd ? document.documentElement.scrollHeight : position.top;
       window.scrollTo({ top, behavior: "instant" });
+    }
+    if (saved && Number.isFinite(saved.top)) {
+      restorePosition(saved);
     } else {
       followHash(!returning);
     }
@@ -69,16 +72,36 @@ export default function App() {
           !!document.querySelector('[data-paper-close][data-art-state="complete"]'),
       };
       history.replaceState({ ...history.state, cloakyardReadingPosition: position }, "");
+      // A footer visit is relative to the page end. A browser's saved pixel
+      // offset can land a screen above it after the reader rotates elsewhere.
+      history.scrollRestoration = position.atEnd ? "manual" : "auto";
     }
-    const onPageHide = () => rememberPosition();
-    if (!privacy) window.addEventListener("pagehide", onPageHide);
+    let departingLink: HTMLAnchorElement | undefined;
+    const onPageHide = () => {
+      rememberPosition(departingLink);
+      departingLink = undefined;
+    };
+    const onPageShow = (event: PageTransitionEvent) => {
+      const position: LandingPosition | undefined = history.state?.cloakyardReadingPosition;
+      if (event.persisted && position?.atEnd) restorePosition(position);
+    };
+    if (!privacy) {
+      window.addEventListener("pagehide", onPageHide);
+      window.addEventListener("pageshow", onPageShow);
+    }
     const afterHashChange = () => followHash(false);
     window.addEventListener("hashchange", afterHashChange);
     const stopToolsNavigation =
-      !privacy && shell.current ? mountToolsNavigation(shell.current, rememberPosition) : undefined;
+      !privacy && shell.current
+        ? mountToolsNavigation(shell.current, (link) => {
+            departingLink = link;
+            rememberPosition(link);
+          })
+        : undefined;
     return () => {
       window.removeEventListener("hashchange", afterHashChange);
       window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener("pageshow", onPageShow);
       stopToolsNavigation?.();
     };
   }, [privacy, returning, saved]);

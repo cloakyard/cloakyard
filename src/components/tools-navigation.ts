@@ -39,6 +39,8 @@ export function mountToolsNavigation(
       rememberDeparture(link);
       return;
     }
+    // New fragment entries should keep their native scroll restoration.
+    history.scrollRestoration = "auto";
     if (
       !link.matches('.site-header a[href="#tools"], .hero-actions a[href="#tools"]') ||
       link.href !== new URL("#tools", location.href).href ||
