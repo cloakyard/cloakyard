@@ -14,73 +14,49 @@
   position: relative;
   z-index: 2;
 }
+/* Wipe the directory ink itself. A page-coloured veil here would paint a
+   rectangle over anything passing behind the transparent app description. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-paper-interactive]
+    .tool-info:is([data-air-reveal="pending"], [data-air-reveal="entering"]) {
+    mask-image: linear-gradient(
+      to bottom,
+      currentColor 40%,
+      color-mix(in srgb, currentColor 15%, transparent) 60%
+    );
+    mask-size: 100% 250%;
+    mask-position: bottom;
+  }
+  [data-paper-interactive] .tool-info[data-air-reveal="entering"] {
+    animation: glass-directory-wipe var(--air-motion-landing-reveal) ease-out
+      var(--air-reveal-delay, 0ms) both;
+  }
+  [data-paper-interactive] .tool-info .air-reveal-veil::before {
+    background: none;
+  }
+  @keyframes glass-directory-wipe {
+    from {
+      mask-position: bottom;
+    }
+    to {
+      mask-position: top;
+    }
+  }
+}
 .paper-transit-layer [hidden] {
   display: none;
 }
-.paper-transit-sheet,
-.paper-fold {
+.paper-transit-sheet {
   position: absolute;
   inset: 0 auto auto 0;
-  pointer-events: none;
-}
-.paper-transit-sheet {
   display: block;
   max-width: none;
   transform-origin: top left;
-  filter: var(--glass-object-shadow);
-}
-.paper-fold {
-  width: 0;
-  height: 0;
-  --fold-ice: color-mix(in srgb, var(--air-paper-line) 38%, white);
-  --fold-glass: color-mix(in srgb, var(--air-light-cloakyard) 57%, var(--air-paper-line));
-  --fold-edge: light-dark(
-    color-mix(in srgb, var(--fold-glass) 62%, white),
-    color-mix(in srgb, var(--fold-glass) 85%, var(--air-paper-line))
-  );
-  --fold-dye: light-dark(
-    color-mix(in srgb, var(--air-light-cloakyard) 55%, var(--air-ink-secondary)),
-    color-mix(in srgb, var(--air-light-cloakyard) 51%, var(--air-surface-hover))
-  );
-}
-.paper-fold svg {
-  position: absolute;
-  width: 128px;
-  height: 128px;
-  inset: -64px auto auto -64px;
-  overflow: visible;
-}
-.paper-fold polygon {
-  stroke: var(--fold-edge);
-  stroke-width: 1.2px;
-  stroke-linejoin: round;
-  fill-opacity: 0.94;
-}
-.paper-fold-paint-front {
-  --fold-light: color-mix(in srgb, var(--fold-ice) 30%, var(--fold-glass));
-  --fold-satin: var(--fold-glass);
-  --fold-depth: color-mix(in srgb, var(--fold-glass) 60%, var(--fold-dye));
-}
-.paper-fold-paint-right {
-  --fold-light: color-mix(in srgb, var(--fold-glass) 57%, var(--fold-dye));
-  --fold-satin: var(--fold-dye);
-  --fold-depth: color-mix(in srgb, var(--fold-dye) 76%, var(--air-paper-ink));
-}
-.paper-fold-paint-top {
-  --fold-light: var(--fold-ice);
-  --fold-satin: color-mix(in srgb, var(--fold-ice) 64%, var(--fold-glass));
-  --fold-depth: var(--fold-glass);
-}
-.paper-fold[data-paper-cell="open"] polygon {
-  fill: none;
-  stroke: color-mix(in srgb, var(--fold-dye) 58%, var(--fold-ice));
-  stroke-width: 1.6px;
 }
 [data-paper-slot][data-paper-away] .tool-nudge {
   visibility: hidden;
 }
-[data-paper-slot] img[data-paper-travelling],
-[data-paper-close][data-paper-travelling] > :is(picture, img) {
+[data-paper-slot] img[data-paper-travelling] {
   opacity: 0;
 }
 @media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
@@ -88,8 +64,7 @@
     display: none;
   }
   [data-paper-slot] img[data-paper-travelling],
-  [data-paper-hero] img[data-paper-travelling],
-  [data-paper-close][data-paper-travelling] > :is(picture, img) {
+  [data-paper-hero] img[data-paper-travelling] {
     opacity: 1;
   }
 }

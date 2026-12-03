@@ -3,7 +3,8 @@ import { ChevronLeft, ChevronRight, Hand } from "lucide-react";
 import type { ProductivityTool } from "../../data/tools";
 import { makeLayout, paperBranches, project } from "./armature";
 import { anchorStyle, hardwarePaths, stageViewBox } from "./artwork";
-import { paperMaterial, paperImage } from "./paper-material";
+import { GlassCutout, GlassPigments } from "./GlassPigments";
+import { paperMaterial } from "./paper-material";
 import { paperMotionRestriction, watchPaperMotionRestriction } from "./motion-preferences";
 import "./paper-mobile.css";
 
@@ -92,6 +93,7 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
         data-paper-branch={branch}
         data-paper-motion={motion ?? "interactive"}
       >
+        <GlassPigments tools={tools} />
         <div key={`${branch}-${interactive}`} className="paper-art">
           <svg
             className="paper-wires"
@@ -113,13 +115,11 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
             } as CSSProperties;
             return (
               <div className="paper-leaf" key={tool.slug} style={style}>
-                <img
+                <GlassCutout
+                  tool={tool}
                   data-paper-piece={tool.slug}
-                  src={paperImage(tool.slug)}
                   width={material.width}
                   height={material.height}
-                  alt=""
-                  draggable={false}
                 />
               </div>
             );

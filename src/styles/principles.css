@@ -84,12 +84,6 @@
   aspect-ratio: 1;
   flex: none;
 }
-.paper-close-fallback,
-.paper-close-fallback img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-}
 .invitation-copy {
   min-inline-size: 0;
 }
@@ -97,178 +91,265 @@
   margin-block-start: var(--air-space-8);
 }
 
-/* The portfolio's glass is confined to the sculpture. Its cloudy body,
-   polished rim and etched leaves use local paint in both appearances. */
+/* The sculpture has its own light. A fine, tileable ground-glass grain is
+   painted once per face. Transmission comes from translucent stacked plates. */
 .portfolio-scene {
-  inline-size: 100%;
-  max-inline-size: 26rem;
-  aspect-ratio: 1.65;
-  align-self: start;
   position: sticky;
   top: var(--air-space-24);
+  align-self: start;
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  aspect-ratio: 1.37;
   pointer-events: none;
-  perspective: 950px;
+  perspective: 1050px;
+  transform-style: preserve-3d;
 }
 .portfolio-book {
-  --folio-ice: color-mix(in srgb, white 83%, var(--air-light-cloakyard));
+  --folio-ice: color-mix(in srgb, white 90%, var(--air-light-cloakyard));
   --folio-body: light-dark(
-    color-mix(in srgb, var(--air-light-cloakyard) 33%, var(--air-paper-line)),
-    color-mix(in srgb, var(--air-light-cloakyard) 35%, var(--air-surface-hover))
+    color-mix(in srgb, var(--air-light-cloakyard) 38%, var(--air-paper-line)),
+    color-mix(in srgb, var(--air-light-cloakyard) 52%, var(--air-surface-hover))
   );
-  --folio-deep: color-mix(in srgb, var(--folio-body) 67%, var(--air-paper-ink));
-  --folio-etched: light-dark(
-    color-mix(in srgb, var(--folio-deep) 80%, var(--air-paper-ink)),
-    var(--folio-ice)
+  --folio-deep: color-mix(in srgb, var(--air-paper-ink) 63%, var(--air-light-cloakyard));
+  --folio-page: light-dark(
+    color-mix(in srgb, white 74%, var(--folio-body)),
+    color-mix(in srgb, var(--air-paper-line) 46%, var(--folio-body))
   );
-  --folio-rim: color-mix(in srgb, var(--folio-ice) 72%, transparent);
-  --folio-stock: light-dark(
-    color-mix(in srgb, var(--air-paper-line) 66%, white),
-    color-mix(in srgb, var(--folio-body) 74%, var(--air-paper-line))
-  );
+  --folio-etch: color-mix(in srgb, var(--folio-deep) 80%, var(--folio-body));
+  --folio-rim: color-mix(in srgb, var(--folio-ice) 80%, transparent);
+  --folio-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.38'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath d='M0 0h96v96H0z' filter='url(%23g)'/%3E%3C/svg%3E");
+  --folio-grind: clamp(26px, 5.6cqw, 68px);
+  --folio-ply: clamp(1px, 0.24cqw, 2.8px);
+  --folio-radius: min(var(--air-radius-check), 4%) min(var(--air-radius-chip), 6%)
+    min(var(--air-radius-chip), 6%) min(var(--air-radius-check), 4%);
   position: absolute;
   top: 50%;
   left: 50%;
   width: 38%;
-  aspect-ratio: 86 / 108;
+  aspect-ratio: 82 / 106;
   transform-style: preserve-3d;
-  transform: translate(-50%, -50%) rotateX(32deg) rotateY(-10deg) rotateZ(-9deg);
+  transform: translate(-52%, -48%) rotateX(34deg) rotateY(-17deg) rotateZ(-13deg);
 }
 .portfolio-book span {
-  display: block;
   position: absolute;
   inset: 0;
+  display: block;
 }
 .portfolio-board,
 .portfolio-cover-outside,
 .portfolio-cover-inside {
+  border-radius: var(--folio-radius);
   border: 1px solid var(--folio-rim);
-  border-radius: var(--air-radius-check);
   background:
-    radial-gradient(ellipse 70% 95% at 0% 0%, var(--folio-rim), transparent 90%),
+    var(--folio-grain) 0 0 / var(--folio-grind),
+    radial-gradient(ellipse at 10% 6%, var(--folio-rim), transparent 60%),
     linear-gradient(
-      127deg,
-      color-mix(in srgb, var(--folio-body) 90%, transparent) 8%,
-      color-mix(in srgb, var(--folio-ice) 74%, var(--folio-body)) 33%,
-      color-mix(in srgb, var(--folio-body) 85%, transparent) 59%,
-      color-mix(in srgb, var(--folio-deep) 88%, transparent)
+      116deg,
+      color-mix(in srgb, var(--folio-body) 86%, transparent) 10%,
+      color-mix(in srgb, var(--folio-ice) 52%, transparent) 38%,
+      color-mix(in srgb, var(--folio-body) 67%, transparent) 60%,
+      color-mix(in srgb, var(--folio-body) 78%, var(--folio-deep))
     );
   box-shadow:
-    inset 1px 1.5px 1px var(--folio-ice),
-    inset -1.5px -1.5px 1px var(--folio-deep);
+    inset 1px 1px 1px var(--folio-ice),
+    inset -1px -1px 1px var(--folio-ice),
+    inset 0 0 0 var(--folio-ply) color-mix(in srgb, var(--folio-deep) 53%, transparent),
+    inset 0 0 0 calc(1.4 * var(--folio-ply)) var(--folio-rim),
+    inset 0 0 calc(4 * var(--folio-ply)) var(--folio-body);
 }
 .portfolio-board {
   box-shadow:
-    1px 2px 0 var(--folio-deep),
-    3px 6px 2px color-mix(in srgb, var(--folio-body) 32%, transparent),
-    6px 12px 15px color-mix(in srgb, var(--air-scrim) 60%, transparent);
+    0 1px var(--folio-rim),
+    0 var(--folio-ply) var(--folio-deep),
+    1px calc(1.5 * var(--folio-ply)) 1px var(--folio-body),
+    2px calc(2 * var(--folio-ply)) 1px var(--folio-deep),
+    0 calc(4 * var(--folio-ply)) calc(3 * var(--folio-ply))
+      color-mix(in srgb, var(--air-paper-ink) 25%, transparent),
+    calc(3 * var(--folio-ply)) calc(8 * var(--folio-ply)) calc(7 * var(--folio-ply))
+      color-mix(in srgb, var(--air-paper-ink) 18%, transparent);
+}
+.portfolio-book .portfolio-binding {
+  inset: 0 auto 0 -2%;
+  width: 9%;
+  border: 1px solid var(--folio-rim);
+  border-radius: var(--folio-radius);
+  background: linear-gradient(
+    90deg,
+    var(--folio-deep),
+    var(--folio-ice) 36%,
+    var(--folio-body) 56%,
+    var(--folio-deep)
+  );
+  transform: translateZ(calc(3 * var(--folio-ply)));
 }
 .portfolio-book .portfolio-sheet {
-  inset: 2.5% 3.5% 2.5% 4%;
+  inset: 3% 4% 4% 5%;
   border: 1px solid var(--folio-rim);
-  border-radius: var(--air-radius-check);
-  background: linear-gradient(
-    130deg,
-    color-mix(in srgb, var(--folio-stock) 94%, transparent),
-    color-mix(in srgb, var(--folio-stock) 80%, transparent) 48%,
-    color-mix(in srgb, var(--folio-body) 70%, var(--folio-stock))
-  );
-  transform-origin: 12% 55%;
+  border-radius: var(--folio-radius);
+  background:
+    var(--folio-grain) 0 0 / var(--folio-grind),
+    linear-gradient(90deg, color-mix(in srgb, var(--folio-deep) 23%, transparent), transparent 11%),
+    linear-gradient(
+      125deg,
+      var(--folio-page),
+      color-mix(in srgb, var(--folio-page) 75%, transparent) 55%,
+      var(--folio-body)
+    );
+  transform-origin: 0 50%;
   box-shadow:
-    inset 0.5px 0.75px 1px var(--folio-ice),
-    1px 1.5px 0.8px color-mix(in srgb, var(--folio-deep) 66%, transparent);
+    inset 0.5px 1px var(--folio-ice),
+    inset -1px -1px color-mix(in srgb, var(--folio-deep) 23%, transparent),
+    0 var(--folio-ply) 0 color-mix(in srgb, var(--folio-body) 76%, var(--folio-deep)),
+    1px calc(1.4 * var(--folio-ply)) 0 var(--folio-ice);
 }
 .portfolio-sheet-back {
-  transform: translateZ(1px);
+  transform: translateZ(var(--folio-ply));
 }
 .portfolio-sheet-middle {
-  transform: translateZ(2px);
+  transform: translateZ(calc(2.6 * var(--folio-ply)));
 }
 .portfolio-sheet-front {
-  transform: translateZ(3px);
+  transform: translateZ(calc(4.3 * var(--folio-ply)));
 }
-.portfolio-sheet-front::before {
+.portfolio-sheet-middle::after {
   content: "";
   position: absolute;
-  inset: 13% 14%;
-  opacity: 0.7;
-  background:
-    linear-gradient(var(--folio-etched) 0 0) 0 0 / 44% 5%,
-    linear-gradient(var(--folio-etched) 0 0) 0 11% / 60% 1.5%,
-    repeating-linear-gradient(0deg, transparent 0 13%, var(--folio-etched) 13% 15%) 0 38% / 87% 32%,
-    repeating-linear-gradient(0deg, transparent 0 13%, var(--folio-etched) 13% 15%) 0 82% / 73% 28%;
-  background-repeat: no-repeat;
+  inset: 15% 14% 27%;
+  border-top: 2px solid var(--folio-etch);
+  background: repeating-linear-gradient(0deg, transparent 0 10%, var(--folio-etch) 10% 11%);
+  opacity: 0.35;
 }
-.portfolio-sheet-front::after {
-  content: "";
+.portfolio-plate,
+.portfolio-ex-libris {
   position: absolute;
-  inset: 0 0 auto auto;
-  width: 13%;
-  aspect-ratio: 1;
-  background: linear-gradient(45deg, var(--folio-body), var(--folio-rim) 49%, transparent 52%);
+  overflow: visible;
+  color: var(--folio-etch);
+  filter: drop-shadow(0 0.8px 0 var(--folio-ice));
+}
+.portfolio-plate {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portfolio-leaf-outline {
+  fill: color-mix(in srgb, var(--folio-ice) 32%, transparent);
+  stroke-width: 1.7;
+}
+.portfolio-leaf-veins {
+  stroke-width: 0.95;
 }
 .portfolio-cover {
-  transform-origin: left center;
+  transform-origin: 1.5% 50%;
   transform-style: preserve-3d;
-  transform: translateZ(5px) rotateY(0deg);
+  transform: translateZ(calc(6.5 * var(--folio-ply)));
 }
 .portfolio-cover-outside,
 .portfolio-cover-inside {
   backface-visibility: hidden;
 }
-.portfolio-cover-outside::before {
+.portfolio-cover::before,
+.portfolio-cover::after {
   content: "";
   position: absolute;
-  inset: 2% auto 2% 3%;
-  width: 5%;
+  transform-origin: 0 0;
+  background: linear-gradient(
+    var(--folio-rim),
+    var(--folio-body) 39%,
+    var(--folio-deep) 65%,
+    var(--folio-rim)
+  );
+}
+.portfolio-cover::before {
+  inset: 98.8% 3% auto;
+  height: var(--folio-ply);
+  transform: rotateX(-90deg);
+}
+.portfolio-cover::after {
+  inset: 4% auto 4% 99.5%;
+  width: var(--folio-ply);
+  transform: rotateY(90deg);
+  background: linear-gradient(90deg, var(--folio-rim), var(--folio-deep) 58%, var(--folio-body));
+}
+.portfolio-cover-outside::before,
+.portfolio-cover-inside::before {
+  content: "";
+  position: absolute;
+  inset: 2% auto 2% 1.5%;
+  width: 7%;
   border-inline: 1px solid var(--folio-rim);
-  background: linear-gradient(90deg, var(--folio-deep), transparent);
-  opacity: 0.55;
+  border-radius: var(--folio-radius);
+  background: linear-gradient(
+    90deg,
+    var(--folio-deep),
+    var(--folio-body) 37%,
+    var(--folio-rim) 57%,
+    var(--folio-deep)
+  );
 }
 .portfolio-cover-outside::after {
   content: "";
   position: absolute;
-  inset: 26% 35% auto 24%;
-  height: 10%;
-  border-block: 1px solid var(--folio-rim);
-  background:
-    linear-gradient(var(--folio-etched) 0 0) 22% 32% / 28% 8% no-repeat,
-    linear-gradient(var(--folio-etched) 0 0) 28% 65% / 55% 6% no-repeat,
-    color-mix(in srgb, var(--folio-rim) 55%, transparent);
+  inset: 10% 10% 11% 17%;
+  border: 1px solid color-mix(in srgb, var(--folio-deep) 46%, transparent);
+  border-radius: var(--air-radius-check);
+  box-shadow:
+    inset 0 1px 0 var(--folio-rim),
+    0 1px 0 var(--folio-rim);
+}
+.portfolio-ex-libris {
+  inset: 22% 14% auto 22%;
+  width: 64%;
+}
+.portfolio-cover-outside {
+  transform: translateZ(0.15px);
+}
+/* WebKit can composite both sides of a translucent 3D plane. Fade the
+   engraving on its way around the hinge so the closed cover stays legible. */
+[data-portfolio="0"] .portfolio-cover-inside,
+[data-portfolio]:not([data-portfolio="0"]) .portfolio-cover-outside {
+  opacity: 0;
+}
+[data-folio-motion] :is(.portfolio-cover-inside, .portfolio-cover-outside) {
+  transition: opacity var(--air-motion-press) var(--air-ease-out);
 }
 .portfolio-cover-inside {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(var(--folio-ply));
+}
+.portfolio-cover-inside::before {
+  inset-inline: auto 1.5%;
 }
 .portfolio-cover-inside::after {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  inset: 5% 10% 5% 4%;
+  border-radius: var(--folio-radius);
   background: linear-gradient(
-    168deg,
-    transparent 0 61%,
-    var(--folio-rim) 61.3%,
-    color-mix(in srgb, var(--folio-body) 84%, transparent) 63%,
-    color-mix(in srgb, var(--folio-deep) 58%, transparent)
+    164deg,
+    transparent 0 60%,
+    var(--folio-rim) 60.3%,
+    var(--folio-body) 61.1%,
+    color-mix(in srgb, var(--folio-ice) 51%, transparent) 63%,
+    color-mix(in srgb, var(--folio-body) 60%, transparent)
   );
+  box-shadow: inset 0 -1px 0 var(--folio-rim);
 }
-[data-portfolio="1"] .portfolio-book,
+[data-portfolio="1"] .portfolio-book {
+  transform: translate(1%, -41%) rotateX(26deg) rotateY(-9deg) rotateZ(-9deg);
+}
 [data-portfolio="2"] .portfolio-book {
-  transform: translate(0, -48%) rotateX(29deg) rotateY(-5deg) rotateZ(-6deg);
+  transform: translate(-1%, -47%) rotateX(34deg) rotateY(-9deg) rotateZ(-9deg);
 }
 [data-portfolio="1"] .portfolio-cover {
-  transform: translateZ(5px) rotateY(-169deg);
+  transform: translateZ(calc(6.5 * var(--folio-ply))) rotateY(-152deg);
 }
 [data-portfolio="2"] .portfolio-cover {
-  transform: translateZ(5px) rotateY(-165deg);
-}
-[data-portfolio="1"] .portfolio-sheet-back {
-  transform: translateZ(1px) rotateZ(7deg);
+  transform: translateZ(calc(6.5 * var(--folio-ply))) rotateY(-170deg);
 }
 [data-portfolio="1"] .portfolio-sheet-middle {
-  transform: translateZ(2px) rotateZ(-4deg);
+  transform: translateZ(calc(2.6 * var(--folio-ply))) rotateY(-16deg) rotateZ(2deg);
 }
 [data-portfolio="1"] .portfolio-sheet-front {
-  transform: translateZ(3px) rotateZ(-11deg);
+  transform: translateZ(calc(4.3 * var(--folio-ply))) rotateY(-47deg) skewY(-8deg) rotateZ(-6deg);
 }
 [data-folio-motion] :is(.portfolio-book, .portfolio-sheet, .portfolio-cover) {
   transition: transform var(--air-motion-dialog) var(--air-ease-in-out);
@@ -297,13 +378,29 @@
   .portfolio-scene {
     min-block-size: 7rem;
   }
+  .portfolio-book {
+    width: 42%;
+  }
   .open-invitation {
     min-block-size: 12rem;
     margin-block-start: var(--air-space-32);
   }
 }
+@container (max-width: 16em) {
+  .open-invitation {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
-  [data-folio-motion] :is(.portfolio-book, .portfolio-sheet, .portfolio-cover) {
+  [data-folio-motion]
+    :is(
+      .portfolio-book,
+      .portfolio-sheet,
+      .portfolio-cover,
+      .portfolio-cover-inside,
+      .portfolio-cover-outside
+    ) {
     transition: none;
   }
 }

@@ -20,8 +20,14 @@ export function paperMotionRestriction(): PaperRestriction {
 }
 
 export function watchPaperMotionRestriction(update: (reason: PaperRestriction) => void) {
-  const changed = () => update(paperMotionRestriction());
-  changed();
+  let current = paperMotionRestriction();
+  update(current);
+  const changed = () => {
+    const next = paperMotionRestriction();
+    if (next === current) return;
+    current = next;
+    update(next);
+  };
   if (!window.matchMedia) return () => {};
   const capabilities: ArtworkNavigator = navigator;
   const sources = [

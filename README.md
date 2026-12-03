@@ -39,12 +39,13 @@ Product copy, destinations, status, and icons live in one registry: [`src/data/t
 
 ### Family artwork
 
-A wire mobile holds one frosted glass object for each app. Etched details
-distinguish each tool. Tug a piece or nudge it with the keyboard,
-then scroll to follow it to its shelf in the directory. A glass folio opens to
-each of the three principles. The pieces come together in the closing family
-mark. Each branch holds six objects. New entries use a glass tag until their
-own artwork is available.
+A wire mobile holds one frosted glass object in each app’s primary colour.
+Etched details distinguish each tool. Tug a piece or nudge it with the keyboard,
+then scroll to follow it to its shelf, where it stays as you read on. A glass
+folio opens to each of the three principles. The closing invitation assembles
+its own glass version of the Cloakyard mark. Each branch holds six objects.
+A new registry entry can colour the glass tag with `artworkPigment` until its
+own illustration is available.
 
 The directory uses local product logos, glass illustrations and system typography.
 The Three.js motion module loads separately. Reduced motion, forced colours,

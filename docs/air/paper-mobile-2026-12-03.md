@@ -44,3 +44,5 @@ In the original desktop crossing, the background behind “Open in your browser�
 Comparisons of 202 rendered frames at 390, 768, 1369 and 1440 CSS pixels found no moving glass crossing visible lettering. The phone pieces briefly pass one another as they leave the hanger, then separate before the directory heading.
 
 [Reported desktop frame](evidence/glass-mobile-2026-12-03/desktop.webp) · [Phone in dark mode](evidence/glass-mobile-2026-12-03/phone.webp) · [Tablet](evidence/glass-mobile-2026-12-03/tablet.webp) · [Folio and closing mark](evidence/glass-mobile-2026-12-03/folio-and-mark.jpg)
+
+The [subsequent landing audit](landing-glass-audit-2026-12-03.md) records the final shelf behaviour, app colours and locally assembled invitation mark.

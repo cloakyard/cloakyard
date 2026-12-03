@@ -1,0 +1,39 @@
+.closing-glass-mark {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Each fragment moves only inside the invitation's mark. The SVG supplies its
+     actual resting geometry, shared by the header and every motion preference. */
+  .closing-glass-mark [data-paper-cell="0"] {
+    --cell-offset: translate(0, -3px);
+  }
+  .closing-glass-mark [data-paper-cell="1"] {
+    --cell-offset: translate(-5px, 2px);
+  }
+  .closing-glass-mark [data-paper-cell="2"] {
+    --cell-offset: translate(5px, 2px);
+  }
+  .closing-glass-mark [data-paper-cell="3"] {
+    --cell-offset: translate(0, 5px);
+  }
+  .closing-glass-mark [data-paper-cell="4"] {
+    --cell-offset: translate(0, -5px);
+  }
+  .closing-glass-mark [data-paper-cell="5"] {
+    --cell-offset: translate(-4px, -3px);
+  }
+  .closing-glass-mark [data-paper-cell="open"] {
+    --cell-offset: translate(5px, -3px);
+  }
+  :where([data-paper-interactive]) .closing-glass-mark[data-glass-assembly="waiting"] > g {
+    transform: var(--cell-offset);
+    opacity: 0.65;
+  }
+  :where([data-paper-interactive]) .closing-glass-mark[data-glass-assembly="settled"] > g {
+    transition:
+      transform var(--air-motion-landing-reveal) var(--air-ease-out),
+      opacity var(--air-motion-landing-reveal) var(--air-ease-out);
+  }
+}

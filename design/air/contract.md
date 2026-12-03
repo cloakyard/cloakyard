@@ -827,15 +827,21 @@ do not stack multiple decorative effects or use an app screenshot as the hero ho
 An accurate product screenshot may remain in the following feature section.
 
 - **Cloakyard:** suspend one unbranded frosted glass object for each productivity
-  app on a balanced wire mobile. Etched details distinguish each tool. A narrow
+  app on a balanced wire mobile. Tint each object with its app’s artwork
+  colour in each theme and carry that tint through flight to the shelf.
+  For CloakRoll use the violet ridge of its film mark. For CloakTools use
+  the cobalt case. Etched details distinguish each tool. A narrow
   highlight along the bevel shows the thickness of the glass in both themes.
   Up to six objects fit on a branch, with an open hook for
   growth. Additional apps open another branch at the same scale. Keep the
   official marks beside the app names in the directory. A visitor can tug an
   object or use the keyboard to nudge it. Ordinary page scrolling takes the
-  objects to their shelves in the directory and assembles the closing family
-  mark. The principles folio opens to the selected principle. Its glass leaves
-  and the faces of the closing mark carry the same soft finish as the mobile.
+  objects to their shelves. Each stays in its app row as the reader continues
+  down the page. Scrolling back past its landing point reverses the handoff.
+  The principles folio opens to the selected principle. Its engraved glass
+  leaves, the landing header mark and the invitation carry the soft finish
+  of the mobile. The invitation assembles its own six cubes and open seventh
+  cell once, entirely inside the mark.
   Keep the static composition and the real product links usable throughout.
   The mobile rests between interactions and uses the static artwork policy below.
 - **PDF:** five white pages start as a compact stack. The four rear sheets spread

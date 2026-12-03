@@ -64,7 +64,6 @@
   max-width: none;
   height: auto;
   transform: translate(var(--paper-pin-x), var(--paper-pin-y));
-  filter: var(--glass-object-shadow);
 }
 .paper-grip {
   display: none;

@@ -25,6 +25,7 @@ Shared design commands:
 - `node scripts/test-air-family.mjs` compares built Yard/PDF/Drop/Resume/Roll/IMG/Tools public pages and secondary reading/recovery shells.
 - `node scripts/test-air-host-recovery.mjs` checks missing URLs at two path depths and follows the return link with JavaScript disabled. Supply `AIR_FAMILY_URLS` for the Workers previews or deployed origins and `PLAYWRIGHT_MODULE` for the browser driver.
 - `node scripts/test-air-growth.mjs` checks the homepage glass mobile, scroll handoffs, static preferences, responsive layout and directory links against the production build.
+- `node scripts/test-glass-colors.mjs` samples the rendered app pigments on the mobile, in flight and on the shelves.
 - `node scripts/test-air-landing-reveals.mjs` scrolls a built landing page in light and dark and checks the combined motion, reading order and navigation fallbacks. Set `AIR_PRODUCT` to the repository name (defaults to `cloakyard`), `SITE_URL`,
   `PLAYWRIGHT_MODULE` and `AIR_BROWSER` (chromium or webkit).
 - `node scripts/test-air-artwork-browsers.mjs` checks actual four-thread/no-memory
@@ -75,10 +76,10 @@ labels, decorative icon hiding, keyboard focus and the skip link intact.
 
 The frosted glass mobile groups the product registry in branches of six. Local
 illustrations include a glass tag for entries awaiting their own artwork. The
-optional Three.js module follows document scroll between the mobile, directory
-and closing mark. Its
-shared motion preference check keeps reduced-motion, forced-colour, save-data
-and constrained visits static. Vite enforces an 85 kB gzip entry ceiling.
+optional Three.js module follows document scroll from the mobile to each shelf.
+Docked objects stay in their app rows. The closing invitation assembles its
+own glass mark locally. A shared preference check keeps reduced-motion,
+forced-colour, save-data and constrained visits static. Vite enforces an 85 kB gzip entry ceiling.
 
 ## Metadata and scope
 

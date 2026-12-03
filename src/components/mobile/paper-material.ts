@@ -14,7 +14,7 @@ const materials: PaperMaterial[] = [
   { key: "resume", label: "Etched résumé", width: 170, height: 272, pinX: 85, pinY: 8, mass: 1.05 },
   {
     key: "img",
-    label: "Amber landscape slide",
+    label: "Etched landscape slide",
     width: 216,
     height: 152,
     pinX: 108,
@@ -25,7 +25,7 @@ const materials: PaperMaterial[] = [
   { key: "roll", label: "Cast film strip", width: 123, height: 254, pinX: 70, pinY: 4, mass: 0.76 },
   {
     key: "tools",
-    label: "Sea-glass folder",
+    label: "Bevelled glass folder",
     width: 172,
     height: 162,
     pinX: 59,

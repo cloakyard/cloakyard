@@ -34,6 +34,16 @@ async function verifyUnmaskedGlass(page) {
   ]) {
     const obstacle = page.locator(selector).first();
     await obstacle.scrollIntoViewIfNeeded();
+    // Hold the actual pre-wipe pose. Sampling mid-animation previously let
+    // the result depend on whether the veil had already passed this pixel.
+    if (selector === ".tool-info") {
+      await page.waitForFunction(
+        () => document.querySelector(".tool-info").dataset.airReveal === "",
+      );
+      await obstacle.evaluate((node) => {
+        node.dataset.airReveal = "pending";
+      });
+    }
     await obstacle.evaluate(
       (node, [x, y]) => {
         const box = node.getBoundingClientRect();
@@ -84,6 +94,10 @@ async function verifyUnmaskedGlass(page) {
       samples.push({ selector, visible });
     } finally {
       await sample.evaluate((node) => node.remove());
+      if (selector === ".tool-info")
+        await obstacle.evaluate((node) => {
+          node.dataset.airReveal = "";
+        });
     }
   }
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
@@ -228,6 +242,33 @@ async function verifyPaperHandoffs(page) {
       }
       records.push({ slug, lifts, lands });
     }
+    // Revisit the reported macOS frame and every section below it in both
+    // directions. A piece that already landed belongs to its interactive shelf.
+    const landmarks = ["#macos-title", ".curiosity-inner", "#principles", "[data-paper-close]"];
+    const depths = landmarks.map((selector) => {
+      const box = document.querySelector(selector).getBoundingClientRect();
+      return box.top + scrollY - 10;
+    });
+    depths.push(document.documentElement.scrollHeight - innerHeight);
+    for (const depth of [...depths, ...depths.toReversed()]) {
+      await seek(depth);
+      for (const { slug, lands } of records) {
+        if (scrollY < lands) continue;
+        const slot = document.querySelector(`[data-paper-slot="${slug}"]`);
+        const clone = document.querySelector(`[data-paper-transit="${slug}"]`);
+        if (
+          !clone.hidden ||
+          slot.hasAttribute("data-paper-away") ||
+          opacity(slot.querySelector("img")) < 0.98 ||
+          getComputedStyle(slot.querySelector("button")).visibility !== "visible"
+        ) {
+          throw new Error(
+            `${innerWidth}px ${slug} left its shelf at scroll ${scrollY} after docking at ${lands}`,
+          );
+        }
+      }
+    }
+    await seek(0);
     return records;
   });
 }
@@ -300,7 +341,7 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
             );
           });
           return {
-            overflow: document.documentElement.scrollWidth > innerWidth + 1,
+            overflow: document.documentElement.scrollWidth > innerWidth,
             contained: box.left >= -1 && box.right <= innerWidth + 1,
             papersFit,
           };
@@ -315,6 +356,16 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         const paintSamples = width === 1440 ? await verifyUnmaskedGlass(page) : [];
         const papers = await verifyPaperHandoffs(page);
         result.handoffs.push({ width, height, colorScheme, papers, paintSamples });
+        // Bandwidth updates with the same Save-Data setting must preserve the
+        // current layer, including any handoff or shelf nudge in progress.
+        assert.ok(
+          await page.evaluate(async () => {
+            const layer = document.querySelector(".paper-transit-layer");
+            navigator.connection?.dispatchEvent(new Event("change"));
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+            return layer === document.querySelector(".paper-transit-layer");
+          }),
+        );
       }
       if (out && [320, 768, 1280, 1440].includes(width)) {
         await page.screenshot({
@@ -362,12 +413,36 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         const principle = page.locator(".principle button").nth(1);
         await principle.click();
         assert.equal(await principle.getAttribute("aria-pressed"), "true");
+        if (width === 1440) {
+          await page
+            .locator(".principle")
+            .nth(1)
+            .evaluate((row) => row.scrollIntoView({ block: "center", behavior: "instant" }));
+          const other = page.locator(".principle button").first();
+          await other.evaluate((button) => button.focus({ preventScroll: true }));
+          await page.keyboard.press("Space");
+          await page.setViewportSize({ width: width - 2, height });
+          await page.evaluate(
+            () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+          );
+          assert.equal(await other.getAttribute("aria-pressed"), "true");
+          await page.setViewportSize({ width, height });
+        }
         await page.evaluate(() =>
           scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
         );
-        await page.waitForFunction(
-          () => document.querySelectorAll("[data-paper-cell]:not([hidden])").length === 7,
-        );
+        await page.waitForFunction(() => {
+          const cells = [...document.querySelectorAll("[data-paper-cell]")];
+          return (
+            cells.length === 7 &&
+            cells.every(
+              (cell) =>
+                cell.closest("[data-paper-close]") &&
+                getComputedStyle(cell).opacity === "1" &&
+                getComputedStyle(cell).transform === "none",
+            )
+          );
+        });
         if (out)
           await page.screenshot({
             path: resolve(out, `invitation-${width}-${colorScheme}.jpg`),
@@ -411,6 +486,17 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
     await page.waitForSelector(".paper-transit-layer", { state: "detached" });
     assert.equal(await page.getByRole("button", { name: /^Nudge / }).count(), 0);
     assert.equal(await page.locator(".tool-name").count(), productivityTools.length);
+    assert.equal(await page.locator("[data-paper-close] [data-paper-cell]").count(), 7);
+    assert.ok(
+      await page
+        .locator("[data-paper-close] [data-paper-cell]")
+        .evaluateAll((cells) =>
+          cells.every(
+            (cell) =>
+              getComputedStyle(cell).opacity === "1" && getComputedStyle(cell).transform === "none",
+          ),
+        ),
+    );
     if (mode !== "live-reduced")
       assert.ok(!requests.some((u) => /\/paper-transit[^/]*\.js/.test(u)));
     assert.ok(

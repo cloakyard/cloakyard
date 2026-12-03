@@ -16,10 +16,13 @@
 
 - Use local frosted glass artwork for the mobile and directory shelves. Etch
   each tool's details into its surface and give the edges a shallow bevel.
+  Match the tint to each product’s primary artwork colour in both themes.
   New registry entries can use the glass tag until an individual object is
   available. Keep official marks, names, statuses and links together in both themes.
-- Carry the same material through the principles folio and closing family mark.
-  The glass treatment belongs to the decorative artwork on the homepage.
+- Keep a landed object in its app row and its nudge available as the reader
+  scrolls farther. Carry the glass finish through the principles folio, the
+  36px homepage mark and the invitation. The invitation assembles its own
+  cells within its artwork bounds.
 - Keep the animation optional. Its Three.js transforms load separately from
   the directory and the entry stays below 85 kB gzip. The browser's document
   scroll, anchor navigation and text remain independent of the animation.

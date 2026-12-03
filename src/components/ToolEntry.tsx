@@ -2,7 +2,7 @@ import { ArrowUpRight, GitBranch } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { ProductivityTool } from "../data/tools";
 import { ProductMark } from "./ProductMark";
-import { paperImage } from "./mobile/paper-material";
+import { GlassCutout } from "./mobile/GlassPigments";
 import { paperMotionRestriction } from "./mobile/motion-preferences";
 
 export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: number }) {
@@ -28,13 +28,7 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
   return (
     <article className="tool-entry">
       <div className="tool-sculpture" data-paper-slot={tool.slug} data-paper-index={index}>
-        <img
-          className="tool-paper"
-          ref={paper}
-          src={paperImage(tool.slug)}
-          alt=""
-          draggable={false}
-        />
+        <GlassCutout tool={tool} className="tool-paper" ref={paper} />
         <button
           className="tool-nudge"
           type="button"

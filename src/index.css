@@ -216,7 +216,6 @@ summary:focus-visible {
   max-inline-size: 81%;
   max-block-size: 77%;
   transform-origin: 50% 8%;
-  filter: var(--glass-object-shadow);
 }
 .tool-nudge {
   display: none;
