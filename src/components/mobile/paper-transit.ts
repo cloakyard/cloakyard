@@ -54,7 +54,10 @@ function traceArrival(
   } else {
     // Cross above the directory, then descend down the artwork track. Match
     // velocity at the bend to keep the object moving as it turns downward.
-    const crossing = Math.max(from.y, Math.min(clearY, to.y));
+    // The lower row crosses over the empty display bays. Give it vertical
+    // separation from the discs heading to the front row.
+    const crossingY = clearY + (wide.laterRow ? wide.bayHeight * 0.65 : 0);
+    const crossing = Math.max(from.y, Math.min(crossingY, to.y));
     const split = wide.laterRow ? 0.41 : 0.68;
     const approach = progress(time, 0, split);
     const descent = progress(time, split, 1);
@@ -171,6 +174,11 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       };
     });
     const copy = root.querySelector(".hero-copy")?.getBoundingClientRect();
+    const heading = root.querySelector(".tool-group-heading");
+    const headingRight = Math.max(
+      0,
+      ...Array.from(heading?.children ?? [], (child) => child.getBoundingClientRect().right),
+    );
     const directory = root.querySelector<HTMLElement>("#tools");
     const directoryTop = directory
       ? directory.getBoundingClientRect().top +
@@ -216,8 +224,8 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       settle,
       firstLane,
       fanTravel: Math.max(height * 0.48, heroRect.width * 0.43),
-      headingTop:
-        (root.querySelector(".tool-group-heading")?.getBoundingClientRect().top ?? 0) + scroll,
+      headingTop: (heading?.getBoundingClientRect().top ?? 0) + scroll,
+      headingRight,
       lanes,
       releaseOrder,
       sizes,
@@ -336,7 +344,11 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         scene.headingTop - scroll - Math.max(origin.height, dest.height) * 0.65 - 6,
         {
           laterRow,
-          aisleX: dest.aisleX,
+          // Front-row marks can descend straight into their bays once past
+          // the heading. Leave the outer aisle open for the next row.
+          aisleX: laterRow
+            ? dest.aisleX
+            : Math.max(dest.x, scene.headingRight + Math.max(origin.width, dest.width) / 2 + 8),
           aisleWidth: source && !scene.stacked ? dest.aisleWidth : 0,
           bayHeight: dest.bayHeight,
           roundCopy:

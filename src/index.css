@@ -431,6 +431,22 @@ summary:focus-visible {
     inline-size: min(78%, 20rem);
   }
 }
+/* The two-column hero releases its marks on the right. Keep that track
+   open when the directory has room for only one entry per row. */
+@container (46em <= width < 52em) {
+  .tool-group-heading {
+    margin-inline: 0 calc(var(--tool-art-width) + var(--tool-art-gap));
+  }
+  .tool-entry {
+    grid-template-columns: minmax(0, 1fr) var(--tool-art-width);
+  }
+  .tool-info {
+    grid-column: 1;
+  }
+  .tool-sculpture {
+    grid-column: 2;
+  }
+}
 @container (width <= 40rem) {
   .desktop-navigation,
   .desktop-source {

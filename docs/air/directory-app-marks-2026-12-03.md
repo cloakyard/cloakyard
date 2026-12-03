@@ -28,14 +28,28 @@ The Cloakyard header, browser tab and social card use the same round blue glass 
 
 ## Local verification
 
+Chromium and WebKit each rendered ten stops on the homepage in light and dark at 390 × 844, 768 × 1024, 1280 × 720 and 1440 × 900. The 160 captures show the resting hanger, six marks in transit, the two app groups, KERR, three printed book pages, a partly assembled cube and the finished invitation. All assets loaded, and every captured viewport fitted without horizontal scrolling.
+
+| Viewport | Observed handoff                                                                                                                                                                                                                                                                                                                    |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phone    | The marks descend to the left of the copy. Each remains on its own shelf as the reader continues.                                                                                                                                                                                                                                   |
+| Tablet   | The marks descend on the right of the split hero and stay clear of both hero links. [Tablet handoff before and after](evidence/directory-app-marks-2026-12-03/tablet-handoff.webp)                                                                                                                                                  |
+| Laptop   | The two app groups separate on their way to the three columns. At 1280px the largest overlap of the CloakPDF and CloakDrop discs fell from 98% to 36% of the smaller disc. Forward and reverse scroll produced the same positions. [Laptop handoff in dark appearance](evidence/directory-app-marks-2026-12-03/laptop-handoff.webp) |
+| Desktop  | The six settled discs remain beside their product links. KERR, the book and the invitation each have room beside their text.                                                                                                                                                                                                        |
+
 - Chromium and WebKit each passed 60 painted comparisons of the six official logo assets on the hanger, in flight and on the shelf in both appearances. A live appearance change while a logo was in flight selected the appropriate source. At five viewport widths, the cord landed within 0.24 CSS pixels of each visible top edge.
-- Each browser passed 24 growth and layout cases and 44 landing-reveal cases. Rendered the page at phone, tablet, laptop and desktop sizes in light and dark. Checked shelf ownership on continued scroll, keyboard selection, privacy return after rotation and the still compositions.
+- Each browser passed 24 growth and layout cases and 44 landing-reveal cases. The suites exercised keyboard selection, privacy return after rotation and the still compositions. Forced-colors emulation was available in Chromium.
 - Checked all six settled logos and focus targets at six widths from 320 to 1440px in both appearances. Across 72 placements per engine, the largest difference between a visible disc edge and its target was 0.25 CSS pixels. The smallest target was 79.7 CSS pixels across. Selecting a different hanger caption kept the directory at the same position with text enlarged to 200%.
 - Hanger cords now draw at least one CSS pixel wide. The resting body copy measured 6.63:1 in light and 10.01:1 in dark. The smallest platform and footer text measured 5.19:1 and 8.48:1 respectively.
 - Verified both book turns and all three settled poses in both browsers. Forty reduced-motion keyboard selections brought the corresponding printed page to the front. The final animated cube matched the static render pixel for pixel in both appearances.
+- Switching appearance at the invitation painted the same cube as a fresh visit in the new appearance, pixel for pixel in both browsers. Switching during the descent also preserved all seven running animations.
 - Sampled KERR’s disk at three scroll positions, then returned to the first. Both engines restored the original transform exactly at phone and laptop sizes. Reduced motion kept the same pose throughout.
-- Checked 308 public-page link and layout states and 110 keyboard interactions. Both HTML entry points advertise the regenerated 1200 × 630 social image.
+- Checked 308 public-page link and layout states and 110 keyboard interactions.
 
-Modern Web Guidance informed the native view timeline, its static fallback and the use of decorative images beside real text controls. The portable Air documents were regenerated and checked in an isolated family checkout.
+Modern Web Guidance informed the native view timeline, its static fallback and live appearance handling. The portable Air documents were regenerated and checked against the synchronized product checkouts.
 
-Coverage uses local builds and emulated viewports. Physical-device and screen-reader acceptance remain open. The six standalone landing pages retain their [individual rollout order](product-landing-rollout.md).
+## Social preview
+
+Two independent generations produced identical 1200 × 630 images with SHA-256 beginning `93f19ff9d38d`. All six app logos appear on the card. The homepage and recovery HTML advertise the same image in their social metadata. [Social card](../../public/og.png)
+
+The visual review covers the Cloakyard homepage using local production builds and emulated viewports. Physical-device and screen-reader acceptance remain open. The six standalone landing pages retain their [individual rollout order](product-landing-rollout.md).

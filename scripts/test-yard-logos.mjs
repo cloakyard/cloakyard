@@ -120,6 +120,51 @@ async function verifySource(page, selector, path) {
   );
 }
 
+/** WebKit can retain the old palette of a fragment from an external SVG even
+ * after the wall changes appearance. Compare the painted mark with a fresh visit. */
+async function verifyClosingAppearance(browser, base, output) {
+  const fresh = new Map();
+  const switched = new Map();
+  for (const initial of ["light", "dark"]) {
+    const page = await browser.newPage({
+      viewport: { width: 768, height: 1024 },
+      colorScheme: initial,
+      reducedMotion: "reduce",
+    });
+    await page.goto(new URL("#invitation", base).href);
+    const mark = page.locator("[data-paper-close]");
+    await mark.scrollIntoViewIfNeeded();
+    const other = initial === "light" ? "dark" : "light";
+    for (const theme of [initial, other]) {
+      if (theme !== initial) await page.emulateMedia({ colorScheme: theme });
+      await mark.evaluate(async (element) => {
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        await Promise.all(
+          [...element.querySelectorAll("image")].map((cell) => {
+            const image = new Image();
+            image.src = cell.getAttribute("href");
+            return image.decode();
+          }),
+        );
+      });
+      const painted = await mark.screenshot({ scale: "css" });
+      const switchedTheme = theme !== initial;
+      (switchedTheme ? switched : fresh).set(theme, painted);
+      if (output)
+        await writeFile(
+          resolve(output, `cube-${theme}-${switchedTheme ? "switched" : "fresh"}.png`),
+          painted,
+        );
+    }
+    await page.close();
+  }
+  for (const theme of ["light", "dark"])
+    assert.ok(
+      fresh.get(theme).equals(switched.get(theme)),
+      `The closing cube must paint the same ${theme} palette on a live switch as on a fresh visit`,
+    );
+}
+
 /** Capture the real owner, the same wall without it, and the official resource
  * in the same projected frame. This catches false source matches caused by CSS
  * tints or replacement images without hand-maintained color samples per app. */
@@ -307,8 +352,9 @@ try {
     }
     await page.close();
   }
+  await verifyClosingAppearance(browser, base, output);
   console.log(
-    `${engine}: ${samples.length} rendered logo comparisons and live theme changes passed.`,
+    `${engine}: ${samples.length} rendered logo comparisons, live theme changes and closing cube paints passed.`,
   );
 } finally {
   if (output)

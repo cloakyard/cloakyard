@@ -112,7 +112,7 @@ async function verifyTextClearance(page, readers, pieces = "[data-paper-transit]
   await page.evaluate(
     async ({ readers, pieces }) => {
       scrollTo({ top: 0, behavior: "instant" });
-      const words = [];
+      const obstacles = [];
       let end = 0;
       for (const block of document.querySelectorAll(readers)) {
         end = Math.max(end, block.getBoundingClientRect().bottom + scrollY);
@@ -123,11 +123,17 @@ async function verifyTextClearance(page, readers, pieces = "[data-paper-transit]
             const range = document.createRange();
             range.setStart(node, match.index);
             range.setEnd(node, match.index + match[0].length);
-            words.push(range);
+            obstacles.push(range);
           }
         }
+        obstacles.push(...block.querySelectorAll("a, button"));
       }
       const ornaments = [...document.querySelectorAll(pieces)];
+      const front = document.querySelector('[data-paper-transit="pdf"]');
+      const back = document.querySelector('[data-paper-transit="drop"]');
+      const threeColumns =
+        getComputedStyle(document.querySelector(".tool-list")).gridTemplateColumns.split(" ")
+          .length === 3;
       let checked = false;
       for (let y = 0; y < end; y += 12) {
         scrollTo({ top: y, behavior: "instant" });
@@ -137,18 +143,26 @@ async function verifyTextClearance(page, readers, pieces = "[data-paper-transit]
           const a = piece.getBoundingClientRect();
           if (a.top >= innerHeight || a.bottom <= 0) continue;
           checked = true;
-          for (const word of words) {
-            const b = word.getBoundingClientRect();
+          for (const obstacle of obstacles) {
+            const b = obstacle.getBoundingClientRect();
             const dx = Math.min(a.right, b.right, innerWidth) - Math.max(a.left, b.left, 0);
             const dy = Math.min(a.bottom, b.bottom, innerHeight) - Math.max(a.top, b.top, 0);
             if (dx > 2 && dy > 2)
               throw new Error(
-                `${piece.dataset.paperTransit} crossed “${word}” at ${innerWidth}×${innerHeight}, scroll ${scrollY}`,
+                `${piece.dataset.paperTransit} crossed “${obstacle.textContent ?? obstacle}” at ${innerWidth}×${innerHeight}, scroll ${scrollY}`,
               );
           }
         }
+        if (threeColumns && front && back && !front.hidden && !back.hidden) {
+          const a = front.getBoundingClientRect();
+          const b = back.getBoundingClientRect();
+          const dx = a.x + a.width / 2 - b.x - b.width / 2;
+          const dy = a.y + a.height / 2 - b.y - b.height / 2;
+          if (Math.hypot(dx, dy) < Math.min(a.width, b.width) * 0.22)
+            throw new Error(`First-column logos obscure one another at scroll ${scrollY}`);
+        }
       }
-      if (!words.length || !checked)
+      if (!obstacles.length || !checked)
         throw new Error("Clearance sweep must see both text and glass");
       scrollTo({ top: 0, behavior: "instant" });
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
@@ -680,13 +694,16 @@ async function verifyCubeAssembly(page, url, direct) {
     });
     await mark.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   }
+  const markSource = await page.evaluate(() =>
+    matchMedia("(prefers-color-scheme: dark)").matches
+      ? "/cloakyard-mark-dark.svg"
+      : "/cloakyard-mark.svg",
+  );
   assert.deepEqual(
     await mark
       .locator("[data-paper-cell] image")
       .evaluateAll((images) => images.map((image) => image.getAttribute("href")).sort()),
-    ["0", "1", "2", "3", "4", "5", "open"].map(
-      (cell) => "/cloakyard-mark.svg?assembly#solo-" + cell,
-    ),
+    ["0", "1", "2", "3", "4", "5", "open"].map((cell) => markSource + "?assembly#solo-" + cell),
     "Assembly must use the original geometry of all seven canonical cells",
   );
   const replay = mark.getByRole("button", { name: /Replay Cloakyard/i });
@@ -844,7 +861,7 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         );
       }
       await page.evaluate(() => document.documentElement.style.removeProperty("font-size"));
-      if (width === 990 && height === 600)
+      if (width === 768 || width === 1280 || (width === 990 && height === 600))
         await verifyTextClearance(page, ".hero-copy, .tool-group:first-child .tool-group-heading");
       if (width === 390 || width === 1440) {
         const paintSamples = width === 1440 ? await verifyUnmaskedGlass(page) : [];
