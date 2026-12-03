@@ -1,8 +1,9 @@
 import { gzipSync } from "node:zlib";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite-plus";
+import { defaultExclude, defineConfig } from "vite-plus";
 
 export default defineConfig({
+  test: { exclude: [...defaultExclude, ".agents/skills/**", ".claude/skills/**"] },
   build: {
     rollupOptions: { input: { main: "index.html", recovery: "404.html" } },
   },

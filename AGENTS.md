@@ -29,3 +29,9 @@ macOS UI unchanged; the family homepage presents KERR only as an exploration lin
 Keep product and website READMEs aligned with `docs/README_STANDARD.md`. Validate
 section order and local references with `node scripts/check-readmes.mjs`; use
 `--family /path/to/checkouts` for a family documentation pass.
+
+After updating project skills, run `node scripts/check-family-skills.mjs` from
+Cloakyard with all seven repositories checked out side by side. Pass the parent
+directory as an argument for a different checkout location. The check compares
+shared revisions, verifies installed content through the skills CLI, and checks
+the Claude Code links to each repository's canonical skills.
