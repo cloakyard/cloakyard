@@ -34,7 +34,12 @@ try {
     document.documentElement.setAttribute("height", "180");
   });
   await output("apple-touch-icon.png", Buffer.from(await page.screenshot()));
-  await output("favicon.svg", await readFile(new URL("cloakyard-mark.svg", assets)));
+  const round = await readFile(new URL("cloakyard-mark.svg", assets), "utf8");
+  await output("favicon.svg", Buffer.from(round));
+  // A separate picture source lets WebKit repaint immediately on a system theme change.
+  const appearance = "@media (prefers-color-scheme: dark)";
+  assert.ok(round.includes(appearance), "The web mark needs its dark palette");
+  await output("cloakyard-mark-dark.svg", Buffer.from(round.replace(appearance, "@media all")));
 } finally {
   await browser.close();
 }

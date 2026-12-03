@@ -1,4 +1,4 @@
-/** Check the production glass mobile and its real directory with a Playwright browser. */
+/** Check the production logo mobile and its real directory with a Playwright browser. */
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -203,6 +203,12 @@ productivityTools.splice(6, Infinity, {
       await page.locator('[data-paper-piece="seventh-shelf"]').waitFor();
       assert.equal(await page.locator("[data-paper-piece]").count(), 1);
       assert.equal(await page.locator("[data-paper-slot]").count(), 7);
+      const expected = new URL(productivityTools[0].logo, page.url()).href;
+      await page.waitForFunction((expected) => {
+        const stage = document.querySelector('[data-paper-piece="seventh-shelf"]');
+        const shelf = document.querySelector('[data-paper-slot="seventh-shelf"] img');
+        return [stage, shelf].every((img) => img.complete && img.currentSrc === expected);
+      }, expected);
       await verifyTextClearance(
         page,
         ".tool-group:first-child :is(.tool-info, .tool-group-heading)",
@@ -425,6 +431,113 @@ async function verifyPaperHandoffs(page) {
   });
 }
 
+/** Isolate the pixels painted by one layer in the real stacked composition. */
+async function paintedShare(page, frame, layer) {
+  const capture = () => frame.screenshot({ scale: "css" });
+  const before = await capture();
+  const original = await layer.evaluate((el) => {
+    const original = el.style.visibility;
+    el.style.visibility = "hidden";
+    return original;
+  });
+  let after;
+  try {
+    after = await capture();
+  } finally {
+    await layer.evaluate((el, value) => {
+      el.style.visibility = value;
+    }, original);
+  }
+  return page.evaluate(
+    async (buffers) => {
+      const [on, off] = await Promise.all(
+        buffers.map(async (data) => {
+          const image = await createImageBitmap(
+            new Blob([new Uint8Array(data)], { type: "image/png" }),
+          );
+          const canvas = document.createElement("canvas");
+          canvas.width = image.width;
+          canvas.height = image.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(image, 0, 0);
+          image.close();
+          return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        }),
+      );
+      let count = 0;
+      for (let i = 0; i < on.length; i += 4) {
+        if (
+          Math.max(
+            Math.abs(on[i] - off[i]),
+            Math.abs(on[i + 1] - off[i + 1]),
+            Math.abs(on[i + 2] - off[i + 2]),
+          ) >= 10
+        )
+          count++;
+      }
+      return (4 * count) / on.length;
+    },
+    [[...before], [...after]],
+  );
+}
+
+async function verifyFolioLeaves(page) {
+  const book = page.locator(".principle-portfolio");
+  const frame = book.locator(".portfolio-scene");
+  await frame.scrollIntoViewIfNeeded();
+  for (const pose of [0, 1, 2]) {
+    const choice = book.locator(".principle-choice").nth(pose);
+    const plate = book.locator(`[data-folio-principle="${pose}"]`);
+    assert.equal(await plate.locator("text").textContent(), await choice.textContent());
+    await choice.evaluate((button) => button.click());
+    await page.waitForFunction((pose) => {
+      const book = document.querySelector(".principle-portfolio");
+      return (
+        Number(book.dataset.portfolio) === pose &&
+        !book
+          .querySelector(".portfolio-book")
+          .getAnimations({ subtree: true })
+          .some((a) => a.playState === "running")
+      );
+    }, pose);
+    const ink = await paintedShare(page, frame, plate);
+    assert.ok(
+      ink > 0.001,
+      `Principle ${pose + 1} must visibly print its own illustration and title (share ${ink})`,
+    );
+    if (pose === 0) {
+      const coating = await paintedShare(page, frame, book.locator(".portfolio-cover"));
+      assert.ok(
+        coating > 0.018,
+        "The closed translucent cover must add visible material while the paper remains readable",
+      );
+    }
+  }
+}
+
+/** The disk follows the native view timeline in either scroll direction. */
+async function verifyKerrPassage(page, reduced = false) {
+  const result = await page.locator(".curiosity").evaluate(async (section) => {
+    const disk = section.querySelector(".kerr-disk");
+    const top = scrollY + section.getBoundingClientRect().top;
+    const transforms = [];
+    for (const height of [0.82, 0.18, 0.82]) {
+      scrollTo({ top: top - height * innerHeight, behavior: "instant" });
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      transforms.push(getComputedStyle(disk).transform);
+    }
+    return {
+      transforms,
+      supported:
+        CSS.supports("animation-timeline: view()") && CSS.supports("animation-range: 0% 100%"),
+    };
+  });
+  const [early, later, reverse] = result.transforms;
+  assert.equal(reverse, early, "Reverse scrolling must recover the same disk inclination");
+  if (reduced || !result.supported) assert.equal(early, later, "The static disk must remain still");
+  else assert.notEqual(early, later, "Scrolling the KERR chapter must open its disk");
+}
+
 /** Check the hinge and both page turns, including the journey between poses. */
 async function verifyBook(page) {
   const book = page.locator(".principle-portfolio");
@@ -567,6 +680,15 @@ async function verifyCubeAssembly(page, url, direct) {
     });
     await mark.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   }
+  assert.deepEqual(
+    await mark
+      .locator("[data-paper-cell] image")
+      .evaluateAll((images) => images.map((image) => image.getAttribute("href")).sort()),
+    ["0", "1", "2", "3", "4", "5", "open"].map(
+      (cell) => "/cloakyard-mark.svg?assembly#solo-" + cell,
+    ),
+    "Assembly must use the original geometry of all seven canonical cells",
+  );
   const replay = mark.getByRole("button", { name: /Replay Cloakyard/i });
   for (const action of ["arrival", "replay"]) {
     if (action === "replay") await replay.press("Enter");
@@ -636,7 +758,16 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
             .map((tool) => [tool.name, new URL(tool.href).href]),
         ),
       );
-      assert.equal(await page.locator(".tool-logo").count(), productivityTools.length);
+      assert.equal(
+        await page.locator(".tool-entry img").count(),
+        productivityTools.length,
+        "Each directory row has exactly one mark, owned by its shelf",
+      );
+      const header = page.locator(".site-header .air-page-mark");
+      assert.equal(
+        await header.evaluate((img) => img.currentSrc.replace(location.origin, "")),
+        colorScheme === "dark" ? "/cloakyard-mark-dark.svg" : "/cloakyard-mark.svg",
+      );
       assert.equal(await page.locator("[data-paper-slot]").count(), productivityTools.length);
       await page.evaluate(() =>
         Promise.all(
@@ -652,7 +783,7 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       );
       assert.equal(
         await page
-          .locator(".tool-name picture img")
+          .locator("[data-paper-slot] img")
           .first()
           .evaluate((i) => i.currentSrc.endsWith("-dark.svg")),
         colorScheme === "dark",
@@ -750,11 +881,11 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
             const caption = document.querySelector(".paper-caption");
             return (
               caption.querySelector("img")?.currentSrc ===
-                entry.querySelector(".tool-logo").currentSrc &&
+                entry.querySelector("[data-paper-slot] img").currentSrc &&
               caption.textContent.includes(entry.querySelector(".tool-name").textContent.trim())
             );
           }),
-          "The selected glass must disclose its product name and logo",
+          "The selected mark must disclose its product name and logo",
         );
         await page.locator(".hero-actions a").first().click();
         assert.equal(new URL(page.url()).hash, "#tools");
@@ -820,6 +951,8 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       result.layouts.push({ width, height, colorScheme });
       if (width === 390 || width === 1440) {
         await verifyBook(page);
+        if (width === 390) await verifyFolioLeaves(page);
+        if (width === 1440) await verifyKerrPassage(page);
         await verifyCubeAssembly(page, url, width === 390);
         await verifyReadingHistory(page, url, width, height);
       }
@@ -864,6 +997,26 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     });
     assert.equal(await page.locator("[data-paper-close] [data-paper-cell]").count(), 7);
+    const expected = productivityTools.map((tool) => [tool.slug, tool.logo]);
+    assert.ok(
+      await page.evaluate(
+        (expected) =>
+          expected.every(([slug, path]) =>
+            [
+              document.querySelector(`[data-paper-piece="${slug}"]`),
+              document.querySelector(`[data-paper-slot="${slug}"] img`),
+            ].every(
+              (image) =>
+                image?.complete &&
+                image.naturalWidth > 0 &&
+                new URL(image.currentSrc).pathname === path &&
+                getComputedStyle(image).opacity === "1",
+            ),
+          ),
+        expected,
+      ),
+      `${mode}: static hanger and shelf must retain the registered marks`,
+    );
     assert.equal(await page.getByRole("button", { name: /Replay Cloakyard/i }).count(), 0);
     assert.ok(
       await page
@@ -875,6 +1028,31 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
           ),
         ),
     );
+    if (mode === "reduced") {
+      await verifyKerrPassage(page, true);
+      await verifyFolioLeaves(page);
+      const mark = page.locator("[data-paper-close]");
+      assert.ok(
+        (await paintedShare(page, mark, mark.locator("svg"))) > 0.26,
+        "The static invitation must present a complete, visible mark",
+      );
+      const cells = mark.locator("[data-paper-cell]");
+      // The first foundation cube is almost entirely behind the other six
+      // once assembled. Isolating each cell distinguishes valid occlusion
+      // from a broken fragment or a browser painting seven full badges.
+      for (const cell of await cells.all()) {
+        const id = await cell.getAttribute("data-paper-cell");
+        await cells.evaluateAll((nodes, id) => {
+          for (const node of nodes)
+            node.style.visibility = node.dataset.paperCell === id ? "" : "hidden";
+        }, id);
+        const share = await paintedShare(page, mark, cell);
+        assert.ok(share > 0.045 && share < 0.15, `Static cube ${id} painted ${share} of the frame`);
+      }
+      await cells.evaluateAll((nodes) => {
+        for (const node of nodes) node.style.removeProperty("visibility");
+      });
+    }
     if (mode !== "live-reduced")
       assert.ok(!requests.some((u) => /\/paper-transit[^/]*\.js/.test(u)));
     assert.ok(

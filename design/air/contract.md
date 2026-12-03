@@ -804,7 +804,7 @@ within this sequence.
 
 The directory groups its real entries by platform. Every app has a name,
 purpose, platform or release status, product destination and source. KERR
-remains a text exploration link with brief context. A product site groups
+has a text exploration link, brief context and a decorative light ring that tilts with scroll. A product site groups
 its own workflows and retains its existing entry points and supported claims.
 
 When an object travels between sections, reserve space at both ends and a
@@ -872,27 +872,23 @@ outputs shown in their original form.
 Cloakyard’s wire mobile, turning folio and assembled family mark belong to
 the directory. The product sites use these distinct subjects.
 
-- **Cloakyard:** suspend one unbranded frosted glass object for each productivity
-  app on a balanced wire mobile. Cast the same identifying motifs used on each
-  product landing into its hanging object. Each piece shows a small operation: bind
-  pages, arrange career milestones, frame a crop, finish a download, pair still
-  and motion exposures, or prepare a file. Preserve the material and secondary
-  colours through flight and on the shelf. A narrow
-  highlight along the bevel shows the thickness of the glass in both themes.
-  Each rod end supports a hanging object or another rod. A single object
-  hangs directly from the support. Each branch holds up to six apps. Additional
-  apps open another branch at the same scale. Keep the
-  official marks beside the app names in the directory. A visitor can tug an
-  object or use the keyboard to nudge it. Ordinary page scrolling takes the
-  objects to their shelves. Each stays in its app row as the reader continues
-  down the page. Scrolling back past its landing point reverses the handoff.
-  The principles folio opens at a fixed spine. The cover opens first, then
-  the illustrated leaf turns to reveal the final spread. Its engraved glass
-  leaves, the landing header mark and the invitation carry the soft finish
-  of the mobile. At the invitation, the six cubes arrive one by one and the
-  open seventh cell lands last. The completed mark supports explicit replay.
-  Keep the static composition and the real product links usable throughout.
-  The mobile rests between interactions and uses the static artwork policy below.
+- **Cloakyard:** suspend each app’s official round web mark from the centre of its
+  top edge. Use the registered light and dark assets throughout the journey.
+  Each rod end supports one mark or another rod. A lone mark hangs directly
+  from its support. Each branch holds up to six apps. Additional apps open
+  another branch at the same scale. A visitor can tug a mark or use the
+  keyboard to nudge it. Scrolling takes each mark to its own shelf beside the
+  app name. It stays there on further downward scroll and retraces its path
+  when the reader returns. In Curiosity, a luminous disk turns around KERR’s
+  shadow as the reader passes. Its exploration and source links remain in flow.
+  The principles folio has a frosted cover over three matte paper leaves.
+  A sealed letter, an unfolded pattern and a stitched binding illustrate
+  privacy, openness and care. Keep the spine fixed as the reader turns pages
+  by scrolling or choosing a heading. The invitation assembles the same blue
+  glass mark used in the site header. Six cubes arrive one by one, with the
+  open seventh cell last. The completed mark supports explicit replay.
+  The mobile rests between interactions. Each chapter has a still composition
+  under the static artwork policy below.
 - **PDF:** five milky frosted pages start as a compact stack. Keep their faces
   nearly clear with a slight blue cast. Give the leaves different engraved
   subjects and a page order. Keep their fine blue edges distinct

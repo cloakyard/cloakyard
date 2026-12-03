@@ -16,7 +16,7 @@ export function Header({ reading = false }: { reading?: boolean }) {
         Skip to content
       </a>
       <header className="air-page-header site-header site-frame">
-        <Brand landing={!reading} />
+        <Brand />
         <nav className="air-page-nav desktop-navigation" aria-label="Primary navigation">
           {navigation.map((item) => (
             <a key={item.href} href={reading ? `/${item.href}` : item.href}>

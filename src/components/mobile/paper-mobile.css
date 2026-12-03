@@ -30,31 +30,25 @@
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(
-    1.15cqw 1.55cqw 0.48cqw
-      light-dark(color-mix(in srgb, var(--air-scrim) 55%, transparent), var(--air-scrim))
-  );
+  filter: drop-shadow(0.4cqw 0.75cqw 0.5cqw color-mix(in srgb, var(--air-scrim) 36%, transparent));
 }
 .paper-wires path {
   vector-effect: non-scaling-stroke;
 }
 .paper-wires [data-wire="cords"] {
-  stroke: light-dark(
-    color-mix(in srgb, var(--air-line-control) 87%, var(--air-warning)),
-    color-mix(in srgb, var(--air-ink-muted) 85%, var(--air-ink))
-  );
+  stroke: var(--air-line-control);
   stroke-width: max(0.75px, 0.09cqw);
 }
 .paper-wires [data-wire="rods"] {
-  stroke: color-mix(in srgb, var(--air-ink-secondary) 68%, var(--air-ink));
-  stroke-width: max(1.3px, 0.28cqw);
+  stroke: color-mix(in srgb, var(--air-ink-secondary) 62%, var(--air-line-control));
+  stroke-width: max(1.2px, 0.24cqw);
 }
 .paper-wires [data-wire="joints"] {
   fill: light-dark(
     color-mix(in srgb, var(--air-line-control) 82%, var(--air-surface)),
     color-mix(in srgb, var(--air-ink-muted) 45%, var(--air-line-control))
   );
-  stroke: color-mix(in srgb, var(--air-ink) 68%, var(--air-ink-secondary));
+  stroke: var(--air-ink-secondary);
   stroke-width: max(0.6px, 0.12cqw);
 }
 .paper-leaf {
@@ -62,6 +56,12 @@
   width: 0;
   height: 0;
   pointer-events: none;
+}
+.site-shell :is([data-paper-piece], [data-paper-transit], .tool-paper) {
+  filter: var(--glass-object-shadow);
+}
+.paper-leaf picture {
+  display: contents;
 }
 .paper-leaf img {
   display: block;

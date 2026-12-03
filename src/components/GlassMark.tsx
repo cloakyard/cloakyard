@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from "react";
 import { watchPaperMotionRestriction } from "./mobile/motion-preferences";
 import "../styles/glass-mark.css";
 
-export const landingMark = "/glass/cloakyard.svg";
 const cells = ["0", "1", "2", "3", "4", "5", "open"] as const;
 
 // The original mark builds its lower four cubes before the upper pair and the
@@ -116,8 +115,8 @@ export function ClosingGlassMark({ completedOnReturn }: { completedOnReturn: boo
       >
         {cells.map((cell) => (
           <g data-paper-cell={cell} key={cell}>
-            {/* Each fragment resolves the glass paint in its own SVG document in WebKit. */}
-            <image href={`${landingMark}#solo-${cell}`} width="128" height="128" />
+            {/* Keep fragment instances on a separate image cache key from the complete header badge. */}
+            <image href={`/cloakyard-mark.svg?assembly#solo-${cell}`} width="128" height="128" />
           </g>
         ))}
       </svg>

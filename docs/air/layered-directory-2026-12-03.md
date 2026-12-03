@@ -1,5 +1,7 @@
 # Cloakyard’s layered glass directory
 
+This earlier review covers the illustrated mobile. The [current homepage review](directory-app-marks-2026-12-03.md) covers the official app logos and paper folio.
+
 The opening mobile, the app shelves, the principles folio and the closing invitation form one scroll through the family homepage. Selecting a hanging piece shows its app name and official mark. The artwork describes the work itself. Two illustrated survey pages share a blue binding, a résumé sits over emerald career milestones, and a crop window frames a sailboat photograph mounted on coral stock.
 
 On a wide screen each object lands above its app name. Later arrivals pass along an empty strip beside the captions. On a phone the shelves sit beside the text. Once an object lands, it stays with that app through the rest of the page. The principles open the engraved leaves of a blue-backed folio. The closing invitation assembles the family mark from its own glass cells.

@@ -1,8 +1,8 @@
 import { ArrowUpRight, GitBranch } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 import type { ProductivityTool } from "../data/tools";
 import { ProductMark } from "./ProductMark";
-import { GlassCutout } from "./mobile/GlassPigments";
+import { markRegistration } from "./mobile/mark-registration";
 import { paperMotionRestriction } from "./mobile/motion-preferences";
 
 export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: number }) {
@@ -31,7 +31,6 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
         <div className="tool-heading">
           <h3 id={`tool-${tool.slug}`} translate="no">
             <a className="tool-name text-link" href={tool.href}>
-              <ProductMark src={tool.logo} className="tool-logo" />
               <span>{tool.name}</span>
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
@@ -56,12 +55,27 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
         </div>
         <span className="air-reveal-veil" aria-hidden="true" />
       </div>
-      <div className="tool-sculpture" data-paper-slot={tool.slug} data-paper-index={index}>
-        <GlassCutout tool={tool} className="tool-paper" ref={paper} />
+      <div
+        className="tool-sculpture"
+        data-paper-slot={tool.slug}
+        data-paper-index={index}
+        style={
+          tool.logoInset
+            ? ({ "--mark-scale": markRegistration(tool.logoInset).scale } as CSSProperties)
+            : undefined
+        }
+      >
+        <ProductMark
+          src={tool.logo}
+          className="tool-paper tool-logo"
+          width={128}
+          height={128}
+          ref={paper}
+        />
         <button
           className="tool-nudge"
           type="button"
-          aria-label={`Nudge the ${tool.name} glass object`}
+          aria-label={`Nudge the ${tool.name} logo on its shelf`}
           onClick={nudge}
         />
       </div>

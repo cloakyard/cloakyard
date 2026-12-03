@@ -22,61 +22,112 @@ const principles = [
   },
 ];
 
-function PaperPortfolio() {
-  // A fan-shaped ginkgo is recognizable on the small cover. The same specimen
-  // is engraved on the specimen plate inside, with its own registration marks.
-  const ginkgo = (
-    <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-      <path
-        className="portfolio-leaf-outline"
-        d="M41 65C35 58 27 54 18 50C11 47 8 40 6 32L8 29L9 24L12 25L14 19L17 21L20 15L23 18L27 12L30 16L34 11L37 15L40 10C43 16 43 24 44 29C46 23 48 15 52 10L55 14L58 11L60 16L64 14L65 19L69 18L70 24L73 23L73 29L76 30C73 39 64 45 56 50C50 54 46 59 41 65ZM41 65C43 72 48 76 53 78"
-      />
-      <path
-        className="portfolio-leaf-veins"
-        d="M41 64Q29 46 9 30M40 61Q27 38 15 23M40 61Q29 34 22 19M41 60Q35 35 30 17M41 58Q38 30 37 16M42 59Q42 39 44 29M43 58Q49 33 53 14M44 59Q52 37 60 18M45 59Q58 36 66 21M47 57Q60 41 72 29M49 54Q65 42 72 36"
-      />
-    </g>
+function PrinciplePlate({ index }: { index: 0 | 1 | 2 }) {
+  return (
+    <svg
+      className="portfolio-plate"
+      viewBox="0 0 100 132"
+      data-folio-principle={index}
+      focusable="false"
+    >
+      {index === 0 ? (
+        <g strokeLinejoin="round" strokeLinecap="round">
+          <path
+            d="M19 41Q19 38 22 38H78Q81 38 81 41V77Q81 80 78 80H22Q19 80 19 77Z"
+            fill="var(--folio-wash)"
+            stroke="var(--folio-ink)"
+            strokeWidth="1.8"
+          />
+          <path
+            d="m21 78 22-20m36 20L57 58"
+            stroke="var(--folio-mid-ink)"
+            fill="none"
+            strokeWidth="1.3"
+          />
+          <path
+            d="m20 40 26 23q4 3 8 0l26-23"
+            fill="var(--folio-sheet-tone)"
+            stroke="var(--folio-ink)"
+            strokeWidth="1.8"
+          />
+          <circle cx="50" cy="63" r="7.8" fill="var(--folio-ink)" />
+          <path d="M47 66q-1-7 7-9-1 8-7 9Z" fill="var(--folio-wash)" />
+        </g>
+      ) : index === 1 ? (
+        <g strokeLinejoin="round" strokeLinecap="round">
+          <path
+            d="m16 42 21-9 26 8 20-8v43l-20 9-26-8-21 8Z"
+            fill="var(--folio-sheet-tone)"
+            stroke="var(--folio-mid-ink)"
+            strokeWidth="1.5"
+          />
+          <path d="M37 34v42l26 8V42Z" fill="var(--folio-wash)" />
+          <path
+            d="M37 34v42m26-34v42"
+            fill="none"
+            stroke="var(--folio-mid-ink)"
+            strokeWidth="1.15"
+          />
+          <path
+            d="m44 52-7 7 7 7m13-14 7 7-7 7m-5-16-5 18"
+            fill="none"
+            stroke="var(--folio-ink)"
+            strokeWidth="2.5"
+          />
+        </g>
+      ) : (
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 49q13-3 27 1v35q-13-4-27-1Z" fill="var(--folio-wash)" />
+          <path
+            d="M45 50q13-7 27-5v33q-14-1-27 7Z"
+            fill="var(--folio-sheet-tone)"
+            stroke="var(--folio-mid-ink)"
+            strokeWidth="1.4"
+          />
+          <path d="M45 51v32" fill="none" stroke="var(--folio-mid-ink)" strokeWidth="1.2" />
+          <path
+            d="m41 59 9-4m-9 13 9-4m-9 13 9-4"
+            fill="none"
+            stroke="var(--folio-ink)"
+            strokeWidth="3.2"
+          />
+          <path
+            d="M49 55c4-5 7-8 6-13-1-4-6-6-6-10 0-5 7-7 12-5 5 2 7 6 10 9"
+            fill="none"
+            stroke="var(--folio-ink)"
+            strokeWidth="1.65"
+          />
+          <path
+            fill="var(--folio-ink)"
+            fillRule="evenodd"
+            d="M58 62 68 35c2.5-6 8-4 5 2ZM69.2 37.7c-.4.9.5 1.3 1 .5l1.3-2.8c.4-.9-.5-1.3-.9-.5Z"
+          />
+        </g>
+      )}
+      <text className="portfolio-page-title" x="50" y="103" textAnchor="middle">
+        {principles[index].title}
+      </text>
+    </svg>
   );
+}
+
+function PaperPortfolio() {
   return (
     <div className="portfolio-scene" aria-hidden="true">
       <div className="portfolio-book">
         <span className="portfolio-board" />
         <span className="portfolio-binding" />
-        <span className="portfolio-sheet portfolio-sheet-back" />
         <span className="portfolio-sheet portfolio-sheet-middle">
-          <svg className="portfolio-plate" viewBox="0 0 100 132" focusable="false">
-            <g fill="none" stroke="currentColor" strokeLinecap="round">
-              <path strokeWidth="2.5" d="M12 13h32" />
-              <path d="M12 18h48m-48 4h23m-23 88h75m-75 5h21m4 0h11m28 0h11" />
-              <path d="M18 39v-5h5m54 0h5v5M18 88v5h5m54 0h5v-5" />
-              <path
-                strokeWidth="1.7"
-                d="M47 77c-14-2-18-15-12-25 4-7 11-13 20-14 7 7 8 19 3 29-3 6-7 9-11 10Zm0 0c0 5 2 9 6 13"
-              />
-              <path d="M47 76q-8-20 8-38m-8 36q7-15 8-32m-1 4c16 3 19 12 17 21-8 6-14 6-21 3m5-24q9 11 16 21" />
-              <path d="M25 102h50m-48-2v4m8-3v2m8-3v4m8-3v2m8-3v4m8-3v2m7-3v4" />
-            </g>
-          </svg>
+          <PrinciplePlate index={2} />
         </span>
         <span className="portfolio-sheet portfolio-sheet-front">
-          <svg className="portfolio-plate" viewBox="0 0 100 132" focusable="false">
-            <g fill="none" stroke="currentColor">
-              <path strokeWidth="2.5" d="M12 13H42" />
-              <path d="M12 18H59M12 22H34M12 109H87M12 115H32M12 119H47M74 115H87" />
-              <path d="M14 42v-7h7m58 0h7v7M14 91v7h7m58 0h7v-7" />
-            </g>
-            <g transform="translate(17 32) scale(.81)">{ginkgo}</g>
-          </svg>
+          <PrinciplePlate index={1} />
         </span>
         <span className="portfolio-sheet-edge" />
-        <span className="portfolio-cover">
-          <span className="portfolio-cover-outside">
-            <svg className="portfolio-ex-libris" viewBox="0 0 82 88" focusable="false">
-              {ginkgo}
-            </svg>
-          </span>
-          <span className="portfolio-cover-inside" />
+        <span className="portfolio-sheet portfolio-sheet-first">
+          <PrinciplePlate index={0} />
         </span>
+        <span className="portfolio-cover" />
         <span className="portfolio-cover-edge" />
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { project, rotate, type Layout, type Point } from "./armature";
-import type { PaperMaterial } from "./paper-material";
+import type { MarkRegistration } from "./mark-registration";
 
 const clamp = (v: number, low: number, high: number) => Math.max(low, Math.min(high, v));
 interface Grip {
@@ -12,10 +12,10 @@ interface Grip {
 }
 
 /** A spring for the hanging cord, each bearing, and each sheet's swing and twist. */
-export function createSprings(layout: Layout, materials: PaperMaterial[]) {
+export function createSprings(layout: Layout, marks: MarkRegistration[]) {
   const leaf = 1 + layout.arms.length,
-    twist = leaf + materials.length;
-  const angle: number[] = Array(twist + materials.length).fill(0);
+    twist = leaf + marks.length;
+  const angle: number[] = Array(twist + marks.length).fill(0);
   const velocity = angle.slice();
   const limits = angle.map((_, joint) =>
     joint === 0 ? 0.4 : joint < leaf ? 0.38 : joint < twist ? 0.87 : 1,
@@ -24,12 +24,12 @@ export function createSprings(layout: Layout, materials: PaperMaterial[]) {
   let direction = 1;
   function pointOnSheet(q: number[], i: number) {
     const p = project(layout, q).pieces[i];
-    return rotate(p, 0, materials[i].height * 0.48, p.angle);
+    return rotate(p, 0, marks[i].size * 0.48, p.angle);
   }
   function grab(i: number) {
     if (!layout.papers[i]) return;
     const joints = [0, leaf + i],
-      weights = [0.23, 1 / materials[i].mass];
+      weights = [0.23, 1];
     let arm = layout.papers[i].arm,
       weight = 0.72;
     while (arm >= 0) {
@@ -89,11 +89,11 @@ export function createSprings(layout: Layout, materials: PaperMaterial[]) {
     target[twist + i] = clamp(base[twist + i] + dx * 0.0043 - dy * 0.0008, -1, 1);
   }
   function nudge(i: number) {
-    if (!materials[i]) return;
+    if (!marks[i]) return;
     grab(i);
     const grip = held;
     if (!grip) return;
-    pull((direction * 70) / materials[i].mass, 57);
+    pull(direction * 70, 57);
     direction *= -1;
     for (const joint of [...grip.joints, twist + i]) {
       velocity[joint] = clamp(
@@ -113,12 +113,10 @@ export function createSprings(layout: Layout, materials: PaperMaterial[]) {
         const controlled = held && (held.joints.includes(j) || j === twist + held.index);
         const atRest = held?.target[j] ?? 0;
         const isPaper = j >= leaf && j < twist;
-        const mass = isPaper ? materials[j - leaf].mass : 1;
-        const spring = controlled ? 630 : j < leaf ? 49 : 54 / mass;
+        const spring = controlled ? 630 : j < leaf ? 49 : 54;
         const damping = controlled ? 41 : j >= twist ? 6.5 : 7;
         let force = spring * (atRest - angle[j]) - damping * velocity[j];
-        if (!controlled && isPaper)
-          force += (1.55 * velocity[layout.papers[j - leaf].arm + 1]) / mass;
+        if (!controlled && isPaper) force += 1.55 * velocity[layout.papers[j - leaf].arm + 1];
         if (!controlled && j >= twist) force += 1.75 * velocity[leaf + j - twist];
         velocity[j] = clamp(velocity[j] + force * h, -8, 8);
         angle[j] = clamp(angle[j] + velocity[j] * h, -limits[j], limits[j]);

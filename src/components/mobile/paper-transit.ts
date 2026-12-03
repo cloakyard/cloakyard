@@ -107,20 +107,22 @@ export function mountPaperTransit(root: HTMLElement): () => void {
   root.append(layer);
 
   const papers = slots.flatMap((slot, index) => {
-    const image = slot.querySelector("img");
+    const picture = slot.querySelector("picture");
+    const image = picture?.querySelector("img");
     const slug = slot.dataset.paperSlot;
-    if (!image || !slug) return [];
-    const clone = document.createElement("img");
-    clone.alt = "";
-    clone.draggable = false;
+    if (!picture || !image || !slug) return [];
+    // The same native sources follow a live theme change even midway through a flight.
+    const flyingPicture = picture.cloneNode(true) as HTMLPictureElement;
+    const clone = flyingPicture.querySelector("img")!;
     clone.className = "paper-transit-sheet";
     clone.dataset.paperTransit = slug;
-    clone.style.filter = image.style.filter;
+    // A hidden image may report its intrinsic width instead of its laid-out size.
+    // Keep one basis across the release frame and every subsequent transform.
+    const basis = image.naturalWidth || 128;
+    clone.width = clone.height = basis;
     clone.hidden = true;
-    // Reuse the exact file selected by the native, theme-aware artwork.
-    // Wait for the native image to load before sharing its cached resource.
-    layer.append(clone);
-    return [{ slot, slug, image, clone, index }];
+    layer.append(flyingPicture);
+    return [{ slot, slug, image, clone, index, basis }];
   });
   if (!papers.length) {
     layer.remove();
@@ -291,12 +293,6 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         slot.removeAttribute("data-paper-away");
         continue;
       }
-      const url = image.currentSrc || image.src;
-      if (clone.src !== url) {
-        clone.src = url;
-        clone.style.width = image.naturalWidth + "px";
-        clone.style.height = image.naturalHeight + "px";
-      }
       const position = scene.releaseOrder.get(item.slug);
       const begin = start + (position ?? index % branchCapacity) * stagger;
       const rowGap = dest.y + scroll - scene.slots[0].y;
@@ -358,9 +354,7 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       rotation.set(0, flight.turn, flight.tilt, "ZXY");
       matrix
         .makeRotationFromEuler(rotation)
-        .scale(
-          scale.set(flight.width / image.naturalWidth, flight.height / image.naturalHeight, 1),
-        );
+        .scale(scale.set(flight.width / item.basis, flight.height / item.basis, 1));
       matrix.setPosition(flight.x - scene.left, flight.y + scroll - scene.top, 0);
       clone.style.transform = `matrix3d(${matrix.elements.join(",")}) translate(-50%, -50%)`;
       clone.style.opacity = source ? "1" : String(smooth(time));

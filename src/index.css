@@ -41,7 +41,7 @@ summary:focus-visible {
 }
 .site-shell {
   --glass-object-shadow: drop-shadow(
-    1px 3px 2px color-mix(in srgb, var(--air-paper-ink) 17%, transparent)
+    0 2px 2.5px color-mix(in srgb, var(--air-paper-ink) 14%, transparent)
   );
   container-type: inline-size;
 }
@@ -198,7 +198,8 @@ summary:focus-visible {
   grid-column: 1;
   grid-row: 1;
   inline-size: 100%;
-  block-size: clamp(9rem, 13vw, 12rem);
+  --shelf-height: clamp(9rem, 13vw, 12rem);
+  block-size: var(--shelf-height);
 }
 .tool-sculpture::after {
   content: "";
@@ -210,13 +211,14 @@ summary:focus-visible {
   background: linear-gradient(to bottom, var(--air-surface), var(--air-line));
   box-shadow: 0 2px 2px color-mix(in srgb, var(--air-ink) 8%, transparent);
 }
+.tool-sculpture picture {
+  display: contents;
+}
 .tool-paper {
   display: block;
-  inline-size: auto;
+  inline-size: calc(min(83%, 0.74 * var(--shelf-height)) * var(--mark-scale, 1));
   block-size: auto;
-  max-inline-size: 83%;
-  max-block-size: 83%;
-  transform-origin: 50% 8%;
+  transform-origin: 50% 0;
 }
 .tool-nudge {
   display: none;
@@ -251,14 +253,6 @@ summary:focus-visible {
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
-.tool-name picture {
-  flex: none;
-}
-.tool-logo {
-  display: block;
-  width: 36px;
-  height: 36px;
-}
 .tool-name > svg {
   color: var(--air-ink-secondary);
 }
@@ -286,13 +280,16 @@ summary:focus-visible {
   border-block: 1px solid var(--air-line);
   padding-block: var(--air-space-24);
   display: grid;
-  grid-template-columns: 1fr 1.6fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: var(--air-space-32);
-  align-items: baseline;
+  align-items: center;
 }
 .curiosity h2 {
   font-size: 1rem;
   letter-spacing: -0.025em;
+}
+.experiment-link {
+  margin-block-start: var(--air-space-8);
 }
 .experiment-link p {
   font-size: var(--air-text-body);
@@ -366,11 +363,10 @@ summary:focus-visible {
   }
   .tool-sculpture {
     align-self: center;
-    block-size: clamp(6rem, 23vw, 10.5rem);
+    --shelf-height: clamp(6rem, 23vw, 10.5rem);
   }
   .tool-paper {
-    max-inline-size: 94%;
-    max-block-size: 88%;
+    inline-size: calc(min(94%, 0.83 * var(--shelf-height)) * var(--mark-scale, 1));
   }
   .tool-info {
     grid-column: 2;
@@ -390,6 +386,9 @@ summary:focus-visible {
   .curiosity-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--air-space-12);
+  }
+  .kerr-artwork {
+    inline-size: min(78%, 20rem);
   }
 }
 @container (width <= 40rem) {

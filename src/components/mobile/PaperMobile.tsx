@@ -4,8 +4,7 @@ import type { ProductivityTool } from "../../data/tools";
 import { ProductMark } from "../ProductMark";
 import { makeLayout, paperBranches, project } from "./armature";
 import { anchorStyle, hardwarePaths, stageViewBox } from "./artwork";
-import { GlassCutout, GlassPigments } from "./GlassPigments";
-import { paperMaterial } from "./paper-material";
+import { markRegistration } from "./mark-registration";
 import { paperMotionRestriction, watchPaperMotionRestriction } from "./motion-preferences";
 import "./paper-mobile.css";
 
@@ -14,11 +13,14 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
   const [selectedBranch, selectBranch] = useState(0);
   const branch = Math.min(selectedBranch, Math.max(0, branches.length - 1));
   const items = branches[branch];
-  const materials = useMemo(() => items?.map((tool) => paperMaterial(tool.slug)) ?? [], [items]);
-  const layout = useMemo(() => makeLayout(materials), [materials]);
+  const marks = useMemo(
+    () => items?.map((tool) => markRegistration(tool.logoInset)) ?? [],
+    [items],
+  );
+  const layout = useMemo(() => makeLayout(marks.length), [marks.length]);
   const rest = useMemo(
-    () => project(layout, Array(1 + layout.arms.length + 2 * materials.length).fill(0)),
-    [layout, materials],
+    () => project(layout, Array(1 + layout.arms.length + 2 * marks.length).fill(0)),
+    [layout, marks.length],
   );
   const paths = useMemo(() => hardwarePaths(rest), [rest]);
   const [motion, setMotion] = useState(paperMotionRestriction);
@@ -27,8 +29,8 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
   const active = items?.find((tool) => tool.slug === activeSlug);
   const interactive = motion === null;
   const caption = active
-    ? `${active.name} · ${paperMaterial(active.slug).label}`
-    : "Tug a piece, then follow it down.";
+    ? `${active.name} · ${active.platform}`
+    : "Tug a logo, then follow it down.";
 
   useEffect(() => watchPaperMotionRestriction(setMotion), []);
   useEffect(() => {
@@ -53,7 +55,7 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
     void import("./interaction")
       .then(({ mountMobile }) => {
         if (!cancelled)
-          destroy = mountMobile(node, layout, materials, (i) => selectPiece(items[i].slug));
+          destroy = mountMobile(node, layout, marks, (i) => selectPiece(items[i].slug));
       })
       .catch(() => {
         if (!cancelled) setMotion("unsupported");
@@ -62,7 +64,7 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
       cancelled = true;
       destroy?.();
     };
-  }, [branch, interactive, items, layout, materials]);
+  }, [branch, interactive, items, layout, marks]);
 
   if (!items?.length) return null;
   function changeBranch(n: number) {
@@ -79,22 +81,20 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
     selectBranch(n);
   }
   return (
-    <figure className="paper-mobile" aria-label="The Cloakyard frosted glass mobile">
+    <figure className="paper-mobile" aria-label="The Cloakyard app mobile">
       <div
         ref={stage}
         className="paper-stage"
         role={interactive ? "group" : "img"}
         aria-label={
           interactive
-            ? "Interactive balancing sculpture"
-            : "A wire mobile balancing " +
-              materials.map((material) => material.label.toLowerCase()).join(", ")
+            ? "Interactive mobile of app logos"
+            : "A wire mobile holding the logos of " + items.map((tool) => tool.name).join(", ")
         }
         data-paper-hero=""
         data-paper-branch={branch}
         data-paper-motion={motion ?? "interactive"}
       >
-        <GlassPigments tools={tools} />
         <div key={`${branch}-${interactive}`} className="paper-art">
           <svg
             className="paper-wires"
@@ -107,32 +107,32 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
             ))}
           </svg>
           {items.map((tool, i) => {
-            const material = materials[i];
+            const mark = marks[i];
             const style = {
               ...anchorStyle(rest.pieces[i]),
-              "--paper-width": String(material.width / 16.06) + "cqw",
-              "--paper-pin-x": String((-100 * material.pinX) / material.width) + "%",
-              "--paper-pin-y": String((-100 * material.pinY) / material.height) + "%",
+              "--paper-width": String(mark.size / 16.06) + "cqw",
+              "--paper-pin-x": String((-100 * mark.pinX) / mark.size) + "%",
+              "--paper-pin-y": String((-100 * mark.pinY) / mark.size) + "%",
             } as CSSProperties;
             return (
               <div className="paper-leaf" key={tool.slug} style={style}>
-                <GlassCutout
-                  tool={tool}
+                <ProductMark
+                  src={tool.logo}
                   data-paper-piece={tool.slug}
-                  width={material.width}
-                  height={material.height}
+                  width={128}
+                  height={128}
                 />
               </div>
             );
           })}
           {interactive
-            ? items.map((tool, i) => (
+            ? items.map((tool) => (
                 <button
                   key={tool.slug}
                   type="button"
                   className="paper-grip"
                   data-paper-grip={tool.slug}
-                  aria-label={`Nudge ${tool.name} ${materials[i].label.toLowerCase()}`}
+                  aria-label={`Nudge the ${tool.name} logo`}
                 />
               ))
             : null}

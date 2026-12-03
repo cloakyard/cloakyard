@@ -12,8 +12,8 @@ export interface ProductivityTool extends YardProject {
   privacy: string;
   status: "Live" | "Beta" | "Preview";
   logo: string;
-  /** Optional accent on the punched eyelet of the generic frosted tag. */
-  artworkPigment?: string;
+  /** Transparent inset on each side of the circular master, as a fraction of the image. */
+  logoInset?: number;
 }
 
 export const productivityTools: ProductivityTool[] = [
@@ -66,6 +66,7 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Zero telemetry",
     status: "Beta",
     logo: "/brands/cloakdrop-mark.svg",
+    logoInset: 3 / 128,
   },
   {
     name: "CloakRoll",

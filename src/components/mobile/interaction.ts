@@ -1,17 +1,17 @@
 import { hardwarePaths, drawingBounds, setPaperPose } from "./artwork";
 import { createSprings } from "./physics";
 import type { Layout } from "./armature";
-import type { PaperMaterial } from "./paper-material";
+import type { MarkRegistration } from "./mark-registration";
 const { x: xMin, y: yMin, width, height } = drawingBounds;
 
 /** Animation updates the hanging pieces and their supports without React renders. */
 export function mountMobile(
   stage: HTMLDivElement,
   layout: Layout,
-  materials: PaperMaterial[],
+  marks: MarkRegistration[],
   describe: (i: number) => void,
 ) {
-  const springs = createSprings(layout, materials),
+  const springs = createSprings(layout, marks),
     rest = springs.pose();
   const sheets = [...stage.querySelectorAll<HTMLDivElement>(".paper-leaf")];
   const grips = [...stage.querySelectorAll<HTMLButtonElement>(".paper-grip")];
@@ -38,7 +38,7 @@ export function mountMobile(
     const touch = coarse.matches;
     const paperScale = sx * (sw <= 510 ? 1.18 : 1);
     const boxes = pose.pieces.map((p, i) => {
-      const material = materials[i],
+      const mark = marks[i],
         begin = rest.pieces[i];
       const dx = (p.x - begin.x) * sx,
         dy = (p.y - begin.y) * sy;
@@ -47,13 +47,13 @@ export function mountMobile(
       setPaperPose(papers[i], { tilt, turn });
       sheets[i].style.transform =
         `translate(${dx}px,${dy}px) rotate(${tilt}rad) rotateY(${turn}rad)`;
-      const cx = (material.width / 2 - material.pinX) * paperScale,
-        cy = (material.height / 2 - material.pinY) * paperScale;
+      const cx = (mark.size / 2 - mark.pinX) * paperScale,
+        cy = (mark.size / 2 - mark.pinY) * paperScale;
       const halfW = Math.max(
         touch ? 22 : 14,
-        (material.width * paperScale * Math.max(0.5, Math.abs(Math.cos(p.turn * 1.65)))) / 2,
+        (mark.size * paperScale * Math.max(0.5, Math.abs(Math.cos(p.turn * 1.65)))) / 2,
       );
-      const halfH = Math.max(touch ? 22 : 14, (material.height * paperScale) / 2);
+      const halfH = Math.max(touch ? 22 : 14, (mark.size * paperScale) / 2);
       const x = (p.x - xMin) * sx + cx * Math.cos(p.angle) - cy * Math.sin(p.angle);
       const y = (p.y - yMin) * sy + cy * Math.cos(p.angle) + cx * Math.sin(p.angle);
       return { x, y, halfW, halfH };

@@ -1,5 +1,3 @@
-import type { PaperMaterial } from "./paper-material";
-
 export interface Point {
   x: number;
   y: number;
@@ -58,32 +56,32 @@ function galleryLayout(): Layout {
       bentRod(-1, 0, point(763, 170), point(330, 211), point(1030, 250)),
       bentRod(0, 0, point(330, 280), point(149, 302), point(418, 334)),
       bentRod(0, 1, point(1030, 344), point(765, 373), point(1098, 407)),
-      bentRod(2, 1, point(1098, 477), point(1023, 498), point(1341, 494)),
-      bentRod(3, 0, point(1023, 528), point(932, 555), point(1148, 543)),
+      bentRod(2, 1, point(1098, 477), point(1023, 498), point(1388, 494)),
+      bentRod(3, 0, point(1023, 528), point(919, 555), point(1152, 543)),
     ],
     papers: [
       hang(1, 0, 146, 376),
       hang(1, 1, 418, 451),
       hang(2, 0, 760, 449),
-      hang(4, 0, 932, 696),
-      hang(4, 1, 1148, 624),
-      hang(3, 1, 1341, 583),
+      hang(4, 0, 919, 696),
+      hang(4, 1, 1152, 624),
+      hang(3, 1, 1388, 583),
     ],
   };
 }
 
-export function makeLayout(materials: PaperMaterial[]): Layout {
-  if (materials.length === branchCapacity) return galleryLayout();
+export function makeLayout(count: number): Layout {
+  if (count === branchCapacity) return galleryLayout();
   const arms: Arm[] = [],
     papers: Load[] = [];
-  if (materials.length < 2) {
-    if (materials.length) papers.push(hang(-1, 0, pin.x, 356));
+  if (count < 2) {
+    if (count) papers.push(hang(-1, 0, pin.x, 356));
     return { arms, papers };
   }
-  const span = materials.length >= 4 ? 249 : 279;
-  const loads = materials.map((material, i) => ({ x: i * span, mass: material.mass, i }));
+  const span = count >= 4 ? 249 : 279;
+  const loads = Array.from({ length: count }, (_, i) => ({ x: i * span, i }));
   const center = (group: typeof loads) =>
-    group.reduce((sum, o) => sum + o.x * o.mass, 0) / group.reduce((sum, o) => sum + o.mass, 0);
+    group.reduce((sum, load) => sum + load.x, 0) / group.length;
   const offset = pin.x - center(loads);
   loads.forEach((load) => {
     load.x += offset;

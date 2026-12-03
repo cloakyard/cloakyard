@@ -39,11 +39,11 @@ Product copy, destinations, status, and icons live in one registry: [`src/data/t
 
 ### Family artwork
 
-A wire mobile carries six illustrations of the apps at work. Frosted glass rests over coloured layers, from a blue-bound pair of pages to a coral photograph under a clear crop window. Tug a piece or nudge it with the keyboard to see its app name and logo. Scroll to follow the piece to its shelf, where you can open the app or visit its source.
+A wire mobile carries the six official app logos. Tug a logo or nudge it with the keyboard to see the app name. Each logo travels with the scroll to its own shelf. New entries use their registered logo and start another branch when six places are filled.
 
-A glass folio opens to each of the three principles. At the closing invitation, the Cloakyard mark assembles one cube at a time. Select the finished mark to replay it. Each branch holds up to six objects. A new registry entry can use `artworkPigment` to colour the punched eyelet in its glass tag until its own illustration is ready.
+KERR’s light ring changes inclination as you pass its exploration link. Farther down, a book with a frosted cover opens to three paper illustrations. Scroll or select a principle to turn the page. At the closing invitation, six blue cubes and a translucent seventh cell assemble into the Cloakyard mark. Select the finished mark to replay it.
 
-The directory uses local product logos, glass illustrations and system typography.
+The directory uses local product logos and system typography.
 The Three.js motion module loads separately. Reduced motion, forced colours,
 data saving and constrained devices use the static artwork.
 

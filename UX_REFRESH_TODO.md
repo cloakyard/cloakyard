@@ -2278,5 +2278,6 @@ full family refresh remain unfinished. Local commits only; no push/deployment.
 - [x] Refine the full landing scroll, including short-laptop clearance, readable reveals after jumps, book selection, return navigation and dead-code checks. [Final scroll and code audit](docs/air/landing-glass-audit-2026-12-03.md#final-scroll-and-code-audit).
 - [x] Illustrate one real workflow per product in frosted glass on the six local landings and the directory. [Compare the openings and their illustrated chapters](docs/air/product-landing-rollout.md#glass-artwork-in-local-review).
 - [ ] Obtain visual approval and verify each product landing on its production origin after its authorized release. [Product rollout order and release checks](docs/air/product-landing-rollout.md).
-- [x] Redesign the family homepage around layered glass, from the hanging objects through the app shelves, principles and invitation. [Current homepage review](docs/air/layered-directory-2026-12-03.md).
+- [x] Redesign the family homepage around layered glass, from the hanging objects through the app shelves, principles and invitation. [Layered-glass review](docs/air/layered-directory-2026-12-03.md).
 - [x] Remove the spare hanger hook and simplify CloakDrop and CloakTools to a single action each. [Hanger detail and branch checks](docs/air/layered-directory-2026-12-03.md#hanger-refinement).
+- [x] Use official marks from hanger to shelf, illustrate KERR’s scroll and print each principle on its own paper leaf under a frosted cover. [Directory review](docs/air/directory-app-marks-2026-12-03.md).

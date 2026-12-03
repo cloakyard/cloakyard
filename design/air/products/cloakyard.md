@@ -4,8 +4,8 @@
   listing, principles, experiment link, footer, metadata and social artwork.
 - The product registry remains the source of destinations/platform/status/copy.
   Open product entries keep correct source links and distinguish web apps from native macOS.
-- KERR appears as a text exploration link, without screenshots, simulated orbital
-  artwork, embedded canvases, video or a preview. KERR itself is unchanged.
+- Pair KERR’s exploration and source links with a local illustration of its light ring.
+  Its inclination follows ordinary document scroll. KERR runs at its own destination.
 - Keep semantic landmarks, skip navigation, anchor targets, safe initial/return hash restoration, privacy truth, source/licence/author links, and zero analytics.
 - CSS and optional effects are bundled locally; do not add remote font or runtime
   API requests. The site remains a small static directory, without accounts.
@@ -14,23 +14,19 @@
 - Work tracking: `UX_REFRESH_TODO.md`; source inventory and validation evidence in
   `docs/air/`. A documentation-only phase is not a completed visual migration.
 
-- Hang an original illustration of each app's work from the mobile. Layer a pale
-  engraved glass face over a coloured page, print, receipt or film backing. Leave
-  enough of that backing exposed to recognise the app colour at hanger size.
-  Use one action that reads at the smallest hanging size. CloakDrop receives a
-  file in a teal pocket. CloakTools sizes a single photo in a cobalt frame.
-  Keep the official mark with the app name, status and link in both themes.
-  Use the glass tag for new entries while their illustrations are in progress.
+- Hang the official round light or dark app logo from the centre of its painted
+  upper rim. Use the same registered source, proportions and pivot on the wire,
+  in flight and on the shelf. Each app name and link remain independently readable.
+  Adding a registry entry with a logo is sufficient to place it on the mobile.
 - Give each object a display shelf above its caption on wide screens. When the
   directory becomes a single column, place the shelves beside the captions.
   Reserve a continuous path past the group headings and app copy for later arrivals.
   Set the three principles beside the opening folio and align the closing invitation
   with that spread.
-- Keep a landed object in its app row and its nudge available as the reader
-  scrolls farther. Carry the glass finish through the principles folio, the
-  36px homepage mark and the invitation. The invitation assembles its own
-  cells within its artwork bounds. Keep the crop window, the original subject and its
-  selected detail distinct at the smallest hanger size.
+- Keep landed marks on their own shelves. The book pairs a frosted cover with
+  warm paper and one printed subject for each of the three principles. A reader
+  can select any principle directly. At the invitation, the six blue cubes and
+  the translucent seventh cell assemble in order and support replay.
 - Keep the animation optional. Its Three.js transforms load separately from
   the directory and the entry stays below 85 kB gzip. The browser's document
   scroll, anchor navigation and text remain independent of the animation.
