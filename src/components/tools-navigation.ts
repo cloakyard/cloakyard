@@ -1,6 +1,9 @@
 import { paperMotionRestriction } from "./mobile/motion-preferences";
 
-export function mountToolsNavigation(shell: HTMLElement) {
+export function mountToolsNavigation(
+  shell: HTMLElement,
+  rememberDeparture: (link: HTMLAnchorElement) => void,
+) {
   let source: { href: string; left: number; top: number } | undefined;
   let restoreStyles: (() => void) | undefined;
   let timer = 0;
@@ -25,6 +28,17 @@ export function mountToolsNavigation(shell: HTMLElement) {
       link.hasAttribute("download")
     )
       return;
+    if (
+      link.origin !== location.origin ||
+      link.pathname !== location.pathname ||
+      link.search !== location.search
+    ) {
+      source = undefined;
+      // WebKit can freeze the outgoing entry before a cross-origin pagehide
+      // can update it. Save the actual link while the reader activates it.
+      rememberDeparture(link);
+      return;
+    }
     if (
       !link.matches('.site-header a[href="#tools"], .hero-actions a[href="#tools"]') ||
       link.href !== new URL("#tools", location.href).href ||

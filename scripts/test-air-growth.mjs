@@ -12,6 +12,7 @@ const sizes = [
   [430, 932],
   [844, 390],
   [768, 1024],
+  [990, 600],
   [1024, 768],
   [1280, 720],
   [1366, 768],
@@ -102,6 +103,51 @@ async function verifyUnmaskedGlass(page) {
   }
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   return samples;
+}
+
+/** At the smallest three-column layout, the first artwork track starts inside
+ * the horizontal span of the hero copy. Its leftward turn must clear the words. */
+async function verifyHeroTextClearance(page) {
+  await page.evaluate(async () => {
+    const walker = document.createTreeWalker(
+      document.querySelector(".hero-copy"),
+      NodeFilter.SHOW_TEXT,
+    );
+    const words = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      for (const match of node.textContent.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        words.push(range);
+      }
+    }
+    const ornaments = [...document.querySelectorAll("[data-paper-transit]")];
+    const end = document.querySelector(".hero-copy").getBoundingClientRect().bottom + scrollY;
+    let checked = false;
+    for (let y = 0; y < end; y += 12) {
+      scrollTo({ top: y, behavior: "instant" });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      for (const piece of ornaments) {
+        if (piece.hidden) continue;
+        checked = true;
+        const a = piece.getBoundingClientRect();
+        for (const word of words) {
+          const b = word.getBoundingClientRect();
+          const dx = Math.min(a.right, b.right, innerWidth) - Math.max(a.left, b.left, 0);
+          const dy = Math.min(a.bottom, b.bottom, innerHeight) - Math.max(a.top, b.top, 0);
+          if (dx > 2 && dy > 2)
+            throw new Error(
+              `${piece.dataset.paperTransit} crossed “${word}” at ${innerWidth}×${innerHeight}, scroll ${scrollY}`,
+            );
+        }
+      }
+    }
+    if (!checked) throw new Error("The text clearance check never observed a travelling ornament");
+    scrollTo({ top: 0, behavior: "instant" });
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  });
 }
 
 /** Exercise the rendered boundaries; do not copy the animation's scroll timings. */
@@ -329,6 +375,73 @@ async function verifyBook(page) {
         throw new Error(`Cover or illustrated page landed on the wrong side in book pose ${pose}`);
     }
   });
+  for (const pose of [2, 0, 1, 2, 1, 0]) {
+    await book.evaluate((el, index) => {
+      const second = el.querySelectorAll(".principle")[1].getBoundingClientRect();
+      const positions = [
+        0,
+        scrollY + second.top - innerHeight / 2 + 8,
+        document.documentElement.scrollHeight,
+      ];
+      scrollTo({ top: positions[index], behavior: "instant" });
+    }, pose);
+    await page.waitForFunction(
+      (index) => Number(document.querySelector(".principle-portfolio").dataset.portfolio) === index,
+      pose,
+    );
+  }
+}
+
+/** Browser Back should return to the passage the reader left, even when its
+ * current URL still names an earlier section of the story. */
+async function verifyReadingHistory(page, url, width, height) {
+  await page.goto(new URL("#principles", url).href);
+  await page.waitForFunction(() => document.activeElement?.id === "principles");
+  const product = page.locator(".tool-name").nth(1);
+  const saved = await product.evaluate((link) => {
+    link.scrollIntoView({ block: "center", behavior: "instant" });
+    link.focus({ preventScroll: true });
+    return { y: scrollY, href: link.href };
+  });
+  await page.route(saved.href, (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<title>Product destination</title><link rel="icon" href="data:,">',
+    }),
+  );
+  await product.press("Enter");
+  await page.waitForURL(saved.href);
+  await page.unroute(saved.href);
+  await page.goBack();
+  await page.waitForFunction(
+    ({ y, href }) => Math.abs(scrollY - y) <= 1 && document.activeElement?.href === href,
+    saved,
+  );
+
+  const privacy = page.locator('footer a[href="/?view=privacy"]');
+  await privacy.evaluate((link) => {
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+    link.focus({ preventScroll: true });
+  });
+  const mark = page.locator("[data-paper-close]");
+  await mark.locator('.air-artwork-replay[aria-disabled="false"]').waitFor();
+  await privacy.press("Enter");
+  await page.waitForURL(new URL("?view=privacy", url).href);
+  await page.setViewportSize({ width: height, height: width });
+  await page.goBack();
+  await page.waitForFunction(
+    () =>
+      document.documentElement.scrollHeight - innerHeight - scrollY <= 1 &&
+      document.activeElement?.matches('footer a[href="/?view=privacy"]'),
+  );
+  await mark.scrollIntoViewIfNeeded();
+  await page.waitForSelector("[data-paper-close][data-art-state]");
+  assert.equal(
+    await mark.getAttribute("data-art-state"),
+    "complete",
+    "Back replayed the settled cube",
+  );
+  await page.setViewportSize({ width, height });
 }
 
 /** Require a visible, staged assembly on entry and on explicit replay. */
@@ -466,7 +579,26 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
           JSON.stringify({ width, height, colorScheme, font, geometry }),
         );
       }
+      if (width === 390) {
+        const directoryTops = await hero.evaluate(async (stage) => {
+          const directory = document.querySelector("#tools");
+          const top = () => directory.getBoundingClientRect().top + scrollY;
+          const positions = [top()];
+          for (const grip of stage.querySelectorAll("[data-paper-grip]")) {
+            grip.focus({ preventScroll: true });
+            await new Promise(requestAnimationFrame);
+            positions.push(top());
+          }
+          document.activeElement.blur();
+          return positions;
+        });
+        assert.ok(
+          Math.max(...directoryTops) - Math.min(...directoryTops) < 1,
+          "Changing the focused ornament at 200% text must not shift the directory",
+        );
+      }
       await page.evaluate(() => document.documentElement.style.removeProperty("font-size"));
+      if (width === 990 && height === 600) await verifyHeroTextClearance(page);
       if (width === 390 || width === 1440) {
         const paintSamples = width === 1440 ? await verifyUnmaskedGlass(page) : [];
         const papers = await verifyPaperHandoffs(page);
@@ -568,6 +700,7 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       if (width === 390 || width === 1440) {
         await verifyBook(page);
         await verifyCubeAssembly(page, url, width === 390);
+        await verifyReadingHistory(page, url, width, height);
       }
     }
     await context.close();

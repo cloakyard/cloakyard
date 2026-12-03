@@ -27,7 +27,7 @@ function cubeArrival(element: SVGGElement, index: number, ease: string) {
   };
 }
 
-export function ClosingGlassMark() {
+export function ClosingGlassMark({ completedOnReturn }: { completedOnReturn: boolean }) {
   const mark = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (
@@ -58,7 +58,7 @@ export function ClosingGlassMark() {
     // may also reflow the page while only part of the emblem is in view.
     const stopPreparing = watchPaperMotionRestriction((reason) => {
       eligible = !reason;
-      stage.toggleAttribute("data-glass-prepared", eligible);
+      stage.toggleAttribute("data-glass-prepared", eligible && !completedOnReturn);
       inReach = false;
       entrance.unobserve(stage);
       if (eligible) entrance.observe(stage);
@@ -95,13 +95,14 @@ export function ClosingGlassMark() {
           return animate(cubes.map((cube, index) => cubeArrival(cube, index, ease)));
         },
       });
+      if (completedOnReturn) artwork.finish();
       destroy = artwork.destroy;
     }
     return () => {
       finishPreparation();
       destroy?.();
     };
-  }, []);
+  }, [completedOnReturn]);
 
   return (
     <div ref={mark} className="paper-close-mark air-artwork" data-paper-close="">

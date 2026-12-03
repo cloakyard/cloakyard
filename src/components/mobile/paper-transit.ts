@@ -25,6 +25,7 @@ function traceArrival(
   to: PaperBox,
   time: number,
   clearY: number,
+  wide: { laterRow: boolean; roundCopy: boolean },
   lane?: { y: number; release: number; settle: number },
   orientation?: { tilt: number; turn: number },
 ) {
@@ -46,14 +47,19 @@ function traceArrival(
     // Cross above the directory, then descend down the artwork track. Match
     // velocity at the bend to keep the object moving as it turns downward.
     const crossing = Math.max(from.y, Math.min(clearY, to.y));
-    const split = 0.64;
+    const split = wide.laterRow ? 0.41 : 0.68;
     const approach = progress(time, 0, split);
     const descent = progress(time, split, 1);
     const speed = Math.min((crossing - from.y) / split, (to.y - crossing) / (1 - split));
-    sideways = smooth(approach);
+    const across = smooth(approach);
+    // The nearest shelf can begin under the hero copy. Descend below its
+    // last line before turning left into that track.
+    sideways = wide.roundCopy ? across ** 2.5 : across;
+    const down = wide.roundCopy ? 1 - (1 - across) ** 3 : across;
     y =
       time < split
-        ? mix(from.y, crossing, smooth(approach)) - speed * split * approach ** 2 * (1 - approach)
+        ? mix(from.y, crossing, down) -
+          speed * split * approach ** (wide.roundCopy ? 7 : 2) * (1 - approach)
         : mix(crossing, to.y, smooth(descent)) + speed * (1 - split) * descent * (1 - descent) ** 2;
   }
   const lean = Math.sin(Math.PI * t) * Math.sign(to.x - from.x);
@@ -139,16 +145,28 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         height: parseFloat(style.height),
       };
     });
+    const copy = root.querySelector(".hero-copy")?.getBoundingClientRect();
     const directory = root.querySelector<HTMLElement>("#tools");
     const directoryTop = directory
       ? directory.getBoundingClientRect().top +
         scroll -
         parseFloat(getComputedStyle(directory).scrollMarginTop)
       : slotBoxes[0].y;
+    const height = window.innerHeight;
+    const settle = Math.min(56, height * 0.075);
+    // By the tools anchor the first ornament already belongs to its real button.
+    const firstLane = Math.max(height * 0.31, slotBoxes[0].y - directoryTop + settle + 12);
+    // A short landscape viewport cannot display all six full-size pieces in
+    // one column at once. Continue the rail below the fold without stacking.
+    const minimumStep =
+      height < window.innerWidth ? Math.max(...slotBoxes.map((box) => box.height)) + 6 : 0;
+    const laneStep = Math.max((height * 0.835 - firstLane) / (branchCapacity - 1), minimumStep);
     const shown = papers
       .map(({ slug }, i) => ({ slug, top: slotBoxes[i].y }))
       .filter(({ slug }) => sources.has(slug));
-    const railOrder = new Map(shown.sort((a, b) => a.top - b.top).map(({ slug }, i) => [slug, i]));
+    const lanes = new Map(
+      shown.sort((a, b) => a.top - b.top).map(({ slug }, i) => [slug, firstLane + i * laneStep]),
+    );
     // Send the pieces with farther to go first, so the nearer ones can settle
     // behind them without being overtaken in the same narrow artwork track.
     const releaseOrder = new Map(
@@ -158,12 +176,16 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       left: bounds.left,
       top: bounds.top + scroll,
       heroTop: heroRect.top + scroll,
-      height: window.innerHeight,
+      height,
       stacked,
-      directoryTop,
+      copyRight: copy?.right ?? 0,
+      besideCopy: !!copy && heroRect.left >= copy.right,
+      settle,
+      firstLane,
+      fanTravel: Math.max(height * 0.48, heroRect.width * 0.43),
       headingTop:
         (root.querySelector(".tool-group-heading")?.getBoundingClientRect().top ?? 0) + scroll,
-      railOrder,
+      lanes,
       releaseOrder,
       sizes,
       slots: slotBoxes,
@@ -201,7 +223,7 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       12,
       scene.heroTop - height * (papers.length > branchCapacity ? 0.14 : 0.4),
     );
-    const stagger = Math.min(28, height * 0.034);
+    const stagger = Math.min(28, height * (scene.stacked && scene.besideCopy ? 0.018 : 0.034));
     const release = progress(
       scroll,
       start,
@@ -246,29 +268,22 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       }
       const position = scene.releaseOrder.get(item.slug);
       const begin = start + (position ?? index % branchCapacity) * stagger;
+      const rowGap = dest.y + scroll - scene.slots[0].y;
+      const laterRow = rowGap > dest.height;
+      // When both rows cannot fit comfortably together, send the farther
+      // pieces through the shared tracks before the front row settles.
+      const lead = Math.min(height * 0.21, Math.max(0, rowGap - height * 0.36) * 1.4);
       const wideDock = Math.max(
         begin + 1,
         Math.min(
           dest.y + scroll - height * 0.26,
           Math.max(begin + Math.min(520, height * 0.52), dest.y + scroll - height * 0.67),
-        ),
+        ) - lead,
       );
-      const order = scene.railOrder.get(item.slug);
-      const settle = Math.min(56, height * 0.075);
-      // At the tools anchor the first ornament must already be on its button.
-      // Its header wraps on small phones and when the user increases text size.
-      const firstLane = Math.max(
-        height * 0.31,
-        scene.slots[0].y - scene.directoryTop + settle + 12,
-      );
-      const lastLane = Math.max(firstLane, height * 0.835);
-      // Open the whole fan before the first shelf arrives. Giving each piece
-      // a separate deadline would bring several through the same point together.
-      const fanEnd = Math.min(start + height * 0.48, scene.slots[0].y - firstLane);
-      const laneY =
-        scene.stacked && order !== undefined
-          ? mix(firstLane, lastLane, order / (branchCapacity - 1))
-          : undefined;
+      const { firstLane, settle } = scene;
+      const laneY = scene.stacked ? scene.lanes.get(item.slug) : undefined;
+      // Align the full fan to its artwork track before the first heading arrives.
+      const fanEnd = Math.min(start + scene.fanTravel, scene.slots[0].y - firstLane);
       const dock =
         laneY === undefined ? wideDock : Math.max(begin + 1, dest.y + scroll - laneY + settle);
       const arrival = progress(scroll, begin, dock);
@@ -291,6 +306,11 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         dest,
         time,
         scene.headingTop - scroll - Math.max(origin.height, dest.height) * 0.65 - 6,
+        {
+          laterRow,
+          roundCopy:
+            !laterRow && origin.x > scene.copyRight && dest.x - dest.width / 2 < scene.copyRight,
+        },
         laneY === undefined
           ? undefined
           : {
@@ -300,10 +320,6 @@ export function mountPaperTransit(root: HTMLElement): () => void {
             },
         source && paperPose(source),
       );
-      if (flight.y < -150 || flight.y > height + 150) {
-        clone.hidden = true;
-        continue;
-      }
       rotation.set(0, flight.turn, flight.tilt, "ZXY");
       matrix
         .makeRotationFromEuler(rotation)
@@ -319,7 +335,8 @@ export function mountPaperTransit(root: HTMLElement): () => void {
   }
 
   function request() {
-    if (!removed && !document.hidden && !frame) frame = requestAnimationFrame(draw);
+    if (!removed && !document.hidden && !frame && window.scrollY < allDockedAt)
+      frame = requestAnimationFrame(draw);
   }
   const resize = new ResizeObserver(invalidate);
   resize.observe(root);

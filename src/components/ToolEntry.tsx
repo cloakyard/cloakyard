@@ -14,7 +14,7 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
     document.dispatchEvent(new CustomEvent("paper-select", { detail: tool.slug }));
     animation.current?.cancel();
     if (paperMotionRestriction() || !paper.current?.animate) return;
-    animation.current = paper.current?.animate(
+    animation.current = paper.current.animate(
       [
         { rotate: "0deg" },
         { rotate: "-7deg", offset: 0.32 },
@@ -27,15 +27,6 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
 
   return (
     <article className="tool-entry">
-      <div className="tool-sculpture" data-paper-slot={tool.slug} data-paper-index={index}>
-        <GlassCutout tool={tool} className="tool-paper" ref={paper} />
-        <button
-          className="tool-nudge"
-          type="button"
-          aria-label={`Nudge the ${tool.name} glass object`}
-          onClick={nudge}
-        />
-      </div>
       <div className="tool-info" data-air-reveal="">
         <div className="tool-heading">
           <h3 translate="no">
@@ -64,6 +55,15 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
           </a>
         </div>
         <span className="air-reveal-veil" aria-hidden="true" />
+      </div>
+      <div className="tool-sculpture" data-paper-slot={tool.slug} data-paper-index={index}>
+        <GlassCutout tool={tool} className="tool-paper" ref={paper} />
+        <button
+          className="tool-nudge"
+          type="button"
+          aria-label={`Nudge the ${tool.name} glass object`}
+          onClick={nudge}
+        />
       </div>
     </article>
   );

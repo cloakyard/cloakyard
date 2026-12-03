@@ -34,6 +34,171 @@ const landing = pages[product];
 assert.ok(landing, "Unknown AIR_PRODUCT: " + product);
 const engine = process.env.AIR_BROWSER || "chromium";
 const browser = await playwright[engine].launch();
+async function measureReadingLine(page, input) {
+  await page.goto(base);
+  await page.waitForSelector('[data-air-reveal="pending"]', { state: "attached" });
+  const destination = await page.evaluate(async () => {
+    const top = (selector) =>
+      scrollY + document.querySelector(selector).getBoundingClientRect().top;
+    for (const y of [top("#tools") * 0.65, top(".tool-group:last-child") - 10]) {
+      scrollTo({ top: y, behavior: "instant" });
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }
+    return top(".principle:nth-child(2)") - innerHeight * 0.45;
+  });
+  const sample = page
+    .locator(".principle")
+    .nth(1)
+    .evaluate(async (row) => {
+      // The moving veil can hide a paragraph whose computed opacity is already 1.
+      const paragraph = row.querySelector("p");
+      const veil = row.querySelector(".air-reveal-veil");
+      const deadline = performance.now() + 5000;
+      let entered;
+      let firstOpacity;
+      do {
+        await new Promise(requestAnimationFrame);
+        if (row.getBoundingClientRect().top > innerHeight / 2) continue;
+        entered ??= performance.now();
+        const opacity = Number(getComputedStyle(paragraph).opacity);
+        firstOpacity ??= opacity;
+        const covered = getComputedStyle(veil).display !== "none";
+        if (
+          opacity === 1 &&
+          !covered &&
+          row.querySelector("button").getAttribute("aria-pressed") === "true"
+        ) {
+          return { firstOpacity, opacity, covered, elapsed: performance.now() - entered };
+        }
+      } while (performance.now() < deadline);
+      throw new Error("The active principle stayed covered at the reading line");
+    });
+  if (input === "jump") {
+    await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), destination);
+  } else {
+    for (let step = 0; step < 32; step++) {
+      const remaining = await page.evaluate((y) => y - scrollY, destination);
+      if (remaining < 1) break;
+      await page.mouse.wheel(0, Math.min(115, remaining));
+      await page.waitForTimeout(34);
+    }
+  }
+  const result = await sample;
+  assert.ok(result.elapsed < 200, JSON.stringify({ engine, input, ...result }));
+  return { input, ...result };
+}
+
+// The homepage can scroll its sculpture farther than a viewport in one native
+// action. Rows the reader has passed must already be legible on the way back.
+async function verifyDirectoryReading() {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const timing = [];
+  for (const input of ["jump", "wheel"]) timing.push(await measureReadingLine(page, input));
+  if (out)
+    await writeFile(
+      resolve(out, engine + "-reading-line.json"),
+      JSON.stringify(timing, null, 2) + "\n",
+    );
+  const row = page.locator(".tool-group").last().locator(".tool-info").first();
+  await page.goto(base);
+  await row.evaluate((el) => {
+    const y = scrollY + el.getBoundingClientRect().top - innerHeight + 64;
+    scrollTo({ top: y, behavior: "instant" });
+  });
+  await page.waitForFunction(() => {
+    const item = document.querySelector(".tool-group:last-child .tool-info");
+    return (
+      item && !item.dataset.airReveal && getComputedStyle(item.firstElementChild).opacity === "1"
+    );
+  });
+  await page.goto(base);
+  await page.waitForSelector('[data-air-reveal="pending"]', { state: "attached" });
+  const skipped = await page.evaluate(async () => {
+    const pending = [...document.querySelectorAll('[data-air-reveal="pending"]')];
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return pending
+      .filter((block) => block.getBoundingClientRect().bottom <= 0)
+      .map((block) => block.dataset.airReveal);
+  });
+  assert.ok(
+    skipped.length > 0 && skipped.every((state) => !state),
+    "Passed chapters must settle across an instant jump",
+  );
+  await row.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  assert.equal(
+    await row.getAttribute("data-air-reveal"),
+    "",
+    "Reverse scrolling cannot replay a skipped chapter",
+  );
+  await page.setViewportSize({ width: 844, height: 390 });
+  assert.equal(await row.getAttribute("data-air-reveal"), "", "Reflow cannot rearm a read chapter");
+
+  await page.goto(base);
+  await page.locator('.hero-actions a[href="#tools"]').click();
+  await page.waitForFunction(() => {
+    const target = document.querySelector("#tools");
+    return (
+      target &&
+      Math.abs(
+        target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop),
+      ) < 2
+    );
+  });
+  const ready = await page.locator(".tool-info").evaluateAll((rows) =>
+    rows.every((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.bottom <= 0 || rect.top >= innerHeight || !el.dataset.airReveal;
+    }),
+  );
+  assert.ok(ready, "A smooth link must reveal the destination by arrival");
+  const first = page.locator(".tool-entry").first();
+  await first.locator(".tool-name").focus();
+  // Option–Tab includes links with WebKit's default macOS keyboard setting.
+  const nextControl = engine === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
+  await page.keyboard.press(nextControl);
+  assert.ok(await first.locator(".tool-meta a").evaluate((a) => a === document.activeElement));
+  const nudge = first.locator(".tool-nudge");
+  if (await nudge.isVisible()) {
+    await page.keyboard.press(nextControl);
+    assert.ok(
+      await nudge.evaluate((el) => el === document.activeElement),
+      "Optional artwork follows both product links",
+    );
+  }
+  await context.close();
+
+  for (const mode of ["save-data", "constrained", "live-save-data"]) {
+    const restricted = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await restricted.addInitScript((mode) => {
+      const connection = new EventTarget();
+      connection.saveData = mode === "save-data";
+      Object.defineProperty(navigator, "connection", { value: connection });
+      Object.defineProperty(navigator, "deviceMemory", {
+        value: mode === "constrained" ? 4 : undefined,
+      });
+    }, mode);
+    const reader = await restricted.newPage();
+    await reader.goto(base);
+    await reader.locator(".tool-info").first().waitFor();
+    if (mode === "live-save-data") {
+      await reader.waitForSelector('[data-air-reveal="pending"]', { state: "attached" });
+      await reader.evaluate(() => {
+        navigator.connection.saveData = true;
+        navigator.connection.dispatchEvent(new Event("change"));
+      });
+    }
+    assert.equal(
+      await reader.locator('[data-air-reveal="pending"], [data-air-reveal="entering"]').count(),
+      0,
+      mode,
+    );
+    assert.equal(await reader.locator(".air-reveal-veil:visible").count(), 0, mode);
+    await restricted.close();
+  }
+}
+
 const out = process.env.AIR_EVIDENCE_DIR;
 const sizes = [
   [320, 568],
@@ -62,6 +227,7 @@ const sizes = [
 if (out) await mkdir(out, { recursive: true });
 const layouts = [];
 try {
+  if (product === "cloakyard") await verifyDirectoryReading();
   for (const theme of ["light", "dark"]) {
     const page = await browser.newPage({ colorScheme: theme, reducedMotion: "no-preference" });
     const errors = [];
@@ -77,7 +243,7 @@ try {
           cause: error,
         });
       }
-      const result = await page.evaluate(async () => {
+      const result = await page.evaluate(async (readingLine) => {
         const blocks = [...document.querySelectorAll("[data-air-reveal]")];
         const target = blocks.find(
           (block) =>
@@ -101,7 +267,8 @@ try {
         };
         document.addEventListener("animationstart", record, true);
         document.addEventListener("animationend", record, true);
-        scrollBy(0, Math.ceil(top - 48));
+        // Measure gradual-entry choreography while the whole row is below its reading line.
+        scrollBy(0, Math.ceil(top - (readingLine ? innerHeight - 24 : 48)));
         const deadline = performance.now() + 4500;
         let combined = false;
         do {
@@ -136,7 +303,7 @@ try {
           ),
           overflow: document.documentElement.scrollWidth > innerWidth,
         };
-      });
+      }, product === "cloakyard");
       const label = JSON.stringify({ engine, width, height, theme, result });
       assert.equal(result.count, landing.count, label);
       assert.ok(result.combined && result.settled && !result.overflow, label);
@@ -168,7 +335,7 @@ try {
   );
   await page.goto(base);
   await page.waitForSelector('[data-air-reveal="pending"]', { state: "attached" });
-  const arrivals = await page.evaluate(async () => {
+  const arrivals = await page.evaluate(async (readingLine) => {
     const blocks = [...document.querySelectorAll("[data-air-reveal]")];
     const starts = [];
     const record = (event) => {
@@ -182,7 +349,12 @@ try {
     for (const index of expected) {
       const block = blocks[index];
       if (!block.dataset.airReveal) continue;
-      block.scrollIntoView({ block: "center", behavior: "instant" });
+      if (readingLine)
+        scrollBy({
+          top: block.getBoundingClientRect().top - innerHeight + 32,
+          behavior: "instant",
+        });
+      else block.scrollIntoView({ block: "center", behavior: "instant" });
       const deadline = performance.now() + 4500;
       while (block.dataset.airReveal && performance.now() < deadline)
         await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -190,7 +362,7 @@ try {
     scrollTo({ top: 0, behavior: "instant" });
     document.removeEventListener("animationstart", record, true);
     return { expected, starts: starts.filter((index) => expected.includes(index)) };
-  });
+  }, product === "cloakyard");
   assert.deepEqual(
     arrivals.starts,
     arrivals.expected,

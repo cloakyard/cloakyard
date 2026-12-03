@@ -94,7 +94,7 @@ function readingPosition(group: HTMLElement) {
   return { index, scrollY: window.scrollY, groupTop: group.getBoundingClientRect().top };
 }
 
-export function Principles() {
+export function Principles({ completedMark }: { completedMark: boolean }) {
   const portfolio = useRef<HTMLDivElement>(null);
   const manualPosition = useRef<ReturnType<typeof readingPosition> | null>(null);
   const requestedPose = useRef(0);
@@ -122,52 +122,75 @@ export function Principles() {
   useEffect(() => {
     const group = portfolio.current;
     if (!group) return;
-    let frame = 0;
+    const laterRows = [...group.querySelectorAll<HTMLElement>("[data-principle-index]")].slice(1);
+    let observer: IntersectionObserver | undefined;
+    let margins = "";
 
-    function syncReadingPosition() {
-      frame = 0;
-      if (!group) return;
-      const position = readingPosition(group);
+    function syncReadingPosition(index: number) {
       const manual = manualPosition.current;
       // Preserve the chosen plate through a rebuilt viewport or browser scroll
       // anchoring. Scrolling within the same principle also keeps that choice.
-      if (position.index === manual?.index) return;
-      if (
-        manual &&
-        (position.scrollY === manual.scrollY || Math.abs(position.groupTop - manual.groupTop) < 1)
-      ) {
-        manualPosition.current = position;
-        return;
+      if (manual && group) {
+        const position = readingPosition(group);
+        if (position.index === manual.index) return;
+        if (
+          position.scrollY === manual.scrollY ||
+          Math.abs(position.groupTop - manual.groupTop) < 1
+        ) {
+          manualPosition.current = position;
+          return;
+        }
+        manualPosition.current = null;
+        index = position.index;
       }
-      manualPosition.current = null;
-      showPrinciple(position.index);
+      showPrinciple(index);
     }
 
-    function queueReadingPosition() {
-      if (!frame) frame = requestAnimationFrame(syncReadingPosition);
+    function observeReadingLine() {
+      // Include everything above the reading line. A fast jump across the
+      // whole book still changes which rows intersect this region.
+      const next = `${document.documentElement.scrollHeight}px 0px -${innerHeight / 2}px 0px`;
+      if (next === margins) return;
+      margins = next;
+      observer?.disconnect();
+      const passed = new Set<Element>();
+      observer = new IntersectionObserver(
+        (entries, source) => {
+          if (source !== observer) return;
+          for (const entry of entries) {
+            if (entry.isIntersecting) passed.add(entry.target);
+            else passed.delete(entry.target);
+          }
+          syncReadingPosition(passed.size);
+        },
+        { rootMargin: margins },
+      );
+      for (const row of laterRows) observer.observe(row);
     }
 
+    const layout = window.ResizeObserver && new ResizeObserver(observeReadingLine);
     function watchReadingPosition() {
       if (!group) return;
       const motion = !paperMotionRestriction() && !document.hidden;
       group.toggleAttribute("data-folio-motion", motion);
-      window.removeEventListener("scroll", queueReadingPosition);
-      window.removeEventListener("resize", queueReadingPosition);
-      cancelAnimationFrame(frame);
-      frame = 0;
+      observer?.disconnect();
+      observer = undefined;
+      margins = "";
+      layout?.disconnect();
+      window.removeEventListener("resize", observeReadingLine);
       if (!motion) return;
-      window.addEventListener("scroll", queueReadingPosition, { passive: true });
-      window.addEventListener("resize", queueReadingPosition);
-      queueReadingPosition();
+      layout?.observe(document.documentElement);
+      window.addEventListener("resize", observeReadingLine);
+      observeReadingLine();
     }
 
     const unsubscribe = watchPaperMotionRestriction(watchReadingPosition);
     document.addEventListener("visibilitychange", watchReadingPosition);
     return () => {
       unsubscribe();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", queueReadingPosition);
-      window.removeEventListener("resize", queueReadingPosition);
+      observer?.disconnect();
+      layout?.disconnect();
+      window.removeEventListener("resize", observeReadingLine);
       document.removeEventListener("visibilitychange", watchReadingPosition);
     };
   }, [showPrinciple]);
@@ -213,7 +236,7 @@ export function Principles() {
         </div>
       </div>
       <div className="open-invitation" id="invitation" tabIndex={-1}>
-        <ClosingGlassMark />
+        <ClosingGlassMark completedOnReturn={completedMark} />
         <div className="invitation-copy" data-air-reveal="">
           <p>
             A small family.

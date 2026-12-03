@@ -112,6 +112,13 @@
 .paper-branches {
   margin-block: var(--air-space-8);
 }
+@container (width < 15em) {
+  .paper-caption {
+    display: grid;
+    grid-template-columns: auto minmax(0, max-content);
+    min-height: max(2.25rem, calc(2lh + 2 * var(--air-space-8)));
+  }
+}
 @container (max-width: 510px) {
   .paper-leaf img {
     width: calc(var(--paper-width) * 1.18);
