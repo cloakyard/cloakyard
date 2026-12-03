@@ -1,0 +1,324 @@
+.principles {
+  padding-block: var(--air-space-64) var(--air-space-32);
+}
+.principles h2,
+.invitation-copy p {
+  font: 400 var(--air-text-section)/1.12 var(--air-font);
+  letter-spacing: -0.04em;
+}
+.principles h2 span {
+  color: var(--air-ink-secondary);
+}
+.principle-portfolio {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: clamp(12px, 4cqw, 64px);
+  margin-block-start: var(--air-space-32);
+}
+.principle-list {
+  border-inline-start: 1px solid var(--air-line);
+}
+.principle {
+  position: relative;
+  padding: var(--air-space-16) var(--air-space-16) var(--air-space-24);
+}
+.principle h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.principle-choice {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--air-ink);
+  text-align: start;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.principle-choice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.principle:has(.principle-choice[aria-pressed="true"])::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1px;
+  inset-block-start: calc(var(--air-space-16) + 0.24em);
+  inline-size: 2px;
+  block-size: var(--air-space-16);
+  background: var(--air-accent);
+}
+.principle:has(.principle-choice:focus-visible) {
+  outline: 2px solid var(--air-accent);
+  outline-offset: 2px;
+  border-radius: var(--air-radius-control);
+}
+.principle-choice:focus-visible {
+  outline: none;
+}
+.principle p {
+  margin-block-start: var(--air-space-8);
+  max-inline-size: 48ch;
+  color: var(--air-ink-secondary);
+  font-size: var(--air-text-body);
+  line-height: 1.55;
+}
+.open-invitation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4cqw, 64px);
+  min-block-size: 15rem;
+  margin-block-start: var(--air-space-48);
+  padding-block: var(--air-space-32);
+  border-block-start: 1px solid var(--air-line);
+}
+.paper-close-mark {
+  position: relative;
+  inline-size: clamp(90px, 19cqw, 202px);
+  aspect-ratio: 1;
+  flex: none;
+}
+.paper-close-fallback,
+.paper-close-fallback img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.invitation-copy {
+  min-inline-size: 0;
+}
+.invitation-copy .text-link {
+  margin-block-start: var(--air-space-8);
+}
+
+/* Blue linen, cream paper and printed ink are the portfolio's materials,
+   identical in both appearances just like the photographs in the directory. */
+.portfolio-scene {
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  aspect-ratio: 1.65;
+  align-self: start;
+  position: sticky;
+  top: var(--air-space-24);
+  pointer-events: none;
+  perspective: 950px;
+}
+.portfolio-book {
+  color-scheme: light;
+  --folio-dye: color-mix(in srgb, var(--air-light-cloakyard) 57%, var(--air-light-cloakdrop));
+  --folio-ink: color-mix(in srgb, var(--folio-dye) 52%, var(--air-ink-secondary));
+  --folio-linen: color-mix(in srgb, var(--folio-ink) 62%, var(--air-paper-line));
+  --folio-selvedge: color-mix(in srgb, var(--folio-ink) 80%, var(--air-paper-line));
+  --folio-stock: color-mix(in srgb, var(--air-warning-soft) 53%, white);
+  --folio-edge: color-mix(in srgb, var(--air-warning) 15%, var(--air-paper-line));
+  --folio-fold: color-mix(in srgb, var(--folio-stock) 55%, var(--folio-edge));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38%;
+  aspect-ratio: 86 / 108;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(32deg) rotateY(-10deg) rotateZ(-9deg);
+}
+.portfolio-book span {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.portfolio-board,
+.portfolio-cover-outside,
+.portfolio-cover-inside {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--air-paper-line) 8%, transparent) 0 1px,
+      transparent 1px 2px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--air-paper-ink) 9%, transparent) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--folio-linen) 55%, var(--air-paper-line)),
+      var(--folio-linen) 72%,
+      var(--folio-selvedge)
+    );
+  border: 1px solid var(--folio-selvedge);
+}
+.portfolio-board {
+  box-shadow:
+    2px 4px 0 var(--folio-selvedge),
+    4px 9px 13px color-mix(in srgb, var(--air-paper-ink) 20%, transparent);
+}
+.portfolio-book .portfolio-sheet {
+  inset: 2.5% 3.5% 2.5% 4%;
+  border: 1px solid var(--folio-edge);
+  background: linear-gradient(125deg, var(--folio-stock), var(--folio-fold));
+  transform-origin: 12% 55%;
+  box-shadow: 0.5px 1px 1.5px color-mix(in srgb, var(--air-paper-ink) 16%, transparent);
+}
+.portfolio-sheet-back {
+  transform: translateZ(1px);
+}
+.portfolio-sheet-middle {
+  transform: translateZ(2px);
+}
+.portfolio-sheet-front {
+  transform: translateZ(3px);
+}
+.portfolio-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 13% 14%;
+  background:
+    linear-gradient(var(--folio-ink) 0 0) 0 0 / 44% 5%,
+    linear-gradient(var(--air-line-control) 0 0) 0 11% / 60% 1.5%,
+    repeating-linear-gradient(
+        0deg,
+        transparent 0 13%,
+        color-mix(in srgb, var(--air-line-control) 75%, var(--air-paper-line)) 13% 15%
+      )
+      0 38% / 87% 32%,
+    repeating-linear-gradient(
+        0deg,
+        transparent 0 13%,
+        color-mix(in srgb, var(--air-line-control) 75%, var(--air-paper-line)) 13% 15%
+      )
+      0 82% / 73% 28%;
+  background-repeat: no-repeat;
+}
+.portfolio-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 13%;
+  aspect-ratio: 1;
+  background: linear-gradient(
+    45deg,
+    var(--folio-edge),
+    color-mix(in srgb, var(--folio-fold) 50%, var(--folio-edge)) 49%,
+    var(--folio-stock) 51%
+  );
+}
+.portfolio-cover {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: translateZ(5px) rotateY(0deg);
+}
+.portfolio-cover-outside,
+.portfolio-cover-inside {
+  backface-visibility: hidden;
+}
+.portfolio-cover-outside {
+  box-shadow:
+    inset 3px 0 4px color-mix(in srgb, var(--air-paper-ink) 18%, transparent),
+    inset -1px 0 0 var(--air-paper-line);
+}
+.portfolio-cover-outside::before {
+  content: "";
+  position: absolute;
+  inset: 3% 5% 4% 9%;
+  border: 1px dashed color-mix(in srgb, var(--air-paper-line) 75%, transparent);
+}
+.portfolio-cover-outside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--folio-selvedge), var(--folio-ink)) 91% 0 / 3.5% 100%,
+    linear-gradient(var(--folio-ink) 0 0) 32% 30% / 18% 1.2%,
+    linear-gradient(var(--air-line-control) 0 0) 32% 33% / 28% 1%,
+    linear-gradient(135deg, var(--folio-stock), var(--folio-edge)) 30% 30% / 42% 12%;
+  background-repeat: no-repeat;
+}
+.portfolio-cover-inside {
+  transform: rotateY(180deg);
+}
+.portfolio-cover-inside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    168deg,
+    transparent 0 61%,
+    var(--air-paper-line) 61.3%,
+    var(--folio-linen) 62%,
+    color-mix(in srgb, var(--folio-linen) 85%, var(--air-paper-line))
+  );
+}
+[data-portfolio="1"] .portfolio-book,
+[data-portfolio="2"] .portfolio-book {
+  transform: translate(0, -48%) rotateX(29deg) rotateY(-5deg) rotateZ(-6deg);
+}
+[data-portfolio="1"] .portfolio-cover {
+  transform: translateZ(5px) rotateY(-169deg);
+}
+[data-portfolio="2"] .portfolio-cover {
+  transform: translateZ(5px) rotateY(-165deg);
+}
+[data-portfolio="1"] .portfolio-sheet-back {
+  transform: translateZ(1px) rotateZ(7deg);
+}
+[data-portfolio="1"] .portfolio-sheet-middle {
+  transform: translateZ(2px) rotateZ(-4deg);
+}
+[data-portfolio="1"] .portfolio-sheet-front {
+  transform: translateZ(3px) rotateZ(-11deg);
+}
+[data-folio-motion] :is(.portfolio-book, .portfolio-sheet, .portfolio-cover) {
+  transition: transform var(--air-motion-dialog) var(--air-ease-in-out);
+}
+@container (max-width: 40em) {
+  .principles {
+    padding-block: var(--air-space-48) var(--air-space-24);
+  }
+  .principle-portfolio {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    column-gap: var(--air-space-8);
+    margin-block-start: var(--air-space-24);
+  }
+  .principle {
+    padding: var(--air-space-12) 0 var(--air-space-16) var(--air-space-12);
+  }
+  .principle h3 {
+    font-size: 1rem;
+  }
+  .principle p {
+    margin-block-start: var(--air-space-4);
+  }
+  .principle:has(.principle-choice[aria-pressed="true"])::before {
+    inset-block-start: calc(var(--air-space-12) + 0.2em);
+  }
+  .portfolio-scene {
+    min-block-size: 7rem;
+  }
+  .open-invitation {
+    min-block-size: 12rem;
+    margin-block-start: var(--air-space-32);
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  [data-folio-motion] :is(.portfolio-book, .portfolio-sheet, .portfolio-cover) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .portfolio-scene {
+    display: none;
+  }
+  .principle-portfolio {
+    grid-template-columns: 1fr;
+  }
+  .principle:has(.principle-choice[aria-pressed="true"])::before {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

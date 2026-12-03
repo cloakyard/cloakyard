@@ -826,18 +826,15 @@ and primary entry gives an app its own identity. It replaces that landing's hori
 do not stack multiple decorative effects or use an app screenshot as the hero hook.
 An accurate product screenshot may remain in the following feature section.
 
-- **Cloakyard:** one isometric blue building block arrives per productivity app,
-  forming a growing grid inspired by the mark. Generate cells from the product
-  registry in stable expanding shells; adding an app needs no bespoke motif or
-  fixed five-item composition. Only the next available cell remains a faint
-  outline. Do not repeat the logo below the artwork or depict KERR as an app cube.
-  Each block arrives from above with the shared ease-out, transform/opacity only,
-  for up to 600ms with a 620ms step and 160ms opening delay. At larger counts,
-  compress the step to 3,900ms divided by the count and keep arrivals sequential.
-  The next outline settles over 480ms after the last block. Total active motion
-  stays at or below 4,540ms; settle at rest and preserve the shared replay lifecycle.
-  Fit the generated composition to reserved responsive bounds; only the Yard
-  artwork blue and neutral face shades are used. No app-specific miniature scenes.
+- **Cloakyard:** suspend one unbranded paper object for each productivity app on a
+  balanced mobile. Up to six objects fit on a branch, with an open hook for
+  growth. Additional apps open another branch at the same scale. Keep the
+  official marks beside the app names in the directory. A visitor can tug an
+  object or use the keyboard to nudge it. Ordinary page scrolling takes the
+  objects to their app entries and assembles the closing family mark. In the
+  principles section a folding portfolio responds to the selected principle.
+  Keep the static composition and the real product links usable throughout.
+  The mobile rests between interactions and uses the static artwork policy below.
 - **PDF:** five white pages start as a compact stack. The four rear sheets spread
   left and right over 2,200ms with the shared spatial curve and 60ms stagger,
   keeping their stacking order. The front page and real dropzone stay anchored.

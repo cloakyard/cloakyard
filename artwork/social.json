@@ -4,10 +4,10 @@
   "dist": "dist",
   "logo": "public/cloakyard-mark.svg",
   "output": "public/og.png",
-  "artwork": ".yard-growth-cube",
+  "artwork": "[data-paper-hero]",
   "headline": ["Your work.", "A little lighter."],
   "description": ["Private tools for everyday work.", "Free to use. Open source."],
-  "artAlt": "Blue cubes forming a growing grid.",
-  "imageAlt": "Cloakyard \u2014 Your work. A little lighter. Blue cubes forming a growing grid.",
-  "imagePath": "/og.png?v=air-icons-20261201"
+  "artAlt": "Paper objects balanced on a wire mobile.",
+  "imageAlt": "Cloakyard \u2014 Your work. A little lighter. Paper objects balanced on a wire mobile.",
+  "imagePath": "/og.png?v=paper-mobile-20261203"
 }

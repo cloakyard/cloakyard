@@ -2267,3 +2267,8 @@ full family refresh remain unfinished. Local commits only; no push/deployment.
 ## Installed web apps — December 2, 2026
 
 - [x] Audit all seven origins for installation support. Verify manifest identity, update consent, retry, cross-tab work protection, offline launch and current install screenshots in all three PWAs. [PWA verification](docs/air/pwa-audit-2026-12-02.md)
+
+## Cloakyard paper mobile — December 3, 2026
+
+- [x] Implement the registry-driven mobile, directory handoff, principles portfolio and closing family mark on the family homepage.
+- [x] Verify the landing page in Chromium and WebKit, including branch growth, responsive layouts, keyboard and emulated touch, static preferences and no-JavaScript product links. [Coverage and rendered examples](docs/air/paper-mobile-2026-12-03.md).

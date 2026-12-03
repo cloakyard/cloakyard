@@ -39,12 +39,15 @@ Product copy, destinations, status, and icons live in one registry: [`src/data/t
 
 ### Family artwork
 
-One blue cube arrives per app, building an isometric grid inspired by the family
-mark. A faint next cell leaves room for more. Cells come from the product registry,
-so adding an app needs no bespoke artwork. The finite local SVG sequence uses the
-shared Air lifecycle, stays still for reduced motion and constrained devices,
-pauses offscreen and supports replay only after completion. The directory and all
-actions remain available throughout; no graphics dependency or shader is loaded.
+A balanced paper mobile hangs one object for each app. Tug a piece or nudge it
+with the keyboard, then scroll to follow it to its app in the directory. A
+folding portfolio illustrates the three principles, and the papers assemble
+into the family mark at the invitation. Each branch holds six objects. New
+entries use a folded tag until their own artwork is available.
+
+The directory uses local product logos, paper images and system typography.
+The Three.js motion module loads separately. Reduced motion, forced colours,
+data saving and constrained devices use the static artwork.
 
 ## Privacy
 

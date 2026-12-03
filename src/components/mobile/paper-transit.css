@@ -1,0 +1,71 @@
+/* Fixed to the document viewport, outside the container-query shell. Native artwork owns layout. */
+.paper-transit-layer {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+.paper-transit-layer [hidden] {
+  display: none;
+}
+.paper-transit-sheet,
+.paper-fold {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+.paper-transit-sheet {
+  display: block;
+  max-width: none;
+  transform-origin: top left;
+  filter: drop-shadow(3px 4px 3px color-mix(in srgb, var(--air-paper-ink) 16%, transparent));
+}
+.paper-fold {
+  width: 0;
+  height: 0;
+  color: var(--air-light-cloakyard);
+}
+.paper-fold svg {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  inset: -64px auto auto -64px;
+  overflow: visible;
+}
+.paper-fold polygon {
+  stroke: color-mix(in srgb, currentColor 25%, var(--air-page));
+  stroke-width: 1.2px;
+  stroke-linejoin: round;
+}
+.paper-fold-front {
+  fill: currentColor;
+}
+.paper-fold-right {
+  fill: color-mix(in srgb, currentColor 74%, var(--air-paper-ink));
+}
+.paper-fold-top {
+  fill: color-mix(in srgb, currentColor 27%, var(--air-page));
+}
+.paper-fold[data-paper-cell="open"] polygon {
+  fill: none;
+  stroke-width: 1.6px;
+}
+[data-paper-slot][data-paper-away] .tool-nudge {
+  visibility: hidden;
+}
+[data-paper-slot] img[data-paper-travelling],
+[data-paper-close][data-paper-travelling] > :is(picture, img) {
+  opacity: 0;
+}
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .paper-transit-layer {
+    display: none;
+  }
+  [data-paper-slot] img[data-paper-travelling],
+  [data-paper-hero] img[data-paper-travelling],
+  [data-paper-close][data-paper-travelling] > :is(picture, img) {
+    opacity: 1;
+  }
+}

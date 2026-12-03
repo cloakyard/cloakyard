@@ -24,7 +24,7 @@ Shared design commands:
   Editable text uses the larger size on touch devices and at widths up to 640px.
 - `node scripts/test-air-family.mjs` compares built Yard/PDF/Drop/Resume/Roll/IMG/Tools public pages and secondary reading/recovery shells.
 - `node scripts/test-air-host-recovery.mjs` checks missing URLs at two path depths and follows the return link with JavaScript disabled. Supply `AIR_FAMILY_URLS` for the Workers previews or deployed origins and `PLAYWRIGHT_MODULE` for the browser driver.
-- `node scripts/test-air-growth.mjs` checks the homepage's finite SVG motion, static preferences, responsive layout and directory links against the production build.
+- `node scripts/test-air-growth.mjs` checks the homepage paper mobile, scroll handoffs, static preferences, responsive layout and directory links against the production build.
 - `node scripts/test-air-landing-reveals.mjs` scrolls a built landing page in light and dark and checks the combined motion, reading order and navigation fallbacks. Set `AIR_PRODUCT` to the repository name (defaults to `cloakyard`), `SITE_URL`,
   `PLAYWRIGHT_MODULE` and `AIR_BROWSER` (chromium or webkit).
 - `node scripts/test-air-artwork-browsers.mjs` checks actual four-thread/no-memory
@@ -73,11 +73,11 @@ there is no stored homepage preference to migrate. Content-sized container queri
 make enlarged text reflow; 44px targets apply on coarse input. Keep semantic links,
 labels, decorative icon hiding, keyboard focus and the skip link intact.
 
-`YardGrowth` uses the canonical finite `docs/air/artwork.mjs` lifecycle and local
-SVG cube faces driven by the product registry. Its sequential opening stops at rest, suspends offscreen/hidden, and
-settles immediately for reduced motion, forced colours or constrained devices.
-No shader loads on the homepage. Vite enforces an 85 kB gzip entry ceiling. The
-canonical light renderer remains available to standalone design references.
+The paper mobile groups the product registry in branches of six. Local cutouts and
+the folded-tag fallback live under `public/paper/`. The optional Three.js module
+follows document scroll between the mobile, directory and closing mark. Its
+shared motion preference check keeps reduced-motion, forced-colour, save-data
+and constrained visits static. Vite enforces an 85 kB gzip entry ceiling.
 
 ## Metadata and scope
 
