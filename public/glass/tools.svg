@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="162" viewBox="0 0 172 162">
+  <title>File template, original and smaller picture, and a routed link on a glass work tray</title>
+  <style>:root { --tools-pigment: #2862da; } @media (prefers-color-scheme: dark) { :root { --tools-pigment: #427be4; } }</style>
+  <defs>
+    <linearGradient id="sample-rim" x1="0" x2=".85" y2="1">
+      <stop stop-color="#fafeff"/>
+      <stop offset=".18" stop-color="#b4b8ba"/>
+      <stop offset=".46" stop-color="#f6fafc"/>
+      <stop offset=".77" stop-color="#8c9092"/>
+      <stop offset="1" stop-color="#e3e7e9"/>
+    </linearGradient>
+    <linearGradient id="sample-ice" x1=".05" x2=".84" y2=".94">
+      <stop stop-color="#eaeef0"/>
+      <stop offset=".22" stop-color="#d5d9db"/>
+      <stop offset=".54" stop-color="#f1f5f7"/>
+      <stop offset=".87" stop-color="#dce0e2"/>
+      <stop offset="1" stop-color="#bcc0c2"/>
+    </linearGradient>
+    <linearGradient id="sample-fold" x1="0" x2=".7" y2="1">
+      <stop stop-color="#f7fbfd"/>
+      <stop offset=".43" stop-color="#d2d6d8"/>
+      <stop offset=".80" stop-color="#a1a5a7"/>
+      <stop offset="1" stop-color="#e0e4e6"/>
+    </linearGradient>
+    <pattern id="sample-grain" width="8" height="7" patternUnits="userSpaceOnUse">
+      <path d="m1 1 .6-.2m3 3 .8-.2m3 2 .4-.1" stroke="white" stroke-opacity=".46" stroke-width=".65" stroke-linecap="round"/>
+      <path d="m1.5 5 .6-.2m5-4 .5-.15" stroke="#7a7e80" stroke-opacity=".4" stroke-width=".5"/>
+    </pattern>
+    <symbol id="tool-blank" viewBox="0 0 87 111">
+      <g>
+        <path d="M9 5h49q2 0 4 2l18 19q3 3 3 7v70q0 6-6 6H11q-7 0-7-7V12q0-7 5-7Z" fill="#909496" opacity=".88"/>
+        <path d="M9 2h48q3 0 5 3l17 18q2 2 2 6v72q0 5-6 5H9q-6 0-6-6V9q0-7 6-7Z" fill="url(#sample-rim)"/>
+        <path d="M10 5h46l20 23v72q0 2-3 2H10q-3 0-3-3V10q0-5 3-5Z" fill="url(#sample-ice)" stroke="#d0d4d6" stroke-width="1"/>
+        <path d="M10 5h46l20 23v72q0 2-3 2H10q-3 0-3-3V10q0-5 3-5Z" fill="url(#sample-grain)" opacity=".65"/>
+        <path d="M55 5v16q0 8 8 9l14 1-2-6Z" fill="#b0b4b6" opacity=".8"/>
+        <path d="m56 4 1 16q0 5 7 5l13 2Z" fill="url(#sample-fold)" stroke="#f1f5f7"/>
+        <path d="M5.7 54v24m.1 3v8" fill="none" stroke="var(--tools-pigment, #426ba5)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M5 33V10q0-6 7-6h31m3 0h6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M9 104h61m10-45v33" fill="none" stroke="#eff3f5" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <g id="etch-code" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m31 41-11 11 11 11m22-22 11 11-11 11m-8-26-7 29"/>
+    </g>
+    <linearGradient id="proof-emulsion" x1=".04" x2=".86" y2="1">
+      <stop stop-color="#eeebe2"/>
+      <stop offset=".48" stop-color="#dcd8c9"/>
+      <stop offset="1" stop-color="#c5b99c"/>
+    </linearGradient>
+    <symbol id="tool-photo-slide" viewBox="0 0 87 66">
+      <rect x="3.5" y="4.5" width="81" height="59" rx="5" fill="#94989a"/>
+      <g>
+        <rect x="2" y="1.5" width="81" height="59" rx="5" fill="url(#sample-rim)" stroke="#e2e6e8"/>
+        <rect x="5.5" y="5" width="74" height="49" rx="2.3" fill="url(#sample-ice)"/>
+      </g>
+      <rect x="9" y="8.5" width="67" height="40" rx="1.4" fill="url(#proof-emulsion)"/>
+      <path d="m9 40 15-15 13 10 11-12 27 16v10H9Z" fill="#aa926c"/>
+      <path d="m9 44 18-9 14 7 11-6 23 8v5H9Z" fill="#817569"/>
+      <circle cx="59" cy="20" r="6.1" fill="#e8d7ae" stroke="#afb3b5" stroke-width=".8"/>
+      <rect x="9" y="8.5" width="67" height="40" rx="1.4" fill="url(#sample-grain)" opacity=".52"/>
+      <path d="M4 22V8q0-4 5-4h31m13 0h19" fill="none" stroke="#f5f9fb" stroke-width="1.55" stroke-linecap="round"/>
+      <path d="M12 55h23" fill="none" stroke="#75797b" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tool-url-strip" viewBox="0 0 100 33">
+      <rect x="3" y="4" width="95" height="27" rx="11" fill="#909496"/>
+      <rect x="1.5" y="1.5" width="95" height="27" rx="11" fill="#c9cdcf" stroke="#909496"/>
+      <rect x="4.5" y="4" width="89" height="21" rx="9" fill="url(#sample-grain)" opacity=".75"/>
+      <path d="m13 16 6-6m-7 8-1.4 1a3.5 3.5 0 0 1-5-5l3-3a3.4 3.4 0 0 1 4.8-.3m1.2 5.6a3.4 3.4 0 0 0 4.7-.2l3.1-3.2a3.5 3.5 0 0 0-5-5l-1.5 1.4" transform="translate(2 0)" fill="none" stroke="#81738f" stroke-width="1.65" stroke-linecap="round"/>
+      <path d="M6 9q2-5 9-5h47" fill="none" stroke="#f3f7f9" stroke-width="1.55" stroke-linecap="round"/>
+      <path d="M34 12h36m-36 6h24" stroke="#886b9b" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tool-browser" viewBox="0 0 79 59">
+      <g>
+        <rect x="3" y="4" width="73" height="52" rx="5" fill="#9da1a3"/>
+        <rect x="1" y="1" width="73" height="52" rx="5" fill="url(#sample-rim)" stroke="#e8ecee"/>
+        <rect x="4" y="4" width="67" height="46" rx="3" fill="url(#sample-ice)"/>
+        <rect x="4" y="4" width="67" height="46" rx="3" fill="url(#sample-grain)"/>
+        <path d="M5 15h18" stroke="var(--tools-pigment, #426ba5)" stroke-width="2.5"/>
+        <path d="M5 15h65" stroke="#9b9fa1" stroke-width="1.3"/>
+        <g fill="#939799">
+          <circle cx="9" cy="9" r="1.25"/>
+          <circle cx="14" cy="9" r="1.25"/>
+          <circle cx="19" cy="9" r="1.25"/>
+        </g>
+      </g>
+      <circle cx="38" cy="33" r="11" fill="none" stroke="#5d6163" stroke-width="1.5"/>
+      <path d="m44 26-4 10-8 5 3.5-10Z" fill="#6b6f71"/>
+    </symbol>
+  </defs>
+  <g transform="translate(-11 67) scale(.417 .44)">
+    <g>
+      <path d="m36 149 18-20h358l19 22v13q0 4-7 5l-380 4q-8 0-8-5Z" fill="#8c9092"/>
+      <path d="m36 149 20-24q2-2 7-2h342q5 0 8 3l18 23q3 3-3 4l-386 5q-10 0-6-9Z" fill="url(#sample-rim)" stroke="#e5e9eb" stroke-width="1.35"/>
+      <path d="m45 148 18-20h338l15 19Z" fill="url(#sample-ice)" opacity=".83"/>
+      <path d="m45 148 18-20h338l15 19Z" fill="url(#sample-grain)" opacity=".86"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="m57 149 101-1m23 0 104-1m23 0 98-1" stroke="#8f9395" stroke-width="4.2"/>
+        <path d="m58 150.2 100-1m24 0 102-1m25 0 96-1" stroke="#eff3f5" stroke-width="1.2"/>
+        <path d="m39 157 210-2m12-.3 80-.9" stroke="#fff" stroke-width="2"/>
+        <path d="m44 169 126-1m210-2 39-.8" stroke="#d6dadc" stroke-width="1.6"/>
+      </g>
+    </g>
+  </g>
+  <g>
+    <g transform="rotate(-12 37 66)">
+      <use href="#tool-blank" x="8" y="10" width="60" height="83"/>
+      <use href="#etch-code" transform="translate(8 11.6) scale(.69 .735)" color="#eef7ff"/>
+      <use href="#etch-code" transform="translate(8 10) scale(.69 .735)" color="var(--tools-pigment, #426ba5)"/>
+      <path d="M23 74h23m-23 4h15" fill="none" stroke="#727b83" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(3 91 56)">
+      <use href="#tool-photo-slide" x="52" y="28" width="81" height="62"/>
+    </g>
+    <path d="M72 92v7q0 5 7 5h11m-4-4 5 4-5 4" fill="none" stroke="#82858c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="rotate(5 110 107)">
+      <use href="#tool-photo-slide" x="93" y="95" width="42" height="32"/>
+    </g>
+    <g transform="rotate(7 135 82)">
+      <use href="#tool-url-strip" x="106" y="64" width="62" height="22"/>
+      <path d="M147 87v8m-3-3 3 4 3-4" fill="none" stroke="#897d95" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#tool-browser" x="138" y="99" width="28" height="22"/>
+    </g>
+  </g>
+</svg>

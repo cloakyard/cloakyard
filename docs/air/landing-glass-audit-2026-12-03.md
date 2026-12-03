@@ -1,5 +1,9 @@
 # Cloakyard landing glass audit
 
+The current directory uses six original task illustrations cast in clear or milky glass. The book’s binding and the cube edges carry the family blue. Each app’s product colour appears on a small edge or an engraved detail. [Current directory](evidence/product-glass-2026-12-03/directory.webp) · [Product pages in light](evidence/product-glass-2026-12-03/workflows-light.webp) · [Product pages in dark](evidence/product-glass-2026-12-03/workflows-dark.webp)
+
+## Earlier scroll and material passes
+
 | Before                                                                                                                                    | After                                                                                                                                                                   | Why                                                                                                                                                                                                                                    |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The blue page could descend into the macOS group after landing beside CloakPDF. The résumé and image slide could leave their shelves too. | Each object makes one trip from the mobile to its own interactive shelf. It returns only when the reader scrolls back past that landing point.                          | The previous animation launched a second flight to the invitation. Removing that flight fixes the misplaced icons and lets the lower page scroll without updating the transit layer. See `src/components/mobile/paper-transit.ts:196`. |
@@ -10,7 +14,7 @@
 | At 320px with doubled text, the last word of the invitation extended 1px beyond the viewport.                                             | The mark stacks above the invitation copy when the available width falls to 16em.                                                                                       | The complete invitation fits without horizontal scrolling. See `src/styles/principles.css:389`.                                                                                                                                        |
 | A bandwidth change could remount the whole transit layer even when the Save-Data setting stayed the same.                                 | The shared listener updates its subscribers only when the effective motion preference changes.                                                                          | A network notification preserves an active interaction. See `src/components/mobile/motion-preferences.ts:26`.                                                                                                                          |
 
-## App colours
+## Earlier full-pigment artwork
 
 | App         | Glass                 | Light pigment | Dark pigment |
 | ----------- | --------------------- | ------------- | ------------ |

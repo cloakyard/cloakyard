@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="272" viewBox="0 0 170 272" role="img" aria-labelledby="title">
+  <title id="title">Three career milestones becoming entries on a clear frosted glass folio</title>
+  <style>
+    :root { --lit: #edf0ed; --mint: #d6dcda; --shade: #b8c2be; --edge: #7b9288; --deep: #2b6c57; --line: #4e5b56; }
+    @media (prefers-color-scheme: dark) { :root { --lit: #dde2e0; --mint: #bdc6c2; --shade: #a3b1aa; --edge: #829b8f; --deep: #255b4a; --line: #43524b; } }
+  </style>
+  <defs>
+    <linearGradient id="slab" x1=".12" y1="0" x2=".83" y2=".91">
+      <stop stop-color="#f5f6f4" stop-opacity=".96"/><stop offset=".18" stop-color="var(--lit)" stop-opacity=".9"/><stop offset=".43" stop-color="var(--mint)" stop-opacity=".8"/><stop offset=".64" stop-color="var(--lit)" stop-opacity=".85"/><stop offset=".89" stop-color="var(--shade)" stop-opacity=".94"/><stop offset="1" stop-color="#d9e1db"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".94" y2=".82"><stop stop-color="#f9fff9"/><stop offset=".24" stop-color="#c0cfc8"/><stop offset=".5" stop-color="#f4f7f3"/><stop offset=".8" stop-color="var(--edge)"/><stop offset="1" stop-color="#d2ded5"/></linearGradient>
+    <linearGradient id="back" x2=".9" y2="1"><stop stop-color="#b8c6bf"/><stop offset=".45" stop-color="#95a89f"/><stop offset=".91" stop-color="#859a8f"/><stop offset="1" stop-color="#c5cdc7"/></linearGradient>
+    <radialGradient id="node" cx=".32" cy=".21" r=".83"><stop stop-color="#fbfff3"/><stop offset=".24" stop-color="#d4f8df"/><stop offset=".5" stop-color="#82c8a8"/><stop offset=".84" stop-color="#529a7e"/><stop offset="1" stop-color="#c4e9d3"/></radialGradient>
+    <linearGradient id="reflection" x1="0" y1=".07" x2="1" y2=".98"><stop stop-color="#fff" stop-opacity=".02"/><stop offset=".44" stop-color="#fff" stop-opacity=".02"/><stop offset=".49" stop-color="#fff" stop-opacity=".36"/><stop offset=".65" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+    <pattern id="frost" patternUnits="userSpaceOnUse" width="5" height="6"><circle cx=".8" cy="1.4" r=".57" fill="#fff" opacity=".49"/><circle cx="3.8" cy="4.2" r=".38" fill="#345e51" opacity=".25"/><circle cx="1.7" cy="5.5" r=".3" fill="#fff" opacity=".43"/></pattern>
+    <path id="folio" d="M22 25 130 10q7-1 9 8l15 221q1 9-8 11l-110 11q-8 1-8-8L15 37q-1-10 7-12Z"/>
+    <g id="type" fill="none" stroke-linecap="round">
+      <path d="m53 42 51-6m-50 15 36-4" stroke-width="4"/>
+      <path d="m68 82 47-5m-46 14 56-6m-55 15 37-4m-35 53 48-5m-47 14 54-5m-54 14 38-3m-33 53 42-4m-41 13 50-4m-50 13 31-3" stroke-width="3.9"/>
+    </g>
+    <g id="career" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M35 57c-3 12-4 20 1 30 7 16 24 32 24 46s-11 15-11 25c0 18-15 27-15 39 0 11 11 18 20 27" stroke-width="5.6"/>
+      <path d="m36 87 25-3m-12 75 17-2m-12 68 20-2" stroke-width="4.8"/>
+    </g>
+  </defs>
+  <path d="M30 29 135 17q8-1 10 7l16 221q0 9-9 12L41 269q-9 0-10-8L19 39q0-8 11-10Z" fill="url(#back)" stroke="var(--edge)" stroke-width="2"/>
+  <path d="m35 262 113-12q8-1 8-9l-12-211" fill="none" stroke="#def2e8" stroke-width="1.7"/>
+  <use href="#folio" fill="url(#slab)" stroke="url(#edge)" stroke-width="3.8"/>
+  <use href="#folio" fill="url(#reflection)"/><use href="#folio" fill="url(#frost)"/>
+  <path d="m77 16 4-6q4-5 8-1l5 4" fill="none" stroke="url(#edge)" stroke-width="3.5"/>
+  <path d="M20 37 33 251m5 4 101-10" fill="none" stroke="#f4fff7" stroke-opacity=".73" stroke-width="1.5"/>
+  <use href="#type" transform="translate(0 1.6)" stroke="#f3fff8"/><use href="#type" stroke="var(--line)"/>
+  <use href="#career" transform="translate(0 1.8)" stroke="#effff1"/><use href="#career" stroke="var(--deep)"/>
+  <g fill="url(#node)" stroke="var(--deep)" stroke-width="2.6">
+    <circle cx="36" cy="87" r="9.3"/><circle cx="49" cy="159" r="9.3"/><circle cx="54" cy="225" r="9.3"/>
+  </g>
+  <g fill="none" stroke="#f3fff2" stroke-width="1.8" stroke-linecap="round"><path d="M30 86q1-5 6-5m7 77q1-5 6-5m-1 71q1-5 6-5"/></g>
+</svg>

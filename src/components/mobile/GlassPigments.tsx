@@ -3,6 +3,7 @@ import type { ProductivityTool } from "../../data/tools";
 import { paperImage } from "./paper-material";
 import "./glass-pigments.css";
 
+const tagSource = "/glass/tag.webp";
 const pigmentId = (tool: ProductivityTool) => `yard-glass-${tool.slug}`;
 
 type CutoutProps = { tool: ProductivityTool } & Omit<
@@ -11,58 +12,62 @@ type CutoutProps = { tool: ProductivityTool } & Omit<
 >;
 
 export function GlassCutout({ tool, ...props }: CutoutProps) {
+  const src = paperImage(tool.slug);
+  const tagFinish = tool.artworkPigment ? `url("#${pigmentId(tool)}")` : "grayscale(1)";
   return (
     <img
       {...props}
-      src={paperImage(tool.slug)}
+      src={src}
       alt=""
       draggable={false}
-      style={
-        tool.artworkPigment
-          ? { filter: `url("#${pigmentId(tool)}") var(--glass-object-shadow)` }
-          : undefined
-      }
+      style={src === tagSource ? { filter: `${tagFinish} var(--glass-object-shadow)` } : undefined}
     />
   );
 }
 
-const toneCurve = "0 .08 .14 .2 .27 .34 .41 .5 .575 .74 .985";
-
 export function GlassPigments({ tools }: { tools: readonly ProductivityTool[] }) {
+  const accented = tools.filter(
+    (tool) => tool.artworkPigment && paperImage(tool.slug) === tagSource,
+  );
+  if (!accented.length) return null;
   return (
     <svg className="glass-pigments" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
-        {tools
-          .filter((tool) => tool.artworkPigment)
-          .map((tool) => (
-            <filter
-              id={pigmentId(tool)}
-              key={tool.slug}
-              x="0"
-              y="0"
-              width="100%"
-              height="100%"
-              colorInterpolationFilters="sRGB"
-            >
-              {/* Work on opaque luminance. The original cutout restores exact edge
-                coverage and transmission after the pigment and engraving combine. */}
-              <feColorMatrix
-                type="matrix"
-                values=".2126 .7152 .0722 0 0
-                      .2126 .7152 .0722 0 0
-                      .2126 .7152 .0722 0 0
-                      0     0     0     0 1"
-              />
-              <feComponentTransfer result="engraving">
-                <feFuncR type="table" tableValues={toneCurve} />
-                <feFuncG type="table" tableValues={toneCurve} />
-                <feFuncB type="table" tableValues={toneCurve} />
-              </feComponentTransfer>
-              <feFlood floodColor={tool.artworkPigment} result="pigment" />
-              <feBlend in="engraving" in2="pigment" mode="hard-light" />
-              <feComposite in2="SourceAlpha" operator="in" />
-            </filter>
-          ))}
+        {accented.map((tool) => (
+          <filter
+            id={pigmentId(tool)}
+            key={tool.slug}
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            primitiveUnits="objectBoundingBox"
+            colorInterpolationFilters="sRGB"
+          >
+            <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="frost" />
+            {/* The alpha difference follows the inside bevel of the punched hole.
+                Only that collar catches the app colour. Keep the original silhouette. */}
+            <feMorphology in="SourceAlpha" operator="erode" radius=".015 .012" result="interior" />
+            <feComposite
+              in="SourceAlpha"
+              in2="interior"
+              operator="arithmetic"
+              k2="1"
+              k3="-1"
+              result="edge"
+            />
+            <feFlood
+              x=".40"
+              y=".065"
+              width=".20"
+              height=".145"
+              floodColor={tool.artworkPigment}
+              floodOpacity=".65"
+            />
+            <feComposite in2="edge" operator="in" />
+            <feComposite in2="frost" operator="atop" />
+          </filter>
+        ))}
       </defs>
     </svg>
   );

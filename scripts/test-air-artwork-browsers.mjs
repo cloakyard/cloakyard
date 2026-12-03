@@ -376,6 +376,11 @@ try {
       assert.equal(await art.getAttribute("data-art-state"), "complete");
       await page.keyboard.press("Tab");
       await replay.focus();
+      // Following the artwork can take Tab into a distant chapter. Returning
+      // focus scrolls it back before the visibility observer enables replay.
+      await page.waitForFunction(
+        () => document.activeElement?.getAttribute("aria-disabled") === "false",
+      );
       assert.equal(
         await replay.evaluate((button) => getComputedStyle(button).outlineOffset),
         "-3px",

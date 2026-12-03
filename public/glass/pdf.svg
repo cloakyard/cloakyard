@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="221" viewBox="0 0 184 221" role="img" aria-labelledby="title">
+  <title id="title">Two illustrated field notes in one glass binding</title>
+  <style>
+    :root { --milk: #eef3f6; --shade: #b2c2cf; --edge: #849aac; --ink: #425765; --back: #9eafbc; }
+    @media (prefers-color-scheme: dark) { :root { --milk: #e1e7e9; --shade: #9aa9b4; --edge: #93acc0; --ink: #354957; --back: #718593; } }
+  </style>
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2=".92" y2=".86">
+      <stop stop-color="white" stop-opacity=".96"/><stop offset=".22" stop-color="var(--milk)" stop-opacity=".80"/>
+      <stop offset=".47" stop-color="#e6ecf0" stop-opacity=".78"/><stop offset=".62" stop-color="var(--milk)" stop-opacity=".87"/>
+      <stop offset=".94" stop-color="var(--shade)" stop-opacity=".88"/><stop offset="1" stop-color="#eef4f8" stop-opacity=".92"/>
+    </linearGradient>
+    <linearGradient id="bed" x1=".04" y1=".05" x2=".84" y2=".94">
+      <stop stop-color="#e7eff7"/><stop offset=".3" stop-color="var(--back)"/><stop offset=".77" stop-color="#728a9d"/><stop offset="1" stop-color="#c4d2df"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".9" y2=".85">
+      <stop stop-color="white"/><stop offset=".3" stop-color="#c3d4e2"/><stop offset=".5" stop-color="#f9fcff"/><stop offset=".8" stop-color="var(--edge)"/><stop offset="1" stop-color="#d7e3ec"/>
+    </linearGradient>
+    <linearGradient id="spine"><stop stop-color="#557086"/><stop offset=".27" stop-color="#aabdc9"/><stop offset=".53" stop-color="#eaf2f7"/><stop offset=".75" stop-color="#b4c6d3"/><stop offset="1" stop-color="#5f798e"/></linearGradient>
+    <linearGradient id="glint" x2=".95" y2=".61"><stop stop-color="white" stop-opacity=".02"/><stop offset=".46" stop-color="white" stop-opacity=".03"/><stop offset=".5" stop-color="white" stop-opacity=".45"/><stop offset=".70" stop-color="white" stop-opacity="0"/></linearGradient>
+    <pattern id="frost" patternUnits="userSpaceOnUse" width="4.9" height="6.7"><circle cx=".8" cy="1.3" r=".5" fill="#fff" opacity=".47"/><circle cx="3.5" cy="3.9" r=".35" fill="#415a74" opacity=".23"/><circle cx="2.3" cy="6" r=".28" fill="#fff" opacity=".5"/></pattern>
+    <path id="left" d="M9 38Q9 32 16 34l73 19q7 2 7 9v139q0 7-7 4l-75-24q-5-2-5-8Z"/>
+    <path id="right" d="M97 46q0-5 6-7l65-24q6-2 6 5v141q0 7-5 10l-68 32q-6 2-6-5Z"/>
+  </defs>
+  <!-- A higher loose leaf and cut edges remain visible behind the two facing notes. -->
+  <path d="m45 14 49-10q4 0 7 5l9 39-43 28Z" fill="url(#bed)" stroke="url(#rim)" stroke-width="2.1"/>
+  <path d="m30 24 42-11 17 53-57-9Z" fill="url(#face)" stroke="url(#rim)" stroke-width="2"/>
+  <path d="m6 43 86 23 76-42 12 3-1 147q0 6-7 10l-76 33q-5 2-11 0L9 190q-6-2-6-9Z" fill="url(#bed)" stroke="var(--edge)" stroke-width="1.7"/>
+  <path d="m8 182 83 28q4 2 9 0l74-33m-163 9 80 28q5 2 11-1l70-31" fill="none" stroke="#e7f1f7" stroke-width="1.5"/>
+  <use href="#left" fill="url(#face)" stroke="url(#rim)" stroke-width="3"/>
+  <use href="#right" fill="url(#face)" stroke="url(#rim)" stroke-width="3"/>
+  <use href="#left" fill="url(#frost)"/><use href="#right" fill="url(#frost)"/>
+  <use href="#left" fill="url(#glint)"/><use href="#right" fill="url(#glint)"/>
+  <g transform="matrix(.76 .21 0 .91 15 45)" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 79 22-33 10 12 18-25 36 46M14 75l14-18 7 8 11-15 8 5 6-9" stroke-width="3.8"/>
+    <circle cx="79" cy="40" r="6" stroke-width="2.3"/>
+    <path d="M4 87q18-2 39 0t44-1m-80 19h45m-45 9h30" stroke-width="2.9"/>
+    <path d="M4 15h33" stroke-width="3.5"/>
+    <text x="66" y="20" stroke="none" fill="var(--ink)" font-family="Georgia,serif" font-size="16">01</text>
+  </g>
+  <g transform="matrix(.72 -.28 0 .91 103 46)" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 75h86M5 80h82M15 75V47l6-3v31m46 0V47l6-3v31M3 68q9-6 16-23 20 43 51 0 6 19 18 24" stroke-width="3.1"/>
+    <path d="M29 61v12m9-7v7m10-5v5m10-10v10M17 81v9m54-9v9m-68 6q24-3 42 0t40-1m-76 14h39m-39 9h27" stroke-width="2.3"/>
+    <path d="M5 15h29" stroke-width="3.4"/>
+    <text x="60" y="20" stroke="none" fill="var(--ink)" font-family="Georgia,serif" font-size="17">02</text>
+  </g>
+  <path d="M92 53q3 3 7-3l-1 151q1 7-5 10l-4-2Z" fill="url(#spine)" stroke="#afc0ce" stroke-width="1.2"/>
+  <path d="m89 81 10-2m-10 88 10-3" fill="none" stroke="#c2d3db" stroke-width="4" stroke-linecap="round"/>
+  <path d="m89 79 10-2m-10 88 10-3" fill="none" stroke="#fbfdff" stroke-width="1.3" stroke-linecap="round"/>
+</svg>

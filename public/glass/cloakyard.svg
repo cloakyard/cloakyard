@@ -1,34 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="yard-name">
   <title id="yard-name">Cloakyard</title>
   <style>
+    :root {
+      --crown-light: #f5f6f8; --crown-blue: #d8e0e6;
+      --near-light: #cbd3db; --near-blue: #bcc7d2; --near-depth: #a3afc0;
+      --far-light: #a3afc0; --far-depth: #677787;
+    }
     .disc, #day:target ~ .complete .disc { fill: #edf2f8; stroke: #d5deeb }
     .single { display: none }
     .single:target { display: inline }
     .single:target ~ .complete { display: none }
     #night:target ~ .complete .disc { fill: #1d2837; stroke: #394b60 }
     @media (prefers-color-scheme: dark) {
+      :root {
+        --crown-light: #eff2f4; --crown-blue: #c6cdd3;
+        --near-light: #bac3cc; --near-blue: #a2afbc; --near-depth: #86949f;
+        --far-light: #86949f; --far-depth: #626e7a;
+      }
       .disc { fill: #1d2837; stroke: #394b60 }
     }
   </style>
   <defs>
     <linearGradient id="crown" x1=".14" y1="0" x2=".79" y2="1">
-      <stop stop-color="#eef9ff" stop-opacity=".95"/>
-      <stop offset=".32" stop-color="#bddbfb" stop-opacity=".92"/>
-      <stop offset=".72" stop-color="#a1c5f3" stop-opacity=".90"/>
-      <stop offset="1" stop-color="#d9efff" stop-opacity=".96"/>
+      <stop stop-color="#f7f9fa" stop-opacity=".95"/>
+      <stop offset=".32" stop-color="var(--crown-light)" stop-opacity=".92"/>
+      <stop offset=".72" stop-color="var(--crown-blue)" stop-opacity=".90"/>
+      <stop offset="1" stop-color="#eaf0f3" stop-opacity=".96"/>
     </linearGradient>
     <linearGradient id="near" x1=".02" y1="0" x2=".90" y2=".96">
-      <stop stop-color="#3976d5" stop-opacity=".88"/>
-      <stop offset=".19" stop-color="#83b5f0" stop-opacity=".92"/>
-      <stop offset=".50" stop-color="#568ddc" stop-opacity=".91"/>
-      <stop offset=".85" stop-color="#356ac3" stop-opacity=".96"/>
-      <stop offset="1" stop-color="#79a8e8" stop-opacity=".95"/>
+      <stop stop-color="var(--near-blue)" stop-opacity=".88"/>
+      <stop offset=".19" stop-color="#d6dde2" stop-opacity=".92"/>
+      <stop offset=".50" stop-color="var(--near-light)" stop-opacity=".91"/>
+      <stop offset=".85" stop-color="var(--near-depth)" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#a9bfd2" stop-opacity=".95"/>
     </linearGradient>
     <linearGradient id="far" x1=".12" y1="0" x2=".88" y2=".96">
-      <stop stop-color="#779fdf" stop-opacity=".93"/>
-      <stop offset=".22" stop-color="#4274c6" stop-opacity=".92"/>
-      <stop offset=".66" stop-color="#2957a7" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#193f89" stop-opacity=".97"/>
+      <stop stop-color="#bcc8ce" stop-opacity=".93"/>
+      <stop offset=".22" stop-color="var(--far-light)" stop-opacity=".92"/>
+      <stop offset=".66" stop-color="#8594a4" stop-opacity=".95"/>
+      <stop offset="1" stop-color="var(--far-depth)" stop-opacity=".97"/>
     </linearGradient>
     <linearGradient id="rim" x1=".08" y1="0" x2=".92" y2=".88">
       <stop stop-color="#ffffff" stop-opacity=".94"/>
@@ -50,7 +60,7 @@
     <!-- Every face follows the original isometric motif: 20.6 across, 10.3 rise, 23.3 deep. -->
     <path id="outline" d="M0-21.95 20.6-11.65V11.65L0 21.95-20.6 11.65v-23.3Z"/>
     <g id="cast" stroke-linejoin="round">
-      <use href="#outline" fill="#88adde" fill-opacity=".24" stroke="#305f9f" stroke-width=".95" stroke-opacity=".72"/>
+      <use href="#outline" fill="#a9b4bd" fill-opacity=".24" stroke="#305f9f" stroke-width=".95" stroke-opacity=".72"/>
       <path d="M0-21.95 20.6-11.65 0-1.35-20.6-11.65Z" fill="url(#crown)"/>
       <path d="m-20.6-11.65 20.6 10.3v23.3l-20.6-10.3Z" fill="url(#near)"/>
       <path d="m0-1.35 20.6-10.3v23.3L0 21.95Z" fill="url(#far)"/>

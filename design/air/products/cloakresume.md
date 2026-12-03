@@ -61,10 +61,11 @@ an Apply transaction. Keep the existing accessible section-specific name.
   keyboard wrap and nested notices. Recovery describes the last saved draft without
   guaranteeing that unsaved changes survived a render failure.
 - The approved Storyline illustration gathers three milestones into a single
-  résumé spine. It plays once in 3400ms, has no playback controls and uses the
+  résumé spine in clear frosted glass with green milestone accents. It plays once in 3400ms and uses the
   shared artwork lifecycle. Reduced/forced colours, Save-Data, constrained or
-  unsupported devices receive the static paper; no draft data is read. Entry
-  actions remain above the artwork. Geometry changes settle it at the new width. Paper typesetting (11–26px) and decorative labels (14px) are fixed
+  unsupported devices receive the completed illustration; no draft data is read.
+  Carry its engraved details into the PDF and JSON samples in Keep a copy.
+  Entry actions remain accessible throughout. Geometry changes settle it at the new width. Sample typesetting (11–26px) and decorative labels (14px) are fixed
   illustration details, never reusable app typography. No production shader loads.
 - `node scripts/test-air-entry.mjs` checks the production entry and recovery matrix.
   Run full tests with `vp test run --no-file-parallelism`; use
