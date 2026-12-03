@@ -1,6 +1,6 @@
 # Cloakyard Air design contract
 
-Version: **1.8.8 — product landing stories** · Direction: **Air** · Updated: **2026-12-03**
+Version: **1.8.10 — identity and storytelling on product landings** · Direction: **Air** · Updated: **2026-12-03**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -145,7 +145,7 @@ from that project. Keep both vector masters in the product checkout.
   Selected segments use the same neutral surface and a small blue marker.
 - Focus outlines and selection use shared blue; hyperlinks use neutral ink. Logo colours may remain;
   they never tint the whole app or create a rainbow of tool categories.
-- Carry the product mark’s colour into its landing illustration. Keep actual
+- Use the product mark’s colour on small details of its landing illustration. Keep actual
   paper, photographs and other depicted materials true to the product. Text
   sits on a solid, quiet background in both appearances. The two softly lit
   planes of the Air light study remain a reference for the family palette.
@@ -778,8 +778,9 @@ inapplicable states with a reason in the inventory; do not silently skip them.
 ### Landing pages
 
 Cloakyard is the reference for how a public landing unfolds through ordinary
-document scrolling. Each product uses its own subject, materials and actions
-within this sequence.
+document scrolling. Each product uses its own subject, glass pigment and actions
+within this sequence. The directory introduces a family of apps. A product
+landing follows one workflow from the visitor’s starting point to a useful result.
 
 1. **Open with the task.** A quiet family header leads to a short promise, the
    real primary action and one product-specific illustration. Place related
@@ -804,12 +805,18 @@ within this sequence.
 
 The directory groups its real entries by platform. Every app has a name,
 purpose, platform or release status, product destination and source. KERR
-remains a text exploration link with brief context. A product site groups
-its own workflows and retains its existing entry points and supported claims.
+has an exploration link, brief context and a decorative light ring that tilts
+with scroll. When focus or a tap selects an app, its caption names the app and
+explains its platform. Native captions can name the verified implementation
+language and intended OS release, as in “Native Swift app for macOS 27”.
+List the actual minimum OS, architecture and release status at the destination.
+Reserve enough caption space for the longest selection, including at 200% text
+on a narrow phone. Selection keeps the links and next chapter in place.
 
 When an object travels between sections, reserve space at both ends and a
 clear path past headings, copy, official marks, links and focus rings.
-Give the object one visible owner throughout the handoff. Once it lands,
+Keep the same shape, proportions and active appearance from the opening through
+flight to its destination. Give the object one visible owner. Once it lands,
 keep it beside its subject during further downward scroll. Reverse the
 handoff when the reader crosses that section again. Preserve the browser’s
 wheel, touch, keyboard and scrollbar behaviour. Confine an optional drag
@@ -827,7 +834,9 @@ screenshot frames, badges, counts or extra footer rows. Product names, truthful
 copy and the original mark remain distinct. The fixed light image is the same
 in light and dark sharing clients; it is an output artifact, not a responsive UI.
 
-Reuse the existing landing artwork at its complete static/reduced-motion pose.
+Capture the shipped hero in its complete static or reduced-motion pose. The
+directory card shows its registered app marks on the wire. Each product card
+shows the original task illustration from its own opening.
 The shared `render-social.mjs` captures only that decorative region from a local
 production build, never a document, editor session or native screenshot. It uses
 a fresh browser context, blocks outside network requests and keeps all generation
@@ -850,66 +859,88 @@ This is social-preview coverage; it does not replace editor or native acceptance
 
 ### Product landing artwork
 
-The official product artwork and its local source establish the identity of
-each landing. Keep its material, silhouettes, colours and settled pose
-recognisable throughout the page. The opening illustration, chapter details
-and closing invitation can each show a different view of that subject.
-Cloakyard’s wire mobile, turning folio and assembled family mark belong to
-the directory. The product sites use these distinct subjects.
+Use the registered circular mark in its light or dark appearance wherever the
+object identifies an app. Preserve its proportions and the registration of the
+painted silhouette. On the family directory, that identity is the subject of
+the mobile. On a product site, the mark identifies the brand and the hero
+illustrates a real operation in an original composition. Show a recognisable
+input, the change the app makes, and a result the visitor can identify in a
+still frame. Carry a detail from that operation into the relevant chapter.
 
-- **Cloakyard:** suspend one unbranded frosted glass object for each productivity
-  app on a balanced wire mobile. Tint each object with its app’s artwork
-  colour in each theme and carry that tint through flight to the shelf.
-  For CloakRoll use the violet ridge of its film mark. For CloakTools use
-  the cobalt case. Etched details distinguish each tool. A narrow
-  highlight along the bevel shows the thickness of the glass in both themes.
-  Up to six objects fit on a branch, with an open hook for
-  growth. Additional apps open another branch at the same scale. Keep the
-  official marks beside the app names in the directory. A visitor can tug an
-  object or use the keyboard to nudge it. Ordinary page scrolling takes the
-  objects to their shelves. Each stays in its app row as the reader continues
-  down the page. Scrolling back past its landing point reverses the handoff.
-  The principles folio opens at a fixed spine. The cover opens first, then
-  the illustrated leaf turns to reveal the final spread. Its engraved glass
-  leaves, the landing header mark and the invitation carry the soft finish
-  of the mobile. At the invitation, the six cubes arrive one by one and the
-  open seventh cell lands last. The completed mark supports explicit replay.
-  Keep the static composition and the real product links usable throughout.
-  The mobile rests between interactions and uses the static artwork policy below.
-- **PDF:** five white pages start as a compact stack. The four rear sheets spread
+Use the brand master as a reference for the finish of frosted glass. Keep most
+glass clear, milky or smoke-grey. Carry the app’s primary colour through one
+continuous edge or working detail, visibly enough to recognise at phone size
+in both themes. A softly lit face, narrow bevel and darker contact edge give
+the glass depth. Give paper, photographs and printed ink their own material. Test the actual ink against its immediate surface, in both themes
+and at phone size. Keep essential words in live text beside the illustration.
+Real screenshots and user-created outputs retain their original appearance.
+
+Cloakyard’s wire mobile, turning folio and assembled family mark belong to the
+directory. Each product below has its own subject and useful action.
+
+- **Cloakyard:** suspend each app’s official round web mark from the centre of its
+  top edge. Use the registered light and dark assets throughout the journey.
+  Each rod end supports one mark or another rod. A lone mark hangs directly
+  from its support. Each branch holds up to six apps. Additional apps open
+  another branch at the same scale. A visitor can tug a mark or use the
+  keyboard to nudge it. Scrolling takes each mark to its own shelf beside the
+  app name. It stays there on further downward scroll and retraces its path
+  when the reader returns. In Curiosity, a luminous disk turns around KERR’s
+  shadow as the reader passes. Its exploration and source links remain in flow.
+  The principles folio has a frosted cover over three matte paper leaves.
+  A sealed letter, an unfolded pattern and a stitched binding illustrate
+  privacy, openness and care. Keep the spine fixed as the reader turns pages
+  by scrolling or choosing a heading. The invitation assembles the same blue
+  glass mark used in the site header. Six cubes arrive one by one, with the
+  open seventh cell last. The completed mark supports explicit replay.
+  The mobile rests between interactions. Each chapter has a still composition
+  under the static artwork policy below.
+- **PDF:** five milky frosted pages start as a compact stack. Keep their faces
+  nearly clear with a slight blue cast. Give the leaves different engraved
+  subjects and a page order. Keep their fine blue edges distinct
+  against both themes. The four rear sheets spread
   left and right over 2,200ms with the shared spatial curve and 60ms stagger,
   keeping their stacking order. The front page and real dropzone stay anchored.
   Settle open after one unveiling; do not loop, reorder, or animate file intake.
-- **Drop:** square teal pixels descend into file, package, disc and archive forms.
+  Two engraved leaves settle into a single binding beside Combine & convert.
+- **Drop:** glass pixels descend into file, package, disc and archive forms, with teal on the receiving edge.
   Show FILE, PKG, ISO and ZIP once per run, then keep the final form still. Use 720ms
   arrivals, a 3ms bottom-to-top row stagger plus at most 9ms scatter, 180ms
   dispersal with at most 24ms stagger and a 320ms hold between forms. The complete
   sequence stays under five seconds (4,764ms maximum active timeline). Use shared
   spatial/exit curves and linear descent with a gentle landing; never loop.
-  These are illustrative file types, never a simulated real transfer or progress bar.
+  Show the file arriving in a catch tray with a visible completion detail.
+  Match an engraved file and receipt at the checksum chapter using an illustrative
+  digest. The real queue screenshot shows transfer progress.
 - **Resume:** a green career path with three milestones gathers into the spine of
-  one white résumé over 3,400ms with the shared spatial curve. Keep the paper's
+  one frosted résumé with green milestone accents over 3,400ms with the shared spatial curve. Keep its
   name and content illustrative; do not imply automatic writing or hiring results.
   Settle into a complete static résumé. Keep the headline and real Start
-  blank/sample/import/restore actions stationary.
-- **IMG** uses its coral sun, layered mountain landscape and crop corners.
-  The sun rises, the planes settle and the corners frame the composition within
-  3,200ms. Carry the landscape into an image-editing chapter using an
-  illustrative image. Keep the real upload and editor actions independent.
-- **Roll** uses its five-scene photographic filmstrip and its 2,660ms finite
-  arrival. A frame can lead into the explanation of USB import, Finder
-  originals or backup verification. Use sample material for the website.
-- **Tools** uses its three folded documents fanning into a tray over 2,460ms.
-  A folded document can identify a real utility in a chapter on file creation
-  or preparation. Keep install and source destinations accurate for the
-  current release status.
-- Tint illustrative detail with the product’s artwork pigment. Use neutral
-  planes and truthful paper/image colours. The UI's focus, links and controls retain Air.
-  Document lettering inside decorative paper is artwork, not a new UI font.
-  White paper uses the fixed light `paper-ink` and `paper-line` tokens in either
-  theme, alongside the existing `paper-accent`; surrounding controls use live themes.
-- Static artwork renders without the animation module. Reduced motion, forced
-  colours and constrained/save-data visits do not start decorative motion.
+  blank/sample/import/restore actions stationary. Show the sample splitting into
+  a PDF to share and an editable JSON copy in the export chapter. The milestone
+  path and typeset lines identify the same career history in each output.
+- **IMG** frames an original subject with a clear glass crop window with coral registration marks. Let the
+  subject and framing settle into a selected area within 3,200ms. Keep the
+  selection and surrounding image distinguishable at phone size.
+  Carry its frame through to the portrait and print-sheet chapter.
+  Keep the real upload and editor actions independent.
+- **Roll** uses a frosted filmstrip edged in violet with five scenes and a 2,660ms finite
+  arrival. Show a subject changing position between successive exposures.
+  Pick up the same moment again when the still and motion originals settle
+  together in a folder. Preserve both outlines in the completed illustration.
+- **Tools** uses three folded samples fanning into a clear work tray with cobalt edge details over
+  2,460ms. Distinguish a template, an image with a smaller prepared copy and
+  a link with a destination. Carry those examples into the creation, preparation
+  and link-routing examples. Keep the original and the prepared copy legible.
+- Match the small blue, green, coral and teal accents to the respective Air
+  artwork pigments in each theme. Use the violet ridge of the Roll mark and the
+  cobalt case of the Tools mark. Additional scene colours can identify details
+  within those objects. Document and photograph samples used as product evidence
+  retain their original colours. UI focus, links and controls use Air tokens.
+- Render the settled artwork and its task, destination and source links before
+  loading optional motion, including on a direct link to a later chapter.
+  Reduced motion, forced colours and constrained/save-data visits keep that
+  readable composition.
   For this lightweight transform/opacity artwork, constrained means a reported
   device memory of 4 GiB or less. Missing memory information is not a restriction.
   Never gate it on CPU count: WebKit's privacy-rounded four-thread value is not

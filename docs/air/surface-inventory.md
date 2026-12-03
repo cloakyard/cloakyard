@@ -11,27 +11,27 @@ loading, empty, success, error, overflow and destructive confirmation/recovery.
 Required layout classes: phone, landscape phone, tablet, laptop and desktop, in
 light/dark, reduced motion and keyboard/touch modes as specified in DESIGN.md.
 
-| Source                                     | Kind        | Source audit | Air implementation | Validation |
-| ------------------------------------------ | ----------- | ------------ | ------------------ | ---------- |
-| `src/App.tsx`                              | app-surface | Done         | Done               | Pending    |
-| `src/components/Brand.tsx`                 | app-surface | Done         | Done               | Pending    |
-| `src/components/ExperimentSection.tsx`     | app-surface | Done         | Done               | Pending    |
-| `src/components/Footer.tsx`                | app-surface | Done         | Done               | Pending    |
-| `src/components/GlassMark.tsx`             | app-surface | Done         | Done               | Pending    |
-| `src/components/Header.tsx`                | app-surface | Done         | Done               | Pending    |
-| `src/components/Hero.tsx`                  | app-surface | Done         | Done               | Pending    |
-| `src/components/Principles.tsx`            | app-surface | Done         | Done               | Pending    |
-| `src/components/PrivacyPolicy.tsx`         | app-surface | Done         | Done               | Pending    |
-| `src/components/ProductMark.tsx`           | app-surface | Done         | Done               | Done       |
-| `src/components/ToolEntry.tsx`             | app-surface | Done         | Done               | Pending    |
-| `src/components/ToolSection.tsx`           | app-surface | Done         | Done               | Pending    |
-| `src/components/mobile/GlassPigments.tsx`  | app-surface | Done         | Done               | Pending    |
-| `src/components/mobile/PaperMobile.tsx`    | app-surface | Done         | Done               | Pending    |
-| `src/components/mobile/glass-pigments.css` | app-surface | Done         | Done               | Pending    |
-| `src/components/mobile/paper-mobile.css`   | app-surface | Done         | Done               | Pending    |
-| `src/components/mobile/paper-transit.css`  | app-surface | Done         | Done               | Pending    |
-| `src/index.css`                            | app-surface | Done         | Done               | Pending    |
-| `src/main.tsx`                             | app-surface | Done         | Done               | Pending    |
-| `src/styles/air.css`                       | app-surface | Done         | Done               | Pending    |
-| `src/styles/glass-mark.css`                | app-surface | Done         | Done               | Pending    |
-| `src/styles/principles.css`                | app-surface | Done         | Done               | Pending    |
+| Source                                    | Kind        | Source audit | Air implementation | Validation |
+| ----------------------------------------- | ----------- | ------------ | ------------------ | ---------- |
+| `src/App.tsx`                             | app-surface | Done         | Done               | Pending    |
+| `src/components/Brand.tsx`                | app-surface | Done         | Done               | Pending    |
+| `src/components/ExperimentSection.tsx`    | app-surface | Done         | Done               | Pending    |
+| `src/components/Footer.tsx`               | app-surface | Done         | Done               | Pending    |
+| `src/components/GlassMark.tsx`            | app-surface | Done         | Done               | Pending    |
+| `src/components/Header.tsx`               | app-surface | Done         | Done               | Pending    |
+| `src/components/Hero.tsx`                 | app-surface | Done         | Done               | Pending    |
+| `src/components/KerrArtwork.tsx`          | app-surface | Done         | Done               | Done       |
+| `src/components/Principles.tsx`           | app-surface | Done         | Done               | Pending    |
+| `src/components/PrivacyPolicy.tsx`        | app-surface | Done         | Done               | Pending    |
+| `src/components/ProductMark.tsx`          | app-surface | Done         | Done               | Done       |
+| `src/components/ToolEntry.tsx`            | app-surface | Done         | Done               | Pending    |
+| `src/components/ToolSection.tsx`          | app-surface | Done         | Done               | Pending    |
+| `src/components/mobile/PaperMobile.tsx`   | app-surface | Done         | Done               | Pending    |
+| `src/components/mobile/paper-mobile.css`  | app-surface | Done         | Done               | Pending    |
+| `src/components/mobile/paper-transit.css` | app-surface | Done         | Done               | Pending    |
+| `src/index.css`                           | app-surface | Done         | Done               | Pending    |
+| `src/main.tsx`                            | app-surface | Done         | Done               | Pending    |
+| `src/styles/air.css`                      | app-surface | Done         | Done               | Pending    |
+| `src/styles/glass-mark.css`               | app-surface | Done         | Done               | Pending    |
+| `src/styles/kerr-artwork.css`             | app-surface | Done         | Done               | Done       |
+| `src/styles/principles.css`               | app-surface | Done         | Done               | Pending    |

@@ -9,21 +9,42 @@ const pages = {
   cloakyard: { count: 11, hash: "principles", linkedBlock: ".principle", policy: "?view=privacy" },
   cloakpdf: {
     count: 4,
+    storyHeading: "Combine & convert",
     hash: "privacy-model",
     linkedBlock: "#privacy-model",
     policy: "?view=privacy",
   },
-  cloakimg: { count: 8, hash: "privacy-model", linkedBlock: "#privacy-model", policy: "privacy/" },
-  cloakresume: { count: 7, hash: "privacy", linkedBlock: "#privacy", policy: "?view=privacy" },
+  cloakimg: {
+    count: 8,
+    storyHeading: "Ready for paper, too.",
+    hash: "privacy-model",
+    linkedBlock: "#privacy-model",
+    policy: "privacy/",
+  },
+  cloakresume: {
+    count: 7,
+    storyHeading: "Keep a copy",
+    hash: "privacy",
+    linkedBlock: "#privacy",
+    policy: "?view=privacy",
+  },
   cloakroll: {
     count: 13,
+    storyHeading: "All the pieces, together.",
     hash: "download",
     linkedBlock: "#download .section-intro",
     policy: "privacy/",
   },
-  cloakdrop: { count: 11, hash: "privacy", linkedBlock: "#privacy", policy: "privacy/" },
+  cloakdrop: {
+    count: 11,
+    storyHeading: "Finish with confidence.",
+    hash: "privacy",
+    linkedBlock: "#privacy",
+    policy: "privacy/",
+  },
   cloaktools: {
     count: 13,
+    storyHeading: "A new file, right here.",
     hash: "download",
     linkedBlock: "#download .section-intro",
     policy: "privacy/",
@@ -168,7 +189,9 @@ async function verifyDirectoryReading() {
     );
   }
   await context.close();
+}
 
+async function verifyRestrictedReading() {
   for (const mode of ["save-data", "constrained", "live-save-data"]) {
     const restricted = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await restricted.addInitScript((mode) => {
@@ -181,7 +204,7 @@ async function verifyDirectoryReading() {
     }, mode);
     const reader = await restricted.newPage();
     await reader.goto(base);
-    await reader.locator(".tool-info").first().waitFor();
+    await reader.locator("[data-air-reveal]").first().waitFor({ state: "attached" });
     if (mode === "live-save-data") {
       await reader.waitForSelector('[data-air-reveal="pending"]', { state: "attached" });
       await reader.evaluate(() => {
@@ -227,7 +250,30 @@ const sizes = [
 if (out) await mkdir(out, { recursive: true });
 const layouts = [];
 try {
+  await verifyRestrictedReading();
   if (product === "cloakyard") await verifyDirectoryReading();
+  if (landing.storyHeading) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(base);
+    await page.waitForSelector('[data-air-reveal="pending"]', { state: "attached" });
+    const heading = page.getByRole("heading", { name: landing.storyHeading, exact: true });
+    const ready = await heading.evaluate(async (heading) => {
+      const block = heading.closest("[data-air-reveal]");
+      const veil = block.querySelector(".air-reveal-veil");
+      scrollBy({
+        top: block.getBoundingClientRect().top - innerHeight * 0.45,
+        behavior: "instant",
+      });
+      // Once the reader reaches the chapter, its text takes priority over a pending wipe.
+      for (let frame = 0; frame < 5; frame++) {
+        await new Promise(requestAnimationFrame);
+        if (!block.dataset.airReveal && getComputedStyle(veil).display === "none") return true;
+      }
+      return false;
+    });
+    assert.ok(ready, product + ": the chapter must be legible on a jump to the reading line");
+    await page.close();
+  }
   for (const theme of ["light", "dark"]) {
     const page = await browser.newPage({ colorScheme: theme, reducedMotion: "no-preference" });
     const errors = [];
@@ -243,7 +289,7 @@ try {
           cause: error,
         });
       }
-      const result = await page.evaluate(async (readingLine) => {
+      const result = await page.evaluate(async () => {
         const blocks = [...document.querySelectorAll("[data-air-reveal]")];
         const target = blocks.find(
           (block) =>
@@ -268,7 +314,7 @@ try {
         document.addEventListener("animationstart", record, true);
         document.addEventListener("animationend", record, true);
         // Measure gradual-entry choreography while the whole row is below its reading line.
-        scrollBy(0, Math.ceil(top - (readingLine ? innerHeight - 24 : 48)));
+        scrollBy(0, Math.ceil(top - innerHeight + 24));
         const deadline = performance.now() + 4500;
         let combined = false;
         do {
@@ -303,7 +349,7 @@ try {
           ),
           overflow: document.documentElement.scrollWidth > innerWidth,
         };
-      }, product === "cloakyard");
+      });
       const label = JSON.stringify({ engine, width, height, theme, result });
       assert.equal(result.count, landing.count, label);
       assert.ok(result.combined && result.settled && !result.overflow, label);
@@ -335,7 +381,7 @@ try {
   );
   await page.goto(base);
   await page.waitForSelector('[data-air-reveal="pending"]', { state: "attached" });
-  const arrivals = await page.evaluate(async (readingLine) => {
+  const arrivals = await page.evaluate(async () => {
     const blocks = [...document.querySelectorAll("[data-air-reveal]")];
     const starts = [];
     const record = (event) => {
@@ -349,12 +395,10 @@ try {
     for (const index of expected) {
       const block = blocks[index];
       if (!block.dataset.airReveal) continue;
-      if (readingLine)
-        scrollBy({
-          top: block.getBoundingClientRect().top - innerHeight + 32,
-          behavior: "instant",
-        });
-      else block.scrollIntoView({ block: "center", behavior: "instant" });
+      scrollBy({
+        top: block.getBoundingClientRect().top - innerHeight + 32,
+        behavior: "instant",
+      });
       const deadline = performance.now() + 4500;
       while (block.dataset.airReveal && performance.now() < deadline)
         await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -362,13 +406,16 @@ try {
     scrollTo({ top: 0, behavior: "instant" });
     document.removeEventListener("animationstart", record, true);
     return { expected, starts: starts.filter((index) => expected.includes(index)) };
-  }, product === "cloakyard");
+  });
   assert.deepEqual(
     arrivals.starts,
     arrivals.expected,
     "Each below-fold block reveals once in order",
   );
-  await page.reload();
+  // Keyboard entry starts on a fresh visit. A reload can legitimately
+  // restore the scroll position at the last chapter and settle every block.
+  await page.goto("about:blank");
+  await page.goto(base);
   await page.waitForSelector('[data-air-reveal="pending"]', { state: "attached" });
   const entry = page.locator('[data-air-reveal="pending"]:has(a, button)').last();
   const control = entry.locator("a, button").first();

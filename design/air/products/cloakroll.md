@@ -6,7 +6,9 @@
   USB/local-originals behavior, no-overwrite guarantees and pending hardware gates.
 - The privacy document preserves `docs/PRIVACY.md` and separately describes website
   hosting. Keep native policy wording and its 28 October 2026 revision unchanged.
-- The approved five-scene filmstrip is decorative, finite (2.66 seconds) and static
+- The five-scene filmstrip is neutral frosted glass with a violet edge and visible perforations.
+  One exposure and its moving subject identify the still and motion originals in the shared folder.
+  The decorative animation is finite (2.66 seconds) and static
   under reduced motion/forced colours/constrained conditions. Preserve its existing
   local lifecycle; no new shader, React runtime or network request is needed.
 - Keep the 36px web mark, real synthetic-library screenshots and actual release-index

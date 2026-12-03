@@ -21,6 +21,11 @@ const products = [
   ["cloaktools", "CloakTools website", ["DESIGN.md", "apps/site/DESIGN.md"]],
 ];
 const contract = (await readFile(resolve(repository, "design/air/contract.md"), "utf8")).trim();
+const revision = contract.match(
+  /^Version: \*\*(\d+\.\d+\.\d+) — [^\n]+?Updated: \*\*(\d{4}-\d{2}-\d{2})\*\*$/m,
+);
+if (!revision) throw new Error("The canonical Air contract requires a version and update date.");
+const [, version, date] = revision;
 const hash = createHash("sha256").update(contract).digest("hex");
 let failures = 0;
 async function sync(path, content) {
@@ -41,9 +46,9 @@ for (const [slug, name, destinations] of products) {
   ).trim();
   const content = `---
 name: ${name} — Cloakyard Air
-version: 1.8.8
+version: ${version}
 status: approved
-date: 2026-12-03
+date: ${date}
 scope: complete-web-product
 source-repository: ${sourceRepository}
 source-directory: design/air
@@ -161,7 +166,7 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
       studyAssets[asset] = createHash("sha256").update(content).digest("hex");
     }
     const manifest = {
-      version: "1.8.8",
+      version,
       source: {
         repository: sourceRepository,
         directory: "design/air",

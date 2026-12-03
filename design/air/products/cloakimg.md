@@ -60,13 +60,11 @@
   At 768px use the tablet split; wide phones at 640px and above with at most 500px
   height place controls beside the photo and dock below both. Enlarged text may
   grow the rail; intentional horizontal dock/parameter scrolling stays local.
-- Landing artwork is a local vector landscape: a coral sun rises behind layered
-  mountains while the foreground settles and the crop corners find the composition.
-  The sun uses a 2000ms Air arrival curve after 360ms; mountain/foreground spatial
-  transforms run 2100ms with 60ms staggering; the frame settles in 1800ms after
-  1400ms. The full sequence ends at 3200ms. Use only transform animation, the
-  canonical product artwork colour and neutral planes; no remote image or renderer.
-  Static SVG markup is the completed landscape. Keep completed-only replay and all
+- The landing artwork uses a clear glass crop window with coral registration marks over an original scene.
+  As the scene settles, the framing resolves around a smaller subject within
+  3200ms. Use transform and opacity, local assets and legible boundaries at
+  phone size. Repeat the framing on the sample portrait and its printable copies.
+  Static SVG markup shows the selected crop. Keep completed-only replay and all
   shared accessibility/resource/visibility/stylesheet-ready fallbacks. The real
   upload target remains separate and immediately usable. OG reuses the same SVG;
   photographic editor screenshots remain truthful sample content, not hero artwork.

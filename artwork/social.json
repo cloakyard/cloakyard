@@ -2,7 +2,7 @@
   "name": "Cloakyard",
   "url": "https://cloakyard.com/",
   "dist": "dist",
-  "logo": "public/glass/cloakyard.svg",
+  "logo": "public/cloakyard-mark.svg",
   "output": "public/og.png",
   "artwork": "[data-paper-hero]",
   "headline": ["Your work.", "A little lighter."],
@@ -10,7 +10,7 @@
     "Edit PDFs, build résumés and back up photos.",
     "Open-source apps for the web and Mac."
   ],
-  "artAlt": "Six frosted-glass tools hang from a wire mobile, including a blue page, a green résumé and a coral landscape.",
-  "imageAlt": "Cloakyard \u2014 Your work. A little lighter. Six frosted-glass tools hang from a wire mobile, including a blue page, a green résumé and a coral landscape.",
-  "imagePath": "/og.png?v=2e14d69985b6"
+  "artAlt": "A wire mobile holds the six circular app logos.",
+  "imageAlt": "Cloakyard — Your work. A little lighter. A wire mobile holds the six app logos. The blue glass Cloakyard cube appears in the header.",
+  "imagePath": "/og.png?v=93f19ff9d38d"
 }

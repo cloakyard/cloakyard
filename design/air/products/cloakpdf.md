@@ -483,8 +483,11 @@
   new editor handoff remains safe. First-install cache feedback must not suppress
   later update notices. Validate with real waiting-worker/two-tab tests and output.
 
-- The landing unveils four rear paper sheets to either side of an anchored front
+- The landing unveils four lightly blue-tinted frosted glass sheets to either side of an anchored front
   sheet, once, using the portable artwork lifecycle. Keep their stacking order and
   the real PDF dropzone fixed throughout. Static/reduced-motion visits show the
-  opened stack. Pause offscreen/hidden and cancel on workspace/privacy departure.
+  opened stack. Keep the faces pale and concentrate the blue at the fine bevel
+  and fold. Preserve enough contrast in the etching to read each page. Repeat
+  the bevel and engraved detail on the two leaves that join
+  in Combine & convert. Pause offscreen/hidden and cancel on workspace/privacy departure.
   This replaces the landing shader; no editor decoration or animation dependency.

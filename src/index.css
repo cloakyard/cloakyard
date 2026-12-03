@@ -41,7 +41,7 @@ summary:focus-visible {
 }
 .site-shell {
   --glass-object-shadow: drop-shadow(
-    1px 3px 2px color-mix(in srgb, var(--air-paper-ink) 17%, transparent)
+    0 2px 2.5px color-mix(in srgb, var(--air-paper-ink) 14%, transparent)
   );
   container-type: inline-size;
 }
@@ -115,15 +115,14 @@ summary:focus-visible {
 }
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
   align-items: center;
-  column-gap: clamp(16px, 3vw, 48px);
-  padding-block: clamp(40px, 6vw, 96px);
+  column-gap: clamp(12px, 2.5vw, 40px);
+  padding-block: clamp(32px, 4vw, 64px) clamp(32px, 5vw, 80px);
 }
 .hero-copy {
   min-inline-size: 0;
 }
-.hero-note,
 .hero-actions,
 .tool-heading,
 .tool-meta {
@@ -131,13 +130,7 @@ summary:focus-visible {
   align-items: center;
   flex-wrap: wrap;
 }
-.hero-note {
-  gap: var(--air-space-8);
-  font-size: var(--air-text-label);
-  color: var(--air-ink-secondary);
-}
 .hero h1 {
-  margin-top: var(--air-space-20);
   font-size: var(--air-text-hero);
   line-height: 1.02;
   letter-spacing: -0.055em;
@@ -147,7 +140,7 @@ summary:focus-visible {
   color: var(--air-ink-secondary);
 }
 .hero-description {
-  max-width: 37ch;
+  max-width: 34ch;
   margin-top: var(--air-space-24);
   color: var(--air-ink-secondary);
   text-wrap: pretty;
@@ -158,28 +151,26 @@ summary:focus-visible {
 }
 .tools-section {
   --tool-columns: 3;
-  --tool-column-gap: clamp(20px, 3.25vw, 52px);
-  --tool-art-width: clamp(64px, 6.25vw, 96px);
-  --tool-art-gap: var(--air-space-16);
-  padding-block-start: var(--air-space-24);
-}
-.tool-group {
-  border-block-start: 1px solid var(--air-line);
+  --tool-column-gap: clamp(12px, 2vw, 32px);
+  --tool-aisle: clamp(48px, 5.5vw, 84px);
+  padding-block-start: var(--air-space-32);
 }
 .tool-group + .tool-group {
-  margin-top: var(--air-space-32);
+  margin-block-start: clamp(3rem, 6vw, 5rem);
 }
 .tool-group-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--air-space-8) var(--air-space-16);
-  padding-block: var(--air-space-24) var(--air-space-16);
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--air-space-4);
+  max-inline-size: calc(
+    (100% - 2 * var(--tool-column-gap)) / var(--tool-columns) - var(--tool-aisle)
+  );
 }
 .tool-group-heading h2 {
-  font-size: 1.625rem;
-  line-height: 1.25;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.875rem, 2.8vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
 }
 .tool-group-heading p,
 .tool-description {
@@ -189,33 +180,82 @@ summary:focus-visible {
 .tool-list {
   display: grid;
   grid-template-columns: repeat(var(--tool-columns), minmax(0, 1fr));
-  gap: var(--air-space-24) var(--tool-column-gap);
+  gap: var(--air-space-48) var(--tool-column-gap);
+  margin-block-start: var(--air-space-16);
 }
 .tool-entry {
-  min-inline-size: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--tool-art-width);
-  column-gap: var(--tool-art-gap);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) var(--tool-aisle);
+  grid-template-rows: auto 1fr;
+  min-inline-size: 0;
 }
 .tool-sculpture {
+  --shelf-height: clamp(9rem, 13vw, 12rem);
+  --mark-diameter: min(83%, 0.74 * var(--shelf-height));
+  --stand-width: min(93%, 1.02 * var(--shelf-height));
+  --stand-depth: clamp(7px, 0.95vw, 13px);
+  --stand-edge: clamp(3px, 0.35vw, 5px);
+  --stand-light: color-mix(in srgb, var(--air-surface) 70%, var(--air-line-control));
+  --stand-shade: color-mix(in oklab, var(--air-line-control) 80%, var(--air-light-cloakyard));
   position: relative;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  align-self: start;
-  grid-column: 2;
+  place-items: end center;
+  --resting-edge: calc(var(--stand-edge) + 0.4 * var(--stand-depth));
+  padding-block-end: var(--resting-edge);
+  grid-column: 1;
   grid-row: 1;
-  width: 100%;
-  height: 6.25rem;
+  inline-size: 100%;
+  block-size: var(--shelf-height);
+}
+/* A shallow glass ledge, seen from slightly above. The disc sits in its centre groove. */
+.tool-sculpture::before,
+.tool-sculpture::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inline-size: var(--stand-width);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+.tool-sculpture::before {
+  bottom: 0;
+  block-size: calc(var(--stand-edge) + 1px);
+  border-radius: 0 0 var(--stand-edge) var(--stand-edge);
+  background: linear-gradient(
+    95deg,
+    var(--stand-light),
+    color-mix(in srgb, var(--stand-shade) 65%, var(--air-surface-soft)) 24%,
+    var(--air-line) 69%,
+    var(--stand-shade)
+  );
+  box-shadow:
+    inset 0 -1px 0 color-mix(in srgb, var(--air-line-control) 60%, transparent),
+    0 3px 4px -1px color-mix(in srgb, var(--air-paper-ink) 22%, transparent);
+}
+.tool-sculpture::after {
+  bottom: var(--stand-edge);
+  block-size: var(--stand-depth);
+  border-radius: var(--air-radius-chip) / var(--stand-edge);
+  background:
+    radial-gradient(ellipse 25% 20% at 50% 52%, var(--stand-shade), transparent),
+    linear-gradient(125deg, var(--stand-light), var(--air-surface-soft) 50%, var(--stand-light));
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--air-line-control) 38%, var(--air-surface));
+  transform: perspective(40px) rotateX(38deg);
+  transform-origin: bottom;
+}
+.tool-sculpture picture {
+  display: contents;
 }
 .tool-paper {
+  position: relative;
+  z-index: 1;
   display: block;
-  inline-size: auto;
+  inline-size: calc(var(--mark-diameter) * var(--mark-scale, 1));
   block-size: auto;
-  max-inline-size: 81%;
-  max-block-size: 77%;
-  transform-origin: 50% 8%;
+  /* Compensate for the transparent margin in the CloakDrop master. */
+  margin-block-end: calc(var(--mark-diameter) * (1 - var(--mark-scale, 1)) / 2);
+  transform-origin: 50% calc(50% + 50% / var(--mark-scale, 1));
 }
 .tool-nudge {
   display: none;
@@ -223,39 +263,37 @@ summary:focus-visible {
 [data-paper-interactive] .tool-nudge {
   display: block;
   position: absolute;
-  inset: 0;
+  z-index: 1;
+  inset-inline-start: 50%;
+  bottom: var(--resting-edge);
+  translate: -50% 0;
+  inline-size: var(--mark-diameter);
+  aspect-ratio: 1;
   border: 0;
   padding: 0;
-  border-radius: var(--air-radius-control);
+  border-radius: 50%;
   background: transparent;
-  cursor: grab;
+  cursor: pointer;
 }
 .tool-nudge:focus-visible {
   outline: 2px solid var(--air-accent);
   outline-offset: 2px;
 }
 .tool-info {
-  grid-column: 1;
-  grid-row: 1;
   display: flex;
   flex-direction: column;
+  grid-column: 1;
+  grid-row: 2;
   min-width: 0;
+  padding-block-start: var(--air-space-16);
 }
 .tool-heading {
   gap: var(--air-space-8);
 }
 .tool-name {
-  font-size: 1.125rem;
+  font-size: clamp(1.125rem, 1.45vw, 1.35rem);
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
-}
-.tool-name picture {
-  flex: none;
-}
-.tool-logo {
-  display: block;
-  width: 36px;
-  height: 36px;
 }
 .tool-name > svg {
   color: var(--air-ink-secondary);
@@ -267,10 +305,10 @@ summary:focus-visible {
 }
 .tool-description {
   margin: var(--air-space-8) 0 var(--air-space-12);
-  max-inline-size: 40ch;
+  max-inline-size: 36ch;
 }
 .tool-meta {
-  margin-top: auto;
+  margin-block-start: auto;
   justify-content: space-between;
   gap: var(--air-space-8);
 }
@@ -284,13 +322,16 @@ summary:focus-visible {
   border-block: 1px solid var(--air-line);
   padding-block: var(--air-space-24);
   display: grid;
-  grid-template-columns: 1fr 1.6fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: var(--air-space-32);
-  align-items: baseline;
+  align-items: center;
 }
 .curiosity h2 {
   font-size: 1rem;
   letter-spacing: -0.025em;
+}
+.experiment-link {
+  margin-block-start: var(--air-space-8);
 }
 .experiment-link p {
   font-size: var(--air-text-body);
@@ -337,42 +378,40 @@ summary:focus-visible {
     padding-inline: var(--air-space-24);
   }
 }
-@container (46em <= width <= 60em) {
+@container (52em <= width <= 60em) {
   .tools-section {
-    --tool-columns: 1;
-    --tool-art-width: 6rem;
-  }
-  .tool-list {
-    gap: 0;
-  }
-  .tool-entry {
-    padding-block: var(--air-space-16);
-  }
-  .tool-entry + .tool-entry {
-    border-block-start: 1px solid var(--air-line);
-  }
-  .tool-info {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    column-gap: var(--air-space-24);
-    align-items: start;
-  }
-  .tool-description,
-  .tool-meta {
-    grid-column: 2;
-  }
-  .tool-description {
-    margin-top: var(--air-space-8);
+    --tool-columns: 2;
   }
 }
-@container (width >= 46em) {
-  /* Headings and card copy share the text column. The adjacent artwork
-     column stays clear through every platform group. */
+@container (width < 52em) {
+  .tools-section {
+    --tool-columns: 1;
+    --tool-art-width: clamp(80px, 31%, 190px);
+    --tool-art-gap: clamp(12px, 3.6vw, 32px);
+  }
+  .tool-list {
+    gap: var(--air-space-24);
+    margin-block-start: var(--air-space-24);
+  }
   .tool-group-heading {
-    max-inline-size: calc(
-      (100% + var(--tool-column-gap)) / var(--tool-columns) - var(--tool-column-gap) -
-        var(--tool-art-width) - var(--tool-art-gap)
-    );
+    margin-inline-start: calc(var(--tool-art-width) + var(--tool-art-gap));
+    max-inline-size: none;
+  }
+  .tool-entry {
+    grid-template-columns: var(--tool-art-width) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    column-gap: var(--tool-art-gap);
+    align-items: center;
+  }
+  .tool-sculpture {
+    align-self: center;
+    --shelf-height: clamp(6rem, 23vw, 10.5rem);
+    --mark-diameter: min(94%, 0.83 * var(--shelf-height));
+  }
+  .tool-info {
+    grid-column: 2;
+    grid-row: 1;
+    padding-block-start: 0;
   }
 }
 @container (width < 46em) {
@@ -384,30 +423,28 @@ summary:focus-visible {
   .hero-copy {
     max-inline-size: 37rem;
   }
-  .tool-list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .tool-entry {
-    grid-template-columns: clamp(58px, 18%, 112px) minmax(0, 1fr);
-    gap: var(--air-space-16);
-    padding-block: var(--air-space-16);
-  }
-  .tool-group-heading {
-    padding-inline-start: calc(clamp(58px, 18%, 112px) + var(--air-space-16));
-  }
-  .tool-entry + .tool-entry {
-    border-block-start: 1px solid var(--air-line);
-  }
-  .tool-sculpture {
-    grid-column: 1;
-  }
-  .tool-info {
-    grid-column: 2;
-  }
   .curiosity-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--air-space-12);
+  }
+  .kerr-artwork {
+    inline-size: min(78%, 20rem);
+  }
+}
+/* The two-column hero releases its marks on the right. Keep that track
+   open when the directory has room for only one entry per row. */
+@container (46em <= width < 52em) {
+  .tool-group-heading {
+    margin-inline: 0 calc(var(--tool-art-width) + var(--tool-art-gap));
+  }
+  .tool-entry {
+    grid-template-columns: minmax(0, 1fr) var(--tool-art-width);
+  }
+  .tool-info {
+    grid-column: 1;
+  }
+  .tool-sculpture {
+    grid-column: 2;
   }
 }
 @container (width <= 40rem) {
@@ -483,6 +520,9 @@ summary:focus-visible {
   }
 }
 @media (forced-colors: active) {
+  .tool-sculpture::after {
+    border-block-end: 1px solid GrayText;
+  }
   .air-button--primary {
     border-color: ButtonText;
   }

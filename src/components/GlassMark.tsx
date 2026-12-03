@@ -1,9 +1,15 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { watchPaperMotionRestriction } from "./mobile/motion-preferences";
 import "../styles/glass-mark.css";
 
-export const landingMark = "/glass/cloakyard.svg";
 const cells = ["0", "1", "2", "3", "4", "5", "open"] as const;
+const appearance = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
+const isDark = () => appearance?.matches ?? false;
+
+function watchAppearance(update: () => void) {
+  appearance?.addEventListener?.("change", update);
+  return () => appearance?.removeEventListener?.("change", update);
+}
 
 // The original mark builds its lower four cubes before the upper pair and the
 // open cell. They keep their artwork paint order throughout the descent.
@@ -29,6 +35,8 @@ function cubeArrival(element: SVGGElement, index: number, ease: string) {
 
 export function ClosingGlassMark({ completedOnReturn }: { completedOnReturn: boolean }) {
   const mark = useRef<HTMLDivElement>(null);
+  const dark = useSyncExternalStore(watchAppearance, isDark, isDark);
+  const source = dark ? "/cloakyard-mark-dark.svg" : "/cloakyard-mark.svg";
   useLayoutEffect(() => {
     if (
       !mark.current ||
@@ -116,8 +124,8 @@ export function ClosingGlassMark({ completedOnReturn }: { completedOnReturn: boo
       >
         {cells.map((cell) => (
           <g data-paper-cell={cell} key={cell}>
-            {/* Each fragment resolves the glass paint in its own SVG document in WebKit. */}
-            <image href={`${landingMark}#solo-${cell}`} width="128" height="128" />
+            {/* Keep fragment instances on a separate image cache key from the complete header badge. */}
+            <image href={`${source}?assembly#solo-${cell}`} width="128" height="128" />
           </g>
         ))}
       </svg>

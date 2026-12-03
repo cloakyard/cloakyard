@@ -1,6 +1,6 @@
 # Repository guidance
 
-Read `AGENTS.md` and the complete `DESIGN.md` before visible changes. Air 1.8.8 is
+Read `AGENTS.md` and the complete `DESIGN.md` before visible changes. Air 1.8.10 is
 the implementation baseline. `design/air/` in this repository owns the family
 contract; products receive self-contained, pinned copies.
 
@@ -25,7 +25,7 @@ Shared design commands:
 - `node scripts/test-air-family.mjs` compares built Yard/PDF/Drop/Resume/Roll/IMG/Tools public pages and secondary reading/recovery shells.
 - `node scripts/test-air-host-recovery.mjs` checks missing URLs at two path depths and follows the return link with JavaScript disabled. Supply `AIR_FAMILY_URLS` for the Workers previews or deployed origins and `PLAYWRIGHT_MODULE` for the browser driver.
 - `node scripts/test-air-growth.mjs` checks the homepage glass mobile, scroll handoffs, static preferences, responsive layout and directory links against the production build.
-- `node scripts/test-glass-colors.mjs` samples the rendered app pigments on the mobile, in flight and on the shelves.
+- `node scripts/test-yard-logos.mjs` checks the registered light and dark marks on the hanger, in flight and on each shelf.
 - `node scripts/test-air-landing-reveals.mjs` scrolls a built landing page in light and dark and checks the combined motion, reading order and navigation fallbacks. Set `AIR_PRODUCT` to the repository name (defaults to `cloakyard`), `SITE_URL`,
   `PLAYWRIGHT_MODULE` and `AIR_BROWSER` (chromium or webkit).
 - `node scripts/test-air-artwork-browsers.mjs` checks actual four-thread/no-memory
@@ -50,8 +50,8 @@ Shared design commands:
 A client-rendered React directory: no router, backend, analytics, external fonts,
 or runtime data fetch. `src/data/tools.ts` owns product names, descriptions,
 platform/privacy/status, local brand assets, source links and destinations. Product entries and
-exploration links render from that registry. KERR is a text exploration link,
-with no screenshot or simulated preview. Native macOS interfaces are outside scope.
+exploration links render from that registry. KERR’s text link and scroll-reactive
+light ring introduce its separate destination. Native macOS interfaces are outside scope.
 
 `src/App.tsx` composes header, hero, products, curiosity, principles and footer.
 Hash navigation preserves `#tools`, `#experiments`, `#principles`, `#invitation` and the skip
@@ -74,8 +74,8 @@ there is no stored homepage preference to migrate. Content-sized container queri
 make enlarged text reflow; 44px targets apply on coarse input. Keep semantic links,
 labels, decorative icon hiding, keyboard focus and the skip link intact.
 
-The frosted glass mobile groups the product registry in branches of six. Local
-illustrations include a glass tag for entries awaiting their own artwork. The
+The wire mobile groups registered app logos in branches of six. Each wire attaches
+to the centre of the painted top edge. The
 optional Three.js module follows document scroll from the mobile to each shelf.
 Docked objects stay in their app rows. The closing invitation assembles its
 own glass mark locally. A shared preference check keeps reduced-motion,

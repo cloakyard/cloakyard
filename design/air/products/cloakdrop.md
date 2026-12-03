@@ -32,9 +32,10 @@
   it is not a runtime dependency. Supplement it with native browser/zoom review and
   keep physical/assistive acceptance distinct from browser input emulation.
 
-- The hero assembles teal square pixels into FILE, PKG, ISO and ZIP silhouettes
+- The hero assembles frosted glass with teal edge accents into the FILE, PKG, ISO and ZIP pixel silhouettes
   using the portable artwork lifecycle and precomputed Lucide-derived pixel masks.
-  Run the finite sequence once with no playback controls; static/no-JS visits show FILE.
+  Use the same tint, bright rim and dark edge when the disc and its engraved
+  checksum receipt align. Keep the static/no-JS FILE and the shared finite replay.
   Suspend offscreen/hidden and retain completion across Back/Forward restoration.
   Keep real download actions immediately available and the actual native screenshot
   in the product section below the hero. No shader, React runtime or native UI change.

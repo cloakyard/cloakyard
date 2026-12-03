@@ -1,0 +1,48 @@
+.kerr-artwork {
+  display: block;
+  inline-size: min(100%, 26rem);
+  block-size: auto;
+  justify-self: center;
+  overflow: visible;
+  pointer-events: none;
+}
+.kerr-view,
+.kerr-disk {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.kerr-view {
+  transform: rotate(-10deg);
+}
+@supports (animation-timeline: view()) and (animation-range: 0% 100%) {
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    [data-paper-interactive] .curiosity {
+      view-timeline-name: --kerr-passage;
+    }
+    [data-paper-interactive] .kerr-view,
+    [data-paper-interactive] .kerr-disk {
+      animation: kerr-viewpoint auto linear both;
+      animation-timeline: --kerr-passage;
+      animation-range: cover 15% cover 85%;
+    }
+    [data-paper-interactive] .kerr-disk {
+      animation-name: kerr-inclination;
+    }
+  }
+}
+@keyframes kerr-viewpoint {
+  from {
+    transform: rotate(-19deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+@keyframes kerr-inclination {
+  from {
+    transform: scaleY(0.62);
+  }
+  to {
+    transform: scaleY(1.35);
+  }
+}

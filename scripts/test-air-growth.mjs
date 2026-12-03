@@ -1,8 +1,9 @@
-/** Check the production glass mobile and its real directory with a Playwright browser. */
+/** Check the production logo mobile and its real directory with a Playwright browser. */
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { productivityTools } from "../src/data/tools.ts";
 
 const sizes = [
@@ -105,49 +106,134 @@ async function verifyUnmaskedGlass(page) {
   return samples;
 }
 
-/** At the smallest three-column layout, the first artwork track starts inside
- * the horizontal span of the hero copy. Its leftward turn must clear the words. */
-async function verifyHeroTextClearance(page) {
-  await page.evaluate(async () => {
-    const walker = document.createTreeWalker(
-      document.querySelector(".hero-copy"),
-      NodeFilter.SHOW_TEXT,
-    );
-    const words = [];
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      for (const match of node.textContent.matchAll(/\S+/g)) {
-        const range = document.createRange();
-        range.setStart(node, match.index);
-        range.setEnd(node, match.index + match[0].length);
-        words.push(range);
+/** Scroll the actual painted objects past words, including the first platform
+ * heading. Ink keeps its own bounds even while an editorial reveal is playing. */
+async function verifyTextClearance(page, readers, pieces = "[data-paper-transit]") {
+  await page.evaluate(
+    async ({ readers, pieces }) => {
+      scrollTo({ top: 0, behavior: "instant" });
+      const obstacles = [];
+      let end = 0;
+      for (const block of document.querySelectorAll(readers)) {
+        end = Math.max(end, block.getBoundingClientRect().bottom + scrollY);
+        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          for (const match of node.textContent.matchAll(/\S+/g)) {
+            const range = document.createRange();
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            obstacles.push(range);
+          }
+        }
+        obstacles.push(...block.querySelectorAll("a, button"));
       }
-    }
-    const ornaments = [...document.querySelectorAll("[data-paper-transit]")];
-    const end = document.querySelector(".hero-copy").getBoundingClientRect().bottom + scrollY;
-    let checked = false;
-    for (let y = 0; y < end; y += 12) {
-      scrollTo({ top: y, behavior: "instant" });
-      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-      for (const piece of ornaments) {
-        if (piece.hidden) continue;
-        checked = true;
-        const a = piece.getBoundingClientRect();
-        for (const word of words) {
-          const b = word.getBoundingClientRect();
-          const dx = Math.min(a.right, b.right, innerWidth) - Math.max(a.left, b.left, 0);
-          const dy = Math.min(a.bottom, b.bottom, innerHeight) - Math.max(a.top, b.top, 0);
-          if (dx > 2 && dy > 2)
-            throw new Error(
-              `${piece.dataset.paperTransit} crossed “${word}” at ${innerWidth}×${innerHeight}, scroll ${scrollY}`,
-            );
+      const ornaments = [...document.querySelectorAll(pieces)];
+      const front = document.querySelector('[data-paper-transit="pdf"]');
+      const back = document.querySelector('[data-paper-transit="drop"]');
+      const threeColumns =
+        getComputedStyle(document.querySelector(".tool-list")).gridTemplateColumns.split(" ")
+          .length === 3;
+      let checked = false;
+      for (let y = 0; y < end; y += 12) {
+        scrollTo({ top: y, behavior: "instant" });
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        for (const piece of ornaments) {
+          if (piece.hidden || Number(getComputedStyle(piece).opacity) < 0.5) continue;
+          const a = piece.getBoundingClientRect();
+          if (a.top >= innerHeight || a.bottom <= 0) continue;
+          checked = true;
+          for (const obstacle of obstacles) {
+            const b = obstacle.getBoundingClientRect();
+            const dx = Math.min(a.right, b.right, innerWidth) - Math.max(a.left, b.left, 0);
+            const dy = Math.min(a.bottom, b.bottom, innerHeight) - Math.max(a.top, b.top, 0);
+            if (dx > 2 && dy > 2)
+              throw new Error(
+                `${piece.dataset.paperTransit} crossed “${obstacle.textContent ?? obstacle}” at ${innerWidth}×${innerHeight}, scroll ${scrollY}`,
+              );
+          }
+        }
+        if (threeColumns && front && back && !front.hidden && !back.hidden) {
+          const a = front.getBoundingClientRect();
+          const b = back.getBoundingClientRect();
+          const dx = a.x + a.width / 2 - b.x - b.width / 2;
+          const dy = a.y + a.height / 2 - b.y - b.height / 2;
+          if (Math.hypot(dx, dy) < Math.min(a.width, b.width) * 0.22)
+            throw new Error(`First-column logos obscure one another at scroll ${scrollY}`);
         }
       }
-    }
-    if (!checked) throw new Error("The text clearance check never observed a travelling ornament");
-    scrollTo({ top: 0, behavior: "instant" });
-    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      if (!obstacles.length || !checked)
+        throw new Error("Clearance sweep must see both text and glass");
+      scrollTo({ top: 0, behavior: "instant" });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    },
+    { readers, pieces },
+  );
+}
+
+/** Build a real second branch without changing the checkout or the preview
+ * under test. The original first six shelves must enter locally after selection. */
+export async function verifySeventhAppClearance(browser) {
+  const { build, preview } = await import("vite");
+  const outDir = await mkdtemp(resolve(tmpdir(), "yard-seventh-shelf-"));
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const context = await browser.newContext();
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, "deviceMemory", { value: undefined });
+    Object.defineProperty(navigator, "hardwareConcurrency", { value: 4 });
   });
+  let server;
+  try {
+    const config = { root, logLevel: "error", build: { outDir, emptyOutDir: true } };
+    await build({
+      ...config,
+      plugins: [
+        {
+          name: "seven-shelf-fixture",
+          enforce: "pre",
+          transform(code, id) {
+            if (id !== resolve(root, "src/data/tools.ts")) return;
+            return (
+              code +
+              `
+productivityTools.splice(6, Infinity, {
+          ...productivityTools[0], slug: "seventh-shelf", name: "Seventh shelf", platformType: "macos"
+        });`
+            );
+          },
+        },
+      ],
+    });
+    server = await preview({ ...config, preview: { host: "127.0.0.1", port: 0 } });
+    const page = await context.newPage();
+    for (const [width, height] of [
+      [390, 844],
+      [990, 600],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(server.resolvedUrls.local[0]);
+      await page.locator(".paper-transit-layer").waitFor();
+      await page.getByRole("button", { name: "Next branch" }).click();
+      await page.locator('[data-paper-piece="seventh-shelf"]').waitFor();
+      assert.equal(await page.locator("[data-paper-piece]").count(), 1);
+      assert.equal(await page.locator("[data-paper-slot]").count(), 7);
+      const expected = new URL(productivityTools[0].logo, page.url()).href;
+      await page.waitForFunction((expected) => {
+        const stage = document.querySelector('[data-paper-piece="seventh-shelf"]');
+        const shelf = document.querySelector('[data-paper-slot="seventh-shelf"] img');
+        return [stage, shelf].every((img) => img.complete && img.currentSrc === expected);
+      }, expected);
+      await verifyTextClearance(
+        page,
+        ".tool-group:first-child :is(.tool-info, .tool-group-heading)",
+        '[data-paper-transit]:not([data-paper-transit="seventh-shelf"])',
+      );
+    }
+  } finally {
+    await context.close();
+    if (server) await server.close();
+    await rm(outDir, { recursive: true, force: true });
+  }
 }
 
 /** Exercise the rendered boundaries; do not copy the animation's scroll timings. */
@@ -189,6 +275,9 @@ async function verifyPaperHandoffs(page) {
     const wires = hero.querySelector(".paper-wires");
     const sources = hero.querySelectorAll("img[data-paper-piece]");
     const singleBranch = sources.length === document.querySelectorAll("[data-paper-slot]").length;
+    const compact =
+      getComputedStyle(document.querySelector(".tool-list")).gridTemplateColumns.split(" ")
+        .length === 1;
     const records = [];
     for (const source of sources) {
       const slug = source.dataset.paperPiece;
@@ -243,7 +332,10 @@ async function verifyPaperHandoffs(page) {
           if (singleBranch && stop.owner === flyer) {
             const box = flyer.getBoundingClientRect();
             check(
-              box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight,
+              box.right > 0 &&
+                box.left < innerWidth &&
+                box.bottom > 0 &&
+                (box.top < innerHeight || (compact && stop.matches !== source)),
               "travelling paper left the viewport before reaching its shelf",
             );
           }
@@ -288,6 +380,40 @@ async function verifyPaperHandoffs(page) {
       }
       records.push({ slug, lifts, lands });
     }
+    if (compact && singleBranch && innerWidth === 390) {
+      // At the native directory anchor, pockets farther down the page must not
+      // queue against the entries the reader can see in the Web section.
+      const directory = document.querySelector("#tools");
+      directory.scrollIntoView({ block: "start", behavior: "instant" });
+      await nextFrame();
+      await nextFrame();
+      const anchor = scrollY;
+      const web = document.querySelector("#web-title").closest(".tool-group");
+      const mac = document.querySelector("#macos-title").closest(".tool-group");
+      const first = web.querySelector("[data-paper-slot]");
+      if (first.hasAttribute("data-paper-away"))
+        throw new Error("First Web shelf is empty at #tools");
+      for (const slot of mac.querySelectorAll("[data-paper-slot]")) {
+        const flyer = document.querySelector(`[data-paper-transit="${slot.dataset.paperSlot}"]`);
+        if (
+          !flyer.hidden &&
+          flyer.getBoundingClientRect().top <
+            Math.min(innerHeight, web.getBoundingClientRect().bottom)
+        )
+          throw new Error(
+            `${slot.dataset.paperSlot} queued against the visible Web entries at #tools`,
+          );
+      }
+      for (const { slug } of records) {
+        const slot = document.querySelector(`[data-paper-slot="${slug}"]`);
+        const box = slot.getBoundingClientRect();
+        const midpoint = scrollY + (box.top + box.bottom - innerHeight) / 2;
+        if (midpoint < anchor) continue;
+        await seek(midpoint);
+        if (slot.hasAttribute("data-paper-away") || opacity(slot.querySelector("img")) < 0.98)
+          throw new Error(`${slug} still travelling at its own viewport midpoint`);
+      }
+    }
     // Revisit the reported macOS frame and every section below it in both
     // directions. A piece that already landed belongs to its interactive shelf.
     const landmarks = ["#macos-title", ".curiosity-inner", "#principles", "[data-paper-close]"];
@@ -317,6 +443,113 @@ async function verifyPaperHandoffs(page) {
     await seek(0);
     return records;
   });
+}
+
+/** Isolate the pixels painted by one layer in the real stacked composition. */
+async function paintedShare(page, frame, layer) {
+  const capture = () => frame.screenshot({ scale: "css" });
+  const before = await capture();
+  const original = await layer.evaluate((el) => {
+    const original = el.style.visibility;
+    el.style.visibility = "hidden";
+    return original;
+  });
+  let after;
+  try {
+    after = await capture();
+  } finally {
+    await layer.evaluate((el, value) => {
+      el.style.visibility = value;
+    }, original);
+  }
+  return page.evaluate(
+    async (buffers) => {
+      const [on, off] = await Promise.all(
+        buffers.map(async (data) => {
+          const image = await createImageBitmap(
+            new Blob([new Uint8Array(data)], { type: "image/png" }),
+          );
+          const canvas = document.createElement("canvas");
+          canvas.width = image.width;
+          canvas.height = image.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(image, 0, 0);
+          image.close();
+          return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        }),
+      );
+      let count = 0;
+      for (let i = 0; i < on.length; i += 4) {
+        if (
+          Math.max(
+            Math.abs(on[i] - off[i]),
+            Math.abs(on[i + 1] - off[i + 1]),
+            Math.abs(on[i + 2] - off[i + 2]),
+          ) >= 10
+        )
+          count++;
+      }
+      return (4 * count) / on.length;
+    },
+    [[...before], [...after]],
+  );
+}
+
+async function verifyFolioLeaves(page) {
+  const book = page.locator(".principle-portfolio");
+  const frame = book.locator(".portfolio-scene");
+  await frame.scrollIntoViewIfNeeded();
+  for (const pose of [0, 1, 2]) {
+    const choice = book.locator(".principle-choice").nth(pose);
+    const plate = book.locator(`[data-folio-principle="${pose}"]`);
+    assert.equal(await plate.locator("text").textContent(), await choice.textContent());
+    await choice.evaluate((button) => button.click());
+    await page.waitForFunction((pose) => {
+      const book = document.querySelector(".principle-portfolio");
+      return (
+        Number(book.dataset.portfolio) === pose &&
+        !book
+          .querySelector(".portfolio-book")
+          .getAnimations({ subtree: true })
+          .some((a) => a.playState === "running")
+      );
+    }, pose);
+    const ink = await paintedShare(page, frame, plate);
+    assert.ok(
+      ink > 0.001,
+      `Principle ${pose + 1} must visibly print its own illustration and title (share ${ink})`,
+    );
+    if (pose === 0) {
+      const coating = await paintedShare(page, frame, book.locator(".portfolio-cover"));
+      assert.ok(
+        coating > 0.018,
+        "The closed translucent cover must add visible material while the paper remains readable",
+      );
+    }
+  }
+}
+
+/** The disk follows the native view timeline in either scroll direction. */
+async function verifyKerrPassage(page, reduced = false) {
+  const result = await page.locator(".curiosity").evaluate(async (section) => {
+    const disk = section.querySelector(".kerr-disk");
+    const top = scrollY + section.getBoundingClientRect().top;
+    const transforms = [];
+    for (const height of [0.82, 0.18, 0.82]) {
+      scrollTo({ top: top - height * innerHeight, behavior: "instant" });
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      transforms.push(getComputedStyle(disk).transform);
+    }
+    return {
+      transforms,
+      supported:
+        CSS.supports("animation-timeline: view()") && CSS.supports("animation-range: 0% 100%"),
+    };
+  });
+  const [early, later, reverse] = result.transforms;
+  assert.equal(reverse, early, "Reverse scrolling must recover the same disk inclination");
+  if (reduced || !result.supported) assert.equal(early, later, "The static disk must remain still");
+  else assert.notEqual(early, later, "Scrolling the KERR chapter must open its disk");
 }
 
 /** Check the hinge and both page turns, including the journey between poses. */
@@ -461,6 +694,18 @@ async function verifyCubeAssembly(page, url, direct) {
     });
     await mark.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   }
+  const markSource = await page.evaluate(() =>
+    matchMedia("(prefers-color-scheme: dark)").matches
+      ? "/cloakyard-mark-dark.svg"
+      : "/cloakyard-mark.svg",
+  );
+  assert.deepEqual(
+    await mark
+      .locator("[data-paper-cell] image")
+      .evaluateAll((images) => images.map((image) => image.getAttribute("href")).sort()),
+    ["0", "1", "2", "3", "4", "5", "open"].map((cell) => markSource + "?assembly#solo-" + cell),
+    "Assembly must use the original geometry of all seven canonical cells",
+  );
   const replay = mark.getByRole("button", { name: /Replay Cloakyard/i });
   for (const action of ["arrival", "replay"]) {
     if (action === "replay") await replay.press("Enter");
@@ -530,7 +775,16 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
             .map((tool) => [tool.name, new URL(tool.href).href]),
         ),
       );
-      assert.equal(await page.locator(".tool-logo").count(), productivityTools.length);
+      assert.equal(
+        await page.locator(".tool-entry img").count(),
+        productivityTools.length,
+        "Each directory row has exactly one mark, owned by its shelf",
+      );
+      const header = page.locator(".site-header .air-page-mark");
+      assert.equal(
+        await header.evaluate((img) => img.currentSrc.replace(location.origin, "")),
+        colorScheme === "dark" ? "/cloakyard-mark-dark.svg" : "/cloakyard-mark.svg",
+      );
       assert.equal(await page.locator("[data-paper-slot]").count(), productivityTools.length);
       await page.evaluate(() =>
         Promise.all(
@@ -546,7 +800,7 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       );
       assert.equal(
         await page
-          .locator(".tool-name picture img")
+          .locator("[data-paper-slot] img")
           .first()
           .evaluate((i) => i.currentSrc.endsWith("-dark.svg")),
         colorScheme === "dark",
@@ -579,26 +833,36 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
           JSON.stringify({ width, height, colorScheme, font, geometry }),
         );
       }
-      if (width === 390) {
-        const directoryTops = await hero.evaluate(async (stage) => {
+      if (width === 320 || width === 390) {
+        const { positions, captions } = await hero.evaluate(async (stage) => {
           const directory = document.querySelector("#tools");
+          const status = document.querySelector(".paper-caption [role=status]");
           const top = () => directory.getBoundingClientRect().top + scrollY;
           const positions = [top()];
+          const captions = {};
           for (const grip of stage.querySelectorAll("[data-paper-grip]")) {
             grip.focus({ preventScroll: true });
             await new Promise(requestAnimationFrame);
             positions.push(top());
+            captions[grip.dataset.paperGrip] = status.textContent;
           }
           document.activeElement.blur();
-          return positions;
+          return { positions, captions };
         });
+        for (const tool of productivityTools.filter((entry) => entry.slug in captions)) {
+          const platform = ["drop", "roll", "tools"].includes(tool.slug)
+            ? "Native Swift app for macOS 27"
+            : (tool.hangerCaption ?? tool.platform);
+          assert.equal(captions[tool.slug], `${tool.name} · ${platform}`);
+        }
         assert.ok(
-          Math.max(...directoryTops) - Math.min(...directoryTops) < 1,
-          "Changing the focused ornament at 200% text must not shift the directory",
+          Math.max(...positions) - Math.min(...positions) < 1,
+          "Focusing each app at 200% text must keep the directory in place",
         );
       }
       await page.evaluate(() => document.documentElement.style.removeProperty("font-size"));
-      if (width === 990 && height === 600) await verifyHeroTextClearance(page);
+      if (width === 768 || width === 1280 || (width === 990 && height === 600))
+        await verifyTextClearance(page, ".hero-copy, .tool-group:first-child .tool-group-heading");
       if (width === 390 || width === 1440) {
         const paintSamples = width === 1440 ? await verifyUnmaskedGlass(page) : [];
         const papers = await verifyPaperHandoffs(page);
@@ -634,6 +898,20 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
             return Math.hypot(box.x - x, box.y - y) > 0.5;
           },
           { slug: await piece.getAttribute("data-paper-piece"), x: before.x, y: before.y },
+        );
+        assert.ok(
+          await piece.evaluate((image) => {
+            const entry = document
+              .querySelector(`[data-paper-slot="${image.dataset.paperPiece}"]`)
+              .closest("article");
+            const caption = document.querySelector(".paper-caption");
+            return (
+              caption.querySelector("img")?.currentSrc ===
+                entry.querySelector("[data-paper-slot] img").currentSrc &&
+              caption.textContent.includes(entry.querySelector(".tool-name").textContent.trim())
+            );
+          }),
+          "The selected mark must disclose its product name and logo",
         );
         await page.locator(".hero-actions a").first().click();
         assert.equal(new URL(page.url()).hash, "#tools");
@@ -699,6 +977,8 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       result.layouts.push({ width, height, colorScheme });
       if (width === 390 || width === 1440) {
         await verifyBook(page);
+        if (width === 390) await verifyFolioLeaves(page);
+        if (width === 1440) await verifyKerrPassage(page);
         await verifyCubeAssembly(page, url, width === 390);
         await verifyReadingHistory(page, url, width, height);
       }
@@ -743,6 +1023,26 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     });
     assert.equal(await page.locator("[data-paper-close] [data-paper-cell]").count(), 7);
+    const expected = productivityTools.map((tool) => [tool.slug, tool.logo]);
+    assert.ok(
+      await page.evaluate(
+        (expected) =>
+          expected.every(([slug, path]) =>
+            [
+              document.querySelector(`[data-paper-piece="${slug}"]`),
+              document.querySelector(`[data-paper-slot="${slug}"] img`),
+            ].every(
+              (image) =>
+                image?.complete &&
+                image.naturalWidth > 0 &&
+                new URL(image.currentSrc).pathname === path &&
+                getComputedStyle(image).opacity === "1",
+            ),
+          ),
+        expected,
+      ),
+      `${mode}: static hanger and shelf must retain the registered marks`,
+    );
     assert.equal(await page.getByRole("button", { name: /Replay Cloakyard/i }).count(), 0);
     assert.ok(
       await page
@@ -754,6 +1054,31 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
           ),
         ),
     );
+    if (mode === "reduced") {
+      await verifyKerrPassage(page, true);
+      await verifyFolioLeaves(page);
+      const mark = page.locator("[data-paper-close]");
+      assert.ok(
+        (await paintedShare(page, mark, mark.locator("svg"))) > 0.26,
+        "The static invitation must present a complete, visible mark",
+      );
+      const cells = mark.locator("[data-paper-cell]");
+      // The first foundation cube is almost entirely behind the other six
+      // once assembled. Isolating each cell distinguishes valid occlusion
+      // from a broken fragment or a browser painting seven full badges.
+      for (const cell of await cells.all()) {
+        const id = await cell.getAttribute("data-paper-cell");
+        await cells.evaluateAll((nodes, id) => {
+          for (const node of nodes)
+            node.style.visibility = node.dataset.paperCell === id ? "" : "hidden";
+        }, id);
+        const share = await paintedShare(page, mark, cell);
+        assert.ok(share > 0.045 && share < 0.15, `Static cube ${id} painted ${share} of the frame`);
+      }
+      await cells.evaluateAll((nodes) => {
+        for (const node of nodes) node.style.removeProperty("visibility");
+      });
+    }
     if (mode !== "live-reduced")
       assert.ok(!requests.some((u) => /\/paper-transit[^/]*\.js/.test(u)));
     assert.ok(
@@ -768,6 +1093,7 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
   for (const tool of productivityTools)
     assert.equal(await staticPage.locator(`noscript a[href="${tool.href}"]`).count(), 1);
   await staticContext.close();
+  await verifySeventhAppClearance(browser);
   assert.deepEqual(result.errors, []);
   if (out) await writeFile(resolve(out, "growth.json"), JSON.stringify(result, null, 2));
   return result;

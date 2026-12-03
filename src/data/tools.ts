@@ -9,12 +9,16 @@ export interface YardProject {
 export interface ProductivityTool extends YardProject {
   platformType: "web" | "macos";
   platform: string;
+  /** Optional selected-caption copy. The directory platform lists installation requirements. */
+  hangerCaption?: string;
   privacy: string;
   status: "Live" | "Beta" | "Preview";
   logo: string;
-  /** Decorative glass pigment, including the dark appearance where they differ. */
-  artworkPigment?: string;
+  /** Transparent inset on each side of the circular master, as a fraction of the image. */
+  logoInset?: number;
 }
+
+const nativeSwiftCaption = "Native Swift app for macOS 27";
 
 export const productivityTools: ProductivityTool[] = [
   {
@@ -28,7 +32,6 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Files stay local",
     status: "Live",
     logo: "/brands/cloakpdf-mark.svg",
-    artworkPigment: "var(--air-light-cloakpdf)",
   },
   {
     name: "CloakResume",
@@ -42,7 +45,6 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Drafts stay local",
     status: "Live",
     logo: "/brands/cloakresume-mark.svg",
-    artworkPigment: "var(--air-light-cloakresume)",
   },
   {
     name: "CloakIMG",
@@ -55,7 +57,6 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Pixels stay local",
     status: "Live",
     logo: "/brands/cloakimg-mark.svg",
-    artworkPigment: "var(--air-light-cloakimg)",
   },
   {
     name: "CloakDrop",
@@ -65,11 +66,12 @@ export const productivityTools: ProductivityTool[] = [
     href: "https://drop.cloakyard.com",
     repo: "https://github.com/cloakyard/cloakdrop",
     platformType: "macos",
-    platform: "macOS · Native",
+    hangerCaption: nativeSwiftCaption,
+    platform: "macOS 26+ · Apple silicon",
     privacy: "Zero telemetry",
     status: "Beta",
     logo: "/brands/cloakdrop-mark.svg",
-    artworkPigment: "var(--air-light-cloakdrop)",
+    logoInset: 3 / 128,
   },
   {
     name: "CloakRoll",
@@ -79,12 +81,11 @@ export const productivityTools: ProductivityTool[] = [
     href: "https://roll.cloakyard.com",
     repo: "https://github.com/cloakyard/cloakroll",
     platformType: "macos",
+    hangerCaption: nativeSwiftCaption,
     platform: "macOS 26+ · Apple silicon",
     privacy: "Originals stay yours",
     status: "Beta",
     logo: "/brands/cloakroll-mark.svg",
-    // Body stop of the violet foreground ridge in the official film mark.
-    artworkPigment: "light-dark(#6f4abc, #b090ea)",
   },
   {
     name: "CloakTools",
@@ -94,12 +95,11 @@ export const productivityTools: ProductivityTool[] = [
     href: "https://tools.cloakyard.com",
     repo: "https://github.com/cloakyard/cloaktools",
     platformType: "macos",
+    hangerCaption: nativeSwiftCaption,
     platform: "macOS 27+ · Apple silicon",
     privacy: "Files stay local",
     status: "Preview",
     logo: "/brands/cloaktools-mark.svg",
-    // Body stop of the cobalt case in the official toolbox mark.
-    artworkPigment: "light-dark(#2862da, #427be4)",
   },
 ];
 

@@ -25,17 +25,25 @@ function traceArrival(
   to: PaperBox,
   time: number,
   clearY: number,
-  wide: { laterRow: boolean; roundCopy: boolean },
-  lane?: { y: number; release: number; settle: number },
+  wide: {
+    laterRow: boolean;
+    roundCopy: boolean;
+    aisleX: number;
+    aisleWidth: number;
+    bayHeight: number;
+  },
+  lane?: { y: number; turnY: number; release: number; settle: number },
   orientation?: { tilt: number; turn: number },
 ) {
   const t = smooth(time);
-  // On narrow screens the mobile fans into a column. Each object holds its
-  // own height until its app reaches it, then eases into the scrolling row.
+  // On narrow screens each object turns into the art column before descending
+  // to its own shelf. Distant objects can continue beyond the viewport.
   let sideways: number;
   let y: number;
   if (lane) {
-    const free = mix(from.y, lane.y, smooth(lane.release));
+    const free =
+      mix(from.y, lane.turnY, smooth(lane.release)) +
+      (lane.y - lane.turnY) * smooth(progress(lane.release, 0.5, 1));
     // Keep each object's release height. As the first heading approaches,
     // complete the horizontal turn before the object can reach its lettering.
     const turn = smooth(Math.min(1, lane.release * 1.4));
@@ -46,7 +54,10 @@ function traceArrival(
   } else {
     // Cross above the directory, then descend down the artwork track. Match
     // velocity at the bend to keep the object moving as it turns downward.
-    const crossing = Math.max(from.y, Math.min(clearY, to.y));
+    // The lower row crosses over the empty display bays. Give it vertical
+    // separation from the discs heading to the front row.
+    const crossingY = clearY + (wide.laterRow ? wide.bayHeight * 0.65 : 0);
+    const crossing = Math.max(from.y, Math.min(crossingY, to.y));
     const split = wide.laterRow ? 0.41 : 0.68;
     const approach = progress(time, 0, split);
     const descent = progress(time, split, 1);
@@ -62,12 +73,22 @@ function traceArrival(
           speed * split * approach ** (wide.roundCopy ? 7 : 2) * (1 - approach)
         : mix(crossing, to.y, smooth(descent)) + speed * (1 - split) * descent * (1 - descent) ** 2;
   }
+  let x = mix(from.x, to.x, sideways);
+  let width = mix(from.width, to.width, t);
+  if (!lane && wide.aisleWidth > 0) {
+    // Descend through the empty strip after the caption. Approach the actual
+    // object at full size only once the lower display bay is clear of text.
+    const dock = smooth(progress(y, to.y - wide.bayHeight * 0.48, to.y));
+    x = mix(mix(from.x, wide.aisleX, sideways), to.x, dock);
+    const travellingWidth = Math.min(from.width, wide.aisleWidth * 0.9);
+    width = mix(mix(from.width, travellingWidth, sideways), to.width, dock);
+  }
   const lean = Math.sin(Math.PI * t) * Math.sign(to.x - from.x);
   return {
-    x: mix(from.x, to.x, sideways),
+    x,
     y,
-    width: mix(from.width, to.width, t),
-    height: mix(from.height, to.height, t),
+    width,
+    height: width * mix(from.height / from.width, to.height / to.width, t),
     turn: (orientation?.turn ?? 0) * (1 - t) + lean * 0.22,
     tilt: (orientation?.tilt ?? 0) * (1 - t) + lean * 0.085,
   };
@@ -89,20 +110,22 @@ export function mountPaperTransit(root: HTMLElement): () => void {
   root.append(layer);
 
   const papers = slots.flatMap((slot, index) => {
-    const image = slot.querySelector("img");
+    const picture = slot.querySelector("picture");
+    const image = picture?.querySelector("img");
     const slug = slot.dataset.paperSlot;
-    if (!image || !slug) return [];
-    const clone = document.createElement("img");
-    clone.alt = "";
-    clone.draggable = false;
+    if (!picture || !image || !slug) return [];
+    // The same native sources follow a live theme change even midway through a flight.
+    const flyingPicture = picture.cloneNode(true) as HTMLPictureElement;
+    const clone = flyingPicture.querySelector("img")!;
     clone.className = "paper-transit-sheet";
     clone.dataset.paperTransit = slug;
-    clone.style.filter = image.style.filter;
+    // A hidden image may report its intrinsic width instead of its laid-out size.
+    // Keep one basis across the release frame and every subsequent transform.
+    const basis = image.naturalWidth || 128;
+    clone.width = clone.height = basis;
     clone.hidden = true;
-    // Reuse the exact file selected by the native, theme-aware artwork.
-    // Wait for the native image to load before sharing its cached resource.
-    layer.append(clone);
-    return [{ slot, slug, image, clone, index }];
+    layer.append(flyingPicture);
+    return [{ slot, slug, image, clone, index, basis }];
   });
   if (!papers.length) {
     layer.remove();
@@ -134,18 +157,28 @@ export function mountPaperTransit(root: HTMLElement): () => void {
     const list = papers[0].slot.closest(".tool-list");
     const stacked = !!list && getComputedStyle(list).gridTemplateColumns.split(" ").length === 1;
     const slotBoxes = papers.map(({ slot, image }) => {
-      // The artwork is centered in its shelf. A nudge rotates the glass, so
-      // measure the resting frame independently of that temporary transform.
-      const center = centered(slot.getBoundingClientRect());
+      // Layout offsets keep the resting edge on its shelf while a nudge
+      // temporarily rotates the painted glass around its attachment.
+      const bay = slot.getBoundingClientRect();
+      const room = slot.closest(".tool-entry")!.getBoundingClientRect();
+      const aisleWidth = room.right - bay.right;
       const style = getComputedStyle(image);
       return {
-        x: center.x,
-        y: center.y + scroll,
+        x: bay.left + image.offsetLeft + parseFloat(style.width) / 2,
+        y: bay.top + image.offsetTop + parseFloat(style.height) / 2 + scroll,
+        aisleWidth,
+        aisleX: bay.right + aisleWidth / 2,
+        bayHeight: bay.height,
         width: parseFloat(style.width),
         height: parseFloat(style.height),
       };
     });
     const copy = root.querySelector(".hero-copy")?.getBoundingClientRect();
+    const heading = root.querySelector(".tool-group-heading");
+    const headingRight = Math.max(
+      0,
+      ...Array.from(heading?.children ?? [], (child) => child.getBoundingClientRect().right),
+    );
     const directory = root.querySelector<HTMLElement>("#tools");
     const directoryTop = directory
       ? directory.getBoundingClientRect().top +
@@ -162,10 +195,18 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       height < window.innerWidth ? Math.max(...slotBoxes.map((box) => box.height)) + 6 : 0;
     const laneStep = Math.max((height * 0.835 - firstLane) / (branchCapacity - 1), minimumStep);
     const shown = papers
-      .map(({ slug }, i) => ({ slug, top: slotBoxes[i].y }))
+      .map(({ slug }, i) => ({ slug, top: slotBoxes[i].y, halfHeight: slotBoxes[i].height / 2 }))
       .filter(({ slug }) => sources.has(slug));
     const lanes = new Map(
-      shown.sort((a, b) => a.top - b.top).map(({ slug }, i) => [slug, firstLane + i * laneStep]),
+      shown
+        .sort((a, b) => a.top - b.top)
+        .map(({ slug, top, halfHeight }, i) => {
+          // Follow the measured spacing between shelves. A distant branch may
+          // start many screens away; it can await its shelf entirely below the fold.
+          const shelfY = firstLane + top - slotBoxes[0].y;
+          const y = Math.min(shelfY, height + settle + (2 * i + 1) * halfHeight);
+          return [slug, { y, turnY: Math.min(y, firstLane + i * laneStep) }];
+        }),
     );
     // Send the pieces with farther to go first, so the nearer ones can settle
     // behind them without being overtaken in the same narrow artwork track.
@@ -183,8 +224,8 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       settle,
       firstLane,
       fanTravel: Math.max(height * 0.48, heroRect.width * 0.43),
-      headingTop:
-        (root.querySelector(".tool-group-heading")?.getBoundingClientRect().top ?? 0) + scroll,
+      headingTop: (heading?.getBoundingClientRect().top ?? 0) + scroll,
+      headingRight,
       lanes,
       releaseOrder,
       sizes,
@@ -260,12 +301,6 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         slot.removeAttribute("data-paper-away");
         continue;
       }
-      const url = image.currentSrc || image.src;
-      if (clone.src !== url) {
-        clone.src = url;
-        clone.style.width = image.naturalWidth + "px";
-        clone.style.height = image.naturalHeight + "px";
-      }
       const position = scene.releaseOrder.get(item.slug);
       const begin = start + (position ?? index % branchCapacity) * stagger;
       const rowGap = dest.y + scroll - scene.slots[0].y;
@@ -281,11 +316,10 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         ) - lead,
       );
       const { firstLane, settle } = scene;
-      const laneY = scene.stacked ? scene.lanes.get(item.slug) : undefined;
+      const lane = scene.stacked ? scene.lanes.get(item.slug) : undefined;
       // Align the full fan to its artwork track before the first heading arrives.
       const fanEnd = Math.min(start + scene.fanTravel, scene.slots[0].y - firstLane);
-      const dock =
-        laneY === undefined ? wideDock : Math.max(begin + 1, dest.y + scroll - laneY + settle);
+      const dock = lane ? Math.max(begin + 1, dest.y + scroll - lane.y + settle) : wideDock;
       const arrival = progress(scroll, begin, dock);
       lastDock = Math.max(lastDock, dock);
       source?.toggleAttribute(travelling, arrival > 0);
@@ -300,7 +334,9 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         clone.hidden = true;
         continue;
       }
-      const origin = sourceBox ?? { ...dest, y: dest.y - Math.min(80, height * 0.12) };
+      // Objects on another branch appear inside their own bay; there is no
+      // suspended source to carry past an earlier platform heading.
+      const origin = sourceBox ?? { ...dest, y: dest.y - Math.min(12, dest.bayHeight * 0.06) };
       const flight = traceArrival(
         origin,
         dest,
@@ -308,13 +344,20 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         scene.headingTop - scroll - Math.max(origin.height, dest.height) * 0.65 - 6,
         {
           laterRow,
+          // Front-row marks can descend straight into their bays once past
+          // the heading. Leave the outer aisle open for the next row.
+          aisleX: laterRow
+            ? dest.aisleX
+            : Math.max(dest.x, scene.headingRight + Math.max(origin.width, dest.width) / 2 + 8),
+          aisleWidth: source && !scene.stacked ? dest.aisleWidth : 0,
+          bayHeight: dest.bayHeight,
           roundCopy:
             !laterRow && origin.x > scene.copyRight && dest.x - dest.width / 2 < scene.copyRight,
         },
-        laneY === undefined
+        !lane
           ? undefined
           : {
-              y: laneY,
+              ...lane,
               release: progress(scroll, begin, Math.min(dock - settle, fanEnd)),
               settle,
             },
@@ -323,9 +366,7 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       rotation.set(0, flight.turn, flight.tilt, "ZXY");
       matrix
         .makeRotationFromEuler(rotation)
-        .scale(
-          scale.set(flight.width / image.naturalWidth, flight.height / image.naturalHeight, 1),
-        );
+        .scale(scale.set(flight.width / item.basis, flight.height / item.basis, 1));
       matrix.setPosition(flight.x - scene.left, flight.y + scroll - scene.top, 0);
       clone.style.transform = `matrix3d(${matrix.elements.join(",")}) translate(-50%, -50%)`;
       clone.style.opacity = source ? "1" : String(smooth(time));

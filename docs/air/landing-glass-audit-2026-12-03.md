@@ -1,5 +1,9 @@
 # Cloakyard landing glass audit
 
+The homepage now follows six layered glass objects from a hanging mobile into the app directory. The folio and the closing mark carry the family blue through the lower half of the page. [Current design and verification](layered-directory-2026-12-03.md)
+
+## Earlier scroll and material passes
+
 | Before                                                                                                                                    | After                                                                                                                                                                   | Why                                                                                                                                                                                                                                    |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The blue page could descend into the macOS group after landing beside CloakPDF. The résumé and image slide could leave their shelves too. | Each object makes one trip from the mobile to its own interactive shelf. It returns only when the reader scrolls back past that landing point.                          | The previous animation launched a second flight to the invitation. Removing that flight fixes the misplaced icons and lets the lower page scroll without updating the transit layer. See `src/components/mobile/paper-transit.ts:196`. |
@@ -10,7 +14,7 @@
 | At 320px with doubled text, the last word of the invitation extended 1px beyond the viewport.                                             | The mark stacks above the invitation copy when the available width falls to 16em.                                                                                       | The complete invitation fits without horizontal scrolling. See `src/styles/principles.css:389`.                                                                                                                                        |
 | A bandwidth change could remount the whole transit layer even when the Save-Data setting stayed the same.                                 | The shared listener updates its subscribers only when the effective motion preference changes.                                                                          | A network notification preserves an active interaction. See `src/components/mobile/motion-preferences.ts:26`.                                                                                                                          |
 
-## App colours
+## Earlier full-pigment artwork
 
 | App         | Glass                 | Light pigment | Dark pigment |
 | ----------- | --------------------- | ------------- | ------------ |
@@ -68,7 +72,7 @@ Knip 6.50.0 and TypeScript’s unused-code checks reported no unused landing mod
 
 ## Verification
 
-Run a production build with `vp run build`, serve it with `vp preview`, and point `SITE_URL` at that preview. Run `scripts/test-air-growth.mjs`, `scripts/test-glass-colors.mjs` and `scripts/test-air-landing-reveals.mjs` with `AIR_BROWSER=chromium` and again with `AIR_BROWSER=webkit`. Set `PLAYWRIGHT_MODULE` when supplying an external Playwright installation. The growth suite covers twelve viewport sizes in both themes, including the short laptop. The reveal suite includes breakpoint neighbours, fragments, history, keyboard focus and print.
+Run a production build with `vp run build`, serve it with `vp preview`, and point `SITE_URL` at that preview. For the current [official-logo directory](directory-app-marks-2026-12-03.md), run `scripts/test-air-growth.mjs`, `scripts/test-yard-logos.mjs` and `scripts/test-air-landing-reveals.mjs` with `AIR_BROWSER=chromium` and again with `AIR_BROWSER=webkit`. Set `PLAYWRIGHT_MODULE` when supplying an external Playwright installation. The growth suite covers twelve viewport sizes in both themes, including the short laptop. The reveal suite includes breakpoint neighbours, fragments, history, keyboard focus and print.
 
 Modern Web Guidance informed the use of decorative images with empty alternatives, visible product names and static artwork for motion-restricted visits. The homepage, privacy and recovery link checks cover 308 layout states and 110 keyboard checks. The production build checks crawler metadata and the social PNG. The portable specifications were regenerated and verified in a staged family checkout. Sibling products retain their pinned bundles until their own update. Touch input was emulated. Physical-device and screen-reader testing remain open.
 

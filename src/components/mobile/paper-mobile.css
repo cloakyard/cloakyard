@@ -8,7 +8,13 @@
   position: relative;
   isolation: isolate;
   aspect-ratio: 1.6;
-  background: radial-gradient(ellipse 50% 40% at 50% 57%, var(--air-surface-soft), transparent);
+  background:
+    radial-gradient(ellipse 42% 33% at 62% 62%, var(--air-surface-soft), transparent),
+    radial-gradient(
+      ellipse 56% 36% at 44% 39%,
+      color-mix(in oklab, var(--air-light-cloakyard) 5%, transparent),
+      transparent
+    );
 }
 .paper-art,
 .paper-wires {
@@ -24,32 +30,25 @@
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(
-    1.15cqw 1.55cqw 0.48cqw
-      light-dark(color-mix(in srgb, var(--air-scrim) 55%, transparent), var(--air-scrim))
-  );
+  filter: drop-shadow(0.4cqw 0.75cqw 0.5cqw color-mix(in srgb, var(--air-scrim) 36%, transparent));
 }
 .paper-wires path {
   vector-effect: non-scaling-stroke;
 }
 .paper-wires [data-wire="cords"] {
-  stroke: light-dark(
-    color-mix(in srgb, var(--air-line-control) 87%, var(--air-warning)),
-    color-mix(in srgb, var(--air-ink-muted) 85%, var(--air-ink))
-  );
-  stroke-width: max(0.75px, 0.09cqw);
+  stroke: color-mix(in srgb, var(--air-line-control) 52%, var(--air-ink-secondary));
+  stroke-width: max(1px, 0.09cqw);
 }
-.paper-wires [data-wire="rods"],
-.paper-wires [data-wire="hook"] {
-  stroke: color-mix(in srgb, var(--air-ink-secondary) 68%, var(--air-ink));
-  stroke-width: max(1.3px, 0.28cqw);
+.paper-wires [data-wire="rods"] {
+  stroke: color-mix(in srgb, var(--air-ink-secondary) 62%, var(--air-line-control));
+  stroke-width: max(1.2px, 0.24cqw);
 }
 .paper-wires [data-wire="joints"] {
   fill: light-dark(
     color-mix(in srgb, var(--air-line-control) 82%, var(--air-surface)),
     color-mix(in srgb, var(--air-ink-muted) 45%, var(--air-line-control))
   );
-  stroke: color-mix(in srgb, var(--air-ink) 68%, var(--air-ink-secondary));
+  stroke: var(--air-ink-secondary);
   stroke-width: max(0.6px, 0.12cqw);
 }
 .paper-leaf {
@@ -57,6 +56,12 @@
   width: 0;
   height: 0;
   pointer-events: none;
+}
+.site-shell :is([data-paper-piece], [data-paper-transit], .tool-paper) {
+  filter: var(--glass-object-shadow);
+}
+.paper-leaf picture {
+  display: contents;
 }
 .paper-leaf img {
   display: block;
@@ -109,6 +114,11 @@
   padding-block: var(--air-space-8);
   min-height: 2.25rem;
 }
+.paper-caption-mark {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
 .paper-branches {
   margin-block: var(--air-space-8);
 }
@@ -117,6 +127,12 @@
     display: grid;
     grid-template-columns: auto minmax(0, max-content);
     min-height: max(2.25rem, calc(2lh + 2 * var(--air-space-8)));
+  }
+}
+/* At phone width with enlarged text, the longest app caption wraps to three lines. */
+@container (width < 10.5em) {
+  .paper-caption {
+    min-height: calc(3lh + 2 * var(--air-space-8));
   }
 }
 @container (max-width: 510px) {
