@@ -14,6 +14,8 @@ const cells = [
 ] as const;
 
 export const solidCells = cells.length - 1;
+const svgNamespace = "http://www.w3.org/2000/svg";
+let paintSequence = 0;
 
 export function closingCell(rect: DOMRect, index: number) {
   const unit = (Math.min(rect.width, rect.height) * 0.86) / 89.6;
@@ -32,11 +34,35 @@ export function createPaperFold(layer: HTMLElement, index: number, outlined = fa
   node.dataset.paperCell = outlined ? "open" : String(index);
   // Nearer cells paint over the rear faces in the same order as the brand artwork.
   node.style.zIndex = String(index + 1);
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const svg = document.createElementNS(svgNamespace, "svg");
   svg.setAttribute("viewBox", "-64 -64 128 128");
+  const paints = document.createElementNS(svgNamespace, "defs");
+  const paintId = ++paintSequence;
+  svg.append(paints);
   const faces = ["front", "right", "top"].map((name) => {
-    const face = document.createElementNS(svg.namespaceURI!, "polygon");
+    const face = document.createElementNS(svgNamespace, "polygon");
     face.setAttribute("class", `paper-fold-${name}`);
+    if (!outlined) {
+      // Keep each paint inside its own cell so it also works when neighbouring
+      // cells are hidden or have not yet started folding.
+      const gradient = document.createElementNS(svgNamespace, "linearGradient");
+      gradient.id = `yard-satin-${paintId}-${name}`;
+      gradient.setAttribute("class", `paper-fold-paint-${name}`);
+      gradient.setAttribute("x2", "85%");
+      gradient.setAttribute("y2", "100%");
+      for (const [offset, tone] of [
+        ["0", "light"],
+        [".44", "satin"],
+        ["1", "depth"],
+      ]) {
+        const stop = document.createElementNS(svgNamespace, "stop");
+        stop.setAttribute("offset", offset);
+        stop.setAttribute("stop-color", `var(--fold-${tone})`);
+        gradient.append(stop);
+      }
+      paints.append(gradient);
+      face.setAttribute("fill", `url(#${gradient.id})`);
+    }
     svg.append(face);
     return face;
   });

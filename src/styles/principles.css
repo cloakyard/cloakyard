@@ -97,8 +97,8 @@
   margin-block-start: var(--air-space-8);
 }
 
-/* Blue linen, cream paper and printed ink are the portfolio's materials,
-   identical in both appearances just like the photographs in the directory. */
+/* The portfolio's glass is confined to the sculpture. Its cloudy body,
+   polished rim and etched leaves use local paint in both appearances. */
 .portfolio-scene {
   inline-size: 100%;
   max-inline-size: 26rem;
@@ -110,14 +110,21 @@
   perspective: 950px;
 }
 .portfolio-book {
-  color-scheme: light;
-  --folio-dye: color-mix(in srgb, var(--air-light-cloakyard) 57%, var(--air-light-cloakdrop));
-  --folio-ink: color-mix(in srgb, var(--folio-dye) 52%, var(--air-ink-secondary));
-  --folio-linen: color-mix(in srgb, var(--folio-ink) 62%, var(--air-paper-line));
-  --folio-selvedge: color-mix(in srgb, var(--folio-ink) 80%, var(--air-paper-line));
-  --folio-stock: color-mix(in srgb, var(--air-warning-soft) 53%, white);
-  --folio-edge: color-mix(in srgb, var(--air-warning) 15%, var(--air-paper-line));
-  --folio-fold: color-mix(in srgb, var(--folio-stock) 55%, var(--folio-edge));
+  --folio-ice: color-mix(in srgb, white 83%, var(--air-light-cloakyard));
+  --folio-body: light-dark(
+    color-mix(in srgb, var(--air-light-cloakyard) 33%, var(--air-paper-line)),
+    color-mix(in srgb, var(--air-light-cloakyard) 35%, var(--air-surface-hover))
+  );
+  --folio-deep: color-mix(in srgb, var(--folio-body) 67%, var(--air-paper-ink));
+  --folio-etched: light-dark(
+    color-mix(in srgb, var(--folio-deep) 80%, var(--air-paper-ink)),
+    var(--folio-ice)
+  );
+  --folio-rim: color-mix(in srgb, var(--folio-ice) 72%, transparent);
+  --folio-stock: light-dark(
+    color-mix(in srgb, var(--air-paper-line) 66%, white),
+    color-mix(in srgb, var(--folio-body) 74%, var(--air-paper-line))
+  );
   position: absolute;
   top: 50%;
   left: 50%;
@@ -134,36 +141,41 @@
 .portfolio-board,
 .portfolio-cover-outside,
 .portfolio-cover-inside {
+  border: 1px solid var(--folio-rim);
+  border-radius: var(--air-radius-check);
   background:
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--air-paper-line) 8%, transparent) 0 1px,
-      transparent 1px 2px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      color-mix(in srgb, var(--air-paper-ink) 9%, transparent) 0 1px,
-      transparent 1px 2px
-    ),
+    radial-gradient(ellipse 70% 95% at 0% 0%, var(--folio-rim), transparent 90%),
     linear-gradient(
-      120deg,
-      color-mix(in srgb, var(--folio-linen) 55%, var(--air-paper-line)),
-      var(--folio-linen) 72%,
-      var(--folio-selvedge)
+      127deg,
+      color-mix(in srgb, var(--folio-body) 90%, transparent) 8%,
+      color-mix(in srgb, var(--folio-ice) 74%, var(--folio-body)) 33%,
+      color-mix(in srgb, var(--folio-body) 85%, transparent) 59%,
+      color-mix(in srgb, var(--folio-deep) 88%, transparent)
     );
-  border: 1px solid var(--folio-selvedge);
+  box-shadow:
+    inset 1px 1.5px 1px var(--folio-ice),
+    inset -1.5px -1.5px 1px var(--folio-deep);
 }
 .portfolio-board {
   box-shadow:
-    2px 4px 0 var(--folio-selvedge),
-    4px 9px 13px color-mix(in srgb, var(--air-paper-ink) 20%, transparent);
+    1px 2px 0 var(--folio-deep),
+    3px 6px 2px color-mix(in srgb, var(--folio-body) 32%, transparent),
+    6px 12px 15px color-mix(in srgb, var(--air-scrim) 60%, transparent);
 }
 .portfolio-book .portfolio-sheet {
   inset: 2.5% 3.5% 2.5% 4%;
-  border: 1px solid var(--folio-edge);
-  background: linear-gradient(125deg, var(--folio-stock), var(--folio-fold));
+  border: 1px solid var(--folio-rim);
+  border-radius: var(--air-radius-check);
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--folio-stock) 94%, transparent),
+    color-mix(in srgb, var(--folio-stock) 80%, transparent) 48%,
+    color-mix(in srgb, var(--folio-body) 70%, var(--folio-stock))
+  );
   transform-origin: 12% 55%;
-  box-shadow: 0.5px 1px 1.5px color-mix(in srgb, var(--air-paper-ink) 16%, transparent);
+  box-shadow:
+    inset 0.5px 0.75px 1px var(--folio-ice),
+    1px 1.5px 0.8px color-mix(in srgb, var(--folio-deep) 66%, transparent);
 }
 .portfolio-sheet-back {
   transform: translateZ(1px);
@@ -174,39 +186,25 @@
 .portfolio-sheet-front {
   transform: translateZ(3px);
 }
-.portfolio-sheet::before {
+.portfolio-sheet-front::before {
   content: "";
   position: absolute;
   inset: 13% 14%;
+  opacity: 0.7;
   background:
-    linear-gradient(var(--folio-ink) 0 0) 0 0 / 44% 5%,
-    linear-gradient(var(--air-line-control) 0 0) 0 11% / 60% 1.5%,
-    repeating-linear-gradient(
-        0deg,
-        transparent 0 13%,
-        color-mix(in srgb, var(--air-line-control) 75%, var(--air-paper-line)) 13% 15%
-      )
-      0 38% / 87% 32%,
-    repeating-linear-gradient(
-        0deg,
-        transparent 0 13%,
-        color-mix(in srgb, var(--air-line-control) 75%, var(--air-paper-line)) 13% 15%
-      )
-      0 82% / 73% 28%;
+    linear-gradient(var(--folio-etched) 0 0) 0 0 / 44% 5%,
+    linear-gradient(var(--folio-etched) 0 0) 0 11% / 60% 1.5%,
+    repeating-linear-gradient(0deg, transparent 0 13%, var(--folio-etched) 13% 15%) 0 38% / 87% 32%,
+    repeating-linear-gradient(0deg, transparent 0 13%, var(--folio-etched) 13% 15%) 0 82% / 73% 28%;
   background-repeat: no-repeat;
 }
-.portfolio-sheet::after {
+.portfolio-sheet-front::after {
   content: "";
   position: absolute;
   inset: 0 0 auto auto;
   width: 13%;
   aspect-ratio: 1;
-  background: linear-gradient(
-    45deg,
-    var(--folio-edge),
-    color-mix(in srgb, var(--folio-fold) 50%, var(--folio-edge)) 49%,
-    var(--folio-stock) 51%
-  );
+  background: linear-gradient(45deg, var(--folio-body), var(--folio-rim) 49%, transparent 52%);
 }
 .portfolio-cover {
   transform-origin: left center;
@@ -217,27 +215,25 @@
 .portfolio-cover-inside {
   backface-visibility: hidden;
 }
-.portfolio-cover-outside {
-  box-shadow:
-    inset 3px 0 4px color-mix(in srgb, var(--air-paper-ink) 18%, transparent),
-    inset -1px 0 0 var(--air-paper-line);
-}
 .portfolio-cover-outside::before {
   content: "";
   position: absolute;
-  inset: 3% 5% 4% 9%;
-  border: 1px dashed color-mix(in srgb, var(--air-paper-line) 75%, transparent);
+  inset: 2% auto 2% 3%;
+  width: 5%;
+  border-inline: 1px solid var(--folio-rim);
+  background: linear-gradient(90deg, var(--folio-deep), transparent);
+  opacity: 0.55;
 }
 .portfolio-cover-outside::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 26% 35% auto 24%;
+  height: 10%;
+  border-block: 1px solid var(--folio-rim);
   background:
-    linear-gradient(90deg, var(--folio-selvedge), var(--folio-ink)) 91% 0 / 3.5% 100%,
-    linear-gradient(var(--folio-ink) 0 0) 32% 30% / 18% 1.2%,
-    linear-gradient(var(--air-line-control) 0 0) 32% 33% / 28% 1%,
-    linear-gradient(135deg, var(--folio-stock), var(--folio-edge)) 30% 30% / 42% 12%;
-  background-repeat: no-repeat;
+    linear-gradient(var(--folio-etched) 0 0) 22% 32% / 28% 8% no-repeat,
+    linear-gradient(var(--folio-etched) 0 0) 28% 65% / 55% 6% no-repeat,
+    color-mix(in srgb, var(--folio-rim) 55%, transparent);
 }
 .portfolio-cover-inside {
   transform: rotateY(180deg);
@@ -246,12 +242,13 @@
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: linear-gradient(
     168deg,
     transparent 0 61%,
-    var(--air-paper-line) 61.3%,
-    var(--folio-linen) 62%,
-    color-mix(in srgb, var(--folio-linen) 85%, var(--air-paper-line))
+    var(--folio-rim) 61.3%,
+    color-mix(in srgb, var(--folio-body) 84%, transparent) 63%,
+    color-mix(in srgb, var(--folio-deep) 58%, transparent)
   );
 }
 [data-portfolio="1"] .portfolio-book,

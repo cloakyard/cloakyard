@@ -1,4 +1,4 @@
-/** Check the production paper mobile and its real directory with a Playwright browser. */
+/** Check the production glass mobile and its real directory with a Playwright browser. */
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -19,8 +19,221 @@ const sizes = [
   [1920, 1080],
 ];
 
+/** Sample the actual paint stack at the old desktop clipping edge. A bright
+ * swatch travels in the exact layer used by the glass: opaque copy backplates
+ * replace its pixels even when the glass element itself reports opacity 1. */
+async function verifyUnmaskedGlass(page) {
+  const samples = [];
+  // At this scroll offset the old 1440px composition drew the PDF across the
+  // empty right side of the hero copy. A corrected route can avoid it entirely.
+  await page.evaluate(() => scrollTo({ top: 185, behavior: "instant" }));
+  for (const [selector, x, y] of [
+    [".hero-copy", 0.84, 0.76],
+    [".tool-group-heading h2", 0.62, 0.08],
+    [".tool-info", 0.94, 0.52],
+  ]) {
+    const obstacle = page.locator(selector).first();
+    await obstacle.scrollIntoViewIfNeeded();
+    await obstacle.evaluate(
+      (node, [x, y]) => {
+        const box = node.getBoundingClientRect();
+        const layer = document.querySelector(".paper-transit-layer");
+        const origin = layer.getBoundingClientRect();
+        const sample = document.createElement("span");
+        sample.dataset.glassPaintSample = "";
+        Object.assign(sample.style, {
+          position: "absolute",
+          width: "12px",
+          height: "4px",
+          zIndex: 1,
+          left: Math.round(box.left + box.width * x - origin.left - 6) + "px",
+          top: Math.round(box.top + box.height * y - origin.top - 2) + "px",
+          background: "rgb(240, 0, 220)",
+        });
+        layer.append(sample);
+      },
+      [x, y],
+    );
+    const sample = page.locator("[data-glass-paint-sample]");
+    try {
+      const png = await sample.screenshot({ scale: "css" });
+      const visible = await page.evaluate(
+        async (bytes) => {
+          const image = await createImageBitmap(
+            new Blob([new Uint8Array(bytes)], { type: "image/png" }),
+          );
+          const canvas = document.createElement("canvas");
+          canvas.width = image.width;
+          canvas.height = image.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(image, 0, 0);
+          image.close();
+          const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          let surviving = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i] > 210 && data[i + 1] < 35 && data[i + 2] > 190) surviving++;
+          }
+          return surviving / (canvas.width * canvas.height);
+        },
+        [...png],
+      );
+      assert.ok(
+        visible > 0.55,
+        `${selector} masks the glass plane (${Math.round(visible * 100)}% visible)`,
+      );
+      samples.push({ selector, visible });
+    } finally {
+      await sample.evaluate((node) => node.remove());
+    }
+  }
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  return samples;
+}
+
+/** Exercise the rendered boundaries; do not copy the animation's scroll timings. */
+async function verifyPaperHandoffs(page) {
+  return page.evaluate(async () => {
+    const nextFrame = () => new Promise(requestAnimationFrame);
+    async function seek(y) {
+      scrollTo({ top: Math.round(y), behavior: "instant" });
+      await nextFrame();
+      await nextFrame();
+    }
+    function opacity(node) {
+      if (!node.getClientRects().length) return 0;
+      let amount = 1;
+      for (let ancestor = node; ancestor; ancestor = ancestor.parentElement) {
+        const style = getComputedStyle(ancestor);
+        if (style.visibility !== "visible") return 0;
+        amount *= Number(style.opacity);
+      }
+      return amount;
+    }
+    // First whole scroll pixel at which the ownership condition is true.
+    async function boundary(high, condition) {
+      let low = 0;
+      while (high - low > 1) {
+        const middle = Math.floor((low + high) / 2);
+        await seek(middle);
+        if (condition()) high = middle;
+        else low = middle;
+      }
+      return high;
+    }
+    function sameBounds(first, second) {
+      return ["left", "top", "width", "height"].every(
+        (key) => Math.abs(first[key] - second[key]) < 2,
+      );
+    }
+    const hero = document.querySelector("[data-paper-hero]");
+    const wires = hero.querySelector(".paper-wires");
+    const sources = hero.querySelectorAll("img[data-paper-piece]");
+    const singleBranch = sources.length === document.querySelectorAll("[data-paper-slot]").length;
+    const records = [];
+    for (const source of sources) {
+      const slug = source.dataset.paperPiece;
+      const shell = document.querySelector(`[data-paper-slot="${slug}"]`);
+      const shelf = shell.querySelector("img");
+      const flyer = document.querySelector(`[data-paper-transit="${slug}"]`);
+      const grip = hero.querySelector(`[data-paper-grip="${slug}"]`);
+      function check(test, message) {
+        if (!test) throw new Error(`${innerWidth}px ${slug} at scroll ${scrollY}: ${message}`);
+      }
+      await seek(0);
+      const resting = source.getBoundingClientRect();
+      const slot = shelf.getBoundingClientRect();
+      // Bring the shelf into the upper quarter of the viewport, where the object
+      // must be available for its real directory interaction.
+      const inShelf = Math.max(0, Math.round(slot.top + slot.height / 2 - innerHeight * 0.2));
+      await seek(inShelf);
+      check(opacity(shelf) > 0.98, "visible resting paper is missing from its shelf");
+      const lifts = await boundary(inShelf, () => source.hasAttribute("data-paper-travelling"));
+      const lands = await boundary(inShelf, () => !shelf.hasAttribute("data-paper-travelling"));
+      check(lands > lifts + 4, "no scroll interval between hero and shelf");
+      const stops = [
+        { y: 0, owner: source },
+        { y: lifts - 1, owner: source },
+        { y: lifts, owner: flyer, matches: source },
+        ...[0.15, 0.3, 0.5, 0.7, 0.85].map((t) => ({
+          y: Math.round(lifts + (lands - lifts) * t),
+          owner: flyer,
+        })),
+        { y: lands - 1, owner: flyer, matches: shelf },
+        { y: lands, owner: shelf },
+        { y: inShelf, owner: shelf },
+      ];
+      const forwardFade = [];
+      for (const reverse of [false, true]) {
+        const stopsInOrder = reverse ? [...stops].reverse() : stops;
+        for (const [index, stop] of stopsInOrder.entries()) {
+          await seek(stop.y);
+          const others = [source, flyer, shelf].filter((node) => node !== stop.owner);
+          // A later branch can push a destination far outside the viewport.
+          // Offscreen clones may be culled between the two visible handoffs.
+          const distantFlight =
+            !singleBranch && !stop.matches && stop.owner === flyer && flyer.hidden;
+          check(
+            distantFlight || opacity(stop.owner) > 0.98,
+            `expected visible ${stop.owner.className || "hero paper"}`,
+          );
+          check(
+            others.every((node) => opacity(node) < 0.02),
+            "duplicate paper owners",
+          );
+          if (singleBranch && stop.owner === flyer) {
+            const box = flyer.getBoundingClientRect();
+            check(
+              box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight,
+              "travelling paper left the viewport before reaching its shelf",
+            );
+          }
+          check(
+            grip.disabled === (stop.owner !== source),
+            "grip is out of sync with its own paper",
+          );
+          if (stop.matches)
+            check(
+              sameBounds(flyer.getBoundingClientRect(), stop.matches.getBoundingClientRect()),
+              "paper jumps in position or size at handoff",
+            );
+          const alpha = opacity(wires);
+          if (reverse) {
+            check(
+              Math.abs(forwardFade[stops.length - 1 - index] - alpha) < 0.02,
+              "wire fade changes on reverse scroll",
+            );
+          } else {
+            forwardFade.push(alpha);
+          }
+        }
+      }
+      check(
+        sameBounds(source.getBoundingClientRect(), resting),
+        "return did not restore the original resting pose",
+      );
+      if (!records.length) {
+        check(
+          forwardFade[0] > 0.98 && forwardFade.at(-1) < 0.02,
+          "wire opacity never reaches both endpoints",
+        );
+        const intermediate = forwardFade.filter((a) => a > 0.02 && a < 0.98);
+        check(
+          new Set(intermediate.map((a) => Math.round(a * 100))).size >= 2,
+          "wires disappear without an intermediate fade",
+        );
+        check(
+          forwardFade.every((a, i) => i === 0 || a <= forwardFade[i - 1] + 0.01),
+          "wire opacity increases during departure",
+        );
+      }
+      records.push({ slug, lifts, lands });
+    }
+    return records;
+  });
+}
+
 export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
-  const result = { layouts: [], fallbacks: [], errors: [] };
+  const result = { layouts: [], handoffs: [], fallbacks: [], errors: [] };
   if (out) await mkdir(out, { recursive: true });
   for (const colorScheme of ["light", "dark"]) {
     const context = await browser.newContext({ colorScheme });
@@ -98,6 +311,11 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         );
       }
       await page.evaluate(() => document.documentElement.style.removeProperty("font-size"));
+      if (width === 390 || width === 1440) {
+        const paintSamples = width === 1440 ? await verifyUnmaskedGlass(page) : [];
+        const papers = await verifyPaperHandoffs(page);
+        result.handoffs.push({ width, height, colorScheme, papers, paintSamples });
+      }
       if (out && [320, 768, 1280, 1440].includes(width)) {
         await page.screenshot({
           path: resolve(out, `home-${width}-${colorScheme}.jpg`),
@@ -121,6 +339,18 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         );
         await page.locator(".hero-actions a").first().click();
         assert.equal(new URL(page.url()).hash, "#tools");
+        // The hash changes at the start of native smooth scrolling. Wait for
+        // the actual landing before asking the driver to scroll a button into view.
+        await page.waitForFunction(() => {
+          const target = document.getElementById("tools");
+          return (
+            target === document.activeElement &&
+            Math.abs(
+              target.getBoundingClientRect().top -
+                parseFloat(getComputedStyle(target).scrollMarginTop),
+            ) < 1
+          );
+        });
         await page.locator(".tool-nudge").first().click();
         assert.equal(
           await page

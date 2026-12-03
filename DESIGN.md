@@ -6,7 +6,7 @@ date: 2026-12-02
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: 28ff84805019013739fbe244e5e7ead35797750290e8609668d0d57e1894508f
+family-contract-sha256: 72301561c89cfc504f420f08063acfedccf09baa92c61b29fd8971e2ff9e510d
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
@@ -839,13 +839,16 @@ and primary entry gives an app its own identity. It replaces that landing's hori
 do not stack multiple decorative effects or use an app screenshot as the hero hook.
 An accurate product screenshot may remain in the following feature section.
 
-- **Cloakyard:** suspend one unbranded paper object for each productivity app on a
-  balanced mobile. Up to six objects fit on a branch, with an open hook for
+- **Cloakyard:** suspend one unbranded frosted glass object for each productivity
+  app on a balanced wire mobile. Etched details distinguish each tool. A narrow
+  highlight along the bevel shows the thickness of the glass in both themes.
+  Up to six objects fit on a branch, with an open hook for
   growth. Additional apps open another branch at the same scale. Keep the
   official marks beside the app names in the directory. A visitor can tug an
   object or use the keyboard to nudge it. Ordinary page scrolling takes the
-  objects to their app entries and assembles the closing family mark. In the
-  principles section a folding portfolio responds to the selected principle.
+  objects to their shelves in the directory and assembles the closing family
+  mark. The principles folio opens to the selected principle. Its glass leaves
+  and the faces of the closing mark carry the same soft finish as the mobile.
   Keep the static composition and the real product links usable throughout.
   The mobile rests between interactions and uses the static artwork policy below.
 - **PDF:** five white pages start as a compact stack. The four rear sheets spread
@@ -1482,10 +1485,13 @@ journeys across all apps; it is not inferred from the pilot alone.
 - Work tracking: `UX_REFRESH_TODO.md`; source inventory and validation evidence in
   `docs/air/`. A documentation-only phase is not a completed visual migration.
 
-- Use unbranded local paper cutouts for the hanging objects. New registry entries
-  can use the folded tag until an individual object is available. Keep directory
-  marks, names, statuses and links together in both themes.
-- Keep the paper journey optional. Its Three.js transforms load separately from
+- Use local frosted glass artwork for the mobile and directory shelves. Etch
+  each tool's details into its surface and give the edges a shallow bevel.
+  New registry entries can use the glass tag until an individual object is
+  available. Keep official marks, names, statuses and links together in both themes.
+- Carry the same material through the principles folio and closing family mark.
+  The glass treatment belongs to the decorative artwork on the homepage.
+- Keep the animation optional. Its Three.js transforms load separately from
   the directory and the entry stays below 85 kB gzip. The browser's document
   scroll, anchor navigation and text remain independent of the animation.
 - Apply the combined landing reveal to individual app entries, the curiosity

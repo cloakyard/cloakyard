@@ -14,10 +14,13 @@
 - Work tracking: `UX_REFRESH_TODO.md`; source inventory and validation evidence in
   `docs/air/`. A documentation-only phase is not a completed visual migration.
 
-- Use unbranded local paper cutouts for the hanging objects. New registry entries
-  can use the folded tag until an individual object is available. Keep directory
-  marks, names, statuses and links together in both themes.
-- Keep the paper journey optional. Its Three.js transforms load separately from
+- Use local frosted glass artwork for the mobile and directory shelves. Etch
+  each tool's details into its surface and give the edges a shallow bevel.
+  New registry entries can use the glass tag until an individual object is
+  available. Keep official marks, names, statuses and links together in both themes.
+- Carry the same material through the principles folio and closing family mark.
+  The glass treatment belongs to the decorative artwork on the homepage.
+- Keep the animation optional. Its Three.js transforms load separately from
   the directory and the entry stays below 85 kB gzip. The browser's document
   scroll, anchor navigation and text remain independent of the animation.
 - Apply the combined landing reveal to individual app entries, the curiosity

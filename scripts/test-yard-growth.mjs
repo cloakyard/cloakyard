@@ -10,7 +10,7 @@ import {
 import { paperImage, paperMaterial } from "../src/components/mobile/paper-material.ts";
 import { productivityTools } from "../src/data/tools.ts";
 
-test("adding tools preserves each branch and uses the folded tag for future apps", () => {
+test("adding tools preserves each branch and uses the glass tag for future apps", () => {
   for (const count of [0, 1, 2, 3, 4, 5, 6, 7, 11, 12, 13, 43, 125]) {
     const entries = Array.from(
       { length: count },
@@ -29,7 +29,7 @@ test("adding tools preserves each branch and uses the folded tag for future apps
       assert.ok(Number.isFinite(pose.hook.x));
     }
   }
-  assert.equal(paperImage("future-app"), "/paper/tag.webp");
+  assert.equal(paperImage("future-app"), "/glass/tag.webp");
   for (const tool of productivityTools) {
     assert.ok(existsSync(new URL(`../public${paperImage(tool.slug)}`, import.meta.url)), tool.name);
   }

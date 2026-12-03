@@ -40,6 +40,9 @@ summary:focus-visible {
   outline: none;
 }
 .site-shell {
+  --glass-object-shadow: drop-shadow(
+    1px 3px 2px color-mix(in srgb, var(--air-paper-ink) 17%, transparent)
+  );
   container-type: inline-size;
 }
 .yard-recovery {
@@ -154,6 +157,10 @@ summary:focus-visible {
   margin-top: var(--air-space-24);
 }
 .tools-section {
+  --tool-columns: 3;
+  --tool-column-gap: clamp(20px, 3.25vw, 52px);
+  --tool-art-width: clamp(64px, 6.25vw, 96px);
+  --tool-art-gap: var(--air-space-16);
   padding-block-start: var(--air-space-24);
 }
 .tool-group {
@@ -181,13 +188,15 @@ summary:focus-visible {
 }
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--air-space-24) clamp(20px, 4vw, 64px);
+  grid-template-columns: repeat(var(--tool-columns), minmax(0, 1fr));
+  gap: var(--air-space-24) var(--tool-column-gap);
 }
 .tool-entry {
   min-inline-size: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--tool-art-width);
+  column-gap: var(--tool-art-gap);
+  align-items: start;
 }
 .tool-sculpture {
   position: relative;
@@ -195,8 +204,10 @@ summary:focus-visible {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   align-self: start;
-  width: 7.5rem;
-  height: 6.875rem;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: 6.25rem;
 }
 .tool-paper {
   display: block;
@@ -205,7 +216,7 @@ summary:focus-visible {
   max-inline-size: 81%;
   max-block-size: 77%;
   transform-origin: 50% 8%;
-  filter: drop-shadow(2px 4px 3px color-mix(in srgb, var(--air-paper-ink) 20%, transparent));
+  filter: var(--glass-object-shadow);
 }
 .tool-nudge {
   display: none;
@@ -225,7 +236,8 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 .tool-info {
-  flex: 1;
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -326,8 +338,43 @@ summary:focus-visible {
   .site-frame {
     padding-inline: var(--air-space-24);
   }
+}
+@container (46em <= width <= 60em) {
+  .tools-section {
+    --tool-columns: 1;
+    --tool-art-width: 6rem;
+  }
   .tool-list {
+    gap: 0;
+  }
+  .tool-entry {
+    padding-block: var(--air-space-16);
+  }
+  .tool-entry + .tool-entry {
+    border-block-start: 1px solid var(--air-line);
+  }
+  .tool-info {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     column-gap: var(--air-space-24);
+    align-items: start;
+  }
+  .tool-description,
+  .tool-meta {
+    grid-column: 2;
+  }
+  .tool-description {
+    margin-top: var(--air-space-8);
+  }
+}
+@container (width >= 46em) {
+  /* Headings and card copy share the text column. The adjacent artwork
+     column stays clear through every platform group. */
+  .tool-group-heading {
+    max-inline-size: calc(
+      (100% + var(--tool-column-gap)) / var(--tool-columns) - var(--tool-column-gap) -
+        var(--tool-art-width) - var(--tool-art-gap)
+    );
   }
 }
 @container (width < 46em) {
@@ -349,12 +396,17 @@ summary:focus-visible {
     gap: var(--air-space-16);
     padding-block: var(--air-space-16);
   }
+  .tool-group-heading {
+    padding-inline-start: calc(clamp(58px, 18%, 112px) + var(--air-space-16));
+  }
   .tool-entry + .tool-entry {
     border-block-start: 1px solid var(--air-line);
   }
   .tool-sculpture {
-    width: 100%;
-    height: 6.25rem;
+    grid-column: 1;
+  }
+  .tool-info {
+    grid-column: 2;
   }
   .curiosity-inner {
     grid-template-columns: minmax(0, 1fr);

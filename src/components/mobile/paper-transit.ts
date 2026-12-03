@@ -1,6 +1,7 @@
 import { Euler } from "three/src/math/Euler.js";
 import { Matrix4 } from "three/src/math/Matrix4.js";
 import { Vector3 } from "three/src/math/Vector3.js";
+import { paperPose } from "./artwork";
 import { paperMotionRestriction } from "./motion-preferences";
 import { closingCell, createPaperFold, solidCells } from "./paper-fold";
 import "./paper-transit.css";
@@ -19,7 +20,7 @@ const centered = (rect: DOMRect): PaperBox => ({
   height: rect.height,
 });
 
-function trace(
+function traceDeparture(
   from: PaperBox,
   to: PaperBox,
   time: number,
@@ -45,6 +46,53 @@ function trace(
     height: mix(from.height, to.height, t) * shrink,
     turn: side * Math.sin(2 * Math.PI * t) * (0.32 + long * 0.56),
     tilt: side * arc * 0.18,
+  };
+}
+
+function traceArrival(
+  from: PaperBox,
+  to: PaperBox,
+  time: number,
+  clearY: number,
+  lane?: { y: number; release: number; settle: number },
+  orientation?: { tilt: number; turn: number },
+) {
+  const t = smooth(time);
+  // On narrow screens the mobile fans into a column. Each object holds its
+  // own height until its app reaches it, then eases into the scrolling row.
+  let sideways: number;
+  let y: number;
+  if (lane) {
+    const free = mix(from.y, lane.y, smooth(lane.release));
+    // Keep each object's release height. As the first heading approaches,
+    // complete the horizontal turn before the object can reach its lettering.
+    const turn = smooth(Math.min(1, lane.release * 1.4));
+    const approachingHeading = smooth(progress(free, from.y, clearY));
+    sideways = turn + (1 - turn) * approachingHeading;
+    const overlap = Math.max(0, lane.settle - Math.abs(free - to.y));
+    y = Math.min(free, to.y) - (overlap * overlap) / (4 * lane.settle);
+  } else {
+    // Cross above the directory, then descend down the artwork track. Match
+    // velocity at the bend to keep the object moving as it turns downward.
+    const crossing = Math.max(from.y, Math.min(clearY, to.y));
+    const split = 0.64;
+    const approach = progress(time, 0, split);
+    const descent = progress(time, split, 1);
+    const speed = Math.min((crossing - from.y) / split, (to.y - crossing) / (1 - split));
+    sideways = smooth(approach);
+    y =
+      time < split
+        ? mix(from.y, crossing, smooth(approach)) - speed * split * approach ** 2 * (1 - approach)
+        : mix(crossing, to.y, smooth(descent)) + speed * (1 - split) * descent * (1 - descent) ** 2;
+  }
+  const lean = Math.sin(Math.PI * t) * Math.sign(to.x - from.x);
+  return {
+    x: mix(from.x, to.x, sideways),
+    y,
+    width: mix(from.width, to.width, t),
+    height: mix(from.height, to.height, t),
+    turn: (orientation?.turn ?? 0) * (1 - t) + lean * 0.22,
+    tilt: (orientation?.tilt ?? 0) * (1 - t) + lean * 0.085,
   };
 }
 
@@ -79,7 +127,7 @@ export function mountPaperTransit(root: HTMLElement): () => void {
   layer.className = "paper-transit-layer";
   layer.setAttribute("aria-hidden", "true");
   layer.inert = true;
-  document.body.append(layer);
+  root.append(layer);
 
   const papers = slots.flatMap((slot, index) => {
     const image = slot.querySelector("img");
@@ -116,6 +164,76 @@ export function mountPaperTransit(root: HTMLElement): () => void {
   let frame = 0,
     removed = false;
   let sources = new Map<string, HTMLImageElement>();
+  let rigOpacity = -1;
+
+  // Cache page-space landmarks. Scrolling moves the entire drawing with the
+  // document, so a stationary paper never needs to catch up with the viewport.
+  function measure() {
+    const scroll = window.scrollY;
+    const bounds = root.getBoundingClientRect();
+    const heroRect = hero!.getBoundingClientRect(),
+      closeRect = close!.getBoundingClientRect();
+    const sizes = new Map(
+      Array.from(sources.values(), (source) => {
+        const style = getComputedStyle(source);
+        return [
+          source,
+          { width: parseFloat(style.width), height: parseFloat(style.height) },
+        ] as const;
+      }),
+    );
+    const list = papers[0].slot.closest(".tool-list");
+    const stacked = !!list && getComputedStyle(list).gridTemplateColumns.split(" ").length === 1;
+    const slotBoxes = papers.map(({ slot, image }) => {
+      // The artwork is centered in its shelf. A nudge rotates the glass, so
+      // measure the resting frame independently of that temporary transform.
+      const center = centered(slot.getBoundingClientRect());
+      const style = getComputedStyle(image);
+      return {
+        x: center.x,
+        y: center.y + scroll,
+        width: parseFloat(style.width),
+        height: parseFloat(style.height),
+      };
+    });
+    const directory = root.querySelector<HTMLElement>("#tools");
+    const directoryTop = directory
+      ? directory.getBoundingClientRect().top +
+        scroll -
+        parseFloat(getComputedStyle(directory).scrollMarginTop)
+      : slotBoxes[0].y;
+    const shown = papers
+      .map(({ slug }, i) => ({ slug, top: slotBoxes[i].y }))
+      .filter(({ slug }) => sources.has(slug));
+    const railOrder = new Map(shown.sort((a, b) => a.top - b.top).map(({ slug }, i) => [slug, i]));
+    // Send the pieces with farther to go first, so the nearer ones can settle
+    // behind them without being overtaken in the same narrow artwork track.
+    const releaseOrder = new Map(
+      shown.sort((a, b) => b.top - a.top).map(({ slug }, i) => [slug, i]),
+    );
+    return {
+      left: bounds.left,
+      top: bounds.top + scroll,
+      heroTop: heroRect.top + scroll,
+      close: new DOMRect(closeRect.x, closeRect.y + scroll, closeRect.width, closeRect.height),
+      width: document.documentElement.clientWidth,
+      height: window.innerHeight,
+      stacked,
+      directoryTop,
+      headingTop:
+        (root.querySelector(".tool-group-heading")?.getBoundingClientRect().top ?? 0) + scroll,
+      railOrder,
+      releaseOrder,
+      sizes,
+      maximum: Math.max(0, document.documentElement.scrollHeight - innerHeight),
+      slots: slotBoxes,
+    };
+  }
+  let geometry: ReturnType<typeof measure> | undefined;
+  function invalidate() {
+    geometry = undefined;
+    request();
+  }
 
   // Only nearby copy needs collision tests, even for a large tool registry.
   const nearby = new Set<Element>();
@@ -144,44 +262,62 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         image,
       ]),
     );
-    request();
+    invalidate();
   }
 
   function draw() {
     frame = 0;
     if (removed || document.hidden) return;
     const scroll = window.scrollY;
-    const width = document.documentElement.clientWidth;
-    const height = window.innerHeight;
-    const heroRect = hero!.getBoundingClientRect();
-    const closeRect = close!.getBoundingClientRect();
-    if (!heroRect.width || !closeRect.width || !width || !height) return;
-    const maximum = Math.max(0, document.documentElement.scrollHeight - height);
-    const start = Math.max(
-      12,
-      heroRect.top + scroll - height * (papers.length > solidCells ? 0.14 : 0.4),
+    const scene = (geometry ??= measure());
+    const { width, height, maximum } = scene;
+    const closeRect = new DOMRect(
+      scene.close.x,
+      scene.close.y - scroll,
+      scene.close.width,
+      scene.close.height,
     );
-    const text = Array.from(nearby, (node) => node.getBoundingClientRect());
+    if (!closeRect.width || !width || !height) return;
+    const start = Math.max(12, scene.heroTop - height * (papers.length > solidCells ? 0.14 : 0.4));
+    const text =
+      scroll >= scene.slots[0].y - height * 0.15
+        ? Array.from(nearby, (node) => node.getBoundingClientRect())
+        : [];
     const closeVisible = closeRect.top < height + 140 && closeRect.bottom > -140;
+    const stagger = Math.min(28, height * 0.034);
+    const release = progress(
+      scroll,
+      start,
+      start + (Math.min(papers.length, solidCells) - 1) * stagger + height * 0.22,
+    );
     let lastFold = 1,
-      drawingMark = false,
-      leavingHero = false;
+      drawingMark = false;
 
     // Read all geometry before changing any fallback state or overlay transform.
-    const layout = papers.map((item) => {
+    const layout = papers.map((item, i) => {
       const source = sources.get(item.slug);
+      const sourceSize = source && scene.sizes.get(source);
+      const sourceBox =
+        source && sourceSize && scroll < scene.slots[i].y
+          ? { ...centered(source.getBoundingClientRect()), ...sourceSize }
+          : null;
       return {
         item,
         source,
-        sourceBox: source ? centered(source.getBoundingClientRect()) : null,
-        dest: centered(item.image.getBoundingClientRect()),
+        sourceBox,
+        dest: { ...scene.slots[i], y: scene.slots[i].y - scroll },
       };
     });
+    const nextOpacity = 1 - smooth(release);
+    if (nextOpacity !== rigOpacity) {
+      hero!.parentElement?.style.setProperty("--paper-rig-opacity", String(nextOpacity));
+      rigOpacity = nextOpacity;
+    }
     for (const { item, source, sourceBox, dest } of layout) {
       const { slot, image, clone, cube, index } = item;
-      clone.hidden = true;
-      if (cube) cube.node.hidden = true;
       if (!image.complete || !image.naturalWidth) {
+        clone.hidden = true;
+        if (cube) cube.node.hidden = true;
         source?.removeAttribute(travelling);
         image.removeAttribute(travelling);
         slot.removeAttribute("data-paper-away");
@@ -189,10 +325,39 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         continue;
       }
       const url = image.currentSrc || image.src;
-      if (clone.src !== url) clone.src = url;
+      if (clone.src !== url) {
+        clone.src = url;
+        clone.style.width = image.naturalWidth + "px";
+        clone.style.height = image.naturalHeight + "px";
+      }
       const side = dest.x < width / 2 ? -1 : 1;
-      const begin = start + (index % solidCells) * Math.min(7, height * 0.01);
-      const dock = Math.max(begin + Math.min(190, height * 0.28), dest.y + scroll - height * 0.78);
+      const position = scene.releaseOrder.get(item.slug);
+      const begin = start + (position ?? index % solidCells) * stagger;
+      const wideDock = Math.max(
+        begin + 1,
+        Math.min(
+          dest.y + scroll - height * 0.26,
+          Math.max(begin + Math.min(520, height * 0.52), dest.y + scroll - height * 0.67),
+        ),
+      );
+      const order = scene.railOrder.get(item.slug);
+      const settle = Math.min(56, height * 0.075);
+      // At the tools anchor the first ornament must already be on its button.
+      // Its header wraps on small phones and when the user increases text size.
+      const firstLane = Math.max(
+        height * 0.31,
+        scene.slots[0].y - scene.directoryTop + settle + 12,
+      );
+      const lastLane = Math.max(firstLane, height * 0.835);
+      // Open the whole fan before the first shelf arrives. Giving each piece
+      // a separate deadline would bring several through the same point together.
+      const fanEnd = Math.min(start + height * 0.48, scene.slots[0].y - firstLane);
+      const laneY =
+        scene.stacked && order !== undefined
+          ? mix(firstLane, lastLane, order / (solidCells - 1))
+          : undefined;
+      const dock =
+        laneY === undefined ? wideDock : Math.max(begin + 1, dest.y + scroll - laneY + settle);
       const leave = Math.max(
         dock + height * 0.15,
         dest.y + scroll + dest.height / 2 - Math.min(24, height * 0.02),
@@ -212,12 +377,15 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       const foldLength = Math.min(end - leave, Math.max(120, Math.min(285, height * 0.43)));
       const fold = cube ? smooth(progress(scroll, end - foldLength, end)) : 0;
       if (cube) lastFold = Math.min(lastFold, fold);
-      leavingHero ||= !!source && arrival > 0.18;
       source?.toggleAttribute(travelling, arrival > 0);
       const docked = arrival === 1 && departure === 0;
       image.toggleAttribute(travelling, !docked);
       slot.toggleAttribute("data-paper-away", !docked);
-      if (!underway && !(cube && fold > 0 && closeVisible)) continue;
+      if (!underway && !(cube && fold > 0 && closeVisible)) {
+        clone.hidden = true;
+        if (cube) cube.node.hidden = true;
+        continue;
+      }
 
       let origin: PaperBox,
         destination: PaperBox,
@@ -242,19 +410,46 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         // Pieces from an unshown branch arrive at their shelf from its outer margin.
         const available = Math.min(150, height * 0.24, dock - begin);
         t = source ? arrival : progress(scroll, dock - available, dock);
-        if (!t) continue;
+        if (!t) {
+          clone.hidden = true;
+          continue;
+        }
         origin = sourceBox ?? {
           ...dest,
-          x: side < 0 ? -dest.width : width + dest.width,
-          y: dest.y - 40,
+          y: dest.y - Math.min(80, height * 0.12),
         };
         destination = dest;
         span = source ? dock - begin : available;
         if (!source) alpha = smooth(t);
       }
-      const flight = trace(origin, destination, t, span, width, height, side);
-      if (flight.y < -150 || flight.y > height + 150) continue;
-      rotation.set(-0.1 * Math.sin(flight.turn), flight.turn + fold * 1.45, flight.tilt, "ZXY");
+      const flight =
+        departure > 0
+          ? traceDeparture(origin, destination, t, span, width, height, side)
+          : traceArrival(
+              origin,
+              destination,
+              t,
+              scene.headingTop - scroll - Math.max(origin.height, dest.height) * 0.65 - 6,
+              laneY === undefined
+                ? undefined
+                : {
+                    y: laneY,
+                    release: progress(scroll, begin, Math.min(dock - settle, fanEnd)),
+                    settle,
+                  },
+              source && paperPose(source),
+            );
+      if (flight.y < -150 || flight.y > height + 150) {
+        clone.hidden = true;
+        if (cube) cube.node.hidden = true;
+        continue;
+      }
+      rotation.set(
+        departure > 0 ? -0.1 * Math.sin(flight.turn) : 0,
+        flight.turn + fold * 1.45,
+        flight.tilt,
+        "ZXY",
+      );
       matrix
         .makeRotationFromEuler(rotation)
         .scale(
@@ -265,61 +460,75 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         (Math.abs(m[0]) * image.naturalWidth + Math.abs(m[4]) * image.naturalHeight) / 2;
       const radiusY =
         (Math.abs(m[1]) * image.naturalWidth + Math.abs(m[5]) * image.naturalHeight) / 2;
-      const clearance = underway
-        ? textClearance(
-            flight.x,
-            flight.y,
-            Math.max(radiusX, fold * flight.width),
-            Math.max(radiusY, fold * flight.height),
-            text,
-          )
-        : 1;
+      const clearance =
+        departure > 0 && underway
+          ? textClearance(
+              flight.x,
+              flight.y,
+              Math.max(radiusX, fold * flight.width),
+              Math.max(radiusY, fold * flight.height),
+              text,
+            )
+          : 1;
       const paperOpacity = (1 - smooth(progress(fold, 0.04, 0.58))) * clearance * alpha;
       if (paperOpacity > 0.001 && underway) {
-        clone.style.width = image.naturalWidth + "px";
-        clone.style.height = image.naturalHeight + "px";
-        matrix.setPosition(flight.x, flight.y, 0);
+        matrix.setPosition(flight.x - scene.left, flight.y + scroll - scene.top, 0);
         clone.style.transform = `matrix3d(${m.join(",")}) translate(-50%, -50%)`;
         clone.style.opacity = String(paperOpacity);
         clone.hidden = false;
-      }
+      } else clone.hidden = true;
       if (cube && fold > 0.035) {
         const amount = smooth(progress(fold, 0.1, 0.97));
         const edge = closingCell(closeRect, index).width * mix(0.55, 1, amount);
         cube.place(
-          flight.x,
-          flight.y,
+          flight.x - scene.left,
+          flight.y + scroll - scene.top,
           edge,
           amount,
           smooth(progress(fold, 0.035, 0.46)) * clearance,
         );
         drawingMark = true;
-      }
+      } else if (cube) cube.node.hidden = true;
     }
     vacant.node.hidden = true;
     if (drawingMark && lastFold > 0.7) {
       const cell = closingCell(closeRect, Math.min(papers.length, solidCells));
-      vacant.place(cell.x, cell.y, cell.width, 1, 0.62 * smooth(progress(lastFold, 0.7, 1)));
+      vacant.place(
+        cell.x - scene.left,
+        cell.y + scroll - scene.top,
+        cell.width,
+        1,
+        0.62 * smooth(progress(lastFold, 0.7, 1)),
+      );
     }
     close!.toggleAttribute(travelling, drawingMark);
-    hero!.toggleAttribute(travelling, leavingHero);
   }
 
   function request() {
     if (!removed && !document.hidden && !frame) frame = requestAnimationFrame(draw);
   }
-  const resize = new ResizeObserver(request);
+  const resize = new ResizeObserver(invalidate);
   resize.observe(root);
   resize.observe(hero);
   resize.observe(close);
+  for (const paper of papers) resize.observe(paper.slot);
   const events = new AbortController();
   const { signal } = events;
   window.addEventListener("scroll", request, { passive: true, signal });
-  window.addEventListener("resize", request, { signal });
-  window.addEventListener("pageshow", request, { signal });
+  window.addEventListener("resize", invalidate, { signal });
+  window.addEventListener("pageshow", invalidate, { signal });
   document.addEventListener("visibilitychange", request, { signal });
-  root.addEventListener("load", request, { capture: true, signal });
+  root.addEventListener(
+    "load",
+    (event) => {
+      if (!layer.contains(event.target as Node)) invalidate();
+    },
+    { capture: true, signal },
+  );
+  root.addEventListener("toggle", invalidate, { capture: true, signal });
+  document.fonts?.addEventListener("loadingdone", invalidate, { signal });
   hero.addEventListener("paper-branch-change", refreshSources, { signal });
+  hero.addEventListener("paper-pose-change", request, { signal });
   refreshSources();
 
   return () => {
@@ -328,7 +537,7 @@ export function mountPaperTransit(root: HTMLElement): () => void {
     events.abort();
     viewport.disconnect();
     resize.disconnect();
-    hero.removeAttribute(travelling);
+    hero.parentElement?.style.removeProperty("--paper-rig-opacity");
     close.removeAttribute(travelling);
     for (const source of sources.values()) source.removeAttribute(travelling);
     for (const { image, slot } of papers) {

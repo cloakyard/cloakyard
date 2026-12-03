@@ -1,4 +1,4 @@
-import { hardwarePaths, drawingBounds } from "./artwork";
+import { hardwarePaths, drawingBounds, setPaperPose } from "./artwork";
 import { createSprings } from "./physics";
 import type { Layout } from "./armature";
 import type { PaperMaterial } from "./paper-material";
@@ -15,6 +15,7 @@ export function mountMobile(
     rest = springs.pose();
   const sheets = [...stage.querySelectorAll<HTMLDivElement>(".paper-leaf")];
   const grips = [...stage.querySelectorAll<HTMLButtonElement>(".paper-grip")];
+  const papers = [...stage.querySelectorAll<HTMLImageElement>("img[data-paper-piece]")];
   const hardware = [...stage.querySelectorAll<SVGPathElement>("[data-wire]")];
   const coarse = window.matchMedia("(any-pointer: coarse)");
   const controller = new AbortController(),
@@ -41,8 +42,11 @@ export function mountMobile(
         begin = rest.pieces[i];
       const dx = (p.x - begin.x) * sx,
         dy = (p.y - begin.y) * sy;
+      const tilt = p.angle,
+        turn = p.turn * 1.65;
+      setPaperPose(papers[i], { tilt, turn });
       sheets[i].style.transform =
-        `translate(${dx}px,${dy}px) rotate(${p.angle}rad) rotateY(${p.turn * 1.65}rad)`;
+        `translate(${dx}px,${dy}px) rotate(${tilt}rad) rotateY(${turn}rad)`;
       const cx = (material.width / 2 - material.pinX) * paperScale,
         cy = (material.height / 2 - material.pinY) * paperScale;
       const halfW = Math.max(
@@ -77,6 +81,9 @@ export function mountMobile(
     const active = springs.step(previous ? (time - previous) / 1000 : 1 / 60);
     previous = time;
     paint();
+    if (papers.some((paper) => paper.hasAttribute("data-paper-travelling"))) {
+      stage.dispatchEvent(new Event("paper-pose-change"));
+    }
     if (active) wake();
     else previous = 0;
   }
@@ -91,6 +98,21 @@ export function mountMobile(
     grips[index].removeAttribute("data-held");
     if (grips[index].hasPointerCapture(id)) grips[index].releasePointerCapture(id);
   }
+  function syncGrips() {
+    // Transfer the individual handle at the same handoff as its visible sheet.
+    if (dragging && papers[dragging.index].hasAttribute("data-paper-travelling")) {
+      release();
+      ignoreClick = true;
+      wake();
+    }
+    papers.forEach((paper, i) => {
+      grips[i].disabled = paper.hasAttribute("data-paper-travelling");
+    });
+  }
+  const handoff = new MutationObserver(syncGrips);
+  for (const paper of papers)
+    handoff.observe(paper, { attributeFilter: ["data-paper-travelling"] });
+  syncGrips();
   function settle() {
     release();
     cancelAnimationFrame(frame);
@@ -203,8 +225,10 @@ export function mountMobile(
     controller.abort();
     observer.disconnect();
     size.disconnect();
+    handoff.disconnect();
     cancelAnimationFrame(frame);
     release();
+    for (const paper of papers) setPaperPose(paper);
     delete stage.dataset.paperReady;
   };
 }

@@ -1,6 +1,19 @@
 import { type HangingPaper, project } from "./armature";
 
 type PaperPose = ReturnType<typeof project>;
+type PaperOrientation = { tilt: number; turn: number };
+const orientations = new WeakMap<HTMLImageElement, PaperOrientation>();
+
+/** The applied CSS rotations, in radians, before a sheet leaves the armature. */
+export function paperPose(image: HTMLImageElement): PaperOrientation | undefined {
+  return orientations.get(image);
+}
+
+export function setPaperPose(image: HTMLImageElement, orientation?: PaperOrientation) {
+  if (orientation) orientations.set(image, orientation);
+  else orientations.delete(image);
+}
+
 export const drawingBounds = { x: -35, y: 57, width: 1606, height: 900 };
 const { x: xMin, y: yMin, width, height } = drawingBounds;
 export const stageViewBox = `${xMin} ${yMin} ${width} ${height}`;

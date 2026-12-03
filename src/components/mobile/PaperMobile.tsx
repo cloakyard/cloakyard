@@ -77,7 +77,7 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
     selectBranch(n);
   }
   return (
-    <figure className="paper-mobile" aria-label="The Cloakyard paper mobile">
+    <figure className="paper-mobile" aria-label="The Cloakyard frosted glass mobile">
       <div
         ref={stage}
         className="paper-stage"

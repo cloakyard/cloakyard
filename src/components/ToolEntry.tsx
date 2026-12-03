@@ -26,7 +26,7 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
   }
 
   return (
-    <article className="tool-entry" data-air-reveal="">
+    <article className="tool-entry">
       <div className="tool-sculpture" data-paper-slot={tool.slug} data-paper-index={index}>
         <img
           className="tool-paper"
@@ -38,11 +38,11 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
         <button
           className="tool-nudge"
           type="button"
-          aria-label={`Nudge the ${tool.name} paper object`}
+          aria-label={`Nudge the ${tool.name} glass object`}
           onClick={nudge}
         />
       </div>
-      <div className="tool-info">
+      <div className="tool-info" data-air-reveal="">
         <div className="tool-heading">
           <h3 translate="no">
             <a className="tool-name text-link" href={tool.href}>
@@ -69,8 +69,8 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
             <GitBranch size={16} aria-hidden="true" />
           </a>
         </div>
+        <span className="air-reveal-veil" aria-hidden="true" />
       </div>
-      <span className="air-reveal-veil" aria-hidden="true" />
     </article>
   );
 }

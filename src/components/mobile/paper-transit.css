@@ -1,11 +1,18 @@
-/* Fixed to the document viewport, outside the container-query shell. Native artwork owns layout. */
+/* The paper and its destination travel with the same native scroll layer. */
+.site-shell[data-paper-interactive] {
+  position: relative;
+}
 .paper-transit-layer {
-  position: fixed;
+  position: absolute;
   inset: 0;
   overflow: clip;
   pointer-events: none;
   user-select: none;
   z-index: 1;
+}
+.site-shell[data-paper-interactive] :is(.hero-copy, .tool-info, .tool-group-heading > *) {
+  position: relative;
+  z-index: 2;
 }
 .paper-transit-layer [hidden] {
   display: none;
@@ -20,12 +27,21 @@
   display: block;
   max-width: none;
   transform-origin: top left;
-  filter: drop-shadow(3px 4px 3px color-mix(in srgb, var(--air-paper-ink) 16%, transparent));
+  filter: var(--glass-object-shadow);
 }
 .paper-fold {
   width: 0;
   height: 0;
-  color: var(--air-light-cloakyard);
+  --fold-ice: color-mix(in srgb, var(--air-paper-line) 38%, white);
+  --fold-glass: color-mix(in srgb, var(--air-light-cloakyard) 57%, var(--air-paper-line));
+  --fold-edge: light-dark(
+    color-mix(in srgb, var(--fold-glass) 62%, white),
+    color-mix(in srgb, var(--fold-glass) 85%, var(--air-paper-line))
+  );
+  --fold-dye: light-dark(
+    color-mix(in srgb, var(--air-light-cloakyard) 55%, var(--air-ink-secondary)),
+    color-mix(in srgb, var(--air-light-cloakyard) 51%, var(--air-surface-hover))
+  );
 }
 .paper-fold svg {
   position: absolute;
@@ -35,21 +51,29 @@
   overflow: visible;
 }
 .paper-fold polygon {
-  stroke: color-mix(in srgb, currentColor 25%, var(--air-page));
+  stroke: var(--fold-edge);
   stroke-width: 1.2px;
   stroke-linejoin: round;
+  fill-opacity: 0.94;
 }
-.paper-fold-front {
-  fill: currentColor;
+.paper-fold-paint-front {
+  --fold-light: color-mix(in srgb, var(--fold-ice) 30%, var(--fold-glass));
+  --fold-satin: var(--fold-glass);
+  --fold-depth: color-mix(in srgb, var(--fold-glass) 60%, var(--fold-dye));
 }
-.paper-fold-right {
-  fill: color-mix(in srgb, currentColor 74%, var(--air-paper-ink));
+.paper-fold-paint-right {
+  --fold-light: color-mix(in srgb, var(--fold-glass) 57%, var(--fold-dye));
+  --fold-satin: var(--fold-dye);
+  --fold-depth: color-mix(in srgb, var(--fold-dye) 76%, var(--air-paper-ink));
 }
-.paper-fold-top {
-  fill: color-mix(in srgb, currentColor 27%, var(--air-page));
+.paper-fold-paint-top {
+  --fold-light: var(--fold-ice);
+  --fold-satin: color-mix(in srgb, var(--fold-ice) 64%, var(--fold-glass));
+  --fold-depth: var(--fold-glass);
 }
 .paper-fold[data-paper-cell="open"] polygon {
   fill: none;
+  stroke: color-mix(in srgb, var(--fold-dye) 58%, var(--fold-ice));
   stroke-width: 1.6px;
 }
 [data-paper-slot][data-paper-away] .tool-nudge {
