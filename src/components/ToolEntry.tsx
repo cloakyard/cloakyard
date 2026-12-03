@@ -26,10 +26,10 @@ export function ToolEntry({ tool, index }: { tool: ProductivityTool; index: numb
   }
 
   return (
-    <article className="tool-entry">
+    <article className="tool-entry" aria-labelledby={`tool-${tool.slug}`}>
       <div className="tool-info" data-air-reveal="">
         <div className="tool-heading">
-          <h3 translate="no">
+          <h3 id={`tool-${tool.slug}`} translate="no">
             <a className="tool-name text-link" href={tool.href}>
               <ProductMark src={tool.logo} className="tool-logo" />
               <span>{tool.name}</span>

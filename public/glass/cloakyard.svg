@@ -4,7 +4,8 @@
     :root {
       --crown-light: #f5f6f8; --crown-blue: #d8e0e6;
       --near-light: #cbd3db; --near-blue: #bcc7d2; --near-depth: #a3afc0;
-      --far-light: #a3afc0; --far-depth: #677787;
+      --far-light: #b7cde5; --far-depth: #7992b2;
+      --interlayer: #3975f6; --interlayer-edge: #234da0;
     }
     .disc, #day:target ~ .complete .disc { fill: #edf2f8; stroke: #d5deeb }
     .single { display: none }
@@ -15,7 +16,8 @@
       :root {
         --crown-light: #eff2f4; --crown-blue: #c6cdd3;
         --near-light: #bac3cc; --near-blue: #a2afbc; --near-depth: #86949f;
-        --far-light: #86949f; --far-depth: #626e7a;
+        --far-light: #a4bfd7; --far-depth: #657e9a;
+        --interlayer: #6fc3ff; --interlayer-edge: #3379c5;
       }
       .disc { fill: #1d2837; stroke: #394b60 }
     }
@@ -53,6 +55,10 @@
       <stop offset=".7" stop-color="#92b9e9" stop-opacity=".12"/>
       <stop offset="1" stop-color="#5992d3" stop-opacity=".24"/>
     </linearGradient>
+    <linearGradient id="interlayer" x2=".85" y2=".75">
+      <stop stop-color="#bbdefe"/><stop offset=".35" stop-color="var(--interlayer)"/>
+      <stop offset=".84" stop-color="var(--interlayer-edge)"/><stop offset="1" stop-color="var(--interlayer)"/>
+    </linearGradient>
     <pattern id="frost" patternUnits="userSpaceOnUse" width="5" height="6">
       <path d="M.6 1.2h.38m1.4 2.8h.5m1.1-3h.28m.18 4h.24" stroke="#f5fbff" stroke-width=".32" stroke-linecap="round" opacity=".58"/>
       <path d="M1.8.2h.38m1.6 3.9h.29M.1 4.6h.23" stroke="#264782" stroke-width=".29" stroke-linecap="round" opacity=".43"/>
@@ -64,6 +70,11 @@
       <path d="M0-21.95 20.6-11.65 0-1.35-20.6-11.65Z" fill="url(#crown)"/>
       <path d="m-20.6-11.65 20.6 10.3v23.3l-20.6-10.3Z" fill="url(#near)"/>
       <path d="m0-1.35 20.6-10.3v23.3L0 21.95Z" fill="url(#far)"/>
+      <!-- A blue lamination sits inside the clear cube, inset from its polished walls. -->
+      <path d="m0-5.5 18.7 9.35L0 13.2l-18.7-9.35Z" fill="url(#interlayer)" opacity=".86"/>
+      <path d="m-18.7 3.85 18.7 9.35v4.7l-18.7-9.35Z" fill="var(--interlayer)" opacity=".88"/>
+      <path d="m0 13.2 18.7-9.35v4.7L0 17.9Z" fill="var(--interlayer-edge)"/>
+      <path d="M-18.7 3.85 0 13.2l18.7-9.35" fill="none" stroke="#deefff" stroke-width=".6" opacity=".75"/>
       <use href="#outline" fill="url(#frost)" opacity=".24"/>
       <path d="M-18-11.6 0-20.7l12.6 6.3-13.7-5.1Zm-.7 2.3L-1.2-.5v2.3L-18.7-8.35Z" fill="#f5fbff" opacity=".48"/>
       <path d="m1.1.7 18.4-9.4v1.25L1.1 2.15Zm.3 18.4 17.8-8.7v.8L1.4 20.3Z" fill="#badbff" opacity=".42"/>

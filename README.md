@@ -39,7 +39,7 @@ Product copy, destinations, status, and icons live in one registry: [`src/data/t
 
 ### Family artwork
 
-A wire mobile carries six frosted glass illustrations with small accents in each app’s colour. Two numbered pages share a binding. A still photograph hangs beside three frames of the bird in flight. Tug a piece or nudge it with the keyboard, then scroll to follow it to its shelf. It stays there as you read on.
+A wire mobile carries six illustrations of the apps at work. Frosted glass rests over coloured layers, from a blue-bound pair of pages to a coral photograph under a clear crop window. Tug a piece or nudge it with the keyboard to see its app name and logo. Scroll to follow the piece to its shelf, where you can open the app or visit its source.
 
 A glass folio opens to each of the three principles. At the closing invitation, the Cloakyard mark assembles one cube at a time. Select the finished mark to replay it. Each branch holds up to six objects. A new registry entry can use `artworkPigment` to colour the punched eyelet in its glass tag until its own illustration is ready.
 

@@ -2,11 +2,11 @@
 
 Local review · 3 December 2026
 
-Cloakyard introduces six tools as objects you can pick up. Each product page should show what you can do with the one you picked. Use a small edge or task detail for the brand accent. Keep the broad glass faces clear or milky. Show an original task in frosted glass, then repeat an object from that task where a chapter explains its result. A reader should be able to point to the original and the result in a still image. The first upload, start or download action stays available throughout. [Current family artwork direction](../../DESIGN.md#product-landing-artwork) · [Existing landing coverage](product-landing-reveals-2026-11-24.md)
+Cloakyard introduces six tools as objects you can pick up. Each product page should show what you can do with the one you picked. Start with the Cloakyard homepage review. Its layered glass pairs a pale working face with a visible coloured backing. Carry the opening interaction, illustrated task and closing action into each app in turn, with materials and subject matter drawn from its own work. Show an original task in frosted glass, then repeat an object from that task where a chapter explains its result. A reader should be able to point to the original and the result in a still image. The first upload, start or download action stays available throughout. [Current family artwork direction](../../DESIGN.md#product-landing-artwork) · [Existing landing coverage](product-landing-reveals-2026-11-24.md)
 
 ## Delivery order
 
-Review each app on its local `codex/air-landing-story` branch. Release order begins with PDF and Drop. Production promotion awaits design approval.
+After the family homepage is approved, review one product at a time on its local `codex/air-landing-story` branch. Release order begins with PDF and Drop. Production promotion awaits design approval.
 
 1. **CloakPDF, then CloakDrop.** Establish the two implementation patterns on a React file-entry page and a static Astro download page. Test file intake while the art is moving on PDF and immediate access to a real installer with scripts disabled on Drop.
 2. **CloakRoll, then CloakTools.** Reuse the Astro loading and navigation checks. Art, examples, release destinations and installation instructions belong to each product.
@@ -16,7 +16,7 @@ Work in one product repository per release. The deliverable is its public landin
 
 ## Glass artwork in local review
 
-Compare the opening and the illustrated result in [light appearance](evidence/product-glass-2026-12-03/workflows-light.webp) and [dark appearance](evidence/product-glass-2026-12-03/workflows-dark.webp). The images show the built pages at 1440 × 900 with reduced motion. The [directory comparison](evidence/product-glass-2026-12-03/directory.webp) shows the six hanging objects, the folio and the closing mark in both appearances. Open the local previews to scroll through the transitions and replay the opening.
+The earlier product prototypes below record the pages before the layered-glass redesign. Compare the opening and the illustrated result in [light appearance](evidence/product-glass-2026-12-03/workflows-light.webp) and [dark appearance](evidence/product-glass-2026-12-03/workflows-dark.webp). The images show the built pages at 1440 × 900 with reduced motion. The [directory comparison](evidence/product-glass-2026-12-03/directory.webp) shows the six hanging objects, the folio and the closing mark in both appearances. Open the local previews to scroll through the transitions and replay the opening.
 
 PDF binds two different leaves. Drop finishes and verifies a file. Roll keeps a still image with its motion sequence. Tools creates, prepares and routes three different sample items. Resume saves a shareable PDF and an editable copy of the same career history. IMG carries a selected crop into a print sheet. The directory uses a small original illustration of each task beside its separately identified app. Across 80 paint samples in Chromium and WebKit, the directory pieces kept their neutral glass and identifying details on the hanger, during flight and on the shelf. The phone checks distinguish the sail and its pale jib from the darker water at 320 and 390 px.
 

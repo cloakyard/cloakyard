@@ -11,16 +11,22 @@
 }
 .principle-portfolio {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas: "title list" "book list";
+  grid-template-rows: auto 1fr;
   column-gap: clamp(12px, 4cqw, 64px);
-  margin-block-start: var(--air-space-32);
+  row-gap: var(--air-space-24);
+}
+.principle-portfolio h2 {
+  grid-area: title;
 }
 .principle-list {
+  grid-area: list;
   border-inline-start: 1px solid var(--air-line);
 }
 .principle {
   position: relative;
-  padding: var(--air-space-16) var(--air-space-16) var(--air-space-24);
+  padding: var(--air-space-16) var(--air-space-24) var(--air-space-32);
 }
 .principle h3 {
   font-size: 1.125rem;
@@ -69,10 +75,10 @@
   line-height: 1.55;
 }
 .open-invitation {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 4cqw, 64px);
+  column-gap: clamp(12px, 4cqw, 64px);
   min-block-size: 15rem;
   margin-block-start: var(--air-space-48);
   padding-block: var(--air-space-32);
@@ -80,9 +86,9 @@
 }
 .paper-close-mark {
   position: relative;
+  justify-self: center;
   inline-size: clamp(90px, 19cqw, 202px);
   aspect-ratio: 1;
-  flex: none;
 }
 .invitation-copy {
   min-inline-size: 0;
@@ -94,6 +100,7 @@
 /* The sculpture has its own light. A fine, tileable ground-glass grain is
    painted once per face. Transmission comes from translucent stacked plates. */
 .portfolio-scene {
+  grid-area: book;
   position: sticky;
   top: var(--air-space-24);
   align-self: start;
@@ -109,6 +116,8 @@
 }
 .portfolio-book {
   --folio-turn: 0;
+  --folio-stock: var(--air-light-cloakyard);
+  --folio-stock-depth: color-mix(in oklab, var(--folio-stock) 67%, var(--air-paper-ink));
   --folio-ice: color-mix(in srgb, white 97%, var(--air-light-cloakyard));
   --folio-body: light-dark(
     color-mix(in srgb, var(--air-light-cloakyard) 5%, var(--air-paper-line)),
@@ -160,10 +169,23 @@
     inset 0 0 0 calc(1.4 * var(--folio-ply)) var(--folio-rim),
     inset 0 0 calc(4 * var(--folio-ply)) var(--folio-body);
 }
-.portfolio-board {
+.portfolio-book .portfolio-board {
+  /* The offset back cover remains visible beneath both hinged, milky leaves. */
+  inset: -2% -6% -4% 2%;
+  background:
+    var(--folio-grain) 0 0 / var(--folio-grind),
+    linear-gradient(
+      138deg,
+      var(--folio-ice),
+      color-mix(in oklab, var(--folio-stock) 60%, var(--folio-ice)) 14%,
+      var(--folio-stock) 39%,
+      var(--folio-stock-depth) 78%,
+      var(--folio-stock) 96%,
+      var(--folio-ice)
+    );
   box-shadow:
     0 1px var(--folio-rim),
-    0 var(--folio-ply) var(--folio-deep),
+    0 var(--folio-ply) var(--folio-stock-depth),
     1px calc(1.5 * var(--folio-ply)) 1px var(--folio-body),
     2px calc(2 * var(--folio-ply)) 1px var(--folio-deep),
     0 calc(4 * var(--folio-ply)) calc(3 * var(--folio-ply))
@@ -173,16 +195,16 @@
 }
 .portfolio-book .portfolio-binding {
   inset: 0 auto 0 3%;
-  width: 4%;
+  width: 4.5%;
   z-index: 6;
   border: 1px solid var(--folio-rim);
   border-radius: var(--folio-radius);
   background: linear-gradient(
     90deg,
-    var(--folio-deep),
+    var(--folio-stock-depth),
     var(--folio-ice) 36%,
-    color-mix(in srgb, var(--folio-body) 68%, var(--air-light-cloakyard)) 56%,
-    var(--folio-deep)
+    var(--folio-stock) 56%,
+    var(--folio-stock-depth)
   );
   transform: translateY(calc(-1.3 * var(--folio-ply)));
 }
@@ -371,6 +393,7 @@
   }
   .principle-portfolio {
     grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    grid-template-areas: "title title" "book list";
     column-gap: var(--air-space-8);
     margin-block-start: var(--air-space-24);
   }
@@ -393,14 +416,16 @@
     width: 42%;
   }
   .open-invitation {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    column-gap: var(--air-space-8);
     min-block-size: 12rem;
     margin-block-start: var(--air-space-32);
   }
 }
 @container (max-width: 16em) {
   .open-invitation {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
   }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
@@ -414,6 +439,7 @@
   }
   .principle-portfolio {
     grid-template-columns: 1fr;
+    grid-template-areas: "title" "list";
   }
   .principle:has(.principle-choice[aria-pressed="true"])::before {
     forced-color-adjust: none;

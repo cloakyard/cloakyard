@@ -5,103 +5,41 @@ import { resolve } from "node:path";
 // Each entry names a visible material or feature in the illustration. Hue is
 // measured in degrees, chroma in sRGB byte levels. Position ranges are generous
 // enough for the small rotation and perspective differences along the flight.
-const neutral = {
-  name: "neutral glass",
-  chroma: [0, 28],
-  minShare: 0.7,
-};
-const ochre = { hue: [25, 61], chroma: [24, 255] };
+const clearGlass = { name: "clear face and engraving", chroma: [0, 28], minShare: 0.35 };
+const ochre = { hue: [23, 62], chroma: [34, 255], saturation: [0.21, 1] };
+// The connected fraction checks that the pigment reads as a physical plate.
+// Scattering equivalent color over many lettering strokes must not pass.
+const layer = (name, hue, chroma, saturation, minShare, minConnected) => ({
+  name,
+  hue,
+  chroma: [chroma, 255],
+  saturation: [saturation, 1],
+  minShare,
+  minConnected,
+  maxShare: 0.52,
+});
 const pigments = {
-  pdf: [
-    neutral,
-    {
-      name: "blue engraved rules",
-      // In WebKit the two angled white leaves soften a different number of blue rule pixels in flight.
-      coverageTolerance: 0.04,
-      hue: [190, 235],
-      chroma: [12, 110],
-      value: [0, 0.6],
-      area: [0.15, 0.22, 0.85, 0.81],
-      minShare: 0.018,
-      maxShare: 0.12,
-    },
-  ],
-  resume: [
-    neutral,
-    {
-      name: "green milestone engraving",
-      hue: [139, 177],
-      chroma: [24, 255],
-      area: [0, 0.05, 0.6, 0.95],
-      minShare: 0.025,
-      maxShare: 0.12,
-    },
-  ],
-  img: [
-    neutral,
-    {
-      name: "coral crop ticks",
-      hue: [347, 24],
-      chroma: [29, 255],
-      area: [0.4, 0, 1, 1],
-      minShare: 0.01,
-      maxShare: 0.085,
-    },
-    { name: "ochre sail", ...ochre, area: [0.46, 0, 0.84, 0.82], minShare: 0.012, maxShare: 0.08 },
-  ],
-  drop: [
-    neutral,
-    {
-      name: "teal receiver detail",
-      hue: [165, 215],
-      chroma: [13, 255],
-      area: [0.18, 0.55, 0.91, 0.94],
-      minShare: 0.008,
-      maxShare: 0.085,
-    },
-  ],
+  pdf: [clearGlass, layer("cobalt binding", [196, 240], 40, 0.2, 0.16, 0.095)],
+  resume: [clearGlass, layer("emerald career slips", [139, 179], 38, 0.2, 0.135, 0.065)],
+  img: [clearGlass, layer("coral photograph backing", [351, 26], 33, 0.2, 0.07, 0.048)],
+  drop: [clearGlass, layer("teal receiver", [155, 207], 38, 0.2, 0.16, 0.09)],
   roll: [
-    neutral,
-    {
-      name: "violet film edge",
-      hue: [249, 307],
-      chroma: [13, 255],
-      minShare: 0.004,
-      maxShare: 0.075,
-    },
-    { name: "warm bird in the exposures", ...ochre, minShare: 0.012, maxShare: 0.085 },
+    clearGlass,
+    layer("violet contact strip", [246, 314], 34, 0.2, 0.1, 0.045),
+    { name: "warm bird exposure", ...ochre, minShare: 0.012 },
   ],
   tools: [
-    neutral,
+    clearGlass,
+    layer("cobalt working plate", [198, 241], 44, 0.24, 0.1, 0.06),
+    { name: "ochre original slide", ...ochre, area: [0.3, 0.16, 0.8, 0.55], minShare: 0.035 },
+    { name: "ochre smaller copy", ...ochre, area: [0.46, 0.56, 0.83, 0.78], minShare: 0.013 },
     {
-      name: "cobalt template etch",
-      hue: [201, 246],
-      chroma: [25, 255],
-      area: [0, 0, 0.48, 0.65],
-      minShare: 0.009,
-      maxShare: 0.085,
-    },
-    {
-      name: "ochre original slide",
-      ...ochre,
-      area: [0.28, 0.14, 0.8, 0.55],
-      minShare: 0.023,
-      maxShare: 0.14,
-    },
-    {
-      name: "ochre smaller copy",
-      ...ochre,
-      area: [0.46, 0.57, 0.83, 0.84],
-      minShare: 0.007,
-      maxShare: 0.065,
-    },
-    {
-      name: "soft violet route",
-      hue: [249, 305],
-      chroma: [11, 255],
-      area: [0.55, 0.29, 0.99, 0.74],
-      minShare: 0.003,
-      maxShare: 0.065,
+      name: "lavender routing strip",
+      hue: [248, 306],
+      chroma: [24, 255],
+      saturation: [0.15, 1],
+      area: [0.6, 0.25, 1, 0.64],
+      minShare: 0.017,
     },
   ],
 };
@@ -209,6 +147,9 @@ async function sampleGlass(page, element, rules, file, phone = false) {
       }
       const [glass, behind] = await Promise.all([pixels(on), pixels(off)]);
       const { data, width, height } = glass;
+      const masks = rules.map((rule) =>
+        rule.minConnected ? new Uint8Array(width * height) : null,
+      );
       const totals = rules.map(() => ({ count: 0, r: 0, g: 0, b: 0 }));
       let changed = 0;
       function between(value, range) {
@@ -251,6 +192,7 @@ async function sampleGlass(page, element, rules, file, phone = false) {
             !between(max / 255, rule.value)
           )
             continue;
+          if (masks[index]) masks[index][i / 4] = 1;
           const total = totals[index];
           total.count++;
           total.r += r;
@@ -258,8 +200,36 @@ async function sampleGlass(page, element, rules, file, phone = false) {
           total.b += b;
         }
       }
+      // Eight neighbors keep a diagonal, antialiased glass edge connected.
+      function largestRegion(mask) {
+        if (!mask) return undefined;
+        let largest = 0;
+        const queue = new Int32Array(mask.length);
+        for (let start = 0; start < mask.length; start++) {
+          if (!mask[start]) continue;
+          queue[0] = start;
+          mask[start] = 0;
+          let size = 1;
+          for (let cursor = 0; cursor < size; cursor++) {
+            const pixel = queue[cursor];
+            const x = pixel % width;
+            const y = Math.floor(pixel / width);
+            for (let row = Math.max(0, y - 1); row <= Math.min(height - 1, y + 1); row++) {
+              for (let col = Math.max(0, x - 1); col <= Math.min(width - 1, x + 1); col++) {
+                const next = row * width + col;
+                if (!mask[next]) continue;
+                mask[next] = 0;
+                queue[size++] = next;
+              }
+            }
+          }
+          largest = Math.max(largest, size);
+        }
+        return largest / Math.max(1, changed);
+      }
       const features = totals.map((total, i) => ({
         name: rules[i].name,
+        connected: largestRegion(masks[i]),
         count: total.count,
         share: total.count / Math.max(1, changed),
         rgb: [total.r, total.g, total.b].map((value) =>
@@ -281,14 +251,14 @@ async function sampleGlass(page, element, rules, file, phone = false) {
           light: 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2],
         };
       }
-      // These patches are deliberately inside the visible coastal scene: the clear
-      // sky and water on the original, and the two sails inside its crop loupe.
+      // The main sail is pale fabric. Its hull must remain legible below it
+      // and the patch of water to its left must stay darker at handset scale.
       const landscape = phone
         ? {
-            sky: patch(0.24, 0.36),
-            water: patch(0.25, 0.7),
-            mainSail: patch(0.617, 0.505),
-            jib: patch(0.716, 0.49),
+            sky: patch(0.68, 0.34),
+            water: patch(0.42, 0.64),
+            sail: patch(0.558, 0.487),
+            hull: patch(0.57, 0.566),
           }
         : undefined;
       return { width, height, changed, features, landscape };
@@ -306,6 +276,11 @@ function checkPalette(label, sample, rules, hero, failures) {
     ) {
       failures.push(
         `${label}: ${feature.name} covers ${(100 * feature.share).toFixed(1)}% of changed pixels (expected ${(100 * rules[i].minShare).toFixed(1)}–${(100 * (rules[i].maxShare ?? 1)).toFixed(1)}%).`,
+      );
+    }
+    if (rules[i].minConnected && feature.connected < rules[i].minConnected) {
+      failures.push(
+        `${label}: largest connected ${feature.name} covers ${(feature.connected * 100).toFixed(1)}%, below ${rules[i].minConnected * 100}%.`,
       );
     }
     if (!hero) continue;
@@ -327,32 +302,33 @@ function checkPalette(label, sample, rules, hero, failures) {
   }
 }
 
-async function checkPhoneLandscape(page, colorScheme, engine, output, report, failures) {
+async function checkPhone(page, colorScheme, engine, output, report, failures) {
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
     await seek(page, 0);
-    const label = `${engine}-${colorScheme}-img-phone-${width}`;
-    const sample = await sampleGlass(
-      page,
-      page.locator(stages.hero("img")),
-      pigments.img,
-      output && resolve(output, label + ".png"),
-      true,
-    );
-    report.push({ label, ...sample });
-    checkPalette(label, sample, pigments.img, null, failures);
-    const { sky, water, mainSail, jib } = sample.landscape;
-    const [r, g, b] = mainSail.rgb;
-    if (
-      sky.light - water.light < 48 ||
-      mainSail.light - water.light < 22 ||
-      jib.light - mainSail.light < 26 ||
-      r - g < 25 ||
-      g - b < 30
-    ) {
-      failures.push(
-        `${label}: the small ochre mainsail, pale jib, sky and water must read separately: ${JSON.stringify(sample.landscape)}`,
+    for (const [slug, rules] of Object.entries(pigments)) {
+      const label = `${engine}-${colorScheme}-${slug}-phone-${width}`;
+      const sample = await sampleGlass(
+        page,
+        page.locator(stages.hero(slug)),
+        rules,
+        output && resolve(output, label + ".png"),
+        slug === "img",
       );
+      report.push({ label, ...sample });
+      checkPalette(label, sample, rules, null, failures);
+      if (sample.landscape) {
+        const { sky, water, sail, hull } = sample.landscape;
+        if (
+          sky.light - water.light < 32 ||
+          sail.light - water.light < 20 ||
+          sail.light - hull.light < 22
+        ) {
+          failures.push(
+            `${label}: coastal sky, pale sail, hull and water must read separately: ${JSON.stringify(sample.landscape)}`,
+          );
+        }
+      }
     }
   }
 }
@@ -410,7 +386,7 @@ try {
         if (stage === "hero") hero = sample;
       }
     }
-    await checkPhoneLandscape(page, colorScheme, engine, output, report, failures);
+    await checkPhone(page, colorScheme, engine, output, report, failures);
     await page.close();
   }
   assert.equal(failures.length, 0, failures.join("\n"));

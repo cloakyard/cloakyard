@@ -202,12 +202,12 @@ export function Principles({ completedMark }: { completedMark: boolean }) {
       tabIndex={-1}
       aria-labelledby="principles-title"
     >
-      <h2 id="principles-title">
-        A little less noise.
-        <br />
-        <span>A little more trust.</span>
-      </h2>
       <div className="principle-portfolio" ref={portfolio} data-portfolio={selected}>
+        <h2 id="principles-title">
+          A little less noise.
+          <br />
+          <span>A little more trust.</span>
+        </h2>
         <PaperPortfolio />
         <div className="principle-list">
           {principles.map((principle, index) => (

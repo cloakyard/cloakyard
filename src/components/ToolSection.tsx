@@ -9,21 +9,23 @@ const platformGroups = [
 export function ToolSection({ tools }: { tools: ProductivityTool[] }) {
   return (
     <div id="tools" className="tools-section site-frame" tabIndex={-1}>
-      {platformGroups.map((group) => (
-        <section className="tool-group" key={group.type} aria-labelledby={`${group.type}-title`}>
-          <div className="tool-group-heading">
-            <h2 id={`${group.type}-title`}>{group.title}</h2>
-            <p>{group.description}</p>
-          </div>
-          <div className="tool-list">
-            {tools.map((tool, index) =>
-              tool.platformType === group.type ? (
-                <ToolEntry key={tool.slug} tool={tool} index={index} />
-              ) : null,
-            )}
-          </div>
-        </section>
-      ))}
+      {platformGroups
+        .filter((group) => tools.some((tool) => tool.platformType === group.type))
+        .map((group) => (
+          <section className="tool-group" key={group.type} aria-labelledby={`${group.type}-title`}>
+            <div className="tool-group-heading">
+              <h2 id={`${group.type}-title`}>{group.title}</h2>
+              <p>{group.description}</p>
+            </div>
+            <div className="tool-list">
+              {tools.map((tool, index) =>
+                tool.platformType === group.type ? (
+                  <ToolEntry key={tool.slug} tool={tool} index={index} />
+                ) : null,
+              )}
+            </div>
+          </section>
+        ))}
     </div>
   );
 }

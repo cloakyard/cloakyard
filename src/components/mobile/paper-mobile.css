@@ -8,7 +8,13 @@
   position: relative;
   isolation: isolate;
   aspect-ratio: 1.6;
-  background: radial-gradient(ellipse 50% 40% at 50% 57%, var(--air-surface-soft), transparent);
+  background:
+    radial-gradient(ellipse 42% 33% at 62% 62%, var(--air-surface-soft), transparent),
+    radial-gradient(
+      ellipse 56% 36% at 44% 39%,
+      color-mix(in oklab, var(--air-light-cloakyard) 5%, transparent),
+      transparent
+    );
 }
 .paper-art,
 .paper-wires {
@@ -108,6 +114,11 @@
   opacity: clamp(0, calc((var(--paper-rig-opacity, 1) - 0.84) * 6.25), 1);
   padding-block: var(--air-space-8);
   min-height: 2.25rem;
+}
+.paper-caption-mark {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 .paper-branches {
   margin-block: var(--air-space-8);

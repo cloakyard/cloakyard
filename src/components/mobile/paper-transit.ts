@@ -25,17 +25,25 @@ function traceArrival(
   to: PaperBox,
   time: number,
   clearY: number,
-  wide: { laterRow: boolean; roundCopy: boolean },
-  lane?: { y: number; release: number; settle: number },
+  wide: {
+    laterRow: boolean;
+    roundCopy: boolean;
+    aisleX: number;
+    aisleWidth: number;
+    bayHeight: number;
+  },
+  lane?: { y: number; turnY: number; release: number; settle: number },
   orientation?: { tilt: number; turn: number },
 ) {
   const t = smooth(time);
-  // On narrow screens the mobile fans into a column. Each object holds its
-  // own height until its app reaches it, then eases into the scrolling row.
+  // On narrow screens each object turns into the art column before descending
+  // to its own shelf. Distant objects can continue beyond the viewport.
   let sideways: number;
   let y: number;
   if (lane) {
-    const free = mix(from.y, lane.y, smooth(lane.release));
+    const free =
+      mix(from.y, lane.turnY, smooth(lane.release)) +
+      (lane.y - lane.turnY) * smooth(progress(lane.release, 0.5, 1));
     // Keep each object's release height. As the first heading approaches,
     // complete the horizontal turn before the object can reach its lettering.
     const turn = smooth(Math.min(1, lane.release * 1.4));
@@ -62,12 +70,22 @@ function traceArrival(
           speed * split * approach ** (wide.roundCopy ? 7 : 2) * (1 - approach)
         : mix(crossing, to.y, smooth(descent)) + speed * (1 - split) * descent * (1 - descent) ** 2;
   }
+  let x = mix(from.x, to.x, sideways);
+  let width = mix(from.width, to.width, t);
+  if (!lane && wide.aisleWidth > 0) {
+    // Descend through the empty strip after the caption. Approach the actual
+    // object at full size only once the lower display bay is clear of text.
+    const dock = smooth(progress(y, to.y - wide.bayHeight * 0.48, to.y));
+    x = mix(mix(from.x, wide.aisleX, sideways), to.x, dock);
+    const travellingWidth = Math.min(from.width, wide.aisleWidth * 0.9);
+    width = mix(mix(from.width, travellingWidth, sideways), to.width, dock);
+  }
   const lean = Math.sin(Math.PI * t) * Math.sign(to.x - from.x);
   return {
-    x: mix(from.x, to.x, sideways),
+    x,
     y,
-    width: mix(from.width, to.width, t),
-    height: mix(from.height, to.height, t),
+    width,
+    height: width * mix(from.height / from.width, to.height / to.width, t),
     turn: (orientation?.turn ?? 0) * (1 - t) + lean * 0.22,
     tilt: (orientation?.tilt ?? 0) * (1 - t) + lean * 0.085,
   };
@@ -134,13 +152,18 @@ export function mountPaperTransit(root: HTMLElement): () => void {
     const list = papers[0].slot.closest(".tool-list");
     const stacked = !!list && getComputedStyle(list).gridTemplateColumns.split(" ").length === 1;
     const slotBoxes = papers.map(({ slot, image }) => {
-      // The artwork is centered in its shelf. A nudge rotates the glass, so
-      // measure the resting frame independently of that temporary transform.
-      const center = centered(slot.getBoundingClientRect());
+      // Layout offsets keep the resting edge on its shelf while a nudge
+      // temporarily rotates the painted glass around its attachment.
+      const bay = slot.getBoundingClientRect();
+      const room = slot.closest(".tool-entry")!.getBoundingClientRect();
+      const aisleWidth = room.right - bay.right;
       const style = getComputedStyle(image);
       return {
-        x: center.x,
-        y: center.y + scroll,
+        x: bay.left + image.offsetLeft + parseFloat(style.width) / 2,
+        y: bay.top + image.offsetTop + parseFloat(style.height) / 2 + scroll,
+        aisleWidth,
+        aisleX: bay.right + aisleWidth / 2,
+        bayHeight: bay.height,
         width: parseFloat(style.width),
         height: parseFloat(style.height),
       };
@@ -162,10 +185,18 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       height < window.innerWidth ? Math.max(...slotBoxes.map((box) => box.height)) + 6 : 0;
     const laneStep = Math.max((height * 0.835 - firstLane) / (branchCapacity - 1), minimumStep);
     const shown = papers
-      .map(({ slug }, i) => ({ slug, top: slotBoxes[i].y }))
+      .map(({ slug }, i) => ({ slug, top: slotBoxes[i].y, halfHeight: slotBoxes[i].height / 2 }))
       .filter(({ slug }) => sources.has(slug));
     const lanes = new Map(
-      shown.sort((a, b) => a.top - b.top).map(({ slug }, i) => [slug, firstLane + i * laneStep]),
+      shown
+        .sort((a, b) => a.top - b.top)
+        .map(({ slug, top, halfHeight }, i) => {
+          // Follow the measured spacing between shelves. A distant branch may
+          // start many screens away; it can await its shelf entirely below the fold.
+          const shelfY = firstLane + top - slotBoxes[0].y;
+          const y = Math.min(shelfY, height + settle + (2 * i + 1) * halfHeight);
+          return [slug, { y, turnY: Math.min(y, firstLane + i * laneStep) }];
+        }),
     );
     // Send the pieces with farther to go first, so the nearer ones can settle
     // behind them without being overtaken in the same narrow artwork track.
@@ -281,11 +312,10 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         ) - lead,
       );
       const { firstLane, settle } = scene;
-      const laneY = scene.stacked ? scene.lanes.get(item.slug) : undefined;
+      const lane = scene.stacked ? scene.lanes.get(item.slug) : undefined;
       // Align the full fan to its artwork track before the first heading arrives.
       const fanEnd = Math.min(start + scene.fanTravel, scene.slots[0].y - firstLane);
-      const dock =
-        laneY === undefined ? wideDock : Math.max(begin + 1, dest.y + scroll - laneY + settle);
+      const dock = lane ? Math.max(begin + 1, dest.y + scroll - lane.y + settle) : wideDock;
       const arrival = progress(scroll, begin, dock);
       lastDock = Math.max(lastDock, dock);
       source?.toggleAttribute(travelling, arrival > 0);
@@ -300,7 +330,9 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         clone.hidden = true;
         continue;
       }
-      const origin = sourceBox ?? { ...dest, y: dest.y - Math.min(80, height * 0.12) };
+      // Objects on another branch appear inside their own bay; there is no
+      // suspended source to carry past an earlier platform heading.
+      const origin = sourceBox ?? { ...dest, y: dest.y - Math.min(12, dest.bayHeight * 0.06) };
       const flight = traceArrival(
         origin,
         dest,
@@ -308,13 +340,16 @@ export function mountPaperTransit(root: HTMLElement): () => void {
         scene.headingTop - scroll - Math.max(origin.height, dest.height) * 0.65 - 6,
         {
           laterRow,
+          aisleX: dest.aisleX,
+          aisleWidth: source && !scene.stacked ? dest.aisleWidth : 0,
+          bayHeight: dest.bayHeight,
           roundCopy:
             !laterRow && origin.x > scene.copyRight && dest.x - dest.width / 2 < scene.copyRight,
         },
-        laneY === undefined
+        !lane
           ? undefined
           : {
-              y: laneY,
+              ...lane,
               release: progress(scroll, begin, Math.min(dock - settle, fanEnd)),
               settle,
             },

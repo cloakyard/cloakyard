@@ -1,6 +1,6 @@
 # Cloakyard landing glass audit
 
-The current directory uses six original task illustrations cast in clear or milky glass. The book’s binding and the cube edges carry the family blue. Each app’s product colour appears on a small edge or an engraved detail. [Current directory](evidence/product-glass-2026-12-03/directory.webp) · [Product pages in light](evidence/product-glass-2026-12-03/workflows-light.webp) · [Product pages in dark](evidence/product-glass-2026-12-03/workflows-dark.webp)
+The homepage now follows six layered glass objects from a hanging mobile into the app directory. The folio and the closing mark carry the family blue through the lower half of the page. [Current design and verification](layered-directory-2026-12-03.md)
 
 ## Earlier scroll and material passes
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ChevronLeft, ChevronRight, Hand } from "lucide-react";
 import type { ProductivityTool } from "../../data/tools";
+import { ProductMark } from "../ProductMark";
 import { makeLayout, paperBranches, project } from "./armature";
 import { anchorStyle, hardwarePaths, stageViewBox } from "./artwork";
 import { GlassCutout, GlassPigments } from "./GlassPigments";
@@ -26,8 +27,8 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
   const active = items?.find((tool) => tool.slug === activeSlug);
   const interactive = motion === null;
   const caption = active
-    ? `${paperMaterial(active.slug).label} · ${active.name}`
-    : "Tug a piece, then scroll.";
+    ? `${active.name} · ${paperMaterial(active.slug).label}`
+    : "Tug a piece, then follow it down.";
 
   useEffect(() => watchPaperMotionRestriction(setMotion), []);
   useEffect(() => {
@@ -139,7 +140,11 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
       </div>
       {interactive ? (
         <figcaption className="paper-caption">
-          <Hand size={14} aria-hidden="true" />
+          {active ? (
+            <ProductMark src={active.logo} className="paper-caption-mark" />
+          ) : (
+            <Hand size={16} aria-hidden="true" />
+          )}
           <span role="status">{caption}</span>
         </figcaption>
       ) : null}

@@ -1575,11 +1575,16 @@ journeys across all apps; it is not inferred from the pilot alone.
 - Work tracking: `UX_REFRESH_TODO.md`; source inventory and validation evidence in
   `docs/air/`. A documentation-only phase is not a completed visual migration.
 
-- Use local frosted glass artwork for the mobile and directory shelves. Etch
-  each tool's details into its surface and give the edges a shallow bevel.
-  Keep most of each glass face neutral and use the app’s pigment on its edges or working detail.
-  New registry entries can use the glass tag until an individual object is
-  available. Keep official marks, names, statuses and links together in both themes.
+- Hang an original illustration of each app's work from the mobile. Layer a pale
+  engraved glass face over a coloured page, print, receipt or film backing. Leave
+  enough of that backing exposed to recognise the app colour at hanger size.
+  Keep the official mark with the app name, status and link in both themes.
+  Use the glass tag for new entries while their illustrations are in progress.
+- Give each object a display shelf above its caption on wide screens. When the
+  directory becomes a single column, place the shelves beside the captions.
+  Reserve a continuous path past the group headings and app copy for later arrivals.
+  Set the three principles beside the opening folio and align the closing invitation
+  with that spread.
 - Keep a landed object in its app row and its nudge available as the reader
   scrolls farther. Carry the glass finish through the principles folio, the
   36px homepage mark and the invitation. The invitation assembles its own
