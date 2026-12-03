@@ -6,7 +6,7 @@ date: 2026-12-03
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: 48fc4839e5693023c5807f4e4e831301a7252a24c1ea4e4478d6cd9275044c0c
+family-contract-sha256: 62f4d8a9cb73fa1131853f9dab50294d031e62fb7f40e31e691a0f5014526cc2
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
@@ -892,8 +892,9 @@ the directory. The product sites use these distinct subjects.
   and motion exposures, or prepare a file. Preserve the material and secondary
   colours through flight and on the shelf. A narrow
   highlight along the bevel shows the thickness of the glass in both themes.
-  Up to six objects fit on a branch, with an open hook for
-  growth. Additional apps open another branch at the same scale. Keep the
+  Each rod end supports a hanging object or another rod. A single object
+  hangs directly from the support. Each branch holds up to six apps. Additional
+  apps open another branch at the same scale. Keep the
   official marks beside the app names in the directory. A visitor can tug an
   object or use the keyboard to nudge it. Ordinary page scrolling takes the
   objects to their shelves. Each stays in its app row as the reader continues
@@ -1578,6 +1579,8 @@ journeys across all apps; it is not inferred from the pilot alone.
 - Hang an original illustration of each app's work from the mobile. Layer a pale
   engraved glass face over a coloured page, print, receipt or film backing. Leave
   enough of that backing exposed to recognise the app colour at hanger size.
+  Use one action that reads at the smallest hanging size. CloakDrop receives a
+  file in a teal pocket. CloakTools sizes a single photo in a cobalt frame.
   Keep the official mark with the app name, status and link in both themes.
   Use the glass tag for new entries while their illustrations are in progress.
 - Give each object a display shelf above its caption on wide screens. When the

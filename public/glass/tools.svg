@@ -1,160 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="172" height="162" viewBox="0 0 172 162">
-  <title>Three file tasks aligned on a clear registration plate above cobalt glass</title>
-  <style>:root { --tools-pigment: #2862da; } @media (prefers-color-scheme: dark) { :root { --tools-pigment: #427be4; } }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="162" viewBox="0 0 172 162" role="img" aria-labelledby="title">
+  <title id="title">A diagonal resize arrow guides a landscape photo into a smaller cobalt sizing jig</title>
   <defs>
-    <linearGradient id="sample-rim" x1="0" x2=".85" y2="1">
-      <stop stop-color="#fafeff"/>
-      <stop offset=".18" stop-color="#b4b8ba"/>
-      <stop offset=".46" stop-color="#f6fafc"/>
-      <stop offset=".77" stop-color="#8c9092"/>
-      <stop offset="1" stop-color="#e3e7e9"/>
+    <linearGradient id="cobalt" x1="0" y1="0" x2=".76" y2="1">
+      <stop stop-color="#a4caff"/><stop offset=".21" stop-color="#6598ea"/><stop offset=".53" stop-color="#3d74cf"/><stop offset=".81" stop-color="#386ac1"/><stop offset="1" stop-color="#5b87ce"/>
     </linearGradient>
-    <linearGradient id="sample-ice" x1=".05" x2=".84" y2=".94">
-      <stop stop-color="#eaeef0"/>
-      <stop offset=".22" stop-color="#d5d9db"/>
-      <stop offset=".54" stop-color="#f1f5f7"/>
-      <stop offset=".87" stop-color="#dce0e2"/>
-      <stop offset="1" stop-color="#bcc0c2"/>
+    <linearGradient id="depth" x1=".15" x2=".9" y2="1">
+      <stop stop-color="#889fbf"/><stop offset=".45" stop-color="#36588f"/><stop offset=".82" stop-color="#344d79"/><stop offset="1" stop-color="#7190bc"/>
     </linearGradient>
-    <linearGradient id="cobalt-facet" x1=".1" y1="0" x2=".78" y2="1">
-      <stop stop-color="#9fc5ff"/>
-      <stop offset=".17" stop-color="#6197ef"/>
-      <stop offset=".46" stop-color="#4e81e3"/>
-      <stop offset=".77" stop-color="#2b61c5"/>
-      <stop offset="1" stop-color="#3f77d5"/>
+    <linearGradient id="glass" x1=".03" y1="0" x2=".96" y2="1">
+      <stop stop-color="#fafaf4" stop-opacity=".94"/><stop offset=".29" stop-color="#d6e1e4" stop-opacity=".91"/><stop offset=".55" stop-color="#f2f4ef" stop-opacity=".9"/><stop offset=".85" stop-color="#cfdbdf" stop-opacity=".94"/><stop offset="1" stop-color="#b5c9d5" stop-opacity=".94"/>
     </linearGradient>
-    <linearGradient id="route-glass" x1=".10" y1="0" x2=".9" y2="1">
-      <stop stop-color="#ece3ff"/>
-      <stop offset=".37" stop-color="#cab5eb"/>
-      <stop offset="1" stop-color="#aa8ecb"/>
+    <linearGradient id="rim" x2=".83" y2=".9">
+      <stop stop-color="white"/><stop offset=".34" stop-color="#c5d4d9"/><stop offset=".52" stop-color="#fafcf8"/><stop offset=".8" stop-color="#9eafb8"/><stop offset="1" stop-color="#eaf1ee"/>
     </linearGradient>
-    <pattern id="sample-grain" width="8" height="7" patternUnits="userSpaceOnUse">
-      <path d="m1 1 .6-.2m3 3 .8-.2m3 2 .4-.1" stroke="white" stroke-opacity=".46" stroke-width=".65" stroke-linecap="round"/>
-      <path d="m1.5 5 .6-.2m5-4 .5-.15" stroke="#7a7e80" stroke-opacity=".4" stroke-width=".5"/>
+    <linearGradient id="photo" x1=".2" x2=".78" y2="1">
+      <stop stop-color="#fff0cf"/><stop offset=".54" stop-color="#efd29a"/><stop offset="1" stop-color="#c99a66"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1=".92" y1="0" x2=".2" y2=".9">
+      <stop stop-color="#6c9ae4"/><stop offset=".37" stop-color="#497ecf"/><stop offset="1" stop-color="#2358ad"/>
+    </linearGradient>
+    <pattern id="frost" width="7.6" height="6.4" patternUnits="userSpaceOnUse">
+      <path d="m1 1.5 1-.2m3 2.7.65-.12" stroke="white" stroke-width=".85" stroke-linecap="round" opacity=".51"/>
+      <circle cx="3.3" cy="5.2" r=".32" fill="#637889" opacity=".26"/>
     </pattern>
-    <symbol id="tool-blank" viewBox="0 0 87 111">
-      <g>
-        <path d="M9 5h49q2 0 4 2l18 19q3 3 3 7v70q0 6-6 6H11q-7 0-7-7V12q0-7 5-7Z" fill="#476b9e" opacity=".88"/>
-        <path d="M9 2h48q3 0 5 3l17 18q2 2 2 6v72q0 5-6 5H9q-6 0-6-6V9q0-7 6-7Z" fill="url(#sample-rim)"/>
-        <path d="M10 5h46l20 23v72q0 2-3 2H10q-3 0-3-3V10q0-5 3-5Z" fill="url(#sample-ice)" stroke="#d0d4d6" stroke-width="1"/>
-        <path d="M10 5h46l20 23v72q0 2-3 2H10q-3 0-3-3V10q0-5 3-5Z" fill="url(#sample-grain)" opacity=".65"/>
-        <path d="M10 6h44l2 15H7.2V10q0-4 2.8-4Z" fill="url(#cobalt-facet)"/>
-        <path d="M10 7h40" fill="none" stroke="#ccdfff" stroke-width="1.25" stroke-linecap="round"/>
-        <path d="M55 5v16q0 8 8 9l14 1-2-6Z" fill="#b0b4b6" opacity=".8"/>
-        <path d="m56 4 1 16q0 5 7 5l13 2Z" fill="url(#cobalt-facet)" stroke="#b1d2ff"/>
-        <path d="M5.7 54v24m.1 3v8" fill="none" stroke="var(--tools-pigment, #426ba5)" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M5 33V10q0-6 7-6h31m3 0h6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M9 104h61m10-45v33" fill="none" stroke="#eff3f5" stroke-width="1.5" stroke-linecap="round"/>
-      </g>
-    </symbol>
-    <g id="etch-code" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m31 41-11 11 11 11m22-22 11 11-11 11m-8-26-7 29"/>
-    </g>
-    <linearGradient id="proof-emulsion" x1=".04" x2=".86" y2="1">
-      <stop stop-color="#fff0c3"/>
-      <stop offset=".48" stop-color="#f7d696"/>
-      <stop offset="1" stop-color="#dea452"/>
-    </linearGradient>
-    <symbol id="tool-photo-slide" viewBox="0 0 87 66">
-      <rect x="3.5" y="4.5" width="81" height="59" rx="5" fill="#94989a"/>
-      <g>
-        <rect x="2" y="1.5" width="81" height="59" rx="5" fill="url(#sample-rim)" stroke="#e2e6e8"/>
-        <rect x="5.5" y="5" width="74" height="49" rx="2.3" fill="url(#sample-ice)"/>
-      </g>
-      <rect x="9" y="8.5" width="67" height="40" rx="1.4" fill="url(#proof-emulsion)"/>
-      <path d="m9 40 15-15 13 10 11-12 27 16v10H9Z" fill="#c28a44"/>
-      <path d="m9 44 18-9 14 7 11-6 23 8v5H9Z" fill="#966b41"/>
-      <circle cx="59" cy="20" r="6.1" fill="#fff0ba" stroke="#ddad62" stroke-width=".8"/>
-      <rect x="9" y="8.5" width="67" height="40" rx="1.4" fill="url(#sample-grain)" opacity=".52"/>
-      <path d="M4 22V8q0-4 5-4h31m13 0h19" fill="none" stroke="#f5f9fb" stroke-width="1.55" stroke-linecap="round"/>
-      <path d="M12 55h23" fill="none" stroke="#75797b" stroke-width="1.3" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="tool-url-strip" viewBox="0 0 100 33">
-      <rect x="3" y="4" width="95" height="27" rx="11" fill="#9074ac"/>
-      <rect x="1.5" y="1.5" width="95" height="27" rx="11" fill="url(#route-glass)" stroke="#9772b5"/>
-      <rect x="4.5" y="4" width="89" height="21" rx="9" fill="url(#sample-grain)" opacity=".75"/>
-      <path d="m13 16 6-6m-7 8-1.4 1a3.5 3.5 0 0 1-5-5l3-3a3.4 3.4 0 0 1 4.8-.3m1.2 5.6a3.4 3.4 0 0 0 4.7-.2l3.1-3.2a3.5 3.5 0 0 0-5-5l-1.5 1.4" transform="translate(2 0)" fill="none" stroke="#6d4c84" stroke-width="1.65" stroke-linecap="round"/>
-      <path d="M6 9q2-5 9-5h47" fill="none" stroke="#f3f7f9" stroke-width="1.55" stroke-linecap="round"/>
-      <path d="M34 12h36m-36 6h24" stroke="#886b9b" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="tool-browser" viewBox="0 0 79 59">
-      <g>
-        <rect x="3" y="4" width="73" height="52" rx="5" fill="#9da1a3"/>
-        <rect x="1" y="1" width="73" height="52" rx="5" fill="url(#sample-rim)" stroke="#e8ecee"/>
-        <rect x="4" y="4" width="67" height="46" rx="3" fill="url(#sample-ice)"/>
-        <rect x="4" y="4" width="67" height="46" rx="3" fill="url(#sample-grain)"/>
-        <path d="M7 4h61q2 0 2 2v7H5V6q0-2 2-2Z" fill="url(#cobalt-facet)"/>
-        <path d="M5 15h65" stroke="#9b9fa1" stroke-width="1.3"/>
-        <g fill="#e7f2ff">
-          <circle cx="9" cy="9" r="1.25"/>
-          <circle cx="14" cy="9" r="1.25"/>
-          <circle cx="19" cy="9" r="1.25"/>
-        </g>
-      </g>
-      <circle cx="38" cy="33" r="11" fill="none" stroke="#775991" stroke-width="1.5"/>
-      <path d="m44 26-4 10-8 5 3.5-10Z" fill="#8656a5"/>
-    </symbol>
-    <linearGradient id="cobalt-back" x1=".02" y1=".03" x2=".89" y2="1">
-      <stop stop-color="#a8c9f4"/>
-      <stop offset=".13" stop-color="#78a4df"/>
-      <stop offset=".42" stop-color="#3e75c9"/>
-      <stop offset=".73" stop-color="#2c5ba8"/>
-      <stop offset="1" stop-color="#709ac9"/>
-    </linearGradient>
-    <linearGradient id="cobalt-wall" x1=".1" y1="0" x2=".88" y2="1">
-      <stop stop-color="#8499be"/>
-      <stop offset=".46" stop-color="#425b96"/>
-      <stop offset=".73" stop-color="#384d80"/>
-      <stop offset="1" stop-color="#7188ac"/>
-    </linearGradient>
-    <linearGradient id="work-glass" x1="0" y1=".05" x2=".91" y2="1">
-      <stop stop-color="#f7f9fa" stop-opacity=".87"/>
-      <stop offset=".23" stop-color="#e3eced" stop-opacity=".82"/>
-      <stop offset=".48" stop-color="#f6f7ef" stop-opacity=".85"/>
-      <stop offset=".78" stop-color="#d9e0e7" stop-opacity=".87"/>
-      <stop offset="1" stop-color="#b7c7d6" stop-opacity=".90"/>
-    </linearGradient>
-    <linearGradient id="glance" x1="0" y1="0" x2=".9" y2=".94">
-      <stop stop-color="#fff" stop-opacity=".18"/>
-      <stop offset=".42" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".52" stop-color="#fff" stop-opacity=".33"/>
-      <stop offset=".61" stop-color="#fff" stop-opacity=".025"/>
-      <stop offset="1" stop-color="#ddeaf6" stop-opacity=".05"/>
-    </linearGradient>
-    <filter id="interlayer" x="-.16" y="-.18" width="1.36" height="1.5">
-      <feDropShadow dx="1.1" dy="2.2" stdDeviation="1.4" flood-color="#273852" flood-opacity=".3"/>
-    </filter>
+    <path id="jig" d="M16 10h33q4 0 4 4v12H42v92h112q5 0 5 5v17q0 5-5 5H17q-5 0-5-5V15q0-5 4-5Z"/>
+    <path id="inward" d="m138 28 10 10-34 33 14 .1v12H92V47h12v15Z"/>
   </defs>
-  <g transform="rotate(-6 80 87)">
-    <rect x="9.3" y="35" width="145" height="108" rx="5.5" fill="url(#cobalt-wall)" stroke="#536d99" stroke-width="1.3"/>
-    <rect x="8" y="31" width="145" height="108" rx="5.5" fill="url(#cobalt-back)" stroke="#adc3df" stroke-width="1.35"/>
-    <rect x="9.5" y="32.5" width="141.5" height="104" rx="4" fill="url(#sample-grain)" opacity=".71"/>
-    <path d="M12 63V39q0-4 4-4h74m-72 100h115" fill="none" stroke="#d1e6ff" stroke-width="1.45" stroke-linecap="round"/>
-  </g>
-  <g transform="rotate(3 89 75)" filter="url(#interlayer)">
-    <rect x="21.5" y="29.5" width="141" height="101" rx="4" fill="#78859b" fill-opacity=".48"/>
-    <rect x="20.5" y="27" width="141" height="101" rx="4" fill="url(#work-glass)" stroke="url(#sample-rim)" stroke-width="1.65"/>
-    <rect x="22" y="28.5" width="138" height="98" rx="3.2" fill="url(#glance)"/>
-    <rect x="22" y="28.5" width="138" height="98" rx="3.2" fill="url(#sample-grain)" opacity=".65"/>
-    <path d="M27 42v-8h11m101 0h15v9m0 65v12h-12m-102 0H27v-10" fill="none" stroke="#66809a" stroke-width="1.45" stroke-linecap="square"/>
-    <path d="M29 119h10m105 1h8v-8" fill="none" stroke="#eaf5fa" stroke-width=".8"/>
-  </g>
-  <g transform="rotate(-8 38 54)" filter="url(#interlayer)">
-    <use href="#tool-blank" x="10" y="12" width="57" height="77"/>
-    <use href="#etch-code" transform="translate(9.8 13.1) scale(.665 .69)" color="#f1f7ff"/>
-    <use href="#etch-code" transform="translate(9.8 12) scale(.665 .69)" color="var(--tools-pigment, #426ba5)"/>
-    <path d="M22 69h22m-22 4h13" fill="none" stroke="#727f8f" stroke-width="1.55" stroke-linecap="round"/>
-  </g>
-  <g transform="rotate(1 95 58)" filter="url(#interlayer)">
-    <use href="#tool-photo-slide" x="58" y="34" width="78" height="59"/>
-  </g>
-  <path d="M73 91v8q0 3.5 5 4l10 .6m-3.5-3.8 4.8 3.9-4.8 3.6" stroke="#697d94" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <g transform="rotate(5 111 105)" filter="url(#interlayer)">
-    <use href="#tool-photo-slide" x="94" y="88" width="44" height="33.5"/>
-  </g>
-  <g transform="rotate(6 137 66)" filter="url(#interlayer)">
-    <use href="#tool-url-strip" x="109" y="45" width="58" height="20"/>
-    <path d="M144 67v8m-3-2.9 3.2 3.7 3-3.4" fill="none" stroke="#826499" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <use href="#tool-browser" x="132" y="79" width="32" height="25"/>
+  <g transform="rotate(-5 85 82)" stroke-linejoin="round">
+    <use href="#jig" transform="translate(1 3)" fill="url(#depth)" stroke="#4f698b" stroke-width="1.5"/>
+    <use href="#jig" fill="url(#cobalt)" stroke="#92add4" stroke-width="1.3"/>
+    <use href="#jig" fill="url(#frost)" opacity=".65"/>
+    <path d="M14.6 82V16q0-3 3-3h28m-18 123h116" fill="none" stroke="#d4e7ff" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="28" y="22.5" width="129" height="108" rx="5.4" fill="#748ca0" opacity=".87"/>
+    <rect x="27" y="19" width="129" height="108" rx="5" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+    <rect x="28.2" y="20.3" width="126.5" height="105" rx="4.1" fill="url(#frost)" opacity=".60"/>
+    <path d="M29 53V25q0-4 5-4h64m11 0h30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".89"/>
+    <g transform="translate(0 3)">
+      <rect x="33" y="60.8" width="78" height="57" rx="2.8" fill="#a3a6a1"/>
+      <rect x="32" y="59" width="78" height="57" rx="2.7" fill="#faf7e9" stroke="#bcc7ca" stroke-width="1.25"/>
+      <rect x="36" y="63" width="70" height="48" rx="1.1" fill="url(#photo)"/>
+      <circle cx="54" cy="76" r="5.8" fill="#fff3c5"/>
+      <path d="m36 99 17-12 10 5 15-16 28 22v13H36Z" fill="#bc8a54"/>
+      <path d="m36 104 17-7 12 4 14-9 27 12v7H36Z" fill="#927258"/>
+      <path d="M36 63h69m-69 1v41" fill="none" stroke="#fff7dc" stroke-width="1.25"/>
+      <rect x="36" y="63" width="70" height="48" rx="1.1" fill="url(#frost)" opacity=".5"/>
+    </g>
+    <g transform="translate(4 -2)">
+      <use href="#inward" transform="translate(0 1.6)" fill="#eff7fc" stroke="#f7faf4" stroke-width="2"/>
+      <use href="#inward" fill="url(#arrow)" stroke="#335c98" stroke-width="1.7"/>
+      <path d="m138 30-34 34H102V49" fill="none" stroke="#a9c4ef" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <path d="M35 133v5m10-5v2.8m10-2.8v2.8m10-2.8v5m10-5v2.8m10-2.8v2.8m10-2.8v5" fill="none" stroke="#d3e6fb" stroke-width="1.4" stroke-linecap="round"/>
   </g>
 </svg>

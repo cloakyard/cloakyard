@@ -22,7 +22,19 @@ const pigments = {
   pdf: [clearGlass, layer("cobalt binding", [196, 240], 40, 0.2, 0.16, 0.095)],
   resume: [clearGlass, layer("emerald career slips", [139, 179], 38, 0.2, 0.135, 0.065)],
   img: [clearGlass, layer("coral photograph backing", [351, 26], 33, 0.2, 0.07, 0.048)],
-  drop: [clearGlass, layer("teal receiver", [155, 207], 38, 0.2, 0.16, 0.09)],
+  drop: [
+    clearGlass,
+    { ...layer("teal pocket", [155, 207], 38, 0.2, 0.14, 0.11), area: [0.08, 0.64, 0.94, 0.96] },
+    {
+      name: "engraved download arrow",
+      hue: [173, 202],
+      chroma: [34, 255],
+      value: [0.18, 0.56],
+      area: [0.32, 0.16, 0.69, 0.56],
+      minShare: 0.038,
+      minConnected: 0.026,
+    },
+  ],
   roll: [
     clearGlass,
     layer("violet contact strip", [246, 314], 34, 0.2, 0.1, 0.045),
@@ -30,16 +42,14 @@ const pigments = {
   ],
   tools: [
     clearGlass,
-    layer("cobalt working plate", [198, 241], 44, 0.24, 0.1, 0.06),
-    { name: "ochre original slide", ...ochre, area: [0.3, 0.16, 0.8, 0.55], minShare: 0.035 },
-    { name: "ochre smaller copy", ...ochre, area: [0.46, 0.56, 0.83, 0.78], minShare: 0.013 },
     {
-      name: "lavender routing strip",
-      hue: [248, 306],
-      chroma: [24, 255],
-      saturation: [0.15, 1],
-      area: [0.6, 0.25, 1, 0.64],
-      minShare: 0.017,
+      ...layer("cobalt sizing rail", [198, 241], 44, 0.24, 0.065, 0.055),
+      area: [0.06, 0.765, 0.96, 0.96],
+    },
+    { name: "single landscape print", ...ochre, area: [0.18, 0.36, 0.69, 0.79], minShare: 0.07 },
+    {
+      ...layer("inward resize arrow", [205, 235], 45, 0.25, 0.048, 0.035),
+      area: [0.53, 0.14, 0.88, 0.51],
     },
   ],
 };

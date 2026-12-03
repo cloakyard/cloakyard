@@ -39,7 +39,7 @@ const materials: PaperMaterial[] = [
   },
   {
     key: "drop",
-    label: "Completed download",
+    label: "Download pocket",
     width: 154,
     height: 150,
     pinX: 77,
@@ -57,7 +57,7 @@ const materials: PaperMaterial[] = [
   },
   {
     key: "tools",
-    label: "Prepared file samples",
+    label: "Photo sizing frame",
     width: 172,
     height: 162,
     pinX: 43,

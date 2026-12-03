@@ -4,7 +4,7 @@ import type { Layout } from "./armature";
 import type { PaperMaterial } from "./paper-material";
 const { x: xMin, y: yMin, width, height } = drawingBounds;
 
-/** Animation writes transforms and four small wire paths without React renders. */
+/** Animation updates the hanging pieces and their supports without React renders. */
 export function mountMobile(
   stage: HTMLDivElement,
   layout: Layout,

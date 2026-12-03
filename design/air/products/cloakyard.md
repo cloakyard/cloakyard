@@ -17,6 +17,8 @@
 - Hang an original illustration of each app's work from the mobile. Layer a pale
   engraved glass face over a coloured page, print, receipt or film backing. Leave
   enough of that backing exposed to recognise the app colour at hanger size.
+  Use one action that reads at the smallest hanging size. CloakDrop receives a
+  file in a teal pocket. CloakTools sizes a single photo in a cobalt frame.
   Keep the official mark with the app name, status and link in both themes.
   Use the glass tag for new entries while their illustrations are in progress.
 - Give each object a display shelf above its caption on wide screens. When the

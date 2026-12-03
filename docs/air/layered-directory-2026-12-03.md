@@ -9,6 +9,12 @@ On a wide screen each object lands above its app name. Later arrivals pass along
 | Light      | [Opening, directory, folio and invitation](evidence/layered-directory-2026-12-03/review-1440-light.webp) | [Same four moments on a phone](evidence/layered-directory-2026-12-03/review-390-light.webp) |
 | Dark       | [Opening, directory, folio and invitation](evidence/layered-directory-2026-12-03/review-1440-dark.webp)  | [Same four moments on a phone](evidence/layered-directory-2026-12-03/review-390-dark.webp)  |
 
+## Hanger refinement
+
+The last rod now ends at the cord carrying CloakTools. Its blue sizing frame holds one landscape photo and a single inward arrow. CloakDrop shows a file entering a teal pocket. Both illustrations keep the same silhouette on the hanger and on the shelf. [See the macOS branch in both appearances](evidence/layered-directory-2026-12-03/mac-hanger.webp).
+
+The six-app mobile has five rods. Each end carries one object or a smaller rod. A seventh app starts another branch and hangs directly from its pin. The geometry checks exercise every branch size from zero to six, at rest and during a swing.
+
 ## Validation
 
 - The scroll and growth checks cover 12 viewport sizes in light and dark, including doubled text, release and landing in both directions, book turns, cube assembly, preferences that disable motion, and the no-JavaScript product links.

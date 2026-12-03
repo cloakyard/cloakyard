@@ -879,8 +879,9 @@ the directory. The product sites use these distinct subjects.
   and motion exposures, or prepare a file. Preserve the material and secondary
   colours through flight and on the shelf. A narrow
   highlight along the bevel shows the thickness of the glass in both themes.
-  Up to six objects fit on a branch, with an open hook for
-  growth. Additional apps open another branch at the same scale. Keep the
+  Each rod end supports a hanging object or another rod. A single object
+  hangs directly from the support. Each branch holds up to six apps. Additional
+  apps open another branch at the same scale. Keep the
   official marks beside the app names in the directory. A visitor can tug an
   object or use the keyboard to nudge it. Ordinary page scrolling takes the
   objects to their shelves. Each stays in its app row as the reader continues

@@ -45,8 +45,7 @@
   );
   stroke-width: max(0.75px, 0.09cqw);
 }
-.paper-wires [data-wire="rods"],
-.paper-wires [data-wire="hook"] {
+.paper-wires [data-wire="rods"] {
   stroke: color-mix(in srgb, var(--air-ink-secondary) 68%, var(--air-ink));
   stroke-width: max(1.3px, 0.28cqw);
 }
