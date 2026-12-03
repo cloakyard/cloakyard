@@ -1,10 +1,10 @@
 {
-  "version": "1.8.9",
+  "version": "1.8.10",
   "source": {
     "repository": "https://github.com/cloakyard/cloakyard",
     "directory": "design/air",
     "status": "approved",
-    "contractSha256": "9c5b93e2c209070d43921ce292e92c72af853593ff2b35719c1c444cdc8853e1"
+    "contractSha256": "448f039db5a4814bb932d2e839b14385801c713a9b19323a0f08bf281c83e847"
   },
   "stylesheet": "src/styles/air.css",
   "studyAssets": {

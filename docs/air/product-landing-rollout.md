@@ -1,12 +1,12 @@
 # The next six product landing pages
 
-Local review · 3 December 2026
+Family homepage approved · 3 December 2026
 
 Cloakyard introduces six tools through their official app logos. Each product page should show what you can do with the one you picked. Start with the Cloakyard homepage review. Its mobile carries each logo to the corresponding app, and its three printed pages explain the family principles. Carry the opening interaction, illustrated task and closing action into each app in turn, with materials and subject matter drawn from its own work. Show an original task in frosted glass, then repeat an object from that task where a chapter explains its result. A reader should be able to point to the original and the result in a still image. The first upload, start or download action stays available throughout. [Current family artwork direction](../../DESIGN.md#product-landing-artwork) · [Existing landing coverage](product-landing-reveals-2026-11-24.md)
 
 ## Delivery order
 
-After the family homepage is approved, review one product at a time on its local `codex/air-landing-story` branch. Release order begins with PDF and Drop. Production promotion awaits design approval.
+Cloakyard’s approved [landing page](directory-app-marks-2026-12-03.md) is the family reference. Review one product at a time on its local `codex/air-landing-story` branch, starting with CloakPDF. Each product page receives its own design approval before release.
 
 1. **CloakPDF, then CloakDrop.** Establish the two implementation patterns on a React file-entry page and a static Astro download page. Test file intake while the art is moving on PDF and immediate access to a real installer with scripts disabled on Drop.
 2. **CloakRoll, then CloakTools.** Reuse the Astro loading and navigation checks. Art, examples, release destinations and installation instructions belong to each product.
