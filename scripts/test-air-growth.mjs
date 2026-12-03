@@ -1,11 +1,10 @@
-/** Production family artwork: actual timing, static preferences and real directory links. */
+/** Check the production glass mobile and its real directory with a Playwright browser. */
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-const { default: puppeteer } = await import(process.env.PUPPETEER_MODULE || "puppeteer-core");
-const out = resolve(process.env.AIR_EVIDENCE_DIR || "/tmp/air-growth");
-await mkdir(out, { recursive: true });
-const url = process.env.SITE_URL || "http://127.0.0.1:8350/";
+import { pathToFileURL } from "node:url";
+import { productivityTools } from "../src/data/tools.ts";
+
 const sizes = [
   [320, 568],
   [375, 812],
@@ -13,156 +12,781 @@ const sizes = [
   [430, 932],
   [844, 390],
   [768, 1024],
+  [990, 600],
   [1024, 768],
   [1280, 720],
   [1366, 768],
   [1440, 900],
   [1920, 1080],
 ];
-const result = { layouts: [], arrivals: [], journeys: [], errors: [] };
-const browser = await puppeteer.launch({
-  headless: true,
-  executablePath:
-    process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-});
-try {
-  const page = await browser.newPage();
-  page.on("pageerror", (e) => result.errors.push(String(e)));
-  const requests = [];
-  page.on("request", (r) => requests.push(r.url()));
-  await page.evaluateOnNewDocument(() => {
-    Object.defineProperty(navigator, "hardwareConcurrency", { value: 8 });
-    Object.defineProperty(navigator, "deviceMemory", { value: 8 });
-  });
-  for (const theme of ["light", "dark"])
-    for (const [width, height] of sizes) {
-      await page.setViewport({ width, height });
-      await page.emulateMediaFeatures([
-        { name: "prefers-color-scheme", value: theme },
-        { name: "prefers-reduced-motion", value: "reduce" },
-      ]);
-      await page.goto(url, { waitUntil: "networkidle0" });
-      for (const font of [16, 32]) {
-        await page.evaluate(
-          (font) => (document.documentElement.style.fontSize = `${font}px`),
-          font,
-        );
-        const row = await page.evaluate(() => {
-          const root = document.querySelector(".yard-growth"),
-            box = root.getBoundingClientRect();
-          return {
-            state: root.dataset.artState,
-            overflow: document.documentElement.scrollWidth > innerWidth + 1,
-            contained: box.left >= 0 && box.right <= innerWidth + 1,
-            active: root.getAnimations({ subtree: true }).length,
-            forms: root.querySelectorAll("[data-app-cube]").length,
-            next: root.querySelectorAll(".yard-growth-next").length,
-            duplicateMark: root.querySelectorAll("img").length,
-            labels: [...document.querySelectorAll(".tool-entry h3")].map((n) => n.textContent),
-            tools: document.querySelector('.tool-entry a[href="https://tools.cloakyard.com"]')
-              ?.href,
-            roll: document.querySelector('.tool-entry a[href="https://roll.cloakyard.com"]')?.href,
-          };
-        });
-        assert.equal(row.overflow, false);
-        assert.equal(row.contained, true);
-        assert.equal(row.state, "reduced");
-        assert.equal(row.active, 0);
-        assert.equal(row.forms, row.labels.length);
-        assert.equal(row.next, 1);
-        assert.equal(row.duplicateMark, 0);
-        assert.equal(row.tools, "https://tools.cloakyard.com/");
-        assert.equal(row.forms, 6);
-        assert.equal(row.roll, "https://roll.cloakyard.com/");
-        result.layouts.push({ theme, width, height, font, ...row });
-      }
-      await page.emulateMediaFeatures([
-        { name: "prefers-color-scheme", value: theme },
-        { name: "prefers-reduced-motion", value: "no-preference" },
-      ]);
-      await page.goto(url, { waitUntil: "domcontentloaded" });
-      await page.$eval(".yard-growth", (n) => n.scrollIntoView({ block: "center" }));
+
+/** Sample the actual paint stack at the old desktop clipping edge. A bright
+ * swatch travels in the exact layer used by the glass: opaque copy backplates
+ * replace its pixels even when the glass element itself reports opacity 1. */
+async function verifyUnmaskedGlass(page) {
+  const samples = [];
+  // At this scroll offset the old 1440px composition drew the PDF across the
+  // empty right side of the hero copy. A corrected route can avoid it entirely.
+  await page.evaluate(() => scrollTo({ top: 185, behavior: "instant" }));
+  for (const [selector, x, y] of [
+    [".hero-copy", 0.84, 0.76],
+    [".tool-group-heading h2", 0.62, 0.08],
+    [".tool-info", 0.94, 0.52],
+  ]) {
+    const obstacle = page.locator(selector).first();
+    await obstacle.scrollIntoViewIfNeeded();
+    // Hold the actual pre-wipe pose. Sampling mid-animation previously let
+    // the result depend on whether the veil had already passed this pixel.
+    if (selector === ".tool-info") {
       await page.waitForFunction(
-        () => document.querySelector(".yard-growth")?.dataset.artState === "playing",
+        () => document.querySelector(".tool-info").dataset.airReveal === "",
       );
-      const timings = await page.$eval(".yard-growth", (n) =>
-        n.getAnimations({ subtree: true }).map((a) => a.effect.getTiming()),
+      await obstacle.evaluate((node) => {
+        node.dataset.airReveal = "pending";
+      });
+    }
+    await obstacle.evaluate(
+      (node, [x, y]) => {
+        const box = node.getBoundingClientRect();
+        const layer = document.querySelector(".paper-transit-layer");
+        const origin = layer.getBoundingClientRect();
+        const sample = document.createElement("span");
+        sample.dataset.glassPaintSample = "";
+        Object.assign(sample.style, {
+          position: "absolute",
+          width: "12px",
+          height: "4px",
+          zIndex: 1,
+          left: Math.round(box.left + box.width * x - origin.left - 6) + "px",
+          top: Math.round(box.top + box.height * y - origin.top - 2) + "px",
+          background: "rgb(240, 0, 220)",
+        });
+        layer.append(sample);
+      },
+      [x, y],
+    );
+    const sample = page.locator("[data-glass-paint-sample]");
+    try {
+      const png = await sample.screenshot({ scale: "css" });
+      const visible = await page.evaluate(
+        async (bytes) => {
+          const image = await createImageBitmap(
+            new Blob([new Uint8Array(bytes)], { type: "image/png" }),
+          );
+          const canvas = document.createElement("canvas");
+          canvas.width = image.width;
+          canvas.height = image.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(image, 0, 0);
+          image.close();
+          const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          let surviving = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i] > 210 && data[i + 1] < 35 && data[i + 2] > 190) surviving++;
+          }
+          return surviving / (canvas.width * canvas.height);
+        },
+        [...png],
       );
-      const count = await page.$$eval(".tool-entry", (nodes) => nodes.length);
-      assert.equal(timings.length, count + 1);
-      const arrivals = timings.slice(0, -1);
-      assert.ok(timings.every((t) => t.duration + t.delay <= 4540));
       assert.ok(
-        arrivals.every(
-          (t, i) =>
-            t.duration > 0 && (!i || t.delay >= arrivals[i - 1].delay + arrivals[i - 1].duration),
+        visible > 0.55,
+        `${selector} masks the glass plane (${Math.round(visible * 100)}% visible)`,
+      );
+      samples.push({ selector, visible });
+    } finally {
+      await sample.evaluate((node) => node.remove());
+      if (selector === ".tool-info")
+        await obstacle.evaluate((node) => {
+          node.dataset.airReveal = "";
+        });
+    }
+  }
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  return samples;
+}
+
+/** At the smallest three-column layout, the first artwork track starts inside
+ * the horizontal span of the hero copy. Its leftward turn must clear the words. */
+async function verifyHeroTextClearance(page) {
+  await page.evaluate(async () => {
+    const walker = document.createTreeWalker(
+      document.querySelector(".hero-copy"),
+      NodeFilter.SHOW_TEXT,
+    );
+    const words = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      for (const match of node.textContent.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        words.push(range);
+      }
+    }
+    const ornaments = [...document.querySelectorAll("[data-paper-transit]")];
+    const end = document.querySelector(".hero-copy").getBoundingClientRect().bottom + scrollY;
+    let checked = false;
+    for (let y = 0; y < end; y += 12) {
+      scrollTo({ top: y, behavior: "instant" });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      for (const piece of ornaments) {
+        if (piece.hidden) continue;
+        checked = true;
+        const a = piece.getBoundingClientRect();
+        for (const word of words) {
+          const b = word.getBoundingClientRect();
+          const dx = Math.min(a.right, b.right, innerWidth) - Math.max(a.left, b.left, 0);
+          const dy = Math.min(a.bottom, b.bottom, innerHeight) - Math.max(a.top, b.top, 0);
+          if (dx > 2 && dy > 2)
+            throw new Error(
+              `${piece.dataset.paperTransit} crossed “${word}” at ${innerWidth}×${innerHeight}, scroll ${scrollY}`,
+            );
+        }
+      }
+    }
+    if (!checked) throw new Error("The text clearance check never observed a travelling ornament");
+    scrollTo({ top: 0, behavior: "instant" });
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  });
+}
+
+/** Exercise the rendered boundaries; do not copy the animation's scroll timings. */
+async function verifyPaperHandoffs(page) {
+  return page.evaluate(async () => {
+    const nextFrame = () => new Promise(requestAnimationFrame);
+    async function seek(y) {
+      scrollTo({ top: Math.round(y), behavior: "instant" });
+      await nextFrame();
+      await nextFrame();
+    }
+    function opacity(node) {
+      if (!node.getClientRects().length) return 0;
+      let amount = 1;
+      for (let ancestor = node; ancestor; ancestor = ancestor.parentElement) {
+        const style = getComputedStyle(ancestor);
+        if (style.visibility !== "visible") return 0;
+        amount *= Number(style.opacity);
+      }
+      return amount;
+    }
+    // First whole scroll pixel at which the ownership condition is true.
+    async function boundary(high, condition) {
+      let low = 0;
+      while (high - low > 1) {
+        const middle = Math.floor((low + high) / 2);
+        await seek(middle);
+        if (condition()) high = middle;
+        else low = middle;
+      }
+      return high;
+    }
+    function sameBounds(first, second) {
+      return ["left", "top", "width", "height"].every(
+        (key) => Math.abs(first[key] - second[key]) < 2,
+      );
+    }
+    const hero = document.querySelector("[data-paper-hero]");
+    const wires = hero.querySelector(".paper-wires");
+    const sources = hero.querySelectorAll("img[data-paper-piece]");
+    const singleBranch = sources.length === document.querySelectorAll("[data-paper-slot]").length;
+    const records = [];
+    for (const source of sources) {
+      const slug = source.dataset.paperPiece;
+      const shell = document.querySelector(`[data-paper-slot="${slug}"]`);
+      const shelf = shell.querySelector("img");
+      const flyer = document.querySelector(`[data-paper-transit="${slug}"]`);
+      const grip = hero.querySelector(`[data-paper-grip="${slug}"]`);
+      function check(test, message) {
+        if (!test) throw new Error(`${innerWidth}px ${slug} at scroll ${scrollY}: ${message}`);
+      }
+      await seek(0);
+      const resting = source.getBoundingClientRect();
+      const slot = shelf.getBoundingClientRect();
+      // Bring the shelf into the upper quarter of the viewport, where the object
+      // must be available for its real directory interaction.
+      const inShelf = Math.max(0, Math.round(slot.top + slot.height / 2 - innerHeight * 0.2));
+      await seek(inShelf);
+      check(opacity(shelf) > 0.98, "visible resting paper is missing from its shelf");
+      const lifts = await boundary(inShelf, () => source.hasAttribute("data-paper-travelling"));
+      const lands = await boundary(inShelf, () => !shelf.hasAttribute("data-paper-travelling"));
+      check(lands > lifts + 4, "no scroll interval between hero and shelf");
+      const stops = [
+        { y: 0, owner: source },
+        { y: lifts - 1, owner: source },
+        { y: lifts, owner: flyer, matches: source },
+        ...[0.15, 0.3, 0.5, 0.7, 0.85].map((t) => ({
+          y: Math.round(lifts + (lands - lifts) * t),
+          owner: flyer,
+        })),
+        { y: lands - 1, owner: flyer, matches: shelf },
+        { y: lands, owner: shelf },
+        { y: inShelf, owner: shelf },
+      ];
+      const forwardFade = [];
+      for (const reverse of [false, true]) {
+        const stopsInOrder = reverse ? [...stops].reverse() : stops;
+        for (const [index, stop] of stopsInOrder.entries()) {
+          await seek(stop.y);
+          const others = [source, flyer, shelf].filter((node) => node !== stop.owner);
+          // A later branch can push a destination far outside the viewport.
+          // Offscreen clones may be culled between the two visible handoffs.
+          const distantFlight =
+            !singleBranch && !stop.matches && stop.owner === flyer && flyer.hidden;
+          check(
+            distantFlight || opacity(stop.owner) > 0.98,
+            `expected visible ${stop.owner.className || "hero paper"}`,
+          );
+          check(
+            others.every((node) => opacity(node) < 0.02),
+            "duplicate paper owners",
+          );
+          if (singleBranch && stop.owner === flyer) {
+            const box = flyer.getBoundingClientRect();
+            check(
+              box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight,
+              "travelling paper left the viewport before reaching its shelf",
+            );
+          }
+          check(
+            grip.disabled === (stop.owner !== source),
+            "grip is out of sync with its own paper",
+          );
+          if (stop.matches)
+            check(
+              sameBounds(flyer.getBoundingClientRect(), stop.matches.getBoundingClientRect()),
+              "paper jumps in position or size at handoff",
+            );
+          const alpha = opacity(wires);
+          if (reverse) {
+            check(
+              Math.abs(forwardFade[stops.length - 1 - index] - alpha) < 0.02,
+              "wire fade changes on reverse scroll",
+            );
+          } else {
+            forwardFade.push(alpha);
+          }
+        }
+      }
+      check(
+        sameBounds(source.getBoundingClientRect(), resting),
+        "return did not restore the original resting pose",
+      );
+      if (!records.length) {
+        check(
+          forwardFade[0] > 0.98 && forwardFade.at(-1) < 0.02,
+          "wire opacity never reaches both endpoints",
+        );
+        const intermediate = forwardFade.filter((a) => a > 0.02 && a < 0.98);
+        check(
+          new Set(intermediate.map((a) => Math.round(a * 100))).size >= 2,
+          "wires disappear without an intermediate fade",
+        );
+        check(
+          forwardFade.every((a, i) => i === 0 || a <= forwardFade[i - 1] + 0.01),
+          "wire opacity increases during departure",
+        );
+      }
+      records.push({ slug, lifts, lands });
+    }
+    // Revisit the reported macOS frame and every section below it in both
+    // directions. A piece that already landed belongs to its interactive shelf.
+    const landmarks = ["#macos-title", ".curiosity-inner", "#principles", "[data-paper-close]"];
+    const depths = landmarks.map((selector) => {
+      const box = document.querySelector(selector).getBoundingClientRect();
+      return box.top + scrollY - 10;
+    });
+    depths.push(document.documentElement.scrollHeight - innerHeight);
+    for (const depth of [...depths, ...depths.toReversed()]) {
+      await seek(depth);
+      for (const { slug, lands } of records) {
+        if (scrollY < lands) continue;
+        const slot = document.querySelector(`[data-paper-slot="${slug}"]`);
+        const clone = document.querySelector(`[data-paper-transit="${slug}"]`);
+        if (
+          !clone.hidden ||
+          slot.hasAttribute("data-paper-away") ||
+          opacity(slot.querySelector("img")) < 0.98 ||
+          getComputedStyle(slot.querySelector("button")).visibility !== "visible"
+        ) {
+          throw new Error(
+            `${innerWidth}px ${slug} left its shelf at scroll ${scrollY} after docking at ${lands}`,
+          );
+        }
+      }
+    }
+    await seek(0);
+    return records;
+  });
+}
+
+/** Check the hinge and both page turns, including the journey between poses. */
+async function verifyBook(page) {
+  const book = page.locator(".principle-portfolio");
+  await book.evaluate(async (el) => {
+    const choices = el.querySelectorAll(".principle-choice");
+    const binding = el.querySelector(".portfolio-binding");
+    const leaf = el.querySelector(".portfolio-sheet-front");
+    const cover = el.querySelector(".portfolio-cover");
+    const middle = (node) => {
+      const r = node.getBoundingClientRect();
+      return r.x + r.width / 2;
+    };
+    const frame = () => new Promise(requestAnimationFrame);
+    scrollTo({ top: 0, behavior: "instant" });
+    await frame();
+    await frame();
+    choices[0].click();
+    await frame();
+    // Click on the same frame as the reading-line update, before React can
+    // commit its automatic selection of the middle row.
+    await new Promise((done) => {
+      window.addEventListener(
+        "scroll",
+        () =>
+          requestAnimationFrame(() => {
+            choices[0].click();
+            done();
+          }),
+        { once: true },
+      );
+      choices[1].closest(".principle").scrollIntoView({ block: "center", behavior: "instant" });
+    });
+    await frame();
+    await frame();
+    if (choices[0].getAttribute("aria-pressed") !== "true")
+      throw new Error("A pending scroll selection replaced the reader's book choice");
+    const spine = middle(binding);
+    for (const pose of [0, 1, 2, 0]) {
+      choices[pose].click();
+      await frame();
+      do {
+        await frame();
+        if (Math.abs(middle(binding) - spine) > 2)
+          throw new Error("The bound spine slides while its cover or page is turning");
+      } while (
+        el
+          .querySelector(".portfolio-book")
+          .getAnimations({ subtree: true })
+          .some((effect) => effect.playState === "running")
+      );
+      const coverOnLeft = middle(cover) < spine;
+      const pageOnLeft = middle(leaf) < spine;
+      if (coverOnLeft !== pose > 0 || pageOnLeft !== (pose === 2))
+        throw new Error(`Cover or illustrated page landed on the wrong side in book pose ${pose}`);
+    }
+  });
+  for (const pose of [2, 0, 1, 2, 1, 0]) {
+    await book.evaluate((el, index) => {
+      const second = el.querySelectorAll(".principle")[1].getBoundingClientRect();
+      const positions = [
+        0,
+        scrollY + second.top - innerHeight / 2 + 8,
+        document.documentElement.scrollHeight,
+      ];
+      scrollTo({ top: positions[index], behavior: "instant" });
+    }, pose);
+    await page.waitForFunction(
+      (index) => Number(document.querySelector(".principle-portfolio").dataset.portfolio) === index,
+      pose,
+    );
+  }
+}
+
+/** Browser Back should return to the passage the reader left, even when its
+ * current URL still names an earlier section of the story. */
+async function verifyReadingHistory(page, url, width, height) {
+  await page.goto(new URL("#principles", url).href);
+  await page.waitForFunction(() => document.activeElement?.id === "principles");
+  const product = page.locator(".tool-name").nth(1);
+  const saved = await product.evaluate((link) => {
+    link.scrollIntoView({ block: "center", behavior: "instant" });
+    link.focus({ preventScroll: true });
+    return { y: scrollY, href: link.href };
+  });
+  await page.route(saved.href, (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<title>Product destination</title><link rel="icon" href="data:,">',
+    }),
+  );
+  await product.press("Enter");
+  await page.waitForURL(saved.href);
+  await page.unroute(saved.href);
+  await page.goBack();
+  await page.waitForFunction(
+    ({ y, href }) => Math.abs(scrollY - y) <= 1 && document.activeElement?.href === href,
+    saved,
+  );
+
+  const privacy = page.locator('footer a[href="/?view=privacy"]');
+  await privacy.evaluate((link) => {
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+    link.focus({ preventScroll: true });
+  });
+  const mark = page.locator("[data-paper-close]");
+  await mark.locator('.air-artwork-replay[aria-disabled="false"]').waitFor();
+  await privacy.press("Enter");
+  await page.waitForURL(new URL("?view=privacy", url).href);
+  await page.setViewportSize({ width: height, height: width });
+  await page.goBack();
+  await page.waitForFunction(
+    () =>
+      document.documentElement.scrollHeight - innerHeight - scrollY <= 1 &&
+      document.activeElement?.matches('footer a[href="/?view=privacy"]'),
+  );
+  await mark.scrollIntoViewIfNeeded();
+  await page.waitForSelector("[data-paper-close][data-art-state]");
+  assert.equal(
+    await mark.getAttribute("data-art-state"),
+    "complete",
+    "Back replayed the settled cube",
+  );
+  await page.setViewportSize({ width, height });
+}
+
+/** Require a visible, staged assembly on entry and on explicit replay. */
+async function verifyCubeAssembly(page, url, direct) {
+  await page.goto("about:blank");
+  await page.goto(direct ? new URL("#invitation", url).href : url);
+  const mark = page.locator("[data-paper-close]");
+  if (!direct) {
+    await mark.evaluate(async (el) => {
+      const box = el.getBoundingClientRect();
+      scrollTo({ top: scrollY + box.top - innerHeight + box.height * 0.55, behavior: "instant" });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const painted = [...el.querySelectorAll("[data-paper-cell]")].some(
+        (cell) => Number(getComputedStyle(cell).opacity) > 0,
+      );
+      if (painted) throw new Error("The assembled mark flashed before the first cube arrived");
+    });
+    await mark.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  }
+  const replay = mark.getByRole("button", { name: /Replay Cloakyard/i });
+  for (const action of ["arrival", "replay"]) {
+    if (action === "replay") await replay.press("Enter");
+    await page.waitForFunction(
+      () => {
+        const cells = [...document.querySelectorAll("[data-paper-cell]")];
+        const styles = cells.map((cell) => getComputedStyle(cell));
+        const moving = styles.some((style) => {
+          const { e, f } = new DOMMatrixReadOnly(
+            style.transform === "none" ? undefined : style.transform,
+          );
+          return Number(style.opacity) > 0.1 && Math.hypot(e, f) > 2;
+        });
+        return moving && styles.some((style) => Number(style.opacity) < 0.1);
+      },
+      undefined,
+      { timeout: 6000 },
+    );
+    const sequence = await mark.evaluate((el) =>
+      el
+        .getAnimations({ subtree: true })
+        .filter((animation) => animation.effect.target.hasAttribute("data-paper-cell"))
+        .map(({ effect }) => [effect.target.dataset.paperCell, effect.getTiming().delay])
+        .sort((a, b) => a[1] - b[1]),
+    );
+    assert.equal(sequence.length, 7);
+    assert.equal(sequence.at(-1)[0], "open", "The hollow cell lands last");
+    assert.equal(new Set(sequence.map(([, delay]) => delay)).size, 7, "Each cube enters in turn");
+    await mark.locator('button[aria-disabled="false"]').waitFor();
+    assert.ok(
+      await mark
+        .locator("[data-paper-cell]")
+        .evaluateAll(
+          (cells) =>
+            cells.length === 7 && cells.every((cell) => getComputedStyle(cell).opacity === "1"),
+        ),
+    );
+  }
+}
+
+export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
+  const result = { layouts: [], handoffs: [], fallbacks: [], errors: [] };
+  if (out) await mkdir(out, { recursive: true });
+  for (const colorScheme of ["light", "dark"]) {
+    const context = await browser.newContext({ colorScheme });
+    await context.addInitScript(() => {
+      Object.defineProperty(navigator, "hardwareConcurrency", { value: 4 });
+      Object.defineProperty(navigator, "deviceMemory", { value: undefined });
+    });
+    const page = await context.newPage();
+    page.on("pageerror", (error) => result.errors.push(error.message));
+    for (const [width, height] of matrix) {
+      await page.setViewportSize({ width, height });
+      await page.goto(url);
+      const hero = page.locator("[data-paper-hero]");
+      await page.locator('[data-paper-motion="interactive"]').waitFor();
+      await page.waitForSelector(".paper-transit-layer", { state: "attached" });
+      const images = hero.locator("[data-paper-piece]");
+      assert.equal(await images.count(), Math.min(productivityTools.length, 6));
+      assert.deepEqual(
+        await page
+          .locator(".tool-name")
+          .evaluateAll((nodes) => nodes.map((a) => [a.textContent.trim(), a.href])),
+        ["web", "macos"].flatMap((platform) =>
+          productivityTools
+            .filter((tool) => tool.platformType === platform)
+            .map((tool) => [tool.name, new URL(tool.href).href]),
         ),
       );
-      assert.ok(timings.at(-1).delay >= arrivals.at(-1).delay + arrivals.at(-1).duration);
-      await page.waitForFunction(
-        () => document.querySelector(".yard-growth").dataset.artState === "complete",
+      assert.equal(await page.locator(".tool-logo").count(), productivityTools.length);
+      assert.equal(await page.locator("[data-paper-slot]").count(), productivityTools.length);
+      await page.evaluate(() =>
+        Promise.all(
+          [...document.images]
+            .filter((i) => i.currentSrc && i.loading !== "lazy")
+            .map((i) => i.decode()),
+        ),
+      );
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll("[data-paper-slot] img")].every(
+          (image) => getComputedStyle(image).opacity === "0",
+        ),
       );
       assert.equal(
-        await page.$eval(".yard-growth", (n) => n.getAnimations({ subtree: true }).length),
-        0,
+        await page
+          .locator(".tool-name picture img")
+          .first()
+          .evaluate((i) => i.currentSrc.endsWith("-dark.svg")),
+        colorScheme === "dark",
       );
-      result.arrivals.push({ theme, width, height, timings });
+      for (const font of [16, 32]) {
+        await page.evaluate(
+          (font) => (document.documentElement.style.fontSize = font + "px"),
+          font,
+        );
+        const geometry = await hero.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const papersFit = [...document.querySelectorAll("[data-paper-slot]")].every((slot) => {
+            const frame = slot.getBoundingClientRect();
+            const image = slot.querySelector("img").getBoundingClientRect();
+            return (
+              image.left >= frame.left - 1 &&
+              image.right <= frame.right + 1 &&
+              image.top >= frame.top - 1 &&
+              image.bottom <= frame.bottom + 1
+            );
+          });
+          return {
+            overflow: document.documentElement.scrollWidth > innerWidth,
+            contained: box.left >= -1 && box.right <= innerWidth + 1,
+            papersFit,
+          };
+        });
+        assert.ok(
+          geometry.contained && geometry.papersFit && !geometry.overflow,
+          JSON.stringify({ width, height, colorScheme, font, geometry }),
+        );
+      }
+      if (width === 390) {
+        const directoryTops = await hero.evaluate(async (stage) => {
+          const directory = document.querySelector("#tools");
+          const top = () => directory.getBoundingClientRect().top + scrollY;
+          const positions = [top()];
+          for (const grip of stage.querySelectorAll("[data-paper-grip]")) {
+            grip.focus({ preventScroll: true });
+            await new Promise(requestAnimationFrame);
+            positions.push(top());
+          }
+          document.activeElement.blur();
+          return positions;
+        });
+        assert.ok(
+          Math.max(...directoryTops) - Math.min(...directoryTops) < 1,
+          "Changing the focused ornament at 200% text must not shift the directory",
+        );
+      }
+      await page.evaluate(() => document.documentElement.style.removeProperty("font-size"));
+      if (width === 990 && height === 600) await verifyHeroTextClearance(page);
+      if (width === 390 || width === 1440) {
+        const paintSamples = width === 1440 ? await verifyUnmaskedGlass(page) : [];
+        const papers = await verifyPaperHandoffs(page);
+        result.handoffs.push({ width, height, colorScheme, papers, paintSamples });
+        // Bandwidth updates with the same Save-Data setting must preserve the
+        // current layer, including any handoff or shelf nudge in progress.
+        assert.ok(
+          await page.evaluate(async () => {
+            const layer = document.querySelector(".paper-transit-layer");
+            navigator.connection?.dispatchEvent(new Event("change"));
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+            return layer === document.querySelector(".paper-transit-layer");
+          }),
+        );
+      }
+      if (out && [320, 768, 1280, 1440].includes(width)) {
+        await page.screenshot({
+          path: resolve(out, `home-${width}-${colorScheme}.jpg`),
+          quality: 82,
+        });
+      }
+      if (width === 320 || width === 768 || width === 1440 || matrix.length === 1) {
+        const piece = images.first();
+        const grip = hero.getByRole("button", { name: /Nudge / }).first();
+        await grip.focus();
+        const before = await piece.boundingBox();
+        await grip.press("Enter");
+        await page.waitForFunction(
+          ({ slug, x, y }) => {
+            const box = document
+              .querySelector('[data-paper-piece="' + slug + '"]')
+              .getBoundingClientRect();
+            return Math.hypot(box.x - x, box.y - y) > 0.5;
+          },
+          { slug: await piece.getAttribute("data-paper-piece"), x: before.x, y: before.y },
+        );
+        await page.locator(".hero-actions a").first().click();
+        assert.equal(new URL(page.url()).hash, "#tools");
+        // The hash changes at the start of native smooth scrolling. Wait for
+        // the actual landing before asking the driver to scroll a button into view.
+        await page.waitForFunction(() => {
+          const target = document.getElementById("tools");
+          return (
+            target === document.activeElement &&
+            Math.abs(
+              target.getBoundingClientRect().top -
+                parseFloat(getComputedStyle(target).scrollMarginTop),
+            ) < 1
+          );
+        });
+        await page.locator(".tool-nudge").first().click();
+        assert.equal(
+          await page
+            .locator(".tool-paper")
+            .first()
+            .evaluate((image) => getComputedStyle(image).opacity),
+          "1",
+        );
+        const principle = page.locator(".principle button").nth(1);
+        await principle.click();
+        assert.equal(await principle.getAttribute("aria-pressed"), "true");
+        if (width === 1440) {
+          await page
+            .locator(".principle")
+            .nth(1)
+            .evaluate((row) => row.scrollIntoView({ block: "center", behavior: "instant" }));
+          const other = page.locator(".principle button").first();
+          await other.evaluate((button) => button.focus({ preventScroll: true }));
+          await page.keyboard.press("Space");
+          await page.setViewportSize({ width: width - 2, height });
+          await page.evaluate(
+            () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+          );
+          assert.equal(await other.getAttribute("aria-pressed"), "true");
+          await page.setViewportSize({ width, height });
+        }
+        await page.evaluate(() =>
+          scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+        );
+        await page.waitForFunction(() => {
+          const cells = [...document.querySelectorAll("[data-paper-cell]")];
+          return (
+            cells.length === 7 &&
+            cells.every(
+              (cell) =>
+                cell.closest("[data-paper-close]") &&
+                getComputedStyle(cell).opacity === "1" &&
+                getComputedStyle(cell).transform === "none",
+            )
+          );
+        });
+        if (out)
+          await page.screenshot({
+            path: resolve(out, `invitation-${width}-${colorScheme}.jpg`),
+            quality: 82,
+          });
+      }
+      result.layouts.push({ width, height, colorScheme });
+      if (width === 390 || width === 1440) {
+        await verifyBook(page);
+        await verifyCubeAssembly(page, url, width === 390);
+        await verifyReadingHistory(page, url, width, height);
+      }
     }
-  await page.setViewport({ width: 1440, height: 900 });
-  await page.goto(url, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(
-    () => document.querySelector(".yard-growth")?.dataset.artState === "playing",
-  );
-  await page.$eval("footer", (n) => n.scrollIntoView());
-  await page.waitForFunction(
-    () => document.querySelector(".yard-growth").dataset.artState === "offscreen",
-  );
-  assert.ok(
-    await page.$eval(".yard-growth", (n) =>
-      n.getAnimations({ subtree: true }).every((a) => a.playState === "paused"),
-    ),
-  );
-  await page.$eval(".yard-growth", (n) => n.scrollIntoView({ block: "center" }));
-  await page.waitForFunction(
-    () => document.querySelector(".yard-growth").dataset.artState === "playing",
-  );
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
-  await page.waitForFunction(
-    () => document.querySelector(".yard-growth").dataset.artState === "reduced",
-  );
-  assert.equal(
-    await page.$eval(".yard-growth", (n) => n.getAnimations({ subtree: true }).length),
-    0,
-  );
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
-  await page.waitForFunction(
-    () => document.querySelector(".yard-growth").dataset.artState === "complete",
-  );
-  result.journeys.push(
-    "Offscreen pause/resume and immediate preference change; no restart after restriction",
-  );
-  const constrained = await browser.newPage();
-  await constrained.evaluateOnNewDocument(() =>
-    Object.defineProperty(navigator, "deviceMemory", { value: 4 }),
-  );
-  await constrained.goto(url, { waitUntil: "networkidle0" });
-  assert.equal(await constrained.$eval(".yard-growth", (n) => n.dataset.artState), "constrained");
-  await constrained.close();
-  result.journeys.push("Constrained device uses the still");
-  const nojs = await browser.newPage();
-  await nojs.setJavaScriptEnabled(false);
-  await nojs.goto(url, { waitUntil: "networkidle0" });
-  assert.ok(await nojs.$('noscript a[href="https://roll.cloakyard.com"]'));
-  assert.ok(await nojs.$('noscript a[href="https://tools.cloakyard.com"]'));
-  await nojs.close();
-  result.journeys.push("No-JavaScript directory includes CloakRoll and CloakTools");
-  assert.ok(requests.every((u) => !u.includes("air-light-shader") && !u.includes("ko-fi.com")));
-  result.journeys.push("No shader or support-service requests on page load");
+    await context.close();
+  }
+  const modes = ["reduced", "constrained", "save-data", "unsupported", "live-reduced"];
+  if (browser.browserType().name() === "chromium") modes.push("forced");
+  for (const mode of modes) {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      reducedMotion: mode === "reduced" ? "reduce" : "no-preference",
+      forcedColors: mode === "forced" ? "active" : "none",
+    });
+    await context.addInitScript((mode) => {
+      Object.defineProperty(navigator, "deviceMemory", {
+        value: mode === "constrained" ? 4 : undefined,
+      });
+      if (mode === "save-data")
+        Object.defineProperty(navigator, "connection", {
+          value: { saveData: true, addEventListener() {}, removeEventListener() {} },
+        });
+      if (mode === "unsupported") window.PointerEvent = undefined;
+    }, mode);
+    const page = await context.newPage();
+    page.on("pageerror", (error) => result.errors.push(error.message));
+    const requests = [];
+    page.on("request", (r) => requests.push(r.url()));
+    await page.goto(url);
+    if (mode === "live-reduced") {
+      await page.waitForSelector(".paper-transit-layer", { state: "attached" });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+    }
+    await page
+      .locator(`[data-paper-motion="${mode === "live-reduced" ? "reduced" : mode}"]`)
+      .waitFor();
+    await page.waitForSelector(".paper-transit-layer", { state: "detached" });
+    assert.equal(await page.getByRole("button", { name: /^Nudge / }).count(), 0);
+    assert.equal(await page.locator(".tool-name").count(), productivityTools.length);
+    await page.locator("[data-paper-close]").evaluate(async (el) => {
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    assert.equal(await page.locator("[data-paper-close] [data-paper-cell]").count(), 7);
+    assert.equal(await page.getByRole("button", { name: /Replay Cloakyard/i }).count(), 0);
+    assert.ok(
+      await page
+        .locator("[data-paper-close] [data-paper-cell]")
+        .evaluateAll((cells) =>
+          cells.every(
+            (cell) =>
+              getComputedStyle(cell).opacity === "1" && getComputedStyle(cell).transform === "none",
+          ),
+        ),
+    );
+    if (mode !== "live-reduced")
+      assert.ok(!requests.some((u) => /\/paper-transit[^/]*\.js/.test(u)));
+    assert.ok(
+      !requests.some((u) => u.startsWith("http") && new URL(u).origin !== new URL(url).origin),
+    );
+    result.fallbacks.push(mode);
+    await context.close();
+  }
+  const staticContext = await browser.newContext({ javaScriptEnabled: false });
+  const staticPage = await staticContext.newPage();
+  await staticPage.goto(url);
+  for (const tool of productivityTools)
+    assert.equal(await staticPage.locator(`noscript a[href="${tool.href}"]`).count(), 1);
+  await staticContext.close();
   assert.deepEqual(result.errors, []);
-} finally {
-  await browser.close();
-  await writeFile(resolve(out, "growth.json"), JSON.stringify(result, null, 2));
+  if (out) await writeFile(resolve(out, "growth.json"), JSON.stringify(result, null, 2));
+  return result;
 }
-console.log(
-  `${result.layouts.length} static layouts, ${result.arrivals.length} real arrivals and ${result.journeys.length} journeys passed.`,
-);
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const driver = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
+  const engine = process.env.AIR_BROWSER || "chromium";
+  const browser = await driver[engine].launch();
+  try {
+    const result = await verifyPaperMobile(
+      browser,
+      process.env.SITE_URL || "http://127.0.0.1:8350/",
+      process.env.AIR_EVIDENCE_DIR,
+    );
+    console.log(
+      `${engine}: ${result.layouts.length} layouts, ${result.fallbacks.length} motion preferences, directory actions and no-JS links passed.`,
+    );
+  } finally {
+    await browser.close();
+  }
+}

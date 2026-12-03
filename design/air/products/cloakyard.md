@@ -14,11 +14,18 @@
 - Work tracking: `UX_REFRESH_TODO.md`; source inventory and validation evidence in
   `docs/air/`. A documentation-only phase is not a completed visual migration.
 
-- The hero builds one isometric block per registry productivity app, followed by
-  one outlined future cell. Use stable expanding shells and a bounded sequential
-  timeline so new apps need no artwork edits. Remove the five bespoke materials
-  and repeated mark. Use the common finite lifecycle, static first paint,
-  reduced-motion/resource fallbacks and completion-only replay. No shader,
-  tracking, playback UI or animation dependency; keep entry below 85 kB gzip.
-
-- Apply the combined landing reveal to individual app entries, the curiosity band, each principle and the closing invitation. The hero retains its finite cube sequence.
+- Use local frosted glass artwork for the mobile and directory shelves. Etch
+  each tool's details into its surface and give the edges a shallow bevel.
+  Match the tint to each product’s primary artwork colour in both themes.
+  New registry entries can use the glass tag until an individual object is
+  available. Keep official marks, names, statuses and links together in both themes.
+- Keep a landed object in its app row and its nudge available as the reader
+  scrolls farther. Carry the glass finish through the principles folio, the
+  36px homepage mark and the invitation. The invitation assembles its own
+  cells within its artwork bounds. Keep the sun and mountain ridges on the
+  CloakIMG slide distinct at the smallest hanger size.
+- Keep the animation optional. Its Three.js transforms load separately from
+  the directory and the entry stays below 85 kB gzip. The browser's document
+  scroll, anchor navigation and text remain independent of the animation.
+- Apply the combined landing reveal to individual app entries, the curiosity
+  band, each principle and the closing invitation.

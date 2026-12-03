@@ -1,5 +1,6 @@
 /** Finite artwork startup on real browser engines, with WebKit's four-thread hint. */
 import assert from "node:assert/strict";
+import { verifyPaperMobile } from "./test-air-growth.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
@@ -162,7 +163,10 @@ async function activate(page, button, touch) {
 }
 
 try {
-  for (let index = 0; index < urls.length; index++) {
+  const yard = await verifyPaperMobile(browser, urls[0], resolve(out, "cloakyard"), sizes);
+  evidence.layouts.push(...yard.layouts.map((row) => ({ app: names[0], ...row })));
+  evidence.fallbacks.push(...yard.fallbacks.map((mode) => ({ app: names[0], mode })));
+  for (let index = 1; index < urls.length; index++) {
     for (const theme of ["light", "dark"])
       for (const [width, height] of sizes) {
         const { context, page, art } = await visit(index, width, height, theme);

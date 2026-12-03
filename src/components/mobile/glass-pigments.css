@@ -1,0 +1,7 @@
+.glass-pigments {
+  position: absolute;
+  pointer-events: none;
+}
+.site-shell :is([data-paper-piece], [data-paper-transit], .tool-paper) {
+  filter: var(--glass-object-shadow);
+}

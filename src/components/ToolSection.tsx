@@ -16,11 +16,11 @@ export function ToolSection({ tools }: { tools: ProductivityTool[] }) {
             <p>{group.description}</p>
           </div>
           <div className="tool-list">
-            {tools
-              .filter((tool) => tool.platformType === group.type)
-              .map((tool) => (
-                <ToolEntry key={tool.slug} tool={tool} />
-              ))}
+            {tools.map((tool, index) =>
+              tool.platformType === group.type ? (
+                <ToolEntry key={tool.slug} tool={tool} index={index} />
+              ) : null,
+            )}
           </div>
         </section>
       ))}

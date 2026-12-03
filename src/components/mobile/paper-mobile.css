@@ -1,0 +1,143 @@
+.paper-mobile {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.paper-stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.6;
+  background: radial-gradient(ellipse 50% 40% at 50% 57%, var(--air-surface-soft), transparent);
+}
+.paper-art,
+.paper-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.paper-wires {
+  opacity: var(--paper-rig-opacity, 1);
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(
+    1.15cqw 1.55cqw 0.48cqw
+      light-dark(color-mix(in srgb, var(--air-scrim) 55%, transparent), var(--air-scrim))
+  );
+}
+.paper-wires path {
+  vector-effect: non-scaling-stroke;
+}
+.paper-wires [data-wire="cords"] {
+  stroke: light-dark(
+    color-mix(in srgb, var(--air-line-control) 87%, var(--air-warning)),
+    color-mix(in srgb, var(--air-ink-muted) 85%, var(--air-ink))
+  );
+  stroke-width: max(0.75px, 0.09cqw);
+}
+.paper-wires [data-wire="rods"],
+.paper-wires [data-wire="hook"] {
+  stroke: color-mix(in srgb, var(--air-ink-secondary) 68%, var(--air-ink));
+  stroke-width: max(1.3px, 0.28cqw);
+}
+.paper-wires [data-wire="joints"] {
+  fill: light-dark(
+    color-mix(in srgb, var(--air-line-control) 82%, var(--air-surface)),
+    color-mix(in srgb, var(--air-ink-muted) 45%, var(--air-line-control))
+  );
+  stroke: color-mix(in srgb, var(--air-ink) 68%, var(--air-ink-secondary));
+  stroke-width: max(0.6px, 0.12cqw);
+}
+.paper-leaf {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.paper-leaf img {
+  display: block;
+  width: var(--paper-width);
+  max-width: none;
+  height: auto;
+  transform: translate(var(--paper-pin-x), var(--paper-pin-y));
+}
+.paper-grip {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--air-radius-control);
+  background: transparent;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+.paper-stage[data-paper-ready] .paper-grip:enabled {
+  display: block;
+}
+.paper-grip[data-held] {
+  cursor: grabbing;
+}
+.paper-grip:focus-visible {
+  outline: 2px solid var(--air-accent);
+  outline-offset: 2px;
+}
+.paper-leaf img[data-paper-travelling] {
+  opacity: 0;
+}
+.paper-caption,
+.paper-branches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--air-space-8);
+  align-items: center;
+  justify-content: center;
+  color: var(--air-ink-secondary);
+  font-size: var(--air-text-meta);
+}
+.paper-caption {
+  /* The gesture hint clears while the first sheets are still above it. */
+  opacity: clamp(0, calc((var(--paper-rig-opacity, 1) - 0.84) * 6.25), 1);
+  padding-block: var(--air-space-8);
+  min-height: 2.25rem;
+}
+.paper-branches {
+  margin-block: var(--air-space-8);
+}
+@container (width < 15em) {
+  .paper-caption {
+    display: grid;
+    grid-template-columns: auto minmax(0, max-content);
+    min-height: max(2.25rem, calc(2lh + 2 * var(--air-space-8)));
+  }
+}
+@container (max-width: 510px) {
+  .paper-leaf img {
+    width: calc(var(--paper-width) * 1.18);
+  }
+}
+@media (forced-colors: active) {
+  .paper-stage {
+    background: Canvas;
+  }
+  .paper-wires path {
+    stroke: CanvasText;
+  }
+  .paper-wires [data-wire="joints"] {
+    fill: Canvas;
+  }
+}
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .paper-wires,
+  .paper-caption {
+    opacity: 1;
+  }
+}

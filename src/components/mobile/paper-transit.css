@@ -1,0 +1,70 @@
+/* The paper and its destination travel with the same native scroll layer. */
+.site-shell[data-paper-interactive] {
+  position: relative;
+}
+.paper-transit-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+.site-shell[data-paper-interactive] :is(.hero-copy, .tool-info, .tool-group-heading > *) {
+  position: relative;
+  z-index: 2;
+}
+/* Wipe the directory ink itself. A page-coloured veil here would paint a
+   rectangle over anything passing behind the transparent app description. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-paper-interactive]
+    .tool-info:is([data-air-reveal="pending"], [data-air-reveal="entering"]) {
+    mask-image: linear-gradient(
+      to bottom,
+      currentColor 40%,
+      color-mix(in srgb, currentColor 15%, transparent) 60%
+    );
+    mask-size: 100% 250%;
+    mask-position: bottom;
+  }
+  [data-paper-interactive] .tool-info[data-air-reveal="entering"] {
+    animation: glass-directory-wipe var(--air-motion-landing-reveal) ease-out
+      var(--air-reveal-delay, 0ms) both;
+  }
+  [data-paper-interactive] .tool-info .air-reveal-veil::before {
+    background: none;
+  }
+  @keyframes glass-directory-wipe {
+    from {
+      mask-position: bottom;
+    }
+    to {
+      mask-position: top;
+    }
+  }
+}
+.paper-transit-layer [hidden] {
+  display: none;
+}
+.paper-transit-sheet {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  max-width: none;
+  transform-origin: top left;
+}
+[data-paper-slot][data-paper-away] .tool-nudge {
+  visibility: hidden;
+}
+[data-paper-slot] img[data-paper-travelling] {
+  opacity: 0;
+}
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .paper-transit-layer {
+    display: none;
+  }
+  [data-paper-slot] img[data-paper-travelling],
+  [data-paper-hero] img[data-paper-travelling] {
+    opacity: 1;
+  }
+}

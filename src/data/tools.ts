@@ -12,6 +12,8 @@ export interface ProductivityTool extends YardProject {
   privacy: string;
   status: "Live" | "Beta" | "Preview";
   logo: string;
+  /** Decorative glass pigment, including the dark appearance where they differ. */
+  artworkPigment?: string;
 }
 
 export const productivityTools: ProductivityTool[] = [
@@ -26,6 +28,7 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Files stay local",
     status: "Live",
     logo: "/brands/cloakpdf-mark.svg",
+    artworkPigment: "var(--air-light-cloakpdf)",
   },
   {
     name: "CloakResume",
@@ -39,6 +42,7 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Drafts stay local",
     status: "Live",
     logo: "/brands/cloakresume-mark.svg",
+    artworkPigment: "var(--air-light-cloakresume)",
   },
   {
     name: "CloakIMG",
@@ -51,6 +55,7 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Pixels stay local",
     status: "Live",
     logo: "/brands/cloakimg-mark.svg",
+    artworkPigment: "var(--air-light-cloakimg)",
   },
   {
     name: "CloakDrop",
@@ -64,6 +69,7 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Zero telemetry",
     status: "Beta",
     logo: "/brands/cloakdrop-mark.svg",
+    artworkPigment: "var(--air-light-cloakdrop)",
   },
   {
     name: "CloakRoll",
@@ -77,6 +83,8 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Originals stay yours",
     status: "Beta",
     logo: "/brands/cloakroll-mark.svg",
+    // Body stop of the violet foreground ridge in the official film mark.
+    artworkPigment: "light-dark(#6f4abc, #b090ea)",
   },
   {
     name: "CloakTools",
@@ -90,6 +98,8 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Files stay local",
     status: "Preview",
     logo: "/brands/cloaktools-mark.svg",
+    // Body stop of the cobalt case in the official toolbox mark.
+    artworkPigment: "light-dark(#2862da, #427be4)",
   },
 ];
 

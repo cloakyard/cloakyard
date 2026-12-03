@@ -2,12 +2,15 @@
   "name": "Cloakyard",
   "url": "https://cloakyard.com/",
   "dist": "dist",
-  "logo": "public/cloakyard-mark.svg",
+  "logo": "public/glass/cloakyard.svg",
   "output": "public/og.png",
-  "artwork": ".yard-growth-cube",
+  "artwork": "[data-paper-hero]",
   "headline": ["Your work.", "A little lighter."],
-  "description": ["Private tools for everyday work.", "Free to use. Open source."],
-  "artAlt": "Blue cubes forming a growing grid.",
-  "imageAlt": "Cloakyard \u2014 Your work. A little lighter. Blue cubes forming a growing grid.",
-  "imagePath": "/og.png?v=air-icons-20261201"
+  "description": [
+    "Edit PDFs, build résumés and back up photos.",
+    "Open-source apps for the web and Mac."
+  ],
+  "artAlt": "Six frosted-glass tools hang from a wire mobile, including a blue page, a green résumé and a coral landscape.",
+  "imageAlt": "Cloakyard \u2014 Your work. A little lighter. Six frosted-glass tools hang from a wire mobile, including a blue page, a green résumé and a coral landscape.",
+  "imagePath": "/og.png?v=2e14d69985b6"
 }

@@ -39,12 +39,18 @@ Product copy, destinations, status, and icons live in one registry: [`src/data/t
 
 ### Family artwork
 
-One blue cube arrives per app, building an isometric grid inspired by the family
-mark. A faint next cell leaves room for more. Cells come from the product registry,
-so adding an app needs no bespoke artwork. The finite local SVG sequence uses the
-shared Air lifecycle, stays still for reduced motion and constrained devices,
-pauses offscreen and supports replay only after completion. The directory and all
-actions remain available throughout; no graphics dependency or shader is loaded.
+A wire mobile holds one frosted glass object in each app’s primary colour.
+Etched details distinguish each tool. Tug a piece or nudge it with the keyboard,
+then scroll to follow it to its shelf, where it stays as you read on. A glass
+folio opens to each of the three principles. At the closing invitation, the
+Cloakyard mark assembles one cube at a time. Select the finished mark to replay
+it. Each branch holds six objects.
+A new registry entry can colour the glass tag with `artworkPigment` until its
+own illustration is available.
+
+The directory uses local product logos, glass illustrations and system typography.
+The Three.js motion module loads separately. Reduced motion, forced colours,
+data saving and constrained devices use the static artwork.
 
 ## Privacy
 
@@ -94,7 +100,7 @@ The production site is a small client-rendered React app. There is no router, ba
 
 ## Design and assets
 
-This repository owns the [portable Air contract](design/air/contract.md), [reference and tokens](design/air/README.md), and [component matrix](design/air/COMPONENTS.md). The current pinned baseline is Air 1.8.7. Product copies are generated with `node scripts/sync-air-design.mjs --bundle`; verify them with `--bundle --check`.
+This repository owns the [portable Air contract](design/air/contract.md), [reference and tokens](design/air/README.md), and [component matrix](design/air/COMPONENTS.md). The current pinned baseline is Air 1.8.8. Product copies are generated with `node scripts/sync-air-design.mjs --bundle`; verify them with `--bundle --check`.
 
 Read [DESIGN.md](DESIGN.md) before UI changes. The [refresh ledger](UX_REFRESH_TODO.md) and [handoff](docs/air/RESUME.md) distinguish verified software coverage from open physical-device acceptance. [README guidance](docs/README_STANDARD.md) defines the family documentation structure. The [social preview workflow](docs/air/social-previews.md) uses `artwork/social.json` and `vp run generate:og` with the shared Air template.
 

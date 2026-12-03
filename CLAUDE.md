@@ -1,6 +1,6 @@
 # Repository guidance
 
-Read `AGENTS.md` and the complete `DESIGN.md` before visible changes. Air 1.8.7 is
+Read `AGENTS.md` and the complete `DESIGN.md` before visible changes. Air 1.8.8 is
 the implementation baseline. `design/air/` in this repository owns the family
 contract; products receive self-contained, pinned copies.
 
@@ -24,7 +24,8 @@ Shared design commands:
   Editable text uses the larger size on touch devices and at widths up to 640px.
 - `node scripts/test-air-family.mjs` compares built Yard/PDF/Drop/Resume/Roll/IMG/Tools public pages and secondary reading/recovery shells.
 - `node scripts/test-air-host-recovery.mjs` checks missing URLs at two path depths and follows the return link with JavaScript disabled. Supply `AIR_FAMILY_URLS` for the Workers previews or deployed origins and `PLAYWRIGHT_MODULE` for the browser driver.
-- `node scripts/test-air-growth.mjs` checks the homepage's finite SVG motion, static preferences, responsive layout and directory links against the production build.
+- `node scripts/test-air-growth.mjs` checks the homepage glass mobile, scroll handoffs, static preferences, responsive layout and directory links against the production build.
+- `node scripts/test-glass-colors.mjs` samples the rendered app pigments on the mobile, in flight and on the shelves.
 - `node scripts/test-air-landing-reveals.mjs` scrolls a built landing page in light and dark and checks the combined motion, reading order and navigation fallbacks. Set `AIR_PRODUCT` to the repository name (defaults to `cloakyard`), `SITE_URL`,
   `PLAYWRIGHT_MODULE` and `AIR_BROWSER` (chromium or webkit).
 - `node scripts/test-air-artwork-browsers.mjs` checks actual four-thread/no-memory
@@ -53,7 +54,7 @@ exploration links render from that registry. KERR is a text exploration link,
 with no screenshot or simulated preview. Native macOS interfaces are outside scope.
 
 `src/App.tsx` composes header, hero, products, curiosity, principles and footer.
-Hash navigation preserves `#tools`, `#experiments`, `#principles` and the skip
+Hash navigation preserves `#tools`, `#experiments`, `#principles`, `#invitation` and the skip
 link's `#main`; targets are focusable and malformed fragments fail safely.
 `Header` uses a native in-flow details disclosure. Escape closes it and returns
 focus. A complete product-link directory in `index.html` survives disabled JS.
@@ -73,11 +74,12 @@ there is no stored homepage preference to migrate. Content-sized container queri
 make enlarged text reflow; 44px targets apply on coarse input. Keep semantic links,
 labels, decorative icon hiding, keyboard focus and the skip link intact.
 
-`YardGrowth` uses the canonical finite `docs/air/artwork.mjs` lifecycle and local
-SVG cube faces driven by the product registry. Its sequential opening stops at rest, suspends offscreen/hidden, and
-settles immediately for reduced motion, forced colours or constrained devices.
-No shader loads on the homepage. Vite enforces an 85 kB gzip entry ceiling. The
-canonical light renderer remains available to standalone design references.
+The frosted glass mobile groups the product registry in branches of six. Local
+illustrations include a glass tag for entries awaiting their own artwork. The
+optional Three.js module follows document scroll from the mobile to each shelf.
+Docked objects stay in their app rows. The closing invitation assembles its
+own glass mark locally. A shared preference check keeps reduced-motion,
+forced-colour, save-data and constrained visits static. Vite enforces an 85 kB gzip entry ceiling.
 
 ## Metadata and scope
 

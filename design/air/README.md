@@ -1,9 +1,11 @@
 # Air — the Cloakyard family design system
 
-Air **1.8.7** is the current approved contract. The original direction was locked
+Air **1.8.8** is the current approved contract. The original direction was locked
 after the user-authorized review on 2026-10-13. Product adoption and feature/device
 evidence remain separate.
 See [the review record](../../docs/air/DESIGN_FREEZE.md).
+
+For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
 
 The [Finder installer sources](installer/guidance.md) provide the shared Air background and document icon for the three Mac products. `node scripts/sync-air-design.mjs --bundle` puts editable copies in each native checkout; each product supplies its own installer configuration and app icon.
 
