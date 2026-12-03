@@ -843,8 +843,8 @@ product card and must never expose user content. Version the image URL when its
 bytes change, and verify the actual crawler response and PNG after deployment.
 A metadata change does not force third-party services to refresh old cached posts.
 
-Validate all seven cards (the directory and six product sites) together at native and reduced sharing sizes, on light and
-dark surrounding surfaces. Check served home/privacy/recovery metadata, duplicate
+Validate the directory card and all six product cards together at native and
+reduced sharing sizes, on light and dark surrounding surfaces. Check served home/privacy/recovery metadata, duplicate
 properties, image MIME/bytes, accessible descriptions and standalone regeneration.
 This is social-preview coverage; it does not replace editor or native acceptance.
 
@@ -924,10 +924,9 @@ the directory. The product sites use these distinct subjects.
   events with departure cleanup, not a timer or duplicate hardcoded easing values.
   Read motion tokens inside each run, after readiness. Test a delayed CSS response
   in WebKit and Chrome as well as a warm local load.
-- Each automatic artwork arrival finishes within five seconds and remains still. Use
-  the completed artwork itself for replay. Returning
-  visibility or removing a motion restriction must not restart a completed sequence.
-  After completion, click/tap the artwork itself to replay the same finite sequence.
+- Each automatic artwork arrival finishes within five seconds and remains still.
+  Bringing the page back into view or removing a motion restriction preserves the
+  completed pose. A click or tap on the artwork explicitly replays the sequence.
   Ignore presses begun before completion and all rapid/repeated activation during a
   run; never interrupt, queue, or loop. The completed artwork is a native button
   overlay named “Replay {app} animation”, with Air's inset keyboard focus outline
@@ -942,9 +941,9 @@ the directory. The product sites use these distinct subjects.
 - Start a below-fold assembly when enough of its scene is visible to recognise
   the individual pieces. A sliver at the viewport edge can prepare the first
   pose without spending its animation time. Direct fragment entry can play
-  the first arrival. History return and reload preserve an already completed
-  composition. Store only the reading position and completion state needed
-  for that history entry, apart from product documents or draft data.
+  the first arrival. Returning to a previously visited history entry preserves
+  an already completed composition. Keep the reading position, focus target and artwork completion
+  state local to that history entry and separate from document or draft data.
 - Keep the action usable before, during and after motion. Reserve the artwork's
   layout space, contain only its moving marks, and shrink ornamental space first
   in short landscape. Text and controls reflow at enlarged sizes. No fake upload,
@@ -1399,11 +1398,11 @@ pages use the product artwork and chapter behaviour in section 5.
 - CSS time tokens may serialize in seconds or milliseconds after production
   optimization. JavaScript must convert both units to milliseconds before passing
   them to WAAPI or using a deadline. Verify the actual production effect duration,
-  not only its playing/complete states; the landing light arrival remains 900ms.
+  including intermediate frames in the intended reading order. The reference
+  light study uses a 900ms arrival.
 - A completion acknowledgement may settle from 8px/0.90 scale over 240ms, once.
-  A landing entry may use a single 900ms light arrival. These are the moments for
-  playful character. Avoid bouncing controls, moving text, repeated reveals and
-  continuous decorative activity during work.
+  Keep playful material movement on the public landing. Working controls, reading
+  text and active document canvases stay steady.
 - Editorial chapters can reveal once as they enter the viewport. On gradual
   entry, use a soft top-to-bottom wipe, a 4px upward settle and a fade from
   60% to full opacity over 520ms with CSS `ease-out`. Stagger simultaneously

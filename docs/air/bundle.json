@@ -4,7 +4,7 @@
     "repository": "https://github.com/cloakyard/cloakyard",
     "directory": "design/air",
     "status": "approved",
-    "contractSha256": "98c95926146339933b635210e5e015433c0b0344a0f6d97073473c963796ce6b"
+    "contractSha256": "b6be584642baba6c3028ee069365030611fef0aae8c3345682b98cfbfda06afd"
   },
   "stylesheet": "src/styles/air.css",
   "studyAssets": {
