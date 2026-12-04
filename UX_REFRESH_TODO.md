@@ -1,6 +1,6 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.8.12 aligns public entry, privacy navigation and landing artwork across the family. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.8.13 corrects artwork replay after rapid scroll and keyboard navigation. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
 
 CloakIMG implementation and deployment are verified; see Phase 6 and the
 [release ledger](docs/air/cloakimg-release-2026-10-30.md). Physical device/assistive
@@ -27,7 +27,7 @@ The separately requested Drop installer now uses Air.
 
 ## Family entry and privacy — 2026-12-04
 
-The [follow-up audit](docs/air/family-entry-verification-2026-12-04.md) records the seven repaired findings, product-level coverage and remaining device checks. The [visual and artwork audit](docs/air/family-artwork-review-2026-12-04.md) compares the seven sites, records the career sleeve and recovery-page corrections, and links to the per-view ledger.
+The [follow-up audit](docs/air/family-entry-verification-2026-12-04.md) records the seven repaired findings, product-level coverage and remaining device checks. The [visual and artwork audit](docs/air/family-artwork-review-2026-12-04.md) compares the seven sites, records the career sleeve and recovery-page corrections, and links to the per-view ledger. The [element audit](docs/air/family-element-audit-2026-12-04.md) records the replay, mobile tool-handoff, paper contrast and control-label corrections.
 
 ## Air family icons — 2026-12-01
 

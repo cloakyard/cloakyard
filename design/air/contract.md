@@ -1,6 +1,6 @@
 # Cloakyard Air design contract
 
-Version: **1.8.12 — public entry and reading pages** · Direction: **Air** · Updated: **2026-12-04**
+Version: **1.8.13 — artwork visibility and replay** · Direction: **Air** · Updated: **2026-12-04**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -952,7 +952,9 @@ directory. Each product below has its own subject and useful action.
   its separate resource policy. Test artwork with four reported threads and no
   memory API in WebKit as well as Chrome; do not normalize every test to eight.
   Live preference changes settle immediately. Suspend offscreen and hidden; resume
-  the same finite sequence on return. Cancel animations/listeners on departure.
+  the same finite sequence on return. Use the latest visibility change in each
+  observer delivery so rapid scroll or keyboard navigation keeps Replay available
+  when the artwork is back in view. Cancel animations/listeners on departure.
 - Wait for applicable external stylesheets before starting or reading motion tokens.
   Cold WebKit can run a module while those sheets are pending. Keep the static
   illustration visible and the replay target hidden until ready; use load/error

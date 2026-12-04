@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contractVersion": "1.8.12",
+  "contractVersion": "1.8.13",
   "note": "Presence in this inventory is not audit or validation. Preserve evidence when updating.",
   "surfaces": [
     {
@@ -33,6 +33,7 @@
         "1920x1080"
       ],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04/results.json",
         "docs/air/evidence/home-2026-10-13.json",
         "docs/air/validation.md",
         "docs/air/consistency-2026-10-28.md",
@@ -253,6 +254,7 @@
         "1920x1080"
       ],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04/results.json",
         "docs/air/evidence/home-2026-10-13.json",
         "docs/air/validation.md",
         "docs/air/evidence/family-comparison-2026-10-25/",
@@ -270,7 +272,10 @@
       "validated": true,
       "states": ["default", "scroll", "reverse scroll", "reduced motion", "light", "dark"],
       "viewports": ["phone", "tablet", "laptop", "desktop"],
-      "evidence": ["docs/air/directory-app-marks-2026-12-03.md"],
+      "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04/results.json",
+        "docs/air/directory-app-marks-2026-12-03.md"
+      ],
       "notes": "The decorative ring follows the section view timeline. Keyboard users can follow the text links independently."
     },
     {
@@ -432,6 +437,7 @@
       "states": ["light", "dark", "keyboard", "touch", "reduced-motion", "constrained"],
       "viewports": ["phone", "landscape phone", "tablet", "laptop", "desktop"],
       "evidence": [
+        "docs/air/evidence/element-audit-2026-12-04/results.json",
         "docs/air/paper-mobile-2026-12-03.md",
         "docs/air/landing-glass-audit-2026-12-03.md",
         "docs/air/directory-app-marks-2026-12-03.md"
