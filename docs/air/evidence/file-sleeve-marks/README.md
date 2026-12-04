@@ -2,6 +2,16 @@
 
 4 December 2026 · Air 1.8.11
 
+## Approved directory marks
+
+The directory uses the approved satin-frost corner sleeves. The exposed paper shows a folded PDF report or a portrait résumé. The glass diffuses the print below the pocket edge. Each 20 px hanger caption uses its compact master.
+
+![CloakPDF and CloakResume on the hanger, in flight and on the shelf in light and dark.](approved-directory.png)
+
+Chromium and WebKit each passed 60 rendered mark comparisons. Both loaded the compact PDF and résumé captions at 390, 768, 1280 and 1440 px in both appearances. Chromium also passed the 24-layout directory suite, including the scroll handoff, motion preferences, keyboard interaction and links with JavaScript disabled. The 1200 × 630 social image uses the same production build.
+
+## Earlier corner-sleeve study
+
 ![All seven family marks at 83, 32 and 16 CSS pixels, in light and dark appearance.](family.png)
 
 | Family mark | What carries its identity                                                                                         |

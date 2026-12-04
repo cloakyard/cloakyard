@@ -350,6 +350,22 @@ try {
         samples.push({ label, source, ...result });
       }
     }
+    for (const width of [390, 768, 1280, 1440]) {
+      await page.setViewportSize({ width, height: width === 768 ? 1024 : 900 });
+      await seek(page, 0);
+      for (const tool of productivityTools.filter((item) => item.compactLogo)) {
+        await page.locator(`[data-paper-grip="${tool.slug}"]`).focus();
+        const source =
+          theme === "dark" ? tool.compactLogo.replace(/\.svg$/, "-dark.svg") : tool.compactLogo;
+        await verifySource(page, ".paper-caption-mark", source);
+        if (output) {
+          const caption = page.locator(".paper-caption");
+          await caption.screenshot({
+            path: resolve(output, `${engine}-${theme}-${tool.slug}-caption-${width}.png`),
+          });
+        }
+      }
+    }
     await page.close();
   }
   await verifyClosingAppearance(browser, base, output);
