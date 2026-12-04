@@ -483,11 +483,11 @@
   new editor handoff remains safe. First-install cache feedback must not suppress
   later update notices. Validate with real waiting-worker/two-tab tests and output.
 
-- The landing unveils four lightly blue-tinted frosted glass sheets to either side of an anchored front
-  sheet, once, using the portable artwork lifecycle. Keep their stacking order and
-  the real PDF dropzone fixed throughout. Static/reduced-motion visits show the
-  opened stack. Keep the faces pale and concentrate the blue at the fine bevel
-  and fold. Preserve enough contrast in the etching to read each page. Repeat
-  the bevel and engraved detail on the two leaves that join
-  in Combine & convert. Pause offscreen/hidden and cancel on workspace/privacy departure.
-  This replaces the landing shader; no editor decoration or animation dependency.
+- The product mark shows a folded paper report inside a blue frosted file. Keep
+  the heading exposed and the printed table visible through the front pocket.
+- The landing fans three matte pages and one frosted cover behind an anchored
+  report. Keep their stacking order and the real file picker fixed. Static and
+  reduced-motion visits show the opened stack. The marked report and the signed
+  page share one binding in Combine & convert. At the privacy chapter the signed
+  page enters a frosted sleeve. Only the print behind its lip softens. Pause
+  artwork offscreen or when hidden and cancel on workspace or privacy departure.
