@@ -75,10 +75,16 @@ for (const engine of ["chromium", "webkit"]) {
             await p.waitForTimeout(50);
             const close = dialog.locator(".air-dismiss").first();
             await close.focus();
-            const initial = await dialog.evaluate((d) => {
+            const scrollSelector = (await dialog.evaluate((d) =>
+              d.classList.contains("pdf-dialog--split"),
+            ))
+              ? ".pdf-export-settings"
+              : ".pdf-dialog__body,.cloak-dialog__body,.resume-library-body";
+            const scroll = dialog.locator(scrollSelector).first();
+            const initial = await dialog.evaluate((d, selector) => {
               const q = d.getBoundingClientRect(),
                 close = d.querySelector(".air-dismiss").getBoundingClientRect(),
-                s = d.querySelector(".pdf-dialog__body,.cloak-dialog__body,.resume-library-body"),
+                s = d.querySelector(selector),
                 r = s?.getBoundingClientRect();
               return {
                 box: { x: q.x, y: q.y, width: q.width, height: q.height },
@@ -98,7 +104,7 @@ for (const engine of ["chromium", "webkit"]) {
                 overflow: d.scrollWidth > d.clientWidth + 1,
                 bodyVisible: r && r.height > 24,
               };
-            });
+            }, scrollSelector);
             const key = `${engine}-${app}-${width}-${theme}-${font}`;
             await p.screenshot({ path: `${out}/${key}.png` });
             assert(
@@ -124,9 +130,6 @@ for (const engine of ["chromium", "webkit"]) {
               assert(f.y >= 0 && f.y + f.height <= height + 1, key + " footer clipped");
             }
             // Real native scroll region moves while close stays in place; focused fields stay inside it.
-            const scroll = dialog
-              .locator(".pdf-dialog__body,.cloak-dialog__body,.resume-library-body")
-              .first();
             if (engine === "chromium" && width === 1280 && font === 16) {
               await scroll.evaluate((s) => {
                 s.scrollTop = 0;
@@ -160,10 +163,8 @@ for (const engine of ["chromium", "webkit"]) {
               await p.mouse.move(rail.x + rail.width - 4, rail.y + 80, { steps: 6 });
               await p.mouse.up();
               await p.waitForFunction(
-                () =>
-                  document.querySelector(
-                    ".pdf-dialog__body,.cloak-dialog__body,.resume-library-body",
-                  ).scrollTop > 0,
+                (selector) => document.querySelector(selector).scrollTop > 0,
+                scrollSelector,
               );
               await scroll.evaluate((s) => {
                 s.scrollTop = 0;
@@ -171,10 +172,8 @@ for (const engine of ["chromium", "webkit"]) {
               await p.mouse.move(rail.x + rail.width / 2, rail.y + rail.height / 2);
               await p.mouse.wheel(0, 350);
               await p.waitForFunction(
-                () =>
-                  document.querySelector(
-                    ".pdf-dialog__body,.cloak-dialog__body,.resume-library-body",
-                  ).scrollTop > 0,
+                (selector) => document.querySelector(selector).scrollTop > 0,
+                scrollSelector,
               );
               await p.screenshot({ path: `${out}/${key}-scroll.png` });
             }

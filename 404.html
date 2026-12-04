@@ -38,19 +38,7 @@
     <title>Page not found · Cloakyard</title>
   </head>
   <body class="yard-recovery">
-    <a class="air-page-skip air-button" href="#main">Skip to content</a>
-    <header class="air-page-header air-page-width">
-      <a class="air-page-brand" href="/" aria-label="Cloakyard home">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="/cloakyard-mark-dark.svg" />
-          <img class="air-page-mark" src="/cloakyard-mark.svg" alt="" width="36" height="36" />
-        </picture>
-        <span translate="no">Cloakyard</span>
-      </a>
-      <nav class="air-page-nav" aria-label="Primary navigation">
-        <a href="/#tools">The tools</a>
-      </nav>
-    </header>
+    <!--air-recovery-header-->
     <main class="air-page-intro air-page-width" id="main" tabindex="-1">
       <p class="air-page-meta">404</p>
       <h1>Page not found.</h1>
@@ -59,13 +47,7 @@
         <a class="air-button air-button--primary" href="/">Return to Cloakyard</a>
       </div>
     </main>
-    <footer class="air-page-footer air-page-width">
-      <p class="air-page-identity"><span translate="no">Cloakyard</span></p>
-      <nav aria-label="Footer navigation">
-        <a href="/privacy/">Privacy</a>
-        <a href="https://github.com/cloakyard/cloakyard">Source</a>
-        <a href="/#tools">All apps</a>
-      </nav>
-    </footer>
+    <!--air-recovery-footer-->
+    <script type="module" src="/src/privacy-navigation.ts"></script>
   </body>
 </html>

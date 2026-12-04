@@ -170,6 +170,28 @@ function inspectShell(p) {
     );
   const fr = footer.getBoundingClientRect(),
     hr = frame.getBoundingClientRect();
+  if (location.pathname.endsWith("/404.html")) {
+    const intro = document.querySelector(".air-page-intro");
+    const heading = style(document.querySelector("main h1"));
+    const titleSize = Math.min(4 * root, Math.max(2.25 * root, innerWidth * 0.045));
+    check(
+      near(heading.size, titleSize) && near(heading.line, titleSize * 1.1),
+      "recovery title scale",
+    );
+    const inset = matchMedia("(max-height: 480px)").matches
+      ? 32
+      : matchMedia("(max-width: 40rem)").matches
+        ? 40
+        : 64;
+    check(
+      intro && parseFloat(getComputedStyle(intro).paddingTop) === inset,
+      "recovery heading inset",
+    );
+    check(
+      Math.abs(fr.bottom + scrollY - document.documentElement.scrollHeight) <= 1,
+      "recovery footer reaches the end of the page",
+    );
+  }
   check(
     near(fr.left, hr.left) &&
       near(fr.right, hr.right) &&
@@ -722,7 +744,7 @@ try {
           renderRecoveryPolicy: "full navigation reaches actual policy",
         });
       }
-      if (index > 0) {
+      {
         const route = "/404.html";
         await page.goto(urls[index] + route, { waitUntil: "networkidle0" });
         const routeShell = [2, 4, 5].includes(index)

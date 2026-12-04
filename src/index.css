@@ -50,6 +50,9 @@ summary:focus-visible {
   flex-direction: column;
   min-block-size: 100svh;
 }
+.yard-recovery > .site-frame {
+  inline-size: 100%;
+}
 .yard-recovery main {
   flex: 1;
 }
