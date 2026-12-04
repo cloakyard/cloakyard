@@ -141,7 +141,7 @@ export function PaperMobile({ tools }: { tools: readonly ProductivityTool[] }) {
       {interactive ? (
         <figcaption className="paper-caption">
           {active ? (
-            <ProductMark src={active.logo} className="paper-caption-mark" />
+            <ProductMark src={active.compactLogo ?? active.logo} className="paper-caption-mark" />
           ) : (
             <Hand size={16} aria-hidden="true" />
           )}

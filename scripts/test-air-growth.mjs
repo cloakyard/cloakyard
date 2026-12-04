@@ -899,19 +899,21 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
           },
           { slug: await piece.getAttribute("data-paper-piece"), x: before.x, y: before.y },
         );
-        assert.ok(
-          await piece.evaluate((image) => {
-            const entry = document
-              .querySelector(`[data-paper-slot="${image.dataset.paperPiece}"]`)
-              .closest("article");
+        const slug = await piece.getAttribute("data-paper-piece");
+        const tool = productivityTools.find((item) => item.slug === slug);
+        const logo = tool.compactLogo ?? tool.logo;
+        const captionSrc = colorScheme === "dark" ? logo.replace(/\.svg$/, "-dark.svg") : logo;
+        await page.waitForFunction(
+          ({ name, src }) => {
             const caption = document.querySelector(".paper-caption");
+            const image = caption.querySelector("img");
             return (
-              caption.querySelector("img")?.currentSrc ===
-                entry.querySelector("[data-paper-slot] img").currentSrc &&
-              caption.textContent.includes(entry.querySelector(".tool-name").textContent.trim())
+              image?.complete &&
+              image.currentSrc === new URL(src, location.href).href &&
+              caption.textContent.includes(name)
             );
-          }),
-          "The selected mark must disclose its product name and logo",
+          },
+          { name: tool.name, src: captionSrc },
         );
         await page.locator(".hero-actions a").first().click();
         assert.equal(new URL(page.url()).hash, "#tools");

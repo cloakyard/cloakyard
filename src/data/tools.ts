@@ -14,6 +14,7 @@ export interface ProductivityTool extends YardProject {
   privacy: string;
   status: "Live" | "Beta" | "Preview";
   logo: string;
+  compactLogo?: string;
   /** Transparent inset on each side of the circular master, as a fraction of the image. */
   logoInset?: number;
 }
@@ -32,6 +33,7 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Files stay local",
     status: "Live",
     logo: "/brands/cloakpdf-mark.svg",
+    compactLogo: "/brands/cloakpdf-mark-compact.svg",
   },
   {
     name: "CloakResume",
@@ -45,6 +47,7 @@ export const productivityTools: ProductivityTool[] = [
     privacy: "Drafts stay local",
     status: "Live",
     logo: "/brands/cloakresume-mark.svg",
+    compactLogo: "/brands/cloakresume-mark-compact.svg",
   },
   {
     name: "CloakIMG",
