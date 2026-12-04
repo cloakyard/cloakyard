@@ -2283,3 +2283,4 @@ full family refresh remain unfinished. Local commits only; no push/deployment.
 - [x] Use official marks from hanger to shelf, illustrate KERR’s scroll and print each principle on its own paper leaf under a frosted cover. [Directory review](docs/air/directory-app-marks-2026-12-03.md).
 - [x] Refine the glass stands, closed-book legibility and shared native Swift captions. Check where all six logos settle and how each focus target fits. [Shelf and book review](docs/air/directory-app-marks-2026-12-03.md#shelves-and-captions).
 - [x] Approve the family homepage as the Air landing reference. [Product-by-product rollout](docs/air/product-landing-rollout.md#delivery-order).
+- [x] Put the PDF and résumé into tinted frosted sleeves and compare their marks with the full family at tab, header and hanger sizes. [Logo review and rendered comparisons](docs/air/evidence/file-sleeve-marks/README.md).
