@@ -1,0 +1,1665 @@
+{
+  "date": "2026-12-04",
+  "baseline": "Air 1.8.11",
+  "target": "Local production builds of the committed family review candidates",
+  "revisions": {
+    "cloakyard": "6305fb5",
+    "cloakpdf": "89f9125",
+    "cloakdrop": "602489a",
+    "cloakresume": "6e04ce1",
+    "cloakroll": "6b1b679",
+    "cloakimg": "fccb560",
+    "cloaktools": "b6a8eb0"
+  },
+  "verifiedServedAssets": [
+    {
+      "product": "cloakyard",
+      "entryMatchesDist": true,
+      "ogMatchesDist": true
+    },
+    {
+      "product": "cloakpdf",
+      "entryMatchesDist": true,
+      "ogMatchesDist": true
+    },
+    {
+      "product": "cloakdrop",
+      "entryMatchesDist": true,
+      "ogMatchesDist": true
+    },
+    {
+      "product": "cloakresume",
+      "entryMatchesDist": true,
+      "ogMatchesDist": true
+    },
+    {
+      "product": "cloakroll",
+      "entryMatchesDist": true,
+      "ogMatchesDist": true
+    },
+    {
+      "product": "cloakimg",
+      "entryMatchesDist": true,
+      "ogMatchesDist": true
+    },
+    {
+      "product": "cloaktools",
+      "entryMatchesDist": true,
+      "ogMatchesDist": true
+    }
+  ],
+  "public": {
+    "homeObservations": 756,
+    "secondaryObservations": 336,
+    "interactionObservations": 454,
+    "pageErrors": [],
+    "typographyFindings": [
+      {
+        "app": "cloakyard",
+        "finding": "hero typography",
+        "observations": 108
+      },
+      {
+        "app": "cloakyard",
+        "finding": "section typography: A little less noise.A little more trust.",
+        "observations": 108
+      },
+      {
+        "app": "cloakpdf",
+        "finding": "hero typography",
+        "observations": 108
+      }
+    ],
+    "byProduct": {
+      "cloakyard": {
+        "home": 108,
+        "secondary": {
+          "privacy": 24
+        },
+        "directRoutes": {
+          "/": 8,
+          "/404.html": 8
+        },
+        "phoneHeadingAlign": "start",
+        "chromeRevealCases": 44
+      },
+      "cloakpdf": {
+        "home": 108,
+        "secondary": {
+          "privacy": 24,
+          "render-recovery": 24,
+          "/404.html": 24
+        },
+        "directRoutes": {
+          "/": 8,
+          "/404.html": 8
+        },
+        "phoneHeadingAlign": "start",
+        "chromeRevealCases": 44
+      },
+      "cloakdrop": {
+        "home": 108,
+        "secondary": {
+          "privacy": 24,
+          "/404.html": 24
+        },
+        "directRoutes": {
+          "/": 8,
+          "/404.html": 8
+        },
+        "phoneHeadingAlign": "start",
+        "chromeRevealCases": 44
+      },
+      "cloakresume": {
+        "home": 108,
+        "secondary": {
+          "privacy": 24,
+          "/404.html": 24
+        },
+        "directRoutes": {
+          "/": 8,
+          "/404.html": 8
+        },
+        "phoneHeadingAlign": "center",
+        "chromeRevealCases": 44
+      },
+      "cloakroll": {
+        "home": 108,
+        "secondary": {
+          "privacy": 24,
+          "/404.html": 24
+        },
+        "directRoutes": {
+          "/": 8,
+          "/404.html": 8
+        },
+        "phoneHeadingAlign": "start",
+        "chromeRevealCases": 44
+      },
+      "cloakimg": {
+        "home": 108,
+        "secondary": {
+          "privacy": 24,
+          "/404.html": 24
+        },
+        "directRoutes": {
+          "/": 8,
+          "/404.html": 8
+        },
+        "phoneHeadingAlign": "center",
+        "chromeRevealCases": 44
+      },
+      "cloaktools": {
+        "home": 108,
+        "secondary": {
+          "privacy": 24,
+          "/404.html": 24
+        },
+        "directRoutes": {
+          "/": 8,
+          "/404.html": 8,
+          "/install/": 8,
+          "/license/": 8,
+          "/source/": 8,
+          "/support/": 8
+        },
+        "phoneHeadingAlign": "center",
+        "chromeRevealCases": 44
+      }
+    },
+    "policyLayouts": 476,
+    "policyJourneys": [
+      "yard/light: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "yard/dark: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "yard: forced-colour return and readable layout",
+      "pdf/light: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "pdf/dark: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "pdf: forced-colour return and readable layout",
+      "drop/light: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "drop/dark: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "drop: forced-colour return and readable layout",
+      "drop: no-JavaScript contents and home",
+      "resume/light: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "resume/dark: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "resume: forced-colour return and readable layout",
+      "resume: direct privacy visit and home/reload preserve saved draft byte-for-byte",
+      "roll/light: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "roll/dark: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "roll: forced-colour return and readable layout",
+      "roll: no-JavaScript contents and home",
+      "img/light: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "img/dark: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "img: forced-colour return and readable layout",
+      "img: no-JavaScript contents and home",
+      "tools/light: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "tools/dark: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home",
+      "tools: forced-colour return and readable layout",
+      "tools: no-JavaScript contents and home"
+    ],
+    "policyFailures": [],
+    "horizontalOverflowInDirectRoutes": []
+  },
+  "marks": {
+    "method": "128px raster on the same background. The first comparison is to the full directory mark. The second, where present, is the separate caption variant.",
+    "byAppearance": {
+      "cloakpdf": {
+        "light": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          {
+            "meanRGB": 4.19,
+            "changedPercent": 7.5
+          }
+        ],
+        "dark": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          {
+            "meanRGB": 4.24,
+            "changedPercent": 7.26
+          }
+        ]
+      },
+      "cloakdrop": {
+        "light": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          null
+        ],
+        "dark": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          null
+        ]
+      },
+      "cloakresume": {
+        "light": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          {
+            "meanRGB": 3.96,
+            "changedPercent": 8.94
+          }
+        ],
+        "dark": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          {
+            "meanRGB": 4.08,
+            "changedPercent": 8.94
+          }
+        ]
+      },
+      "cloakroll": {
+        "light": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          null
+        ],
+        "dark": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          null
+        ]
+      },
+      "cloakimg": {
+        "light": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          null
+        ],
+        "dark": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          null
+        ]
+      },
+      "cloaktools": {
+        "light": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          null
+        ],
+        "dark": [
+          {
+            "meanRGB": 0,
+            "changedPercent": 0
+          },
+          null
+        ]
+      }
+    },
+    "renderedDirectoryComparisons": 60
+  },
+  "logoNavigation": [
+    {
+      "app": "cloakyard",
+      "engine": "chromium",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4199/?view=privacy",
+      "backURL": "http://127.0.0.1:4199/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakpdf",
+      "engine": "chromium",
+      "brand": {
+        "tag": "BUTTON",
+        "href": null
+      },
+      "policyURL": "http://127.0.0.1:4181/?view=privacy",
+      "backURL": "http://127.0.0.1:4181/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakdrop",
+      "engine": "chromium",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4184/privacy/",
+      "backURL": "http://127.0.0.1:4184/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakresume",
+      "engine": "chromium",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4183/?view=privacy",
+      "backURL": "http://127.0.0.1:4183/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakroll",
+      "engine": "chromium",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4185/privacy/",
+      "backURL": "http://127.0.0.1:4185/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakimg",
+      "engine": "chromium",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4187/privacy/",
+      "backURL": "http://127.0.0.1:4187/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloaktools",
+      "engine": "chromium",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4186/privacy/",
+      "backURL": "http://127.0.0.1:4186/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakyard",
+      "engine": "webkit",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4199/?view=privacy",
+      "backURL": "http://127.0.0.1:4199/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakpdf",
+      "engine": "webkit",
+      "brand": {
+        "tag": "BUTTON",
+        "href": null
+      },
+      "policyURL": "http://127.0.0.1:4181/?view=privacy",
+      "backURL": "http://127.0.0.1:4181/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakdrop",
+      "engine": "webkit",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4184/privacy/",
+      "backURL": "http://127.0.0.1:4184/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakresume",
+      "engine": "webkit",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4183/?view=privacy",
+      "backURL": "http://127.0.0.1:4183/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakroll",
+      "engine": "webkit",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4185/privacy/",
+      "backURL": "http://127.0.0.1:4185/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloakimg",
+      "engine": "webkit",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4187/privacy/",
+      "backURL": "http://127.0.0.1:4187/",
+      "backShowsHome": true
+    },
+    {
+      "app": "cloaktools",
+      "engine": "webkit",
+      "brand": {
+        "tag": "A",
+        "href": "/"
+      },
+      "policyURL": "http://127.0.0.1:4186/privacy/",
+      "backURL": "http://127.0.0.1:4186/",
+      "backShowsHome": true
+    }
+  ],
+  "privacyViaHomeLogo": [
+    {
+      "name": "chromium",
+      "app": "pdf",
+      "before": "http://127.0.0.1:4181/?view=privacy",
+      "dest": "http://127.0.0.1:4181/",
+      "back": "http://127.0.0.1:4181/",
+      "showsPolicy": false
+    },
+    {
+      "name": "chromium",
+      "app": "resume",
+      "before": "http://127.0.0.1:4183/?view=privacy",
+      "dest": "http://127.0.0.1:4183/",
+      "back": "http://127.0.0.1:4183/?view=privacy",
+      "showsPolicy": true
+    },
+    {
+      "name": "webkit",
+      "app": "pdf",
+      "before": "http://127.0.0.1:4181/?view=privacy",
+      "dest": "http://127.0.0.1:4181/",
+      "back": "http://127.0.0.1:4181/",
+      "showsPolicy": false
+    },
+    {
+      "name": "webkit",
+      "app": "resume",
+      "before": "http://127.0.0.1:4183/?view=privacy",
+      "dest": "http://127.0.0.1:4183/",
+      "back": "http://127.0.0.1:4183/?view=privacy",
+      "showsPolicy": true
+    }
+  ],
+  "heroTimelines": {
+    "chromium": [
+      {
+        "app": "cloakpdf",
+        "mode": "cold",
+        "states": [
+          [2100, "offscreen", 2],
+          [2107, "playing", 2],
+          [3575, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakpdf",
+        "mode": "reduced",
+        "states": [[73, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakpdf",
+        "mode": "normal",
+        "states": [
+          [99, "offscreen", 2],
+          [108, "playing", 2],
+          [1572, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakdrop",
+        "mode": "cold",
+        "states": [
+          [2041, "offscreen", 152],
+          [2052, "playing", 152],
+          [6889, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakdrop",
+        "mode": "reduced",
+        "states": [[34, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakdrop",
+        "mode": "normal",
+        "states": [
+          [37, "offscreen", 152],
+          [44, "playing", 152],
+          [4877, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakresume",
+        "mode": "cold",
+        "states": [
+          [2060, "offscreen", 1],
+          [2070, "playing", 1],
+          [3133, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakresume",
+        "mode": "reduced",
+        "states": [[68, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakresume",
+        "mode": "normal",
+        "states": [
+          [69, "offscreen", 1],
+          [76, "playing", 1],
+          [1129, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakroll",
+        "mode": "cold",
+        "states": [
+          [2045, "offscreen", 5],
+          [2054, "playing", 5],
+          [4725, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakroll",
+        "mode": "reduced",
+        "states": [[18, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakroll",
+        "mode": "normal",
+        "states": [
+          [31, "offscreen", 5],
+          [39, "playing", 5],
+          [2712, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakimg",
+        "mode": "cold",
+        "states": [
+          [2050, "offscreen", 3],
+          [2053, "playing", 3],
+          [4363, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakimg",
+        "mode": "reduced",
+        "states": [[39, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakimg",
+        "mode": "normal",
+        "states": [
+          [57, "offscreen", 3],
+          [61, "playing", 3],
+          [2370, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloaktools",
+        "mode": "cold",
+        "states": [
+          [2046, "offscreen", 3],
+          [2057, "playing", 3],
+          [4535, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloaktools",
+        "mode": "reduced",
+        "states": [[14, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloaktools",
+        "mode": "normal",
+        "states": [
+          [27, "offscreen", 3],
+          [35, "playing", 3],
+          [2511, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      }
+    ],
+    "webkit": [
+      {
+        "app": "cloakpdf",
+        "mode": "cold",
+        "states": [
+          [97, "loading", 0],
+          [2059, "offscreen", 2],
+          [2070, "playing", 2],
+          [3524, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakpdf",
+        "mode": "reduced",
+        "states": [[99, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakpdf",
+        "mode": "normal",
+        "states": [
+          [116, "offscreen", 2],
+          [133, "playing", 2],
+          [1587, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakdrop",
+        "mode": "cold",
+        "states": [
+          [21, "loading", 0],
+          [2040, "offscreen", 152],
+          [2047, "playing", 152],
+          [6899, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakdrop",
+        "mode": "reduced",
+        "states": [[50, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakdrop",
+        "mode": "normal",
+        "states": [
+          [50, "offscreen", 152],
+          [63, "playing", 152],
+          [4919, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakresume",
+        "mode": "cold",
+        "states": [
+          [77, "loading", 0],
+          [2036, "offscreen", 1],
+          [2039, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakresume",
+        "mode": "reduced",
+        "states": [[76, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakresume",
+        "mode": "normal",
+        "states": [
+          [80, "offscreen", 1],
+          [87, "playing", 1],
+          [1141, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakroll",
+        "mode": "cold",
+        "states": [
+          [9, "loading", 0],
+          [2038, "offscreen", 5],
+          [2041, "playing", 5],
+          [4708, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakroll",
+        "mode": "reduced",
+        "states": [[10, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakroll",
+        "mode": "normal",
+        "states": [
+          [11, "loading", 0],
+          [53, "offscreen", 5],
+          [57, "playing", 5],
+          [2720, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakimg",
+        "mode": "cold",
+        "states": [
+          [50, "loading", 0],
+          [2032, "offscreen", 3],
+          [2035, "playing", 3],
+          [4340, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloakimg",
+        "mode": "reduced",
+        "states": [[72, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloakimg",
+        "mode": "normal",
+        "states": [
+          [80, "offscreen", 3],
+          [86, "playing", 3],
+          [2388, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloaktools",
+        "mode": "cold",
+        "states": [
+          [8, "loading", 0],
+          [2040, "offscreen", 3],
+          [2046, "playing", 3],
+          [4521, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      },
+      {
+        "app": "cloaktools",
+        "mode": "reduced",
+        "states": [[8, "reduced", 0]],
+        "final": "reduced",
+        "animations": 0,
+        "replay": "true",
+        "width": 358
+      },
+      {
+        "app": "cloaktools",
+        "mode": "normal",
+        "states": [
+          [8, "loading", 0],
+          [52, "offscreen", 3],
+          [56, "playing", 3],
+          [2522, "complete", 0]
+        ],
+        "final": "complete",
+        "animations": 0,
+        "replay": "false",
+        "width": 358
+      }
+    ]
+  },
+  "resumeColdWebKitRepeats": [
+    [
+      [92, "loading", 374],
+      [2052, "loading", 358],
+      [2053, "offscreen", 358],
+      [2055, "complete", 358]
+    ],
+    [
+      [80, "loading", 374],
+      [2039, "loading", 358],
+      [2040, "offscreen", 358],
+      [2042, "complete", 358]
+    ],
+    [
+      [76, "loading", 374],
+      [2038, "loading", 358],
+      [2039, "offscreen", 358],
+      [2041, "complete", 358]
+    ]
+  ],
+  "editorComparison": {
+    "chromium": {
+      "byApp": {
+        "img": 22,
+        "pdf": 22,
+        "resume": 22
+      },
+      "widths": [320, 375, 390, 430, 768, 844, 1024, 1280, 1366, 1440, 1920],
+      "errors": [],
+      "controlDifferences": 0
+    },
+    "webkit": {
+      "byApp": {
+        "img": 22,
+        "pdf": 22,
+        "resume": 22
+      },
+      "widths": [320, 375, 390, 430, 768, 844, 1024, 1280, 1366, 1440, 1920],
+      "errors": [],
+      "controlDifferences": 0
+    }
+  },
+  "pdf": {
+    "toolPanelObservations": {
+      "Annotate": 8,
+      "Attach": 8,
+      "Auto-fill": 8,
+      "Bates": 8,
+      "Bookmarks": 8,
+      "Crop": 8,
+      "Erase": 8,
+      "Fill form": 8,
+      "Find & Act": 8,
+      "Header & footer": 8,
+      "Metadata": 8,
+      "N-up": 8,
+      "OCR": 8,
+      "Organize": 8,
+      "Page numbers": 8,
+      "QR / barcode": 8,
+      "Redact": 8,
+      "Scrub": 8,
+      "Select text": 8,
+      "Signature": 8,
+      "Stamp": 8,
+      "Trim headers & footers": 8
+    },
+    "errors": [],
+    "horizontalOverflowInPanelOrDocument": 0,
+    "compactActionsWithDownloads": 16,
+    "standaloneSuite": "Six non-AI tools and outputs passed using demo fixtures. Ask PDF used the model fixture in the preceding same-revision intake audit."
+  },
+  "img": {
+    "toolLayouts": {
+      "Adjust": 12,
+      "Border": 12,
+      "Color picker": 12,
+      "Crop & rotate": 12,
+      "Draw": 12,
+      "Emoji": 12,
+      "Filters": 12,
+      "Frame": 12,
+      "ID photo sheet": 12,
+      "Levels": 12,
+      "Move": 12,
+      "Pen": 12,
+      "Perspective": 12,
+      "Place image": 12,
+      "Portrait blur": 12,
+      "Redact": 12,
+      "Relight": 12,
+      "Remove BG": 12,
+      "Resize": 12,
+      "Selective color": 12,
+      "Shapes": 12,
+      "Spot heal": 12,
+      "Tap to fix": 12,
+      "Text": 12,
+      "Time of day": 12,
+      "Watermark": 12
+    },
+    "layoutFailures": [],
+    "toolStates": {
+      "Adjust": 16,
+      "Border": 16,
+      "Color picker": 16,
+      "Crop & rotate": 16,
+      "Draw": 16,
+      "Emoji": 16,
+      "Filters": 16,
+      "Frame": 16,
+      "ID photo sheet": 24,
+      "Levels": 16,
+      "Move": 8,
+      "Pen": 16,
+      "Perspective": 8,
+      "Place image": 16,
+      "Portrait blur": 32,
+      "Redact": 16,
+      "Relight": 16,
+      "Remove BG": 40,
+      "Resize": 16,
+      "Selective color": 16,
+      "Shapes": 32,
+      "Spot heal": 16,
+      "Tap to fix": 16,
+      "Text": 16,
+      "Time of day": 16,
+      "Watermark": 32
+    },
+    "stateFailures": [],
+    "stateErrors": [],
+    "stateLayoutIssues": 0
+  },
+  "resume": {
+    "editorSections": {
+      "Awards": 128,
+      "Certifications": 128,
+      "Contact": 128,
+      "Custom": 128,
+      "Education": 128,
+      "Experience": 128,
+      "Interests & tools": 128,
+      "Languages": 128,
+      "Profile": 128,
+      "Projects": 128,
+      "Quick stats": 128,
+      "Skills": 128,
+      "Target JD": 130
+    },
+    "sectionStates": ["empty", "populated"],
+    "templateGalleryStates": {
+      "filtered": 128,
+      "forced-colours-keyboard": 2,
+      "gallery": 128,
+      "no-results": 128
+    },
+    "reviewAndTabs": {
+      "insights": 192,
+      "keywords": 192,
+      "overview": 192,
+      "parse": 192,
+      "summary": 192
+    }
+  },
+  "pwa": {
+    "noticeLayouts": 528,
+    "screensCompared": 216,
+    "errors": []
+  },
+  "experiment": {
+    "revision": "23eedf4",
+    "layoutStates": 16,
+    "horizontalOverflow": 0
+  },
+  "exclusions": [
+    "Unpublished review branches compared on loopback; production hosting and installation not exercised.",
+    "Physical hardware, VoiceOver speech, browser-owned pickers on hardware, real model downloads/inference and every editor failure or multiple-dialog permutation were not recertified."
+  ],
+  "artworkWebKitHarness": {
+    "motion": {
+      "layouts": {
+        "cloakdrop": 22,
+        "cloakpdf": 22,
+        "cloakresume": 22,
+        "cloakyard": 22
+      },
+      "fallbacks": [
+        {
+          "app": "cloakyard",
+          "mode": "reduced"
+        },
+        {
+          "app": "cloakyard",
+          "mode": "constrained"
+        },
+        {
+          "app": "cloakyard",
+          "mode": "save-data"
+        },
+        {
+          "app": "cloakyard",
+          "mode": "unsupported"
+        },
+        {
+          "app": "cloakyard",
+          "mode": "live-reduced"
+        },
+        {
+          "app": "cloakpdf",
+          "mode": "reduced"
+        },
+        {
+          "app": "cloakpdf",
+          "mode": "constrained"
+        },
+        {
+          "app": "cloakpdf",
+          "mode": "save-data"
+        },
+        {
+          "app": "cloakpdf",
+          "mode": "unsupported"
+        },
+        {
+          "app": "cloakdrop",
+          "mode": "reduced"
+        },
+        {
+          "app": "cloakdrop",
+          "mode": "constrained"
+        },
+        {
+          "app": "cloakdrop",
+          "mode": "save-data"
+        },
+        {
+          "app": "cloakdrop",
+          "mode": "unsupported"
+        },
+        {
+          "app": "cloakresume",
+          "mode": "reduced"
+        },
+        {
+          "app": "cloakresume",
+          "mode": "constrained"
+        },
+        {
+          "app": "cloakresume",
+          "mode": "save-data"
+        },
+        {
+          "app": "cloakresume",
+          "mode": "unsupported"
+        }
+      ],
+      "stylesheetStartups": [
+        {
+          "app": "cloakpdf",
+          "delayMs": 2000,
+          "animatedElements": 2
+        },
+        {
+          "app": "cloakdrop",
+          "delayMs": 2000,
+          "animatedElements": 152
+        }
+      ],
+      "scriptExit": 1
+    },
+    "art-rest": {
+      "layouts": {
+        "cloakimg": 22,
+        "cloakroll": 22,
+        "cloaktools": 22,
+        "cloakyard": 22
+      },
+      "fallbacks": [
+        {
+          "app": "cloakyard",
+          "mode": "reduced"
+        },
+        {
+          "app": "cloakyard",
+          "mode": "constrained"
+        },
+        {
+          "app": "cloakyard",
+          "mode": "save-data"
+        },
+        {
+          "app": "cloakyard",
+          "mode": "unsupported"
+        },
+        {
+          "app": "cloakyard",
+          "mode": "live-reduced"
+        },
+        {
+          "app": "cloakroll",
+          "mode": "reduced"
+        },
+        {
+          "app": "cloakroll",
+          "mode": "constrained"
+        },
+        {
+          "app": "cloakroll",
+          "mode": "save-data"
+        },
+        {
+          "app": "cloakroll",
+          "mode": "unsupported"
+        },
+        {
+          "app": "cloakimg",
+          "mode": "reduced"
+        },
+        {
+          "app": "cloakimg",
+          "mode": "constrained"
+        },
+        {
+          "app": "cloakimg",
+          "mode": "save-data"
+        },
+        {
+          "app": "cloakimg",
+          "mode": "unsupported"
+        },
+        {
+          "app": "cloaktools",
+          "mode": "reduced"
+        },
+        {
+          "app": "cloaktools",
+          "mode": "constrained"
+        },
+        {
+          "app": "cloaktools",
+          "mode": "save-data"
+        },
+        {
+          "app": "cloaktools",
+          "mode": "unsupported"
+        }
+      ],
+      "stylesheetStartups": [
+        {
+          "app": "cloakroll",
+          "delayMs": 2000,
+          "animatedElements": 5
+        },
+        {
+          "app": "cloakimg",
+          "delayMs": 2000,
+          "animatedElements": 3
+        },
+        {
+          "app": "cloaktools",
+          "delayMs": 2000,
+          "animatedElements": 3
+        }
+      ],
+      "scriptExit": 0
+    }
+  },
+  "entryFallbacks": [
+    {
+      "app": "cloakyard",
+      "mode": "no-script",
+      "heading": "Cloakyard",
+      "links": 8,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakyard",
+      "mode": "forced-colors",
+      "heading": "Your work.\nA little lighter.",
+      "links": 25,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakpdf",
+      "mode": "no-script",
+      "heading": "CloakPDF needs JavaScript",
+      "links": 1,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakpdf",
+      "mode": "forced-colors",
+      "heading": "Your PDF. Your space.",
+      "links": 11,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakdrop",
+      "mode": "no-script",
+      "heading": "Your downloads.\nUnder control.",
+      "links": 16,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakdrop",
+      "mode": "forced-colors",
+      "heading": "Your downloads.\nUnder control.",
+      "links": 16,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakresume",
+      "mode": "no-script",
+      "heading": "CloakResume needs JavaScript",
+      "links": 1,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakresume",
+      "mode": "forced-colors",
+      "heading": "Your story.\nTaking shape.",
+      "links": 10,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakroll",
+      "mode": "no-script",
+      "heading": "Your memories.\nIn your hands.",
+      "links": 15,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakroll",
+      "mode": "forced-colors",
+      "heading": "Your memories.\nIn your hands.",
+      "links": 15,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakimg",
+      "mode": "no-script",
+      "heading": "Your photos. Your way.",
+      "links": 3,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakimg",
+      "mode": "forced-colors",
+      "heading": "Your photos.\nYour way.",
+      "links": 9,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloaktools",
+      "mode": "no-script",
+      "heading": "Small tasks.\nLess friction.",
+      "links": 17,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloaktools",
+      "mode": "forced-colors",
+      "heading": "Small tasks.\nLess friction.",
+      "links": 17,
+      "overflow": false,
+      "replays": 0
+    },
+    {
+      "app": "cloakyard",
+      "mode": "folio-hit-target",
+      "label": "Private by nature.",
+      "buttonHeight": 21.59375,
+      "rowHeight": 140.34375,
+      "hit15pxBelowLabel": true
+    },
+    {
+      "app": "cloakyard",
+      "mode": "folio-hit-target",
+      "label": "Open by choice.",
+      "buttonHeight": 21.59375,
+      "rowHeight": 140.34375,
+      "hit15pxBelowLabel": true
+    },
+    {
+      "app": "cloakyard",
+      "mode": "folio-hit-target",
+      "label": "Made with care.",
+      "buttonHeight": 21.59375,
+      "rowHeight": 118.65625,
+      "hit15pxBelowLabel": true
+    }
+  ],
+  "noScriptPrivacy": [
+    {
+      "app": "cloakdrop",
+      "engine": "chromium",
+      "status": 200,
+      "heading": "Privacy policy",
+      "secondaryHeadings": [
+        "CloakDrop App Privacy Policy",
+        "Privacy at a glance",
+        "Data stored on your Mac",
+        "Network activity",
+        "App updates",
+        "What contacted services can see",
+        "Bundled tools",
+        "Sandbox and file access",
+        "Your controls",
+        "Open source and licensing",
+        "Questions and policy changes",
+        "This website"
+      ],
+      "hasDisclosure": true,
+      "toggles": true
+    },
+    {
+      "app": "cloakimg",
+      "engine": "chromium",
+      "status": 200,
+      "heading": "Privacy policy",
+      "secondaryHeadings": [
+        "Your photos stay on your device",
+        "Optional models run in this browser",
+        "No accounts, advertising, or analytics",
+        "Offline data remains on this device",
+        "The static host may keep standard access logs",
+        "The privacy model is independently auditable"
+      ],
+      "hasDisclosure": true,
+      "toggles": true
+    },
+    {
+      "app": "cloakpdf",
+      "engine": "chromium",
+      "status": 200,
+      "heading": "CloakPDF needs JavaScript",
+      "secondaryHeadings": [],
+      "hasDisclosure": false,
+      "opened": null
+    },
+    {
+      "app": "cloakresume",
+      "engine": "chromium",
+      "status": 200,
+      "heading": "CloakResume needs JavaScript",
+      "secondaryHeadings": [],
+      "hasDisclosure": false,
+      "opened": null
+    },
+    {
+      "app": "cloakroll",
+      "engine": "chromium",
+      "status": 200,
+      "heading": "Privacy policy",
+      "secondaryHeadings": [
+        "What the app reads and saves",
+        "Storage and control",
+        "App updates",
+        "Unreleased additions — 3 November 2026",
+        "This website",
+        "Questions"
+      ],
+      "hasDisclosure": true,
+      "toggles": true
+    },
+    {
+      "app": "cloaktools",
+      "engine": "chromium",
+      "status": 200,
+      "heading": "Privacy policy",
+      "secondaryHeadings": [
+        "Files and settings",
+        "QR creation",
+        "File lists",
+        "Developer text tools",
+        "Sample files",
+        "Example copies",
+        "Text cleanup",
+        "Markdown digests",
+        "Folder presets",
+        "File sets",
+        "Export recipes",
+        "Shortcuts and Finder folder choices",
+        "Links and email",
+        "Network and diagnostics",
+        "This website",
+        "Control and removal",
+        "Questions",
+        "QR reading"
+      ],
+      "hasDisclosure": true,
+      "toggles": true
+    },
+    {
+      "app": "cloakyard",
+      "engine": "chromium",
+      "status": 200,
+      "heading": "Cloakyard",
+      "secondaryHeadings": ["Web apps", "macOS apps", "Explorations"],
+      "hasDisclosure": false,
+      "opened": null
+    },
+    {
+      "app": "cloakdrop",
+      "engine": "webkit",
+      "status": 200,
+      "heading": "Privacy policy",
+      "secondaryHeadings": [
+        "CloakDrop App Privacy Policy",
+        "Privacy at a glance",
+        "Data stored on your Mac",
+        "Network activity",
+        "App updates",
+        "What contacted services can see",
+        "Bundled tools",
+        "Sandbox and file access",
+        "Your controls",
+        "Open source and licensing",
+        "Questions and policy changes",
+        "This website"
+      ],
+      "hasDisclosure": true,
+      "toggles": true
+    },
+    {
+      "app": "cloakimg",
+      "engine": "webkit",
+      "status": 200,
+      "heading": "Privacy policy",
+      "secondaryHeadings": [
+        "Your photos stay on your device",
+        "Optional models run in this browser",
+        "No accounts, advertising, or analytics",
+        "Offline data remains on this device",
+        "The static host may keep standard access logs",
+        "The privacy model is independently auditable"
+      ],
+      "hasDisclosure": true,
+      "toggles": true
+    },
+    {
+      "app": "cloakpdf",
+      "engine": "webkit",
+      "status": 200,
+      "heading": "CloakPDF needs JavaScript",
+      "secondaryHeadings": [],
+      "hasDisclosure": false,
+      "opened": null
+    },
+    {
+      "app": "cloakresume",
+      "engine": "webkit",
+      "status": 200,
+      "heading": "CloakResume needs JavaScript",
+      "secondaryHeadings": [],
+      "hasDisclosure": false,
+      "opened": null
+    },
+    {
+      "app": "cloakroll",
+      "engine": "webkit",
+      "status": 200,
+      "heading": "Privacy policy",
+      "secondaryHeadings": [
+        "What the app reads and saves",
+        "Storage and control",
+        "App updates",
+        "Unreleased additions — 3 November 2026",
+        "This website",
+        "Questions"
+      ],
+      "hasDisclosure": true,
+      "toggles": true
+    },
+    {
+      "app": "cloaktools",
+      "engine": "webkit",
+      "status": 200,
+      "heading": "Privacy policy",
+      "secondaryHeadings": [
+        "Files and settings",
+        "QR creation",
+        "File lists",
+        "Developer text tools",
+        "Sample files",
+        "Example copies",
+        "Text cleanup",
+        "Markdown digests",
+        "Folder presets",
+        "File sets",
+        "Export recipes",
+        "Shortcuts and Finder folder choices",
+        "Links and email",
+        "Network and diagnostics",
+        "This website",
+        "Control and removal",
+        "Questions",
+        "QR reading"
+      ],
+      "hasDisclosure": true,
+      "toggles": true
+    },
+    {
+      "app": "cloakyard",
+      "engine": "webkit",
+      "status": 200,
+      "heading": "Cloakyard",
+      "secondaryHeadings": ["Web apps", "macOS apps", "Explorations"],
+      "hasDisclosure": false,
+      "opened": null
+    }
+  ]
+}

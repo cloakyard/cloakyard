@@ -1,6 +1,6 @@
 # Cloakyard Air design contract
 
-Version: **1.8.11 — materials for product artwork** · Direction: **Air** · Updated: **2026-12-04**
+Version: **1.8.13 — artwork visibility and replay** · Direction: **Air** · Updated: **2026-12-04**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -899,10 +899,11 @@ directory. Each product below has its own subject and useful action.
   open seventh cell last. The completed mark supports explicit replay.
   The mobile rests between interactions. Each chapter has a still composition
   under the static artwork policy below.
-- **PDF:** a frosted file cover and four matte report sheets form a compact stack.
-  A marked passage and a signature distinguish the two numbered pages. The four
-  rear layers spread left and right over 2,200ms with the shared spatial curve
-  and 60ms stagger. Keep their order, front page and real dropzone anchored.
+- Start-align compact hero headings, introductory copy and primary actions. Keep
+  product artwork independently composed and each file intake aligned to its purpose.
+- **PDF:** a photograph and a loose sheet open around an anchored report in a
+  frosted blue sleeve. Both settle together over 1,450ms with the shared spatial
+  curve. Keep the front page and real dropzone anchored.
   Settle after one unveiling and support explicit replay. The two printed leaves
   fit one binding beside Combine & convert. At the privacy chapter the signed
   page enters a frosted filing sleeve as the reader scrolls.
@@ -915,16 +916,16 @@ directory. Each product below has its own subject and useful action.
   Show the file arriving in a catch tray with a visible completion detail.
   Match an engraved file and receipt at the checksum chapter using an illustrative
   digest. The real queue screenshot shows transfer progress.
-- **Resume:** a green career path with three milestones gathers into the spine of
-  one frosted résumé with green milestone accents over 3,400ms with the shared spatial curve. Keep its
+- **Resume:** a paper career insert settles 10px into a green frosted sleeve over
+  1,050ms with the shared spatial curve. A reader can select three sample roles. Keep its
   name and content illustrative; do not imply automatic writing or hiring results.
   Settle into a complete static résumé. Keep the headline and real Start
   blank/sample/import/restore actions stationary. Show the sample splitting into
   a PDF to share and an editable JSON copy in the export chapter. The milestone
   path and typeset lines identify the same career history in each output.
-- **IMG** frames an original subject with a clear glass crop window with coral registration marks. Let the
-  subject and framing settle into a selected area within 3,200ms. Keep the
-  selection and surrounding image distinguishable at phone size.
+- **IMG** moves a circular glass loupe across a framed print. Magnify the part
+  of the scene directly beneath the lens as it travels. Coral registration marks
+  settle around the subject at 2,300ms. Keep the lens round at every viewport.
   Carry its frame through to the portrait and print-sheet chapter.
   Keep the real upload and editor actions independent.
 - **Roll** uses a frosted filmstrip edged in violet with five scenes and a 2,660ms finite
@@ -951,7 +952,9 @@ directory. Each product below has its own subject and useful action.
   its separate resource policy. Test artwork with four reported threads and no
   memory API in WebKit as well as Chrome; do not normalize every test to eight.
   Live preference changes settle immediately. Suspend offscreen and hidden; resume
-  the same finite sequence on return. Cancel animations/listeners on departure.
+  the same finite sequence on return. Use the latest visibility change in each
+  observer delivery so rapid scroll or keyboard navigation keeps Replay available
+  when the artwork is back in view. Cancel animations/listeners on departure.
 - Wait for applicable external stylesheets before starting or reading motion tokens.
   Cold WebKit can run a module while those sheets are pending. Keep the static
   illustration visible and the replay target hidden until ready; use load/error
@@ -1138,6 +1141,8 @@ Public shell content follows the same recipe across the family:
   data collected by the project. Browser storage and caches are not cookies.
   A wording clarification gets its actual revision date; a visual-only change does not.
 
+- Serve public privacy policies as readable HTML with working section links and a
+  native contents disclosure on a direct visit without JavaScript.
 - Privacy, help and recovery use the same family mark, navigation, theme, footer
   and controls as the product. They are complete layouts, not unstyled text below
   a marketing header. Use one main heading, a skip link and stable section anchors.

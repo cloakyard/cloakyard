@@ -1,0 +1,641 @@
+{
+  "date": "2026-12-04",
+  "scope": "Local review builds of the seven websites and three browser applications",
+  "viewportsCssPx": [
+    [390, 844],
+    [768, 1024],
+    [1280, 720],
+    [1440, 900]
+  ],
+  "appearances": ["light", "dark"],
+  "publicPages": {
+    "Cloakyard": [
+      {
+        "route": "/",
+        "heading": "Your work.\nA little lighter.",
+        "captures": 8
+      },
+      {
+        "route": "/404.html",
+        "heading": "Page not found.",
+        "captures": 8
+      },
+      {
+        "route": "/privacy/",
+        "heading": "Privacy policy",
+        "captures": 8
+      }
+    ],
+    "CloakPDF": [
+      {
+        "route": "/",
+        "heading": "Your PDF.\nYour space.",
+        "captures": 8
+      },
+      {
+        "route": "/404.html",
+        "heading": "This page isn’t here.",
+        "captures": 8
+      },
+      {
+        "route": "/privacy/",
+        "heading": "Privacy policy",
+        "captures": 8
+      }
+    ],
+    "CloakDrop": [
+      {
+        "route": "/",
+        "heading": "Your downloads.\nUnder control.",
+        "captures": 8
+      },
+      {
+        "route": "/404.html",
+        "heading": "This link went missing.",
+        "captures": 8
+      },
+      {
+        "route": "/privacy/",
+        "heading": "Privacy policy",
+        "captures": 8
+      }
+    ],
+    "CloakResume": [
+      {
+        "route": "/",
+        "heading": "Your story.\nTaking shape.",
+        "captures": 8
+      },
+      {
+        "route": "/404.html",
+        "heading": "Page not found.",
+        "captures": 8
+      },
+      {
+        "route": "/privacy/",
+        "heading": "Privacy policy",
+        "captures": 8
+      }
+    ],
+    "CloakRoll": [
+      {
+        "route": "/",
+        "heading": "Your memories.\nIn your hands.",
+        "captures": 8
+      },
+      {
+        "route": "/404.html",
+        "heading": "This page isn’t here.",
+        "captures": 8
+      },
+      {
+        "route": "/privacy/",
+        "heading": "Privacy policy",
+        "captures": 8
+      }
+    ],
+    "CloakIMG": [
+      {
+        "route": "/",
+        "heading": "Your photos.\nYour way.",
+        "captures": 8
+      },
+      {
+        "route": "/404.html",
+        "heading": "Page not found.",
+        "captures": 8
+      },
+      {
+        "route": "/privacy/",
+        "heading": "Privacy policy",
+        "captures": 8
+      }
+    ],
+    "CloakTools": [
+      {
+        "route": "/",
+        "heading": "Small tasks.\nLess friction.",
+        "captures": 8
+      },
+      {
+        "route": "/404.html",
+        "heading": "This page isn’t here.",
+        "captures": 8
+      },
+      {
+        "route": "/install/",
+        "heading": "Install",
+        "captures": 8
+      },
+      {
+        "route": "/license/",
+        "heading": "MIT License",
+        "captures": 8
+      },
+      {
+        "route": "/privacy/",
+        "heading": "Privacy policy",
+        "captures": 8
+      },
+      {
+        "route": "/source/",
+        "heading": "Source",
+        "captures": 8
+      },
+      {
+        "route": "/support/",
+        "heading": "Support",
+        "captures": 8
+      }
+    ]
+  },
+  "artwork": {
+    "Cloakyard": {
+      "Cube": 8,
+      "Folio": 8,
+      "Hanger": 8,
+      "KERR": 8
+    },
+    "CloakPDF": {
+      "Combine": 8,
+      "File sleeve": 8,
+      "Filed page": 8,
+      "Local answer": 8,
+      "Sign": 8
+    },
+    "CloakDrop": {
+      "Checksum": 8,
+      "Receiving tray": 8
+    },
+    "CloakResume": {
+      "Application copy": 8,
+      "Career file": 8,
+      "Export copies": 8,
+      "Type proof": 8
+    },
+    "CloakRoll": {
+      "Live Photo": 8,
+      "Photo roll": 8
+    },
+    "CloakIMG": {
+      "Circular loupe": 8,
+      "Colour proof": 8,
+      "Portrait sheet": 8
+    },
+    "CloakTools": {
+      "Create": 8,
+      "Open link": 8,
+      "Prepare": 8,
+      "Work tray": 8
+    }
+  },
+  "sharedPublicChecks": {
+    "homeLayouts": 756,
+    "secondaryLayouts": 360,
+    "interactions": 454,
+    "failures": [],
+    "browserErrors": []
+  },
+  "navigationAndBrand": {
+    "renderedLogoComparisons": 60,
+    "headerVsDirectory": {
+      "cloakpdf": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloakdrop": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloakresume": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloakroll": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloakimg": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloaktools": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      }
+    },
+    "policy": {
+      "layouts": 476,
+      "journeys": 29,
+      "errors": 0,
+      "failures": 0
+    }
+  },
+  "buildDigests": [
+    {
+      "app": "cloakyard",
+      "entrySHA256": "7a827f2c6e49908aa06d64aa28933e406acbc6214bf8498cecfb7575db998351",
+      "socialImageSHA256": "13551318e74939a1ecf23a1e385b69a738ba27e1999f52d548adf87222af19d3",
+      "policySHA256": "ca1daee19ad062e1f9c356e2c04de5bff7a0e36f58845dc50892483c6e85384e",
+      "recoverySHA256": "e6a1465493df84c48c276644080b6d25a80585c9eff665796b7fe88a0d368dbd"
+    },
+    {
+      "app": "cloakpdf",
+      "entrySHA256": "b4d966190d33c9dccee1814e0d42d91af568e117946debceff6746ac183de385",
+      "socialImageSHA256": "a2b15a6fb43f0a071d0cd803b29dbb767e2fff5e375a1f72c62a75c402536b4e",
+      "policySHA256": "c2d394b51ce52ea198628e9bbdb6a40236076aa47522947129fc412dc53ea85b",
+      "recoverySHA256": "741491f31915761371cefeaa52dc9a8e2ec0bc278d0de4159082efcd2b961831"
+    },
+    {
+      "app": "cloakdrop",
+      "entrySHA256": "96fd7dde1b725fae56fd9a91e26203e75ca5fb8bfb117a6cd261cd04ae936907",
+      "socialImageSHA256": "d2cbbe2b795c4a0cb48f5c83b00ab0b5639114d0f757afdd15ccc04a3d447ca1",
+      "policySHA256": "380dd98f510160672f02df29995d1cf45a5e27d1263df7faa618b721eaec151c",
+      "recoverySHA256": "4120cc1d453357f5fb6a9b78008254c3fd69dd032f26de93e0266bc169ed7344"
+    },
+    {
+      "app": "cloakresume",
+      "entrySHA256": "37956a085c58558fe7e5b8c2467b7f170763c65a25aa19e153247db362340b59",
+      "socialImageSHA256": "5dff6859e2bcfe58844cbefead82e10e6bae14a85540f83d301ff06dd19b0204",
+      "policySHA256": "d137efa4b51a0de5d9d7ced1dcb3ababebe838f3c7e0b9fcdc0273ccb2095463",
+      "recoverySHA256": "10d91979470502270b94d831d103b5d28d2e1703f80e835c87e3783ad5557bc8"
+    },
+    {
+      "app": "cloakroll",
+      "entrySHA256": "ccbe43cb978ddcfa76cdc3a693cf9036c198d94bf2f809d732f4504ebbaca80d",
+      "socialImageSHA256": "2ebdbf0afa2807d8201b6ff4f37546961eb19cb382b2612e608b9fe9e2f489af",
+      "policySHA256": "29425ec6aa9cdbfec9d2bc89175332515e9a40478e24cc78a2787f0c0e2bc267",
+      "recoverySHA256": "a3ae1f163f6895b2acdd775f8ee7cc9e9a595fbdaedbbe3b236c7221e77b16fa"
+    },
+    {
+      "app": "cloakimg",
+      "entrySHA256": "f3bc16a46cd31837ebd71dcf95bf3a3d25249ef85c7a1ea145220a0c8d610226",
+      "socialImageSHA256": "316737dcb0c0168223821f97cebb0c519b0871b27be70081672efbc720a80314",
+      "policySHA256": "f8f63d5e5bf4cd630edf48f8c03fc7e9f0788e6ebccd5f894f0573e4de6aeb64",
+      "recoverySHA256": "93ecf1df65bbab58a0ff19e9236755596302d940df39714354713cebffb6fd9e"
+    },
+    {
+      "app": "cloaktools",
+      "entrySHA256": "215c055507afc0a9556a3d5073d8a145a9aa86732a1337295b125d3927635823",
+      "socialImageSHA256": "6cd4f57b4b86a2ae308f747a4d0c094f817543b88396ed9c0d742d34e70eb998",
+      "policySHA256": "dc338d59b1fc1b0bb9502c51ed34b85530d9fe96df083d6a79383f9ba26099e4",
+      "recoverySHA256": "2c267b05d521a8babb1adcb7d5fe664cc3dd844a35dbe3a32b032a06923b7ba0"
+    }
+  ],
+  "applicationViews": {
+    "CloakPDF": {
+      "editorPanels": {
+        "Annotate": 8,
+        "Attach": 8,
+        "Auto-fill": 8,
+        "Bates": 8,
+        "Bookmarks": 8,
+        "Crop": 8,
+        "Erase": 8,
+        "Fill form": 8,
+        "Find & Act": 8,
+        "Header & footer": 8,
+        "Metadata": 8,
+        "N-up": 8,
+        "OCR": 8,
+        "Organize": 8,
+        "Page numbers": 8,
+        "QR / barcode": 8,
+        "Redact": 8,
+        "Scrub": 8,
+        "Select text": 8,
+        "Signature": 8,
+        "Stamp": 8,
+        "Trim headers & footers": 8
+      },
+      "standaloneWorkflows": [
+        "Merge PDFs",
+        "Images to PDF",
+        "Extract images",
+        "PDF password",
+        "Compare PDFs",
+        "Digital signature"
+      ],
+      "askPDFStates": {
+        "answer": 64,
+        "answer-error": 64,
+        "empty": 64,
+        "index-error": 64,
+        "indexing": 64,
+        "long-content": 64,
+        "no-text": 64
+      }
+    },
+    "CloakIMG": {
+      "inspectors": {
+        "Adjust": 12,
+        "Border": 12,
+        "Color picker": 12,
+        "Crop & rotate": 12,
+        "Draw": 12,
+        "Emoji": 12,
+        "Filters": 12,
+        "Frame": 12,
+        "ID photo sheet": 12,
+        "Levels": 12,
+        "Move": 12,
+        "Pen": 12,
+        "Perspective": 12,
+        "Place image": 12,
+        "Portrait blur": 12,
+        "Redact": 12,
+        "Relight": 12,
+        "Remove BG": 12,
+        "Resize": 12,
+        "Selective color": 12,
+        "Shapes": 12,
+        "Spot heal": 12,
+        "Tap to fix": 12,
+        "Text": 12,
+        "Time of day": 12,
+        "Watermark": 12
+      },
+      "toolStateObservations": {
+        "Adjust": 24,
+        "Border": 24,
+        "Color picker": 24,
+        "Crop & rotate": 24,
+        "Draw": 24,
+        "Emoji": 24,
+        "Filters": 24,
+        "Frame": 24,
+        "ID photo sheet": 36,
+        "Levels": 24,
+        "Move": 12,
+        "Pen": 24,
+        "Perspective": 12,
+        "Place image": 24,
+        "Portrait blur": 48,
+        "Redact": 24,
+        "Relight": 24,
+        "Remove BG": 60,
+        "Resize": 24,
+        "Selective color": 24,
+        "Shapes": 48,
+        "Spot heal": 24,
+        "Tap to fix": 24,
+        "Text": 24,
+        "Time of day": 24,
+        "Watermark": 48
+      },
+      "successfulRetry": {
+        "profiles": 5,
+        "reason": "The preview was rebuilding as five case navigations started. Each affected tool completed on the final build."
+      },
+      "entry": {
+        "dark/home": 40,
+        "dark/invalid-file": 40,
+        "dark/navigation": 22,
+        "light/home": 40,
+        "light/invalid-file": 40,
+        "light/navigation": 22
+      },
+      "batch": {
+        "completed": 44,
+        "empty": 44,
+        "queued": 44,
+        "recipe-expanded": 44
+      },
+      "zipDownloads": 44
+    },
+    "CloakResume": {
+      "entryLayouts": 335,
+      "entryJourneys": 14,
+      "editorSections": {
+        "Awards": 128,
+        "Certifications": 128,
+        "Contact": 128,
+        "Custom": 128,
+        "Education": 128,
+        "Experience": 128,
+        "Interests & tools": 128,
+        "Languages": 128,
+        "Profile": 128,
+        "Projects": 128,
+        "Quick stats": 128,
+        "Skills": 128,
+        "Target JD": 130
+      },
+      "templates": {
+        "filtered": 128,
+        "forced-colours-keyboard": 2,
+        "gallery": 128,
+        "no-results": 128
+      },
+      "atsReview": {
+        "insights": 192,
+        "keywords": 192,
+        "overview": 192,
+        "parse": 192,
+        "summary": 192
+      }
+    }
+  },
+  "sharedApplicationControls": {
+    "editorRowsByEngine": {
+      "Chromium": 66,
+      "WebKit": 66
+    },
+    "dialogs": {
+      "img": 88,
+      "pdf": 88,
+      "resume": 88
+    },
+    "fileIntakeByEngine": {
+      "chromium": {
+        "ask-pdf": 8,
+        "compare-pdf-0": 8,
+        "compare-pdf-1": 8,
+        "digital-signature-0": 8,
+        "directory or native download": 32,
+        "extract-images-0": 8,
+        "home": 16,
+        "images-to-pdf-0": 8,
+        "merge-0": 8,
+        "modal": 8,
+        "pdf-password-0": 8,
+        "saved": 8
+      },
+      "webkit": {
+        "ask-pdf": 8,
+        "compare-pdf-0": 8,
+        "compare-pdf-1": 8,
+        "digital-signature-0": 8,
+        "directory or native download": 32,
+        "extract-images-0": 8,
+        "home": 16,
+        "images-to-pdf-0": 8,
+        "merge-0": 8,
+        "modal": 8,
+        "pdf-password-0": 8,
+        "saved": 8
+      }
+    },
+    "dragJourneys": {
+      "chromium": 8,
+      "webkit": 8
+    },
+    "workerNotices": {
+      "error": 132,
+      "offline": 132,
+      "update": 132,
+      "updating": 132
+    }
+  },
+  "motion": {
+    "landingRevealCases": {
+      "Cloakyard": 44,
+      "CloakPDF": 44,
+      "CloakDrop": 44,
+      "CloakResume": 44,
+      "CloakRoll": 44,
+      "CloakIMG": 44,
+      "CloakTools": 44
+    },
+    "cloakyardHandoffs": 4,
+    "linkedExperimentLayouts": 16,
+    "webkit": {
+      "layouts": 154,
+      "fallbacks": 29,
+      "lifecycle": 6,
+      "stylesheetStartup": 6,
+      "errors": 0
+    },
+    "chromium": {
+      "layouts": 154,
+      "fallbacks": 30,
+      "lifecycle": 6,
+      "stylesheetStartup": 6,
+      "errors": 0
+    },
+    "priorRollSpaceReplayTimeout": {
+      "engine": "Chromium",
+      "focusedRepeatsPassed": 6,
+      "fullSuiteRetest": "passed",
+      "cause": "Unconfirmed"
+    }
+  },
+  "careerSleeve": {
+    "paintedRolesPerEngine": {
+      "Chromium": 24,
+      "WebKit": 24,
+      "Firefox": 24
+    },
+    "years": ["2018", "2021", "2024"],
+    "regressionOnPriorChromiumBuild": "2021 milestone failed the painted contrast check.",
+    "minimumSelectedDotSeparationRGBMean": 13
+  },
+  "missingPages": {
+    "checksPerEngine": {
+      "chromium": 140,
+      "webkit": 140,
+      "Firefox": 140
+    },
+    "desktop": {
+      "Cloakyard": {
+        "titleY": 174.390625,
+        "titleSize": 64,
+        "introInset": 64,
+        "footerBottom": 900,
+        "documentHeight": 900
+      },
+      "CloakPDF": {
+        "titleY": 174.390625,
+        "titleSize": 64,
+        "introInset": 64,
+        "footerBottom": 900,
+        "documentHeight": 900
+      },
+      "CloakDrop": {
+        "titleY": 174.390625,
+        "titleSize": 64,
+        "introInset": 64,
+        "footerBottom": 900,
+        "documentHeight": 900
+      },
+      "CloakResume": {
+        "titleY": 174.390625,
+        "titleSize": 64,
+        "introInset": 64,
+        "footerBottom": 900,
+        "documentHeight": 900
+      },
+      "CloakRoll": {
+        "titleY": 174.390625,
+        "titleSize": 64,
+        "introInset": 64,
+        "footerBottom": 900,
+        "documentHeight": 900
+      },
+      "CloakIMG": {
+        "titleY": 174.390625,
+        "titleSize": 64,
+        "introInset": 64,
+        "footerBottom": 900,
+        "documentHeight": 900
+      },
+      "CloakTools": {
+        "titleY": 174.390625,
+        "titleSize": 64,
+        "introInset": 64,
+        "footerBottom": 900,
+        "documentHeight": 900
+      }
+    },
+    "maximumFooterRoundingErrorPx": 0.5,
+    "localWorkers": "All seven sites returned HTTP 404 for two missing path depths in Chromium and WebKit. The home link and script-free policy navigation worked."
+  },
+  "scopeLimits": [
+    "Physical devices, real trackpad and touch feel, and spoken assistive technology",
+    "Production and external service behavior",
+    "Native application interiors",
+    "Live model downloads and inference; Ask PDF used controlled model responses",
+    "The matrices cover named views, states and engines. Not every OS and feature combination was exercised."
+  ],
+  "productTests": {
+    "CloakIMG": 510,
+    "CloakResume": 480,
+    "CloakyardNodeChecks": 33
+  }
+}

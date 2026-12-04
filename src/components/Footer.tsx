@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-export function Footer() {
+export function Footer({ privacy = false }: { privacy?: boolean }) {
   return (
     <footer className="air-page-footer site-footer site-frame">
       <p className="air-page-identity">
@@ -12,12 +12,7 @@ export function Footer() {
         </span>
       </p>
       <nav aria-label="Footer navigation">
-        <a
-          href="/?view=privacy"
-          aria-current={
-            new URLSearchParams(location.search).get("view") === "privacy" ? "page" : undefined
-          }
-        >
+        <a href="/privacy/" aria-current={privacy ? "page" : undefined}>
           Privacy
         </a>
         <a href="https://github.com/cloakyard/cloakyard" target="_blank" rel="noreferrer">

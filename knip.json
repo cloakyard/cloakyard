@@ -4,7 +4,11 @@
     "scripts/**/*.mjs",
     "design/air/*.mjs",
     "design/air/*.tsx",
-    "design/air/pwa-updates.ts"
+    "design/air/pwa-updates.ts",
+    "privacy/index.html",
+    "src/privacy-document.tsx",
+    "design/air/privacy-build.ts",
+    "design/air/privacy-navigation.ts"
   ],
   "project": ["src/**/*.{ts,tsx,mjs}", "scripts/**/*.mjs", "design/air/*.{mjs,ts,tsx}"]
 }

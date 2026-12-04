@@ -42,7 +42,7 @@ try {
     await page.evaluateOnNewDocument(() =>
       Object.defineProperty(navigator, "serviceWorker", { value: undefined }),
     );
-    const route = [2, 4, 5, 6].includes(i) ? "/privacy/" : "/?view=privacy";
+    const route = "/privacy/";
     for (const theme of ["light", "dark"]) {
       await page.emulateMediaFeatures([
         { name: "prefers-color-scheme", value: theme },
@@ -80,7 +80,11 @@ try {
                   .length === 1,
               "single visible h1",
             );
-            check(policy.querySelector("h1").textContent === "Privacy policy", "shared title");
+            check(
+              document.querySelectorAll("h1").length === 1 &&
+                policy.querySelector("h1").textContent === "Privacy policy",
+              "one public policy title",
+            );
             const h1 = css(policy.querySelector("h1"));
             check(
               near(
@@ -204,10 +208,32 @@ try {
           new URL(page.url()).search === "?view=privacy",
         `${app} policy URL is reloadable`,
       );
-      await page.goBack({ waitUntil: "networkidle0" });
+      const brand = await page.$(".air-page-brand[href]");
+      assert.ok(brand, `${app} brand exposes a home URL`);
+      await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), brand.click()]);
+      await page.waitForFunction(
+        () => !document.querySelector(".air-policy") && location.pathname === "/",
+      );
+      await page.goBack({ waitUntil: "domcontentloaded" });
+      await page.waitForSelector(".air-policy");
+      assert.equal(
+        new URL(page.url()).pathname,
+        route,
+        `${app} Back after using the brand restores Privacy`,
+      );
+      await page.goForward({ waitUntil: "domcontentloaded" });
+      await page.waitForFunction(
+        () => !document.querySelector(".air-policy") && location.pathname === "/",
+      );
+      await page.goBack({ waitUntil: "domcontentloaded" });
+      await page.waitForSelector(".air-policy");
+      await page.goBack({ waitUntil: "domcontentloaded" });
+      await page.waitForFunction(
+        () => !document.querySelector(".air-policy") && !location.pathname.includes("/privacy"),
+      );
       assert.equal(await page.$(".air-policy"), null, `${app} browser Back reaches home`);
       result.journeys.push(
-        `${app}/${theme}: direct visit, anchor/focus/reload, disclosure Escape/Enter and keyboard home`,
+        `${app}/${theme}: direct visit, anchor/focus/reload, disclosure Escape/Enter, keyboard home and brand Back/Forward`,
       );
     }
     await page.emulateMediaFeatures([
@@ -244,19 +270,17 @@ try {
         "resume: direct privacy visit and home/reload preserve saved draft byte-for-byte",
       );
     }
-    if ([2, 4, 5, 6].includes(i)) {
-      await page.setJavaScriptEnabled(false);
-      await page.goto(origins[i] + route, { waitUntil: "networkidle0" });
-      assert.ok(await page.$(".air-policy-back"));
-      await page.click(".air-contents summary");
-      assert.equal(await page.$eval(".air-contents", (n) => n.open), false);
-      await Promise.all([
-        page.waitForNavigation({ waitUntil: "networkidle0" }),
-        page.click(".air-policy-back"),
-      ]);
-      assert.equal(await page.$(".air-policy"), null);
-      result.journeys.push(`${app}: no-JavaScript contents and home`);
-    }
+    await page.setJavaScriptEnabled(false);
+    await page.goto(origins[i] + route, { waitUntil: "networkidle0" });
+    assert.ok(await page.$(".air-policy-back"));
+    await page.click(".air-contents summary");
+    assert.equal(await page.$eval(".air-contents", (n) => n.open), false);
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: "networkidle0" }),
+      page.click(".air-policy-back"),
+    ]);
+    assert.equal(await page.$(".air-policy"), null);
+    result.journeys.push(`${app}: no-JavaScript contents and home`);
     await page.close();
     console.log(`Verified ${app}`);
   }

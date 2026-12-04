@@ -22,7 +22,6 @@ const products = [
     sections: ".principles h2",
     menu: ".mobile-navigation",
     source: ".desktop-source",
-    privacy: "/?view=privacy",
   },
   {
     name: "cloakpdf",
@@ -31,7 +30,6 @@ const products = [
     sections: ".pdf-home h2",
     menu: ".pdf-mobile-nav",
     source: ".pdf-desktop-nav a:last-child, .pdf-header > .air-page-nav a:last-child",
-    privacy: "/?view=privacy",
   },
   {
     name: "cloakdrop",
@@ -40,7 +38,6 @@ const products = [
     sections: ".section h2",
     menu: ".mobile-nav",
     source: ".desktop-source",
-    privacy: "/privacy/",
   },
   {
     name: "cloakresume",
@@ -49,7 +46,6 @@ const products = [
     sections: ".resume-site main > section h2",
     menu: ".resume-menu",
     source: ".resume-nav a:last-child",
-    privacy: "/?view=privacy",
   },
 ];
 products.push({
@@ -59,7 +55,6 @@ products.push({
   sections: ".section h2",
   menu: ".mobile-nav",
   source: ".desktop-source",
-  privacy: "/privacy/",
 });
 products.push({
   name: "cloakimg",
@@ -68,7 +63,6 @@ products.push({
   sections: ".img-section h2",
   menu: ".img-mobile-navigation",
   source: ".img-navigation a:last-child",
-  privacy: "/privacy/",
 });
 products.push({
   name: "cloaktools",
@@ -77,7 +71,6 @@ products.push({
   sections: ".section h2",
   menu: ".mobile-nav",
   source: ".desktop-source",
-  privacy: "/privacy/",
 });
 for (const p of products) {
   p.repo = `https://github.com/cloakyard/${p.name}`;
@@ -177,6 +170,28 @@ function inspectShell(p) {
     );
   const fr = footer.getBoundingClientRect(),
     hr = frame.getBoundingClientRect();
+  if (location.pathname.endsWith("/404.html")) {
+    const intro = document.querySelector(".air-page-intro");
+    const heading = style(document.querySelector("main h1"));
+    const titleSize = Math.min(4 * root, Math.max(2.25 * root, innerWidth * 0.045));
+    check(
+      near(heading.size, titleSize) && near(heading.line, titleSize * 1.1),
+      "recovery title scale",
+    );
+    const inset = matchMedia("(max-height: 480px)").matches
+      ? 32
+      : matchMedia("(max-width: 40rem)").matches
+        ? 40
+        : 64;
+    check(
+      intro && parseFloat(getComputedStyle(intro).paddingTop) === inset,
+      "recovery heading inset",
+    );
+    check(
+      Math.abs(fr.bottom + scrollY - document.documentElement.scrollHeight) <= 1,
+      "recovery footer reaches the end of the page",
+    );
+  }
   check(
     near(fr.left, hr.left) &&
       near(fr.right, hr.right) &&
@@ -230,7 +245,7 @@ function inspectShell(p) {
     ["MIT license", `${p.repo}/blob/main/LICENSE`],
     ...(p.name === "cloakyard"
       ? [
-          ["Privacy", "/?view=privacy"],
+          ["Privacy", "/privacy/"],
           ["All apps", "/#tools"],
         ]
       : [["Cloakyard", "https://cloakyard.com"]]),
@@ -274,15 +289,7 @@ function inspectShell(p) {
       "build-derived footer version",
     );
   const privacy = links.find((n) => label(n) === "Privacy");
-  if (p.privacy === "/privacy/")
-    check(privacy?.getAttribute("href") === "/privacy/", "policy destination");
-  else if (p.name !== "cloakyard" && privacy?.tagName === "A")
-    check(
-      p.name === "cloakpdf"
-        ? privacy.search === "?view=privacy"
-        : privacy.search === "?view=privacy" || privacy.hash === "#privacy-policy",
-      "recovery policy destination",
-    );
+  check(privacy?.getAttribute("href") === "/privacy/", "policy destination");
   check(footer.children.length === 2, "one identity group and one navigation group");
   const menu = frame.querySelector("details");
   const entries = (nodes) =>
@@ -355,13 +362,24 @@ try {
       );
       for (const root of [16, 32])
         for (const [width, height] of sizes) {
+          const hasTouch = width <= 1100;
+          const touchChanged = engine === "chrome" && page.viewport()?.hasTouch !== hasTouch;
           await page.setViewport({
             width,
             height,
-            ...(engine === "chrome" ? { hasTouch: width <= 1100 } : {}),
+            ...(engine === "chrome" ? { hasTouch } : {}),
           });
           // Changing touch emulation can reload the page between viewport samples.
           await page.waitForSelector(product.frame);
+          if (touchChanged) {
+            // Measure a change to a rendered page. Chrome reconstructs the document
+            // when touch emulation changes and can still be laying out its containers.
+            await page.waitForFunction(() => document.readyState === "complete");
+            await page.evaluate(async () => {
+              await document.fonts.ready;
+              await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+            });
+          }
           await page.evaluate(async (size) => {
             document.documentElement.style.fontSize = `${size}px`;
             document.querySelectorAll("header details").forEach((d) => (d.open = false));
@@ -404,6 +422,10 @@ try {
               Boolean(menu && visible(menu)) === innerWidth <= 40 * root,
               "shared compact boundary",
             );
+            if (innerWidth <= 40 * root) {
+              const alignment = getComputedStyle(document.querySelector("h1")).textAlign;
+              check(alignment === "start" || alignment === "left", "compact hero alignment");
+            }
             const heroSize = Math.max(2.5 * root, Math.min(innerWidth * 0.055, 4.5 * root));
             check(
               near(heading.size, heroSize) &&
@@ -433,13 +455,19 @@ try {
                 "compact targets overlap or are under 44px",
               );
             const textOverflow = [];
+            // Closed details can retain old text rectangles after a viewport resize in Firefox.
+            // Measure the two examples in the state where a reader can actually read them.
+            const examples = document.querySelectorAll(
+              ".digest-disclosure:not([open]), .sample-rule:not([open])",
+            );
+            for (const example of examples) example.open = true;
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) {
               const n = walker.currentNode,
                 el = n.parentElement;
               if (
                 !n.textContent.trim() ||
-                !visible(el) ||
+                !el.checkVisibility({ visibilityProperty: true }) ||
                 el.closest(
                   "script,style,[aria-hidden=true],.visually-hidden,.sr-only,.skip-link,.air-page-skip,.resume-skip,.img-skip",
                 )
@@ -454,6 +482,14 @@ try {
               )
                 textOverflow.push(n.textContent.trim().slice(0, 60));
             }
+            const sampleHost = document.querySelector(".sample-rule dd code");
+            if (sampleHost) {
+              const range = document.createRange();
+              range.selectNodeContents(sampleHost);
+              const lines = new Set(Array.from(range.getClientRects(), (r) => Math.round(r.top)));
+              check(lines.size === 1, "sample hostname splits across lines");
+            }
+            for (const example of examples) example.open = false;
             check(!textOverflow.length, "text overflow");
             const header = style(frame),
               s = getComputedStyle(frame);
@@ -621,8 +657,8 @@ try {
             focus,
           });
       }
-      if (product.privacy) {
-        await page.goto(urls[index] + product.privacy, { waitUntil: "networkidle0" });
+      {
+        await page.goto(urls[index] + "/privacy/", { waitUntil: "networkidle0" });
         const privacy = await page.evaluate(() =>
           [...document.querySelectorAll(".air-policy .air-prose p")]
             .filter((n) => n.getClientRects().length)
@@ -642,29 +678,26 @@ try {
           path: `${out}/${product.name}-privacy-${theme}.png`,
           fullPage: true,
         });
-        if (product.privacy !== "dialog") {
-          const route = "privacy",
-            routeShell = product;
-          for (const root of [16, 32])
-            for (const [width, height] of [
-              [320, 568],
-              [390, 844],
-              [844, 390],
-              [768, 1024],
-              [1280, 720],
-              [1440, 900],
-            ]) {
-              await page.setViewport({ width, height });
-              await page.evaluate(async (size) => {
-                document.documentElement.style.fontSize = `${size}px`;
-                await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-              }, root);
-              const issues = await page.evaluate(inspectShell, routeShell);
-              const state = { product: product.name, route, theme, root, width, height };
-              evidence.secondary.push({ ...state, issues });
-              for (const issue of issues) evidence.failures.push({ ...state, issue });
-            }
-        }
+        const route = "privacy";
+        for (const root of [16, 32])
+          for (const [width, height] of [
+            [320, 568],
+            [390, 844],
+            [844, 390],
+            [768, 1024],
+            [1280, 720],
+            [1440, 900],
+          ]) {
+            await page.setViewport({ width, height });
+            await page.evaluate(async (size) => {
+              document.documentElement.style.fontSize = `${size}px`;
+              await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            }, root);
+            const issues = await page.evaluate(inspectShell, product);
+            const state = { product: product.name, route, theme, root, width, height };
+            evidence.secondary.push({ ...state, issues });
+            for (const issue of issues) evidence.failures.push({ ...state, issue });
+          }
       }
       if (index === 1) {
         await page.goto(urls[index], { waitUntil: "networkidle0" });
@@ -716,7 +749,7 @@ try {
           }
         await Promise.all([
           page.waitForNavigation({ waitUntil: "networkidle0" }),
-          page.click('footer a[href$="?view=privacy"]'),
+          page.click('footer a[href$="/privacy/"]'),
         ]);
         await page.waitForSelector(".air-policy", { visible: true });
         evidence.interactions.push({
@@ -725,7 +758,7 @@ try {
           renderRecoveryPolicy: "full navigation reaches actual policy",
         });
       }
-      if (index > 0) {
+      {
         const route = "/404.html";
         await page.goto(urls[index] + route, { waitUntil: "networkidle0" });
         const routeShell = [2, 4, 5].includes(index)
@@ -758,9 +791,7 @@ try {
         if (index === 1 || index === 3) {
           await Promise.all([
             page.waitForNavigation({ waitUntil: "networkidle0" }),
-            page.click(
-              index === 1 ? 'footer a[href$="?view=privacy"]' : 'footer a[href$="#privacy-policy"]',
-            ),
+            page.click('footer a[href$="/privacy/"]'),
           ]);
           await page.waitForSelector(".air-policy", {
             visible: true,

@@ -60,11 +60,11 @@
   At 768px use the tablet split; wide phones at 640px and above with at most 500px
   height place controls beside the photo and dock below both. Enlarged text may
   grow the rail; intentional horizontal dock/parameter scrolling stays local.
-- The landing artwork uses a clear glass crop window with coral registration marks over an original scene.
-  As the scene settles, the framing resolves around a smaller subject within
-  3200ms. Use transform and opacity, local assets and legible boundaries at
+- The landing artwork moves a circular glass loupe across an original coastal print.
+  Refraction stays registered to the scene beneath the lens. The coral frame
+  settles around the subject at 2,300ms. Use transform and opacity, local assets and legible boundaries at
   phone size. Repeat the framing on the sample portrait and its printable copies.
-  Static SVG markup shows the selected crop. Keep completed-only replay and all
+  Static SVG markup shows the loupe at rest over the subject. Keep completed-only replay and all
   shared accessibility/resource/visibility/stylesheet-ready fallbacks. The real
   upload target remains separate and immediately usable. OG reuses the same SVG;
   photographic editor screenshots remain truthful sample content, not hero artwork.

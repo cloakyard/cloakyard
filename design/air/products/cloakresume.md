@@ -62,8 +62,8 @@ an Apply transaction. Keep the existing accessible section-specific name.
   guaranteeing that unsaved changes survived a render failure.
 - The product mark shows an upright paper résumé inside a green frosted file.
   The portrait and name block sit above the lip, with work history visible through it.
-- The approved Storyline illustration gathers three milestones into a single
-  résumé spine in clear frosted glass with green milestone accents. It plays once in 3400ms and uses the
+- The Storyline illustration lowers a printed career insert into a green
+  frosted sleeve. Its 10px arrival plays once in 1,050ms and uses the
   shared artwork lifecycle. Reduced/forced colours, Save-Data, constrained or
   unsupported devices receive the completed illustration; no draft data is read.
   Carry its engraved details into the PDF and JSON samples in Keep a copy.

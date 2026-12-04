@@ -41,9 +41,22 @@ async function serve(app) {
     response.setHeader("Cache-Control", "no-store");
     if (path === "/sw.js") {
       response.setHeader("Content-Type", "text/javascript");
-      response.end(
-        `// Notice fixture ${state.version}\nlet finish; const gate = new Promise(r => finish=r); self.addEventListener('install',()=>{}); self.addEventListener('activate',e=>e.waitUntil(${state.hold ? "gate.then(()=>self.clients.claim())" : "self.clients.claim()"})); self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();if(e.data?.type==='FINISH')finish();});`,
-      );
+      response.end(`// Notice fixture ${state.version}
+        let finish, cacheReady;
+        const activation = new Promise(resolve => { finish = resolve; });
+        const firstCache = new Promise(resolve => { cacheReady = resolve; });
+        self.addEventListener("install", event => {
+          if (!self.registration.active) event.waitUntil(firstCache);
+        });
+        self.addEventListener("activate", event => {
+          event.waitUntil(${state.hold ? "activation.then(() => self.clients.claim())" : "self.clients.claim()"});
+        });
+        self.addEventListener("message", event => {
+          if (event.data?.type === "CACHE_READY") cacheReady();
+          if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+          if (event.data?.type === "FINISH") finish();
+        });
+      `);
       return;
     }
     try {
@@ -151,6 +164,16 @@ try {
         await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
         server.state.hold = false;
         await page.goto(server.url, { waitUntil: "networkidle0" });
+        // Model the first precache completing after registration, as it does with real app assets.
+        await page.waitForFunction(
+          async () =>
+            (await navigator.serviceWorker.getRegistration())?.installing?.state === "installing",
+        );
+        await page.evaluate(async () =>
+          (await navigator.serviceWorker.getRegistration()).installing.postMessage({
+            type: "CACHE_READY",
+          }),
+        );
         await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
         await page.waitForSelector('.air-update[data-state="offline"]');
         if (state !== "offline") {

@@ -1,0 +1,2077 @@
+{
+  "date": "2026-12-04",
+  "contract": "1.8.13",
+  "viewports": [
+    [390, 844],
+    [768, 1024],
+    [1280, 720],
+    [1440, 900]
+  ],
+  "appearances": ["light", "dark"],
+  "method": "Local builds. Chromium axe-core 4.14.1 inspected public documents, each editor workspace and its primary overlay, then each active tool panel. Tab traversal sampled painted line fragments on each public route. Chromium and WebKit independently exercised dialogs and the identified regressions.",
+  "sites": {
+    "Cloakyard": {
+      "publicRoutes": {
+        "/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 250,
+          "obscuredFocusStops": 0
+        },
+        "/404.html": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 98,
+          "obscuredFocusStops": 0
+        },
+        "/privacy/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 154,
+          "obscuredFocusStops": 0
+        }
+      },
+      "artwork": {
+        "Hanger": 8,
+        "KERR": 8,
+        "Folio": 8,
+        "Cube": 8
+      }
+    },
+    "CloakPDF": {
+      "publicRoutes": {
+        "/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 220,
+          "obscuredFocusStops": 0
+        },
+        "/404.html": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 96,
+          "obscuredFocusStops": 0
+        },
+        "/privacy/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 166,
+          "obscuredFocusStops": 0
+        }
+      },
+      "artwork": {
+        "File sleeve": 8,
+        "Combine": 8,
+        "Sign": 8,
+        "Local answer": 8,
+        "Filed page": 8
+      },
+      "editorViews": {
+        "Annotate": 8,
+        "Attach": 8,
+        "Auto-fill": 8,
+        "Bates": 8,
+        "Bookmarks": 8,
+        "Crop": 8,
+        "Erase": 8,
+        "Export": 8,
+        "Fill form": 8,
+        "Find & Act": 8,
+        "Header & footer": 8,
+        "Metadata": 8,
+        "N-up": 8,
+        "OCR": 8,
+        "Organize": 8,
+        "Page numbers": 8,
+        "QR / barcode": 8,
+        "Redact": 8,
+        "Scrub": 8,
+        "Select text": 8,
+        "Signature": 8,
+        "Stamp": 8,
+        "Trim headers & footers": 8,
+        "Workspace": 8
+      },
+      "dialogLayouts": 88,
+      "standalone": [
+        "Merge PDFs",
+        "Images to PDF",
+        "Extract images",
+        "PDF password",
+        "Compare PDFs",
+        "Digital signature"
+      ],
+      "askPdf": {
+        "indexing": 64,
+        "index-error": 64,
+        "no-text": 64,
+        "empty": 64,
+        "answer-error": 64,
+        "answer": 64,
+        "long-content": 64
+      },
+      "railAndPagePicker": {
+        "railLayouts": 104,
+        "pickerLayouts": 48,
+        "navigationLayouts": 176
+      },
+      "overlayKeyboardByView": {
+        "Header & footer": 16,
+        "Stamp": 16
+      }
+    },
+    "CloakDrop": {
+      "publicRoutes": {
+        "/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 168,
+          "obscuredFocusStops": 0
+        },
+        "/404.html": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 104,
+          "obscuredFocusStops": 0
+        },
+        "/privacy/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 240,
+          "obscuredFocusStops": 0
+        }
+      },
+      "artwork": {
+        "Receiving tray": 8,
+        "Checksum": 8
+      }
+    },
+    "CloakResume": {
+      "publicRoutes": {
+        "/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 162,
+          "obscuredFocusStops": 0
+        },
+        "/404.html": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 96,
+          "obscuredFocusStops": 0
+        },
+        "/privacy/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 178,
+          "obscuredFocusStops": 0
+        }
+      },
+      "artwork": {
+        "Career file": 8,
+        "Type proof": 8,
+        "Application copy": 8,
+        "Export copies": 8
+      },
+      "editorViews": {
+        "Awards": 8,
+        "Certifications": 8,
+        "Contact": 8,
+        "Custom": 8,
+        "Education": 8,
+        "Experience": 8,
+        "Interests & tools": 8,
+        "Languages": 8,
+        "Profile": 8,
+        "Projects": 8,
+        "Quick stats": 8,
+        "Skills": 8,
+        "Target JD": 8,
+        "Template library": 8,
+        "Workspace": 8
+      },
+      "dialogLayouts": 88,
+      "templateLoading": [
+        {
+          "engine": "chromium",
+          "w": 390,
+          "h": 844,
+          "theme": "light",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "h": 844,
+          "theme": "dark",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "h": 1024,
+          "theme": "light",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "h": 1024,
+          "theme": "dark",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "h": 720,
+          "theme": "light",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "h": 720,
+          "theme": "dark",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "h": 900,
+          "theme": "light",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "h": 900,
+          "theme": "dark",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "h": 844,
+          "theme": "light",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "h": 844,
+          "theme": "dark",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "h": 1024,
+          "theme": "light",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "h": 1024,
+          "theme": "dark",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "h": 720,
+          "theme": "light",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "h": 720,
+          "theme": "dark",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "h": 900,
+          "theme": "light",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "h": 900,
+          "theme": "dark",
+          "ink": "rgb(32, 35, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "scheme": "light dark",
+          "text": "Preparing document…"
+        }
+      ],
+      "sectionLayouts": {
+        "Awards": 128,
+        "Certifications": 128,
+        "Contact": 128,
+        "Custom": 128,
+        "Education": 128,
+        "Experience": 128,
+        "Interests & tools": 128,
+        "Languages": 128,
+        "Profile": 128,
+        "Projects": 128,
+        "Quick stats": 128,
+        "Skills": 128,
+        "Target JD": 130
+      },
+      "entry": {
+        "entry": 72,
+        "forced-colours": 1,
+        "menu": 46,
+        "privacy": 72,
+        "render-error": 72,
+        "replacement": 72
+      },
+      "library": {
+        "filtered": 128,
+        "forced-colours-keyboard": 2,
+        "gallery": 128,
+        "no-results": 128
+      },
+      "ats": {
+        "insights": 192,
+        "keywords": 192,
+        "overview": 192,
+        "parse": 192,
+        "summary": 192
+      }
+    },
+    "CloakRoll": {
+      "publicRoutes": {
+        "/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 160,
+          "obscuredFocusStops": 0
+        },
+        "/404.html": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 104,
+          "obscuredFocusStops": 0
+        },
+        "/privacy/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 160,
+          "obscuredFocusStops": 0
+        }
+      },
+      "artwork": {
+        "Photo roll": 8,
+        "Live Photo": 8
+      }
+    },
+    "CloakIMG": {
+      "publicRoutes": {
+        "/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 138,
+          "obscuredFocusStops": 0
+        },
+        "/404.html": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 94,
+          "obscuredFocusStops": 0
+        },
+        "/privacy/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 158,
+          "obscuredFocusStops": 0
+        }
+      },
+      "artwork": {
+        "Circular loupe": 8,
+        "Colour proof": 8,
+        "Portrait sheet": 8
+      },
+      "editorViews": {
+        "Adjust": 8,
+        "Border": 8,
+        "Color picker": 8,
+        "Crop & rotate": 8,
+        "Draw": 8,
+        "Emoji": 8,
+        "Export": 8,
+        "Filters": 8,
+        "Frame": 8,
+        "ID photo sheet": 8,
+        "Levels": 8,
+        "Move": 8,
+        "Pen": 8,
+        "Perspective": 8,
+        "Place image": 8,
+        "Portrait blur": 8,
+        "Redact": 8,
+        "Relight": 8,
+        "Remove BG": 8,
+        "Resize": 8,
+        "Selective color": 8,
+        "Shapes": 8,
+        "Spot heal": 8,
+        "Tap to fix": 8,
+        "Text": 8,
+        "Time of day": 8,
+        "Watermark": 8,
+        "Workspace": 8
+      },
+      "dialogLayouts": 88,
+      "inspectors": {
+        "Adjust": 12,
+        "Border": 12,
+        "Color picker": 12,
+        "Crop & rotate": 12,
+        "Draw": 12,
+        "Emoji": 12,
+        "Filters": 12,
+        "Frame": 12,
+        "ID photo sheet": 12,
+        "Levels": 12,
+        "Move": 12,
+        "Pen": 12,
+        "Perspective": 12,
+        "Place image": 12,
+        "Portrait blur": 12,
+        "Redact": 12,
+        "Relight": 12,
+        "Remove BG": 12,
+        "Resize": 12,
+        "Selective color": 12,
+        "Shapes": 12,
+        "Spot heal": 12,
+        "Tap to fix": 12,
+        "Text": 12,
+        "Time of day": 12,
+        "Watermark": 12
+      },
+      "entry": {
+        "dark/home": 40,
+        "dark/invalid-file": 40,
+        "dark/navigation": 22,
+        "light/home": 40,
+        "light/invalid-file": 40,
+        "light/navigation": 22
+      },
+      "batch": {
+        "completed": 44,
+        "empty": 44,
+        "queued": 44,
+        "recipe-expanded": 44
+      },
+      "autoRemoveBackground": [
+        {
+          "engine": "chromium",
+          "width": 320,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "chromium",
+          "width": 320,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "chromium",
+          "width": 390,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "chromium",
+          "width": 390,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "chromium",
+          "width": 768,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "chromium",
+          "width": 768,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "chromium",
+          "width": 1280,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "chromium",
+          "width": 1280,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "chromium",
+          "width": 1440,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "chromium",
+          "width": 1440,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 320,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 320,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 390,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 390,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 768,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 768,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 1280,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 1280,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 1440,
+          "theme": "light",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        },
+        {
+          "engine": "webkit",
+          "width": 1440,
+          "theme": "dark",
+          "switched": true,
+          "exportedPreview": true,
+          "explicitPrompt": true,
+          "modelRequests": 0
+        }
+      ],
+      "watermarkAndHsl": [
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 320,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 390,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 768,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 1280,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 320,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 768,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 1280,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "light",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "light",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "light",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "light",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "light",
+          "font": 32,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "dark",
+          "name": "Hue",
+          "label": "Hue"
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "dark",
+          "name": "Saturation",
+          "label": "Saturation"
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "dark",
+          "name": "Luminance",
+          "label": "Luminance"
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "dark",
+          "font": 16,
+          "issues": []
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "theme": "dark",
+          "font": 32,
+          "issues": []
+        }
+      ],
+      "toolStateObservations": {
+        "Adjust": 16,
+        "Border": 16,
+        "Color picker": 16,
+        "Crop & rotate": 16,
+        "Draw": 16,
+        "Emoji": 16,
+        "Filters": 16,
+        "Frame": 16,
+        "ID photo sheet": 24,
+        "Levels": 16,
+        "Move": 8,
+        "Pen": 16,
+        "Perspective": 8,
+        "Place image": 16,
+        "Portrait blur": 32,
+        "Redact": 16,
+        "Relight": 16,
+        "Remove BG": 40,
+        "Resize": 16,
+        "Selective color": 16,
+        "Shapes": 32,
+        "Spot heal": 16,
+        "Tap to fix": 16,
+        "Text": 16,
+        "Time of day": 16,
+        "Watermark": 32
+      },
+      "overlayKeyboardByView": {
+        "Export": 16
+      }
+    },
+    "CloakTools": {
+      "publicRoutes": {
+        "/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 176,
+          "obscuredFocusStops": 0
+        },
+        "/404.html": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 104,
+          "obscuredFocusStops": 0
+        },
+        "/install/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 304,
+          "obscuredFocusStops": 0
+        },
+        "/license/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 104,
+          "obscuredFocusStops": 0
+        },
+        "/privacy/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 216,
+          "obscuredFocusStops": 0
+        },
+        "/source/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 208,
+          "obscuredFocusStops": 0
+        },
+        "/support/": {
+          "axeScans": 8,
+          "unresolvedAutomatedViolations": 0,
+          "keyboardStopsChecked": 288,
+          "obscuredFocusStops": 0
+        }
+      },
+      "artwork": {
+        "Work tray": 8,
+        "Create": 8,
+        "Prepare": 8,
+        "Open link": 8
+      }
+    }
+  },
+  "publicLayouts": {
+    "layouts": 756,
+    "secondary": 360,
+    "interactions": 454,
+    "errors": 0,
+    "failures": 0
+  },
+  "artworkCaptures": 192,
+  "publicRouteScans": 200,
+  "publicKeyboardStops": 4146,
+  "editorScans": 536,
+  "manualReview": {
+    "selectiveColor": "Six scoped flags concerned offscreen labels at 390 px. Once scrolled into view each spinbutton exposed its exact visible name via aria-labelledby. Hue, Saturation and Luminance verified in Chromium and WebKit in both themes across five widths.",
+    "automatedIncompletePublic": {
+      "color-contrast": 96
+    },
+    "automatedIncompleteEditor": {
+      "color-contrast": 28,
+      "scrollable-region-focusable": 16,
+      "aria-hidden-focus": 8,
+      "label-content-name-mismatch": 14
+    },
+    "limitation": "Incomplete automated results include image-backed text and glyph controls. The scan cannot certify every contrast pair or spoken announcement.",
+    "overlayKeyboard": [
+      {
+        "engine": "chromium",
+        "w": 390,
+        "theme": "light",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "chromium",
+        "w": 390,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 26,
+        "range": 721,
+        "scrolled": 701
+      },
+      {
+        "engine": "chromium",
+        "w": 390,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 22,
+        "range": 767,
+        "scrolled": 767
+      },
+      {
+        "engine": "chromium",
+        "w": 390,
+        "theme": "dark",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "chromium",
+        "w": 390,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 26,
+        "range": 721,
+        "scrolled": 701
+      },
+      {
+        "engine": "chromium",
+        "w": 390,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 22,
+        "range": 767,
+        "scrolled": 767
+      },
+      {
+        "engine": "chromium",
+        "w": 768,
+        "theme": "light",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "chromium",
+        "w": 768,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 26,
+        "range": 324,
+        "scrolled": 324
+      },
+      {
+        "engine": "chromium",
+        "w": 768,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 22,
+        "range": 343,
+        "scrolled": 343
+      },
+      {
+        "engine": "chromium",
+        "w": 768,
+        "theme": "dark",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "chromium",
+        "w": 768,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 26,
+        "range": 324,
+        "scrolled": 324
+      },
+      {
+        "engine": "chromium",
+        "w": 768,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 22,
+        "range": 343,
+        "scrolled": 343
+      },
+      {
+        "engine": "chromium",
+        "w": 1280,
+        "theme": "light",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "chromium",
+        "w": 1280,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 27,
+        "range": 469,
+        "scrolled": 469
+      },
+      {
+        "engine": "chromium",
+        "w": 1280,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 22,
+        "range": 539,
+        "scrolled": 388
+      },
+      {
+        "engine": "chromium",
+        "w": 1280,
+        "theme": "dark",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "chromium",
+        "w": 1280,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 27,
+        "range": 469,
+        "scrolled": 469
+      },
+      {
+        "engine": "chromium",
+        "w": 1280,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 22,
+        "range": 539,
+        "scrolled": 388
+      },
+      {
+        "engine": "chromium",
+        "w": 1440,
+        "theme": "light",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "chromium",
+        "w": 1440,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 27,
+        "range": 289,
+        "scrolled": 289
+      },
+      {
+        "engine": "chromium",
+        "w": 1440,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 22,
+        "range": 359,
+        "scrolled": 359
+      },
+      {
+        "engine": "chromium",
+        "w": 1440,
+        "theme": "dark",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "chromium",
+        "w": 1440,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 27,
+        "range": 289,
+        "scrolled": 289
+      },
+      {
+        "engine": "chromium",
+        "w": 1440,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 22,
+        "range": 359,
+        "scrolled": 359
+      },
+      {
+        "engine": "webkit",
+        "w": 390,
+        "theme": "light",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "webkit",
+        "w": 390,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 5,
+        "range": 721,
+        "scrolled": 564
+      },
+      {
+        "engine": "webkit",
+        "w": 390,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 6,
+        "range": 767,
+        "scrolled": 562
+      },
+      {
+        "engine": "webkit",
+        "w": 390,
+        "theme": "dark",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "webkit",
+        "w": 390,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 5,
+        "range": 721,
+        "scrolled": 564
+      },
+      {
+        "engine": "webkit",
+        "w": 390,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 6,
+        "range": 767,
+        "scrolled": 562
+      },
+      {
+        "engine": "webkit",
+        "w": 768,
+        "theme": "light",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "webkit",
+        "w": 768,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 5,
+        "range": 324,
+        "scrolled": 149
+      },
+      {
+        "engine": "webkit",
+        "w": 768,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 6,
+        "range": 343,
+        "scrolled": 120
+      },
+      {
+        "engine": "webkit",
+        "w": 768,
+        "theme": "dark",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "webkit",
+        "w": 768,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 5,
+        "range": 324,
+        "scrolled": 149
+      },
+      {
+        "engine": "webkit",
+        "w": 768,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 6,
+        "range": 343,
+        "scrolled": 120
+      },
+      {
+        "engine": "webkit",
+        "w": 1280,
+        "theme": "light",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "webkit",
+        "w": 1280,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 5,
+        "range": 469,
+        "scrolled": 272
+      },
+      {
+        "engine": "webkit",
+        "w": 1280,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 6,
+        "range": 539,
+        "scrolled": 277
+      },
+      {
+        "engine": "webkit",
+        "w": 1280,
+        "theme": "dark",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "webkit",
+        "w": 1280,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 5,
+        "range": 469,
+        "scrolled": 272
+      },
+      {
+        "engine": "webkit",
+        "w": 1280,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 6,
+        "range": 539,
+        "scrolled": 277
+      },
+      {
+        "engine": "webkit",
+        "w": 1440,
+        "theme": "light",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "webkit",
+        "w": 1440,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 5,
+        "range": 289,
+        "scrolled": 92
+      },
+      {
+        "engine": "webkit",
+        "w": 1440,
+        "theme": "light",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 6,
+        "range": 359,
+        "scrolled": 97
+      },
+      {
+        "engine": "webkit",
+        "w": 1440,
+        "theme": "dark",
+        "app": "img",
+        "view": "Export",
+        "count": 44,
+        "reverted": true,
+        "restored": true
+      },
+      {
+        "engine": "webkit",
+        "w": 1440,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Stamp",
+        "visited": 5,
+        "range": 289,
+        "scrolled": 92
+      },
+      {
+        "engine": "webkit",
+        "w": 1440,
+        "theme": "dark",
+        "app": "pdf",
+        "view": "Header & footer",
+        "visited": 6,
+        "range": 359,
+        "scrolled": 97
+      }
+    ]
+  },
+  "pwaNotices": {
+    "error": 132,
+    "offline": 132,
+    "update": 132,
+    "updating": 132
+  },
+  "fileDrag": {
+    "chromium": 8,
+    "webkit": 8
+  },
+  "linkedKerrLayouts": 16,
+  "serving": [
+    {
+      "app": "cloakyard",
+      "entrySHA256": "6d26c15a7d20e6c7694205c92632b1d70aeea1eaf0bd777974a56ca87c32fdf2",
+      "socialImageSHA256": "13551318e74939a1ecf23a1e385b69a738ba27e1999f52d548adf87222af19d3",
+      "policySHA256": "ca1daee19ad062e1f9c356e2c04de5bff7a0e36f58845dc50892483c6e85384e"
+    },
+    {
+      "app": "cloakpdf",
+      "entrySHA256": "a3684ffc9596cb913514b9fb42eaf872011a0dd83f80eddb00f6142aed8c9774",
+      "socialImageSHA256": "a2b15a6fb43f0a071d0cd803b29dbb767e2fff5e375a1f72c62a75c402536b4e",
+      "policySHA256": "c2d394b51ce52ea198628e9bbdb6a40236076aa47522947129fc412dc53ea85b"
+    },
+    {
+      "app": "cloakdrop",
+      "entrySHA256": "2d0dd6d5ed3b7ac0a2052ef3db79d95ab7a6b913c53f270ecb6ddec431448500",
+      "socialImageSHA256": "d2cbbe2b795c4a0cb48f5c83b00ab0b5639114d0f757afdd15ccc04a3d447ca1",
+      "policySHA256": "380dd98f510160672f02df29995d1cf45a5e27d1263df7faa618b721eaec151c"
+    },
+    {
+      "app": "cloakresume",
+      "entrySHA256": "44a99bbe90922ba6369608eb4d10a98bf67a0cbc9ce9eac585cc86c1d737ed72",
+      "socialImageSHA256": "5dff6859e2bcfe58844cbefead82e10e6bae14a85540f83d301ff06dd19b0204",
+      "policySHA256": "d137efa4b51a0de5d9d7ced1dcb3ababebe838f3c7e0b9fcdc0273ccb2095463"
+    },
+    {
+      "app": "cloakroll",
+      "entrySHA256": "83ba5835145bc0e598eb5ac3a9c6d5e5be8d55f117b9dbac39c27e7bc299512f",
+      "socialImageSHA256": "2ebdbf0afa2807d8201b6ff4f37546961eb19cb382b2612e608b9fe9e2f489af",
+      "policySHA256": "29425ec6aa9cdbfec9d2bc89175332515e9a40478e24cc78a2787f0c0e2bc267"
+    },
+    {
+      "app": "cloakimg",
+      "entrySHA256": "ad7599d0469f33211b0f7ec9dd400074480eab7a0010ac6c603939c5fd013d5e",
+      "socialImageSHA256": "316737dcb0c0168223821f97cebb0c519b0871b27be70081672efbc720a80314",
+      "policySHA256": "206c6bfe0053312c56b20c683c99f850aefd6cc0e44b0b4e4fa0c7ab92627f57"
+    },
+    {
+      "app": "cloaktools",
+      "entrySHA256": "a2dbbc51b6b31bc7bfc51f618a450c0d0d50686cdd902b9864715ad4e8430ae1",
+      "socialImageSHA256": "6cd4f57b4b86a2ae308f747a4d0c094f817543b88396ed9c0d742d34e70eb998",
+      "policySHA256": "dc338d59b1fc1b0bb9502c51ed34b85530d9fe96df083d6a79383f9ba26099e4"
+    }
+  ],
+  "limits": [
+    "Physical devices, spoken assistive technology and voice control",
+    "Production routing, native Mac app interiors and external downloads",
+    "Live model inference; consent was declined and Ask PDF responses used controlled fixtures"
+  ],
+  "motion": {
+    "Chromium": {
+      "layouts": 154,
+      "fallbacks": 30,
+      "lifecycle": 6,
+      "stylesheetStartup": 6,
+      "errors": 0
+    },
+    "WebKit": {
+      "layouts": 154,
+      "fallbacks": 29,
+      "lifecycle": 6,
+      "stylesheetStartup": 6,
+      "errors": 0
+    }
+  },
+  "regression": {
+    "source": "CloakRoll keyboard replay after focus moved down the page and back",
+    "recordedObserverBatch": [false, true],
+    "replayBefore": "complete, aria-disabled=true while visible",
+    "focusedChromiumJourneysAfter": 40,
+    "deterministicTest": "scripts/test-air-artwork-visibility.mjs",
+    "bothOrdersPassed": true
+  }
+}

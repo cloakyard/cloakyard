@@ -80,6 +80,18 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
         );
       }
     }
+    if (["cloakyard", "cloakpdf", "cloakresume"].includes(slug)) {
+      for (const [file, destination] of [
+        ["privacy-build.ts", "scripts"],
+        ["privacy-worker.js", "scripts"],
+        ["privacy-navigation.ts", "src"],
+      ]) {
+        await sync(
+          resolve(roots, slug, destination, file),
+          await readFile(resolve(repository, "design/air", file), "utf8"),
+        );
+      }
+    }
     const css = await readFile(resolve(repository, "design/air/air.css"), "utf8");
     const cssHash = createHash("sha256").update(css).digest("hex");
     const pagesHash = createHash("sha256")

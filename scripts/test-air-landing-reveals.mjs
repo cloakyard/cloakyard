@@ -6,48 +6,42 @@ import { resolve } from "node:path";
 const playwright = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
 const base = process.env.SITE_URL || "http://127.0.0.1:4397/";
 const pages = {
-  cloakyard: { count: 11, hash: "principles", linkedBlock: ".principle", policy: "?view=privacy" },
+  cloakyard: { count: 11, hash: "principles", linkedBlock: ".principle" },
   cloakpdf: {
     count: 4,
     storyHeading: "Combine & convert",
     hash: "privacy-model",
     linkedBlock: "#privacy-model",
-    policy: "?view=privacy",
   },
   cloakimg: {
     count: 8,
     storyHeading: "Ready for paper, too.",
     hash: "privacy-model",
     linkedBlock: "#privacy-model",
-    policy: "privacy/",
   },
   cloakresume: {
     count: 7,
     storyHeading: "Keep a copy",
     hash: "privacy",
     linkedBlock: "#privacy",
-    policy: "?view=privacy",
   },
   cloakroll: {
     count: 13,
     storyHeading: "All the pieces, together.",
     hash: "download",
     linkedBlock: "#download .section-intro",
-    policy: "privacy/",
   },
   cloakdrop: {
     count: 11,
     storyHeading: "Finish with confidence.",
     hash: "privacy",
     linkedBlock: "#privacy",
-    policy: "privacy/",
   },
   cloaktools: {
     count: 13,
     storyHeading: "A new file, right here.",
     hash: "download",
     linkedBlock: "#download .section-intro",
-    policy: "privacy/",
   },
 };
 const product = process.env.AIR_PRODUCT || "cloakyard";
@@ -433,7 +427,7 @@ try {
   );
   assert.equal(await page.locator(".air-reveal-veil:visible").count(), 0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto(new URL(landing.policy, base).href);
+  await page.goto(new URL("privacy/", base).href);
   await page.locator("h1:visible").first().waitFor();
   assert.equal(await page.locator("[data-air-reveal]").count(), 0);
   await page.goBack();

@@ -3,8 +3,8 @@
 }
 .principles h2,
 .invitation-copy p {
-  font: 400 var(--air-text-section)/1.12 var(--air-font);
-  letter-spacing: -0.04em;
+  font: 400 var(--air-text-section)/1.15 var(--air-font);
+  letter-spacing: -0.03em;
 }
 .principles h2 span {
   color: var(--air-ink-secondary);
