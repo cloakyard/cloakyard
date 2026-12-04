@@ -1,0 +1,481 @@
+{
+  "date": "2026-12-04",
+  "air": "1.8.13",
+  "builds": {
+    "Cloakyard": {
+      "reviewedCommit": "3276102b8ceaedef990ecff518ce7a2188df525a",
+      "isolatedBuild": {
+        "fileCount": 37,
+        "pathAndContentSHA256": "6eeb30948fd080436e200b9666426ef63f7f45dcd5ceb65e0d2468a1e3348587"
+      },
+      "publicRoutes": {
+        "/": {
+          "scans": 8,
+          "keyboardStops": 250
+        },
+        "/404.html": {
+          "scans": 8,
+          "keyboardStops": 98
+        },
+        "/privacy/": {
+          "scans": 8,
+          "keyboardStops": 154
+        }
+      },
+      "artwork": {
+        "Cube": 8,
+        "Folio": 8,
+        "Hanger": 8,
+        "KERR": 8
+      },
+      "liveThemeChanges": {
+        "home": 4
+      }
+    },
+    "CloakPDF": {
+      "reviewedCommit": "c41aa15d2dbdd5df28fae95b543dfde44ab767fc",
+      "isolatedBuild": {
+        "fileCount": 157,
+        "pathAndContentSHA256": "142edf20eafa801be52c6a8b08a01bd07e88e4c5f4f73df24998e7a24a664b98"
+      },
+      "publicRoutes": {
+        "/": {
+          "scans": 8,
+          "keyboardStops": 220
+        },
+        "/404.html": {
+          "scans": 8,
+          "keyboardStops": 96
+        },
+        "/privacy/": {
+          "scans": 8,
+          "keyboardStops": 166
+        }
+      },
+      "artwork": {
+        "Combine": 8,
+        "File sleeve": 8,
+        "Filed page": 8,
+        "Local answer": 8,
+        "Sign": 8
+      },
+      "liveThemeChanges": {
+        "editor": 4,
+        "home": 4
+      },
+      "editorObservationsByView": {
+        "Annotate": 8,
+        "Attach": 8,
+        "Auto-fill": 8,
+        "Bates": 8,
+        "Bookmarks": 2,
+        "Crop": 8,
+        "Erase": 8,
+        "Export": 8,
+        "Fill form": 8,
+        "Find & Act": 8,
+        "Header & footer": 8,
+        "Metadata": 8,
+        "N-up": 8,
+        "Numbers": 6,
+        "OCR": 8,
+        "Organize": 8,
+        "Outline": 6,
+        "Page numbers": 2,
+        "QR / barcode": 2,
+        "QR code": 6,
+        "Redact": 8,
+        "Scrub": 8,
+        "Select": 6,
+        "Select text": 2,
+        "Sign": 6,
+        "Signature": 2,
+        "Stamp": 8,
+        "Trim": 6,
+        "Trim headers & footers": 2,
+        "Workspace": 8
+      }
+    },
+    "CloakResume": {
+      "reviewedCommit": "8158008523cb98f7b4ea6034fc738c6fae362c40",
+      "isolatedBuild": {
+        "fileCount": 108,
+        "pathAndContentSHA256": "cc4fb220f61864e542069b3d58676ee67dd3ff34d82b6c1f3c41755acad02875"
+      },
+      "publicRoutes": {
+        "/": {
+          "scans": 8,
+          "keyboardStops": 162
+        },
+        "/404.html": {
+          "scans": 8,
+          "keyboardStops": 96
+        },
+        "/privacy/": {
+          "scans": 8,
+          "keyboardStops": 178
+        }
+      },
+      "artwork": {
+        "Application copy": 8,
+        "Career file": 8,
+        "Export copies": 8,
+        "Type proof": 8
+      },
+      "liveThemeChanges": {
+        "editor": 4,
+        "home": 4
+      },
+      "editorObservationsByView": {
+        "Awards": 8,
+        "Certifications": 8,
+        "Contact": 8,
+        "Custom": 8,
+        "Education": 8,
+        "Experience": 8,
+        "Interests & tools": 8,
+        "Languages": 8,
+        "Profile": 8,
+        "Projects": 8,
+        "Quick stats": 8,
+        "Skills": 8,
+        "Target JD": 8,
+        "Template library": 8,
+        "Workspace": 8
+      }
+    },
+    "CloakIMG": {
+      "reviewedCommit": "c1b32a5241448e89a976c23592df61afa9781459",
+      "isolatedBuild": {
+        "fileCount": 96,
+        "pathAndContentSHA256": "524ed5691b5d5a979bc4539d74df010f915ad023fa750aa146ebd905ab99e330"
+      },
+      "publicRoutes": {
+        "/": {
+          "scans": 8,
+          "keyboardStops": 138
+        },
+        "/404.html": {
+          "scans": 8,
+          "keyboardStops": 94
+        },
+        "/privacy/": {
+          "scans": 8,
+          "keyboardStops": 158
+        }
+      },
+      "artwork": {
+        "Circular loupe": 8,
+        "Colour proof": 8,
+        "Portrait sheet": 8
+      },
+      "liveThemeChanges": {
+        "editor": 4,
+        "home": 4
+      },
+      "editorObservationsByView": {
+        "Adjust": 8,
+        "Border": 8,
+        "Color picker": 8,
+        "Crop & rotate": 8,
+        "Draw": 8,
+        "Emoji": 8,
+        "Export": 8,
+        "Filters": 8,
+        "Frame": 8,
+        "ID photo sheet": 8,
+        "Levels": 8,
+        "Move": 8,
+        "Pen": 8,
+        "Perspective": 8,
+        "Place image": 8,
+        "Portrait blur": 8,
+        "Redact": 8,
+        "Relight": 8,
+        "Remove BG": 8,
+        "Resize": 8,
+        "Selective color": 8,
+        "Shapes": 8,
+        "Spot heal": 8,
+        "Tap to fix": 8,
+        "Text": 8,
+        "Time of day": 8,
+        "Watermark": 8,
+        "Workspace": 8
+      }
+    },
+    "CloakDrop": {
+      "reviewedCommit": "29d96dd361e6de4184799f597c11b82e702b277e",
+      "isolatedBuild": {
+        "fileCount": 24,
+        "pathAndContentSHA256": "b367c44bdbfc22f8ceb589ea8e0f604e06e58a3440d4fd30e8cac7aaf1fb7642"
+      },
+      "publicRoutes": {
+        "/": {
+          "scans": 8,
+          "keyboardStops": 168
+        },
+        "/404.html": {
+          "scans": 8,
+          "keyboardStops": 104
+        },
+        "/privacy/": {
+          "scans": 8,
+          "keyboardStops": 240
+        }
+      },
+      "artwork": {
+        "Checksum": 8,
+        "Receiving tray": 8
+      },
+      "liveThemeChanges": {
+        "home": 4
+      }
+    },
+    "CloakRoll": {
+      "reviewedCommit": "a2e3e6d1d9eec328923eb04f1e5d0c72ffac4a48",
+      "isolatedBuild": {
+        "fileCount": 22,
+        "pathAndContentSHA256": "16ce8caadc8791fdb8e0c880eafbc03fdb77b27eca7a40e1520bf9706ab28c11"
+      },
+      "publicRoutes": {
+        "/": {
+          "scans": 8,
+          "keyboardStops": 160
+        },
+        "/404.html": {
+          "scans": 8,
+          "keyboardStops": 104
+        },
+        "/privacy/": {
+          "scans": 8,
+          "keyboardStops": 160
+        }
+      },
+      "artwork": {
+        "Live Photo": 8,
+        "Photo roll": 8
+      },
+      "liveThemeChanges": {
+        "home": 4
+      }
+    },
+    "CloakTools": {
+      "reviewedCommit": "4ac09fd9c2a62cbc2b8eddb33a5b163cc84cf054",
+      "isolatedBuild": {
+        "fileCount": 21,
+        "pathAndContentSHA256": "e8fe6200c52c251a981d7fae64860fd12cf1634407644c963ec363c75a875685"
+      },
+      "publicRoutes": {
+        "/": {
+          "scans": 8,
+          "keyboardStops": 176
+        },
+        "/404.html": {
+          "scans": 8,
+          "keyboardStops": 104
+        },
+        "/install/": {
+          "scans": 8,
+          "keyboardStops": 304
+        },
+        "/license/": {
+          "scans": 8,
+          "keyboardStops": 104
+        },
+        "/privacy/": {
+          "scans": 8,
+          "keyboardStops": 216
+        },
+        "/source/": {
+          "scans": 8,
+          "keyboardStops": 208
+        },
+        "/support/": {
+          "scans": 8,
+          "keyboardStops": 288
+        }
+      },
+      "artwork": {
+        "Create": 8,
+        "Open link": 8,
+        "Prepare": 8,
+        "Work tray": 8
+      },
+      "liveThemeChanges": {
+        "home": 4
+      }
+    }
+  },
+  "viewports": [
+    [390, 844],
+    [768, 1024],
+    [1280, 720],
+    [1440, 900]
+  ],
+  "appearances": ["light", "dark"],
+  "familyLayoutMatrix": {
+    "layouts": 756,
+    "secondary": 360,
+    "interactions": 454,
+    "errors": 0,
+    "failures": 0
+  },
+  "publicScans": 200,
+  "keyboardStops": 4146,
+  "editorScans": 536,
+  "manualReview": "Two 390px Selective color scans flagged title-only labelling. Actual Hue, Saturation and Luminance spinbuttons exposed their visible names when brought into view. Other incomplete automated observations, including contrast over imagery, are not an accessibility certification.",
+  "artworkFrames": 192,
+  "engineMotion": {
+    "chromium": {
+      "layouts": 154,
+      "fallbacks": 30,
+      "lifecycle": 6,
+      "stylesheetStartup": 6,
+      "errors": 0
+    },
+    "webkit": {
+      "layouts": 154,
+      "fallbacks": 29,
+      "lifecycle": 6,
+      "stylesheetStartup": 6,
+      "errors": 0
+    }
+  },
+  "featureChecks": {
+    "dialogs": 264,
+    "directoryLogoComparisons": 60,
+    "exportAndInspectorKeyboard": 48,
+    "templateWaitingContrast": 16,
+    "autoBackgroundConsent": 20,
+    "themeChangeJourneys": 40,
+    "fileDropJourneys": 16,
+    "realWorkerNotices": 528,
+    "imageBatchLayouts": 176,
+    "imageZipDownloads": 44,
+    "standalonePdfOutputs": 6,
+    "askPdfControlledCases": 448,
+    "templateLibraryLayouts": 386,
+    "resumeEntryStates": 335,
+    "imageControlMeasurements": 100,
+    "zeroJsWorkerOrigins": 7,
+    "resume-acceptance": 481,
+    "checks-cloakpdf": 491,
+    "checks-cloakimg": 512
+  },
+  "limits": [
+    "Physical phones and tablets, trackpad feel, spoken VoiceOver and hardware keyboard behavior",
+    "Native macOS application interiors and live model inference"
+  ],
+  "prePromotionProduction": [
+    {
+      "app": "cloakyard",
+      "url": "https://cloakyard.com/",
+      "home": 200,
+      "policy": 404,
+      "missing": 404,
+      "ogStatus": 200,
+      "metadataImage": true,
+      "assetReferencesMatch": false,
+      "socialImageMatches": true,
+      "homepageBytesMatch": false,
+      "policyBytesMatch": false
+    },
+    {
+      "app": "cloakpdf",
+      "url": "https://pdf.cloakyard.com/",
+      "home": 200,
+      "policy": 404,
+      "missing": 404,
+      "ogStatus": 200,
+      "metadataImage": true,
+      "assetReferencesMatch": false,
+      "socialImageMatches": false,
+      "homepageBytesMatch": false,
+      "policyBytesMatch": false
+    },
+    {
+      "app": "cloakresume",
+      "url": "https://resume.cloakyard.com/",
+      "home": 200,
+      "policy": 404,
+      "missing": 404,
+      "ogStatus": 200,
+      "metadataImage": true,
+      "assetReferencesMatch": false,
+      "socialImageMatches": false,
+      "homepageBytesMatch": false,
+      "policyBytesMatch": false
+    },
+    {
+      "app": "cloakimg",
+      "url": "https://img.cloakyard.com/",
+      "home": 200,
+      "policy": 200,
+      "missing": 404,
+      "ogStatus": 200,
+      "metadataImage": true,
+      "assetReferencesMatch": false,
+      "socialImageMatches": false,
+      "homepageBytesMatch": false,
+      "policyBytesMatch": false
+    },
+    {
+      "app": "cloakdrop",
+      "url": "https://drop.cloakyard.com/",
+      "home": 200,
+      "policy": 200,
+      "missing": 404,
+      "ogStatus": 200,
+      "metadataImage": true,
+      "assetReferencesMatch": false,
+      "socialImageMatches": false,
+      "homepageBytesMatch": false,
+      "policyBytesMatch": false
+    },
+    {
+      "app": "cloakroll",
+      "url": "https://roll.cloakyard.com/",
+      "home": 200,
+      "policy": 200,
+      "missing": 404,
+      "ogStatus": 200,
+      "metadataImage": true,
+      "assetReferencesMatch": false,
+      "socialImageMatches": false,
+      "homepageBytesMatch": false,
+      "policyBytesMatch": false
+    },
+    {
+      "app": "cloaktools",
+      "url": "https://tools.cloakyard.com/",
+      "home": 200,
+      "policy": 200,
+      "missing": 404,
+      "ogStatus": 200,
+      "metadataImage": true,
+      "assetReferencesMatch": false,
+      "socialImageMatches": false,
+      "homepageBytesMatch": false,
+      "policyBytesMatch": false
+    }
+  ],
+  "firefoxLayoutMatrix": {
+    "layouts": 756,
+    "secondary": 360,
+    "interactions": 454,
+    "failures": 0,
+    "errors": 0
+  },
+  "linkRuleReflow": {
+    "observationsByEngine": {
+      "chromium": 20,
+      "firefox": 20,
+      "webkit": 20
+    },
+    "oneLineHostname": 60,
+    "widths": [320, 390, 768, 1280, 1440],
+    "rootFontSizes": [16, 32]
+  },
+  "disclosureTransitions": 48
+}

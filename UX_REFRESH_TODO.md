@@ -27,6 +27,8 @@ The separately requested Drop installer now uses Air.
 
 ## Family entry and privacy — 2026-12-04
 
+The [release verification](docs/air/family-release-audit-2026-12-04.md) covers the seven candidate builds, per-view checks, the isolated CloakTools website and the pre-promotion production baseline.
+
 The [follow-up audit](docs/air/family-entry-verification-2026-12-04.md) records the seven repaired findings, product-level coverage and remaining device checks. The [visual and artwork audit](docs/air/family-artwork-review-2026-12-04.md) compares the seven sites, records the career sleeve and recovery-page corrections, and links to the per-view ledger. The [element audit](docs/air/family-element-audit-2026-12-04.md) records the replay, mobile tool-handoff, paper contrast and control-label corrections.
 
 ## Air family icons — 2026-12-01

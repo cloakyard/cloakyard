@@ -455,13 +455,19 @@ try {
                 "compact targets overlap or are under 44px",
               );
             const textOverflow = [];
+            // Closed details can retain old text rectangles after a viewport resize in Firefox.
+            // Measure the two examples in the state where a reader can actually read them.
+            const examples = document.querySelectorAll(
+              ".digest-disclosure:not([open]), .sample-rule:not([open])",
+            );
+            for (const example of examples) example.open = true;
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) {
               const n = walker.currentNode,
                 el = n.parentElement;
               if (
                 !n.textContent.trim() ||
-                !visible(el) ||
+                !el.checkVisibility({ visibilityProperty: true }) ||
                 el.closest(
                   "script,style,[aria-hidden=true],.visually-hidden,.sr-only,.skip-link,.air-page-skip,.resume-skip,.img-skip",
                 )
@@ -476,6 +482,14 @@ try {
               )
                 textOverflow.push(n.textContent.trim().slice(0, 60));
             }
+            const sampleHost = document.querySelector(".sample-rule dd code");
+            if (sampleHost) {
+              const range = document.createRange();
+              range.selectNodeContents(sampleHost);
+              const lines = new Set(Array.from(range.getClientRects(), (r) => Math.round(r.top)));
+              check(lines.size === 1, "sample hostname splits across lines");
+            }
+            for (const example of examples) example.open = false;
             check(!textOverflow.length, "text overflow");
             const header = style(frame),
               s = getComputedStyle(frame);
