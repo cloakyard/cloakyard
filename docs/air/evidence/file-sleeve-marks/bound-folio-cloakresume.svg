@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">CloakResume</title><desc id="desc">A portrait and work history on a paper résumé in a bound frosted folio.</desc>
+  <defs>
+    <clipPath id="tile-clip"><circle cx="64" cy="64" r="64" /></clipPath>
+    <linearGradient id="back" x1=".12" y1="0" x2=".83" y2="1">
+    <stop offset="0" stop-color="#B5DBCA" class="lit-stop-color" stop-opacity="0.82"/>
+    <stop offset="0.32" stop-color="#81B79E" class="glass-stop-color" stop-opacity="0.9"/>
+    <stop offset="0.76" stop-color="#26936A" class="tint-stop-color" stop-opacity="0.85"/>
+    <stop offset="1" stop-color="#155844" class="shade-stop-color" stop-opacity="0.87"/>
+  </linearGradient>
+    <linearGradient id="paper" x1=".12" y1="0" x2=".83" y2="1">
+    <stop offset="0" stop-color="#FFFFFD" stop-opacity="1"/>
+    <stop offset="0.6" stop-color="#FBFAF6" stop-opacity="1"/>
+    <stop offset="1" stop-color="#E9E8E0" stop-opacity="1"/>
+  </linearGradient>
+    <linearGradient id="cast-face" x1=".12" y1="0" x2=".83" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.68"/>
+    <stop offset="0.32" stop-color="#B5DBCA" class="lit-stop-color" stop-opacity="0.64"/>
+    <stop offset="0.62" stop-color="#81B79E" class="glass-stop-color" stop-opacity="0.5"/>
+    <stop offset="1" stop-color="#81B79E" class="glass-stop-color" stop-opacity="0.6"/>
+  </linearGradient>
+    <linearGradient id="rim" x1="0" y1=".02" x2=".75" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+    <stop offset="0.33" stop-color="#B5DBCA" class="lit-stop-color" stop-opacity="0.96"/>
+    <stop offset="0.68" stop-color="#155844" class="shade-stop-color" stop-opacity="0.72"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.76"/>
+  </linearGradient>
+    <linearGradient id="heel" x1=".08" y1=".5" x2="1" y2=".5">
+    <stop offset="0" stop-color="#155844" class="shade-stop-color" stop-opacity="0.74"/>
+    <stop offset="0.2" stop-color="#26936A" class="tint-stop-color" stop-opacity="0.59"/>
+    <stop offset="0.48" stop-color="#B5DBCA" class="lit-stop-color" stop-opacity="0.99"/>
+    <stop offset="0.85" stop-color="#26936A" class="tint-stop-color" stop-opacity="0.75"/>
+    <stop offset="1" stop-color="#155844" class="shade-stop-color" stop-opacity="0.82"/>
+  </linearGradient>
+    <linearGradient id="fold" x1=".05" y1="1" x2=".87" y2=".03">
+    <stop offset="0" stop-color="#155844" class="shade-stop-color" stop-opacity="1"/>
+    <stop offset="0.52" stop-color="#26936A" class="tint-stop-color" stop-opacity="1"/>
+    <stop offset="1" stop-color="#B5DBCA" class="lit-stop-color" stop-opacity="1"/>
+  </linearGradient>
+    <linearGradient id="fillet" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#155844" class="shade-stop-color" stop-opacity="0.95"/>
+    <stop offset="0.3" stop-color="#B5DBCA" class="lit-stop-color" stop-opacity="0.94"/>
+    <stop offset="0.6" stop-color="#26936A" class="tint-stop-color" stop-opacity="0.97"/>
+    <stop offset="1" stop-color="#155844" class="shade-stop-color" stop-opacity="0.73"/>
+  </linearGradient>
+    <path id="sheet" d="M38 20.8 Q38 18.3 40.7 18.3 H87.6 Q90.4 18.3 90.4 21.2 V95.4 Q90.4 98 87.9 98 H40.7 Q38 98 38 95.5Z"/>
+    <path id="frosted-body" d="M29 48 Q29 44.5 32.5 44.5 H53.5 C55.8 44.5 55.8 46.7 57.7 48.8 C61.8 53.6 70.5 54.2 74.9 49 C77 46.6 76.4 44.5 79 44.5 H94.8 Q98.5 44.5 98.5 48.1 V100 Q98.5 104.5 94 104.5 H33.5 Q29 104.5 29 100Z"/>
+    <clipPath id="inside"><use href="#frosted-body"/></clipPath>
+    <filter id="contact" x="-15%" y="-15%" width="130%" height="135%"><feGaussianBlur stdDeviation="1.45"/></filter>
+    <filter id="frost" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".79"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence baseFrequency=".84" numOctaves="2" seed="14" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <pattern id="ground" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" filter="url(#grain)"/></pattern>
+    <g id="document" transform="rotate(2.5 64 81)">
+      <use href="#sheet" fill="url(#paper)" stroke="#BAC4C4" stroke-width=".65"/>
+      <circle cx="51.7" cy="35.3" r="9.2" fill="url(#fold)"/>
+        <g fill="#F6FBF5"><circle cx="51.7" cy="32.9" r="2.7"/><path d="M46.7 40q.7-4.1 5-4.1t5 4.1q-5 3-10 0Z"/></g>
+        <path d="M65.7 33.1h16m-16 5.4h10" stroke-linecap="round" fill="none" stroke="#155844" class="shade-stroke" stroke-width="2.7"/>
+        <path d="M45.8 53.3H82" stroke="#9AABA1" stroke-width="1"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M46.4 66h22m-22 14h18" stroke="#274C40" class="ink-stroke" stroke-width="2.7"/>
+          <path d="M46.4 71.2h33m-33 14h28.5" stroke="#85938B" stroke-width="1.6"/>
+        </g>
+    </g>
+    <style>
+      @media (prefers-color-scheme: dark) {
+       .contour-stroke { stroke: #363D48; }
+        .field-fill { fill: #232830; }
+        .glass-stop-color { stop-color: #83AE99; }
+        .ink-stroke { stroke: #314F44; }
+        .lit-stop-color { stop-color: #A7CEB9; }
+        .shade-stop-color { stop-color: #316553; }
+        .shade-stroke { stroke: #316553; }
+        .tint-stop-color { stop-color: #26694F; }
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#tile-clip)">
+    <g id="field">
+      <rect width="128" height="128" fill="#F0F2F6" class="air-icon-field field-fill"/>
+      <circle cx="64" cy="64" r="64" fill="none" stroke="#E1E5EB" class="air-icon-contour contour-stroke" stroke-width="1.65"/>
+    </g>
+    <g id="motif"><g transform="rotate(-3.5 64 64)">
+      <path d="M29 38.5 Q29 34 33.5 34 H94.4 Q98.5 34 98.5 38.4V99.9 Q98.5 104.5 94 104.5H33.7 Q29 104.5 29 100Z" transform="translate(.4 1.6)" fill="#263645" opacity=".22" filter="url(#contact)"/>
+      <path d="M29 38.5 Q29 34 33.5 34 H94.4 Q98.5 34 98.5 38.4V99.9 Q98.5 104.5 94 104.5H33.7 Q29 104.5 29 100Z" fill="url(#back)"/>
+      <use href="#sheet" transform="rotate(2.5 64 81) translate(.5 .9)" fill="#25394A" filter="url(#contact)" opacity=".24"/>
+      <use href="#document"/>
+      <g clip-path="url(#inside)">
+        <g filter="url(#frost)"><use href="#document" transform="translate(.35 .6)"/></g>
+        <use href="#frosted-body" fill="url(#cast-face)"/>
+        <use href="#frosted-body" fill="url(#ground)" opacity=".065"/>
+        <path d="M27 100.7Q28.4 103 33 103h61q3.8 0 5.4-3v5.8H26Z" fill="url(#heel)"/>
+      </g>
+      <use href="#frosted-body" fill="none" stroke="url(#rim)" stroke-width=".9"/>
+      <path d="M31.5 45.3H53.3 C55.5 45.3 55.3 47.6 57.3 49.8 C62.2 55.2 71.3 55.2 75.6 49.3 C77.4 47 77.2 45.3 79.5 45.3 H95.7" fill="none" stroke="#304A62" stroke-opacity=".27" stroke-width="1.35" transform="translate(.1 1)"/>
+      <path d="M31.5 45.3H53.3 C55.5 45.3 55.3 47.6 57.3 49.8 C62.2 55.2 71.3 55.2 75.6 49.3 C77.4 47 77.2 45.3 79.5 45.3 H95.7" fill="none" stroke="#fff" stroke-opacity=".94" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M32.6 45.7h2.6v56.6h-2.6q-1.2 0-1.2-1.5V47q0-1.3 1.2-1.3Z" fill="url(#fillet)"/>
+    </g></g>
+  </g>
+</svg>
