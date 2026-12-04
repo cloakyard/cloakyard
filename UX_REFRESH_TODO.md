@@ -1,6 +1,6 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.8.3 aligns compact editor Export controls across PDF, IMG and Resume. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.8.12 aligns public entry, privacy navigation and landing artwork across the family. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
 
 CloakIMG implementation and deployment are verified; see Phase 6 and the
 [release ledger](docs/air/cloakimg-release-2026-10-30.md). Physical device/assistive
@@ -24,6 +24,10 @@ integration and dev → main PR merges after all remaining work is complete, wit
 deployment preparation. This supersedes older local-only notes for that final
 sequence, without closing any unresolved acceptance gate.
 The separately requested Drop installer now uses Air.
+
+## Family entry and privacy — 2026-12-04
+
+The [follow-up audit](docs/air/family-entry-verification-2026-12-04.md) records the seven repaired findings, product-level coverage and remaining device checks.
 
 ## Air family icons — 2026-12-01
 

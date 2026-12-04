@@ -2,6 +2,8 @@
 
 **December 4, 2026 · Local production builds · Air 1.8.11**
 
+The [follow-up audit](family-entry-verification-2026-12-04.md) records the fixes and repeat checks for all seven findings.
+
 The seven public sites share the same header geometry, product marks and core controls. Full consistency is still open. The clearest user-facing defects are a skipped CloakResume animation and a broken Back journey from CloakPDF’s home logo. This review compares the committed candidates and records findings for the next design pass.
 
 [Phone comparison in dark appearance](evidence/family-consistency-2026-12-04/phone-dark.webp) · [Desktop comparison in light appearance](evidence/family-consistency-2026-12-04/desktop-light.webp) · [Measurements, revisions and per-view coverage](evidence/family-consistency-2026-12-04/results.json)

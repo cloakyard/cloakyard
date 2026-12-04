@@ -1,3 +1,4 @@
+import { privacyPage } from "./scripts/privacy-build";
 import { gzipSync } from "node:zlib";
 import react from "@vitejs/plugin-react";
 import { defaultExclude, defineConfig } from "vite-plus";
@@ -5,10 +6,13 @@ import { defaultExclude, defineConfig } from "vite-plus";
 export default defineConfig({
   test: { exclude: [...defaultExclude, ".agents/skills/**", ".claude/skills/**"] },
   build: {
-    rollupOptions: { input: { main: "index.html", recovery: "404.html" } },
+    rollupOptions: {
+      input: { main: "index.html", privacy: "privacy/index.html", recovery: "404.html" },
+    },
   },
   plugins: [
     react(),
+    privacyPage(),
     {
       name: "air-home-asset-budgets",
       generateBundle(_options, bundle) {

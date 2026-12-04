@@ -163,7 +163,7 @@ export default function App() {
           </>
         )}
       </main>
-      <Footer />
+      <Footer privacy={privacy} />
     </div>
   );
 }

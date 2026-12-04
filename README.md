@@ -49,7 +49,7 @@ data saving and constrained devices use the static artwork.
 
 ## Privacy
 
-The directory has no accounts, analytics or runtime data API. Browsers request static website assets; each linked app owns its own processing, storage and privacy policy. Read the [website policy](https://cloakyard.com/?view=privacy).
+The directory has no accounts, analytics or runtime data API. Browsers request static website assets; each linked app owns its own processing, storage and privacy policy. Read the [website policy](https://cloakyard.com/privacy/).
 
 - **Open source** — the code is part of the product and should be readable, auditable, and welcoming to improve.
 - **Privacy by architecture** — local processing and minimal network surfaces come before privacy copy.
@@ -95,7 +95,7 @@ The production site is a small client-rendered React app. There is no router, ba
 
 ## Design and assets
 
-This repository owns the [portable Air contract](design/air/contract.md), [reference and tokens](design/air/README.md), and [component matrix](design/air/COMPONENTS.md). The current pinned baseline is Air 1.8.11. Product copies are generated with `node scripts/sync-air-design.mjs --bundle`; verify them with `--bundle --check`.
+This repository owns the [portable Air contract](design/air/contract.md), [reference and tokens](design/air/README.md), and [component matrix](design/air/COMPONENTS.md). The current pinned baseline is Air 1.8.12. Product copies are generated with `node scripts/sync-air-design.mjs --bundle`; verify them with `--bundle --check`.
 
 Read [DESIGN.md](DESIGN.md) before UI changes. The [refresh ledger](UX_REFRESH_TODO.md) and [handoff](docs/air/RESUME.md) distinguish verified software coverage from open physical-device acceptance. [README guidance](docs/README_STANDARD.md) defines the family documentation structure. The [social preview workflow](docs/air/social-previews.md) uses `artwork/social.json` and `vp run generate:og` with the shared Air template.
 

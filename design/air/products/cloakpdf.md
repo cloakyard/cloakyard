@@ -485,8 +485,8 @@
 
 - The product mark shows a folded paper report inside a blue frosted file. Keep
   the heading exposed and the printed table visible through the front pocket.
-- The landing fans three matte pages and one frosted cover behind an anchored
-  report. Keep their stacking order and the real file picker fixed. Static and
+- The landing opens a photograph and a loose sheet around an anchored
+  report in a blue frosted sleeve over 1,450ms. Keep their stacking order and the real file picker fixed. Static and
   reduced-motion visits show the opened stack. The marked report and the signed
   page share one binding in Combine & convert. At the privacy chapter the signed
   page enters a frosted sleeve. Only the print behind its lip softens. Pause

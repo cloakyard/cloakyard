@@ -651,7 +651,7 @@ async function verifyReadingHistory(page, url, width, height) {
     saved,
   );
 
-  const privacy = page.locator('footer a[href="/?view=privacy"]');
+  const privacy = page.locator('footer a[href="/privacy/"]');
   await privacy.evaluate((link) => {
     scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
     link.focus({ preventScroll: true });
@@ -659,13 +659,13 @@ async function verifyReadingHistory(page, url, width, height) {
   const mark = page.locator("[data-paper-close]");
   await mark.locator('.air-artwork-replay[aria-disabled="false"]').waitFor();
   await privacy.press("Enter");
-  await page.waitForURL(new URL("?view=privacy", url).href);
+  await page.waitForURL(new URL("/privacy/", url).href);
   await page.setViewportSize({ width: height, height: width });
   await page.goBack();
   await page.waitForFunction(
     () =>
       document.documentElement.scrollHeight - innerHeight - scrollY <= 1 &&
-      document.activeElement?.matches('footer a[href="/?view=privacy"]'),
+      document.activeElement?.matches('footer a[href="/privacy/"]'),
   );
   await mark.scrollIntoViewIfNeeded();
   await page.waitForSelector("[data-paper-close][data-art-state]");
@@ -929,7 +929,19 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
             ) < 1
           );
         });
-        await page.locator(".tool-nudge").first().click();
+        // A locator click can scroll a fully visible shelf back into its flight path.
+        // Hit the shelf where a reader sees it after the native anchor settles.
+        const point = await page
+          .locator(".tool-nudge")
+          .first()
+          .evaluate((button) => {
+            const bounds = button.getBoundingClientRect();
+            const x = bounds.left + bounds.width / 2;
+            const y = bounds.top + bounds.height / 2;
+            return document.elementFromPoint(x, y) === button ? { x, y } : null;
+          });
+        assert.ok(point, "The settled logo must accept a pointer on its visible shelf");
+        await page.mouse.click(point.x, point.y);
         assert.equal(
           await page
             .locator(".tool-paper")

@@ -1,6 +1,6 @@
 # Repository guidance
 
-Read `AGENTS.md` and the complete `DESIGN.md` before visible changes. Air 1.8.10 is
+Read `AGENTS.md` and the complete `DESIGN.md` before visible changes. The generated Air specification is
 the implementation baseline. `design/air/` in this repository owns the family
 contract; products receive self-contained, pinned copies.
 
@@ -87,7 +87,7 @@ Keep `index.html` OG/Twitter/JSON-LD and theme colours, `artwork/social.json` an
 1200×630 `public/og.png`, README, sitemap and registry aligned. Brand artwork is a
 brand asset; it does not define UI control colours. No remote icon fallback is needed.
 
-Cloudflare Workers serves `dist/` with SPA not-found handling (`wrangler.jsonc`).
+Cloudflare Workers serves the built assets and a standalone 404. The public privacy page is rendered at build time. The worker maps the legacy `?view=privacy` address to that same document.
 The home stays a directory and statement of principles, not per-product marketing.
 Track phases and remaining device gates in `UX_REFRESH_TODO.md`; record evidence
 before committing each bounded piece. Do not equate home completion with family

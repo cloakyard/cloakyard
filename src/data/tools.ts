@@ -12,7 +12,7 @@ export interface ProductivityTool extends YardProject {
   /** Optional selected-caption copy. The directory platform lists installation requirements. */
   hangerCaption?: string;
   privacy: string;
-  status: "Live" | "Beta" | "Preview";
+  status: "Live" | "Beta" | "Public beta";
   logo: string;
   compactLogo?: string;
   /** Transparent inset on each side of the circular master, as a fraction of the image. */
@@ -101,7 +101,7 @@ export const productivityTools: ProductivityTool[] = [
     hangerCaption: nativeSwiftCaption,
     platform: "macOS 27+ · Apple silicon",
     privacy: "Files stay local",
-    status: "Preview",
+    status: "Public beta",
     logo: "/brands/cloaktools-mark.svg",
   },
 ];

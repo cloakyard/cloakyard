@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-04",
+  "air": "1.8.12",
+  "builds": [
+    {
+      "app": "cloakyard",
+      "entrySHA256": "fa675af201174e73faa2bfdf6be61fc32cbc269db0114d65b0e738da7cfdd03d",
+      "socialImageSHA256": "13551318e74939a1ecf23a1e385b69a738ba27e1999f52d548adf87222af19d3",
+      "policySHA256": "93442dc75bc4ad5db839d5554db678531a9cb1ac995737d52caec8f329acc23a"
+    },
+    {
+      "app": "cloakpdf",
+      "entrySHA256": "b4d966190d33c9dccee1814e0d42d91af568e117946debceff6746ac183de385",
+      "socialImageSHA256": "a2b15a6fb43f0a071d0cd803b29dbb767e2fff5e375a1f72c62a75c402536b4e",
+      "policySHA256": "c2d394b51ce52ea198628e9bbdb6a40236076aa47522947129fc412dc53ea85b",
+      "subpathAssetAndBrandLinks": [
+        "/preview/assets/privacy-DdwqGgN1.js",
+        "/preview/assets/air-DGnJBJba.css",
+        "/preview/assets/air-entry-La0pYou_.css",
+        "/preview/"
+      ]
+    },
+    {
+      "app": "cloakdrop",
+      "entrySHA256": "cfb1044c300ec651324726cb0a732173e9df54d831ff54a7f657cc0cb0f959a4",
+      "socialImageSHA256": "d2cbbe2b795c4a0cb48f5c83b00ab0b5639114d0f757afdd15ccc04a3d447ca1",
+      "policySHA256": "cef3131035b6942fbc92c0622d569d4dc4615c45faba625a18448d74132b18b2"
+    },
+    {
+      "app": "cloakresume",
+      "entrySHA256": "ebf2572df6abb1aecbfb0c5c213689672abf178dfdbb7ab31dc61b8c1c928dbf",
+      "socialImageSHA256": "87960feb1481c9c8dccd28418cdc53fb9f11c6f9d7b4856889e9fd8ce21299b3",
+      "policySHA256": "9101ca88f37e192be7f8373358cc79196126f61294b43ad2cfed98e8db093f18",
+      "subpathAssetAndBrandLinks": [
+        "/preview/assets/privacy-CW38RAw9.js",
+        "/preview/assets/air-DGnJBJba.css",
+        "/preview/assets/air-entry-Bp0jHgMR.css",
+        "/preview/"
+      ]
+    },
+    {
+      "app": "cloakroll",
+      "entrySHA256": "78866d892b8fc433a05d1226d1ad7874d5d49c64209660405f150bb4f53cad19",
+      "socialImageSHA256": "2ebdbf0afa2807d8201b6ff4f37546961eb19cb382b2612e608b9fe9e2f489af",
+      "policySHA256": "66110ae7aecc70b8d08ba0f114ca857ce685e27e789b9e4b4131bf904fb0f9c5"
+    },
+    {
+      "app": "cloakimg",
+      "entrySHA256": "26ec3a3553c36360e21f65cef71aa648b655b4e8cb61f1604ef3ef5eb7ec31d2",
+      "socialImageSHA256": "316737dcb0c0168223821f97cebb0c519b0871b27be70081672efbc720a80314",
+      "policySHA256": "31219ddd8899d5ae06541b374da8bacfbca3d6252267895ad3a7ed0872e839e3"
+    },
+    {
+      "app": "cloaktools",
+      "entrySHA256": "3a8e7c352c737364dbdeb770f54fad467a5e8289d0ca4d30314d951cf5abaef1",
+      "socialImageSHA256": "6cd4f57b4b86a2ae308f747a4d0c094f817543b88396ed9c0d742d34e70eb998",
+      "policySHA256": "e5de1f24f7974af77b82d10f8b65a26b30bd72d332c821c1b70bdc238d4cbef1"
+    }
+  ],
+  "scope": [
+    "Emulated mobile and tablet input",
+    "Physical touch and trackpad feel, VoiceOver speech, remote production routing, live model inference and native macOS app interiors outside this run"
+  ],
+  "family": {
+    "engine": "Chrome/158.0.8127.108",
+    "layouts": 756,
+    "secondary": 336,
+    "interactions": 454,
+    "failures": 0,
+    "errors": 0
+  },
+  "homeLayoutsPerProduct": {
+    "cloakdrop": 108,
+    "cloakimg": 108,
+    "cloakpdf": 108,
+    "cloakresume": 108,
+    "cloakroll": 108,
+    "cloaktools": 108,
+    "cloakyard": 108
+  },
+  "homeViewportWidths": [
+    320, 375, 390, 430, 639, 640, 641, 703, 704, 705, 767, 768, 769, 844, 863, 864, 865, 959, 960,
+    961, 1023, 1024, 1025, 1280, 1366, 1440, 1920
+  ],
+  "homepageFontSizes": [16, 32],
+  "compositionCaptures": 56,
+  "privacy": {
+    "layouts": 476,
+    "journeys": 29,
+    "failures": 0,
+    "errors": 0,
+    "scriptFreeVisitsPerProduct": {
+      "cloakdrop": 4,
+      "cloakimg": 4,
+      "cloakpdf": 12,
+      "cloakresume": 12,
+      "cloakroll": 4,
+      "cloaktools": 4,
+      "cloakyard": 12
+    },
+    "brandBackPerEngine": {
+      "chromium": 7,
+      "webkit": 7
+    },
+    "commandClickNewTabPerEngine": {
+      "chromium": 7,
+      "webkit": 7
+    },
+    "forwardIncludedInPolicyJourneys": true,
+    "localWorkerLegacyRoutes": ["/?view=privacy", "/index.html?ref=bookmark&view=privacy"]
+  },
+  "logos": {
+    "productMasterPixelComparisons": {
+      "cloakpdf": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloakdrop": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloakresume": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloakroll": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloakimg": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      },
+      "cloaktools": {
+        "light": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        },
+        "dark": {
+          "meanRGB": 0,
+          "changedPercent": 0
+        }
+      }
+    },
+    "renderedDirectoryComparisons": 60
+  },
+  "motion": {
+    "webkit": {
+      "layouts": 154,
+      "fallbacks": 29,
+      "lifecycle": 6,
+      "stylesheetStartup": 6,
+      "errors": 0
+    },
+    "chromiumLandingRevealCases": {
+      "cloakdrop": 44,
+      "cloakimg": 44,
+      "cloakpdf": 44,
+      "cloakresume": 44,
+      "cloakroll": 44,
+      "cloaktools": 44,
+      "cloakyard": 44
+    },
+    "directoryGrowth": {
+      "layouts": 24,
+      "handoffs": 4,
+      "fallbacks": 6,
+      "errors": 0
+    },
+    "coldResumeWebKitWithTwoSecondCSSDelay": [
+      {
+        "states": ["loading", "loading", "offscreen", "playing", "complete"],
+        "cssAdjustedWidth": 358,
+        "playbackMilliseconds": 1061
+      },
+      {
+        "states": ["loading", "loading", "offscreen", "playing", "complete"],
+        "cssAdjustedWidth": 358,
+        "playbackMilliseconds": 1051
+      },
+      {
+        "states": ["loading", "loading", "offscreen", "playing", "complete"],
+        "cssAdjustedWidth": 358,
+        "playbackMilliseconds": 1059
+      }
+    ]
+  },
+  "sharedEditors": {
+    "chromium": {
+      "rows": 66,
+      "errors": 0
+    },
+    "webkit": {
+      "rows": 66,
+      "errors": 0
+    }
+  },
+  "fileIntake": {
+    "chromium": {
+      "surfaces": 128,
+      "journeys": 8,
+      "errors": 0
+    },
+    "webkit": {
+      "surfaces": 128,
+      "journeys": 8,
+      "errors": 0
+    }
+  },
+  "realWorkerNotices": {
+    "rows": 528,
+    "captures": 216,
+    "errors": 0
+  },
+  "pdf": {
+    "editor": {
+      "result": 176,
+      "errors": 0
+    },
+    "tools": [
+      "Annotate",
+      "Attach",
+      "Auto-fill",
+      "Bates",
+      "Bookmarks",
+      "Crop",
+      "Erase",
+      "Fill form",
+      "Find & Act",
+      "Header & footer",
+      "Metadata",
+      "N-up",
+      "OCR",
+      "Organize",
+      "Page numbers",
+      "QR / barcode",
+      "Redact",
+      "Scrub",
+      "Select text",
+      "Signature",
+      "Stamp",
+      "Trim headers & footers"
+    ],
+    "standalone": [
+      "Merge",
+      "Images to PDF",
+      "Extract Images",
+      "Password",
+      "Compare",
+      "Digital signature"
+    ],
+    "askPDFLayouts": 448,
+    "AI": "Fixture-backed indexing, empty, no-text, failure, answer, and long-content states."
+  },
+  "resume": {
+    "entry": {
+      "layouts": 335,
+      "journeys": 14,
+      "errors": 0,
+      "requests": 0
+    },
+    "sectionLayouts": {
+      "layouts": 1666,
+      "contrasts": 16,
+      "errors": 0
+    },
+    "sections": [
+      "Awards",
+      "Certifications",
+      "Contact",
+      "Custom",
+      "Education",
+      "Experience",
+      "Interests & tools",
+      "Languages",
+      "Profile",
+      "Projects",
+      "Quick stats",
+      "Skills",
+      "Target JD"
+    ],
+    "ats": {
+      "records": 960,
+      "captures": 48,
+      "errors": 0
+    },
+    "gallery": {
+      "layouts": 386,
+      "contrasts": 8,
+      "errors": 0
+    }
+  },
+  "img": {
+    "inspectorLayouts": {
+      "results": 780,
+      "failures": 0,
+      "errors": 0,
+      "requests": 0
+    },
+    "tools": [
+      "Adjust",
+      "Border",
+      "Color picker",
+      "Crop & rotate",
+      "Draw",
+      "Emoji",
+      "Filters",
+      "Frame",
+      "ID photo sheet",
+      "Levels",
+      "Move",
+      "Pen",
+      "Perspective",
+      "Place image",
+      "Portrait blur",
+      "Redact",
+      "Relight",
+      "Remove BG",
+      "Resize",
+      "Selective color",
+      "Shapes",
+      "Spot heal",
+      "Tap to fix",
+      "Text",
+      "Time of day",
+      "Watermark"
+    ],
+    "inspectorWidths": [320, 375, 390, 430, 768, 844, 1024, 1280, 1366, 1440, 1920],
+    "baseTextSizes": [16, 32],
+    "toolStates": {
+      "results": 480,
+      "failures": 0,
+      "errors": 0,
+      "requests": 0
+    },
+    "batch": {
+      "rows": 176,
+      "errors": 0
+    },
+    "zipDownloads": 44
+  },
+  "nativeSites": {
+    "drop": {
+      "layouts": 432,
+      "journeys": 34,
+      "captures": 35
+    },
+    "roll": "Checked generated routes, anchors, assets, canonical domain and release destination.",
+    "tools": {
+      "routes": 7,
+      "checkedLinksAssetsAnchors": 250
+    }
+  },
+  "kerr": {
+    "visits": 16,
+    "audioPicker": "audio/*"
+  },
+  "testSuites": {
+    "pdf": 491,
+    "img": 510,
+    "resume": 480
+  },
+  "appReviewCommits": {
+    "cloakdrop": "56c9f09b63",
+    "cloakimg": "88e9b7a7bd",
+    "cloakpdf": "cf36467175",
+    "cloakresume": "8edb81dd32",
+    "cloakroll": "6fea79c37b",
+    "cloaktools": "9abbf4daa4"
+  },
+  "directoryReviewBranch": "codex/file-intake-audit"
+}

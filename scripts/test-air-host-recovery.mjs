@@ -19,7 +19,24 @@ try {
         assert.equal(new URL(page.url()).origin, origin);
         assert.equal(new URL(page.url()).pathname, "/");
       }
-      console.log(origin, "served a 404 and a working return link at both depths.");
+      await page.goto(origin + "/privacy/");
+      const title = page.getByRole("heading", { level: 1, name: "Privacy policy" });
+      await title.waitFor();
+      const section = await page.locator(".air-contents nav a").first().getAttribute("href");
+      assert.ok(section?.startsWith("#"));
+      const brand = (await page.locator(".air-page-brand").first().innerText()).trim();
+      if (["Cloakyard", "CloakPDF", "CloakResume"].includes(brand)) {
+        for (const path of ["/?view=privacy", "/index.html?view=privacy"]) {
+          const response = await page.goto(origin + path + section);
+          assert.equal(response?.status(), 200, origin + path);
+          await title.waitFor();
+          assert.ok(await page.locator(section).isVisible());
+        }
+      }
+      console.log(
+        origin,
+        "served readable policies, supported permalinks and working 404 recovery.",
+      );
     } finally {
       await page.close();
     }
