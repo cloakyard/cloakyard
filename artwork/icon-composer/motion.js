@@ -33,18 +33,22 @@ function mountScene(figure) {
     }));
     const fade = parseFloat(getComputedStyle(root).getPropertyValue("--air-motion-press"));
     const total = duration + 2 * fade;
+    // Share one opacity budget across the transparent edges and shadows.
+    const blend = [
+      { opacity: 1 },
+      { opacity: 0, offset: fade / total },
+      { opacity: 0, offset: 1 - fade / total },
+      { opacity: 1 },
+    ];
+    const timing = { duration: total, easing: "linear" };
     root.prepend(parts);
     await animate([
       { element: sheet, keyframes, options: { duration, delay: fade, easing: "linear" } },
+      { element: still, keyframes: blend, options: timing },
       {
-        element: still,
-        keyframes: [
-          { opacity: 1 },
-          { opacity: 0, offset: fade / total },
-          { opacity: 0, offset: 1 - fade / total },
-          { opacity: 1 },
-        ],
-        options: { duration: total, easing: "linear" },
+        element: parts,
+        keyframes: blend.map((frame) => ({ ...frame, opacity: 1 - frame.opacity })),
+        options: timing,
       },
     ]);
   }

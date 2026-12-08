@@ -169,6 +169,10 @@ a img {
   display: block;
   max-width: none;
 }
+/* The isolated artwork keeps this cross-fade local to the two renders. */
+.parts + img {
+  mix-blend-mode: plus-lighter;
+}
 @container (max-width: 68rem) {
   .scenes figure {
     flex-basis: calc(50% - 8px);

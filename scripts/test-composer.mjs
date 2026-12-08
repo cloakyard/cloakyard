@@ -50,6 +50,17 @@ for (const engine of [chromium, webkit]) {
         }),
       );
       assert.ok(runs.every(Boolean));
+      // No change in shadows or silhouette before the first movement.
+      await all.evaluateAll((roots) => {
+        for (const root of roots) {
+          for (const animation of root.getAnimations({ subtree: true })) {
+            animation.pause();
+            animation.currentTime = 0;
+          }
+        }
+      });
+      const first = await page.locator(".scenes").screenshot();
+      assert.ok(first.equals(still), "Replay must start on the original still");
       const samples = await all.evaluateAll((roots) =>
         roots.map((root) => {
           const sheet = root.querySelector(".parts img");
@@ -70,6 +81,7 @@ for (const engine of [chromium, webkit]) {
             );
           });
           animation.currentTime = saved;
+          for (const run of root.getAnimations({ subtree: true })) run.play();
           return (
             valid &&
             sheet.src.endsWith("-motion-" + document.documentElement.dataset.airTheme + ".webp")
