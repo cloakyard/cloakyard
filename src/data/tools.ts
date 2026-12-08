@@ -32,8 +32,7 @@ export const productivityTools: ProductivityTool[] = [
     platform: "Web · PWA",
     privacy: "Files stay local",
     status: "Live",
-    logo: "/brands/cloakpdf-mark.svg",
-    compactLogo: "/brands/cloakpdf-mark-compact.svg",
+    logo: "/composer/cloakpdf-light.webp",
   },
   {
     name: "CloakResume",
@@ -46,8 +45,7 @@ export const productivityTools: ProductivityTool[] = [
     platform: "Web · PWA",
     privacy: "Drafts stay local",
     status: "Live",
-    logo: "/brands/cloakresume-mark.svg",
-    compactLogo: "/brands/cloakresume-mark-compact.svg",
+    logo: "/composer/cloakresume-light.webp",
   },
   {
     name: "CloakIMG",
@@ -59,7 +57,7 @@ export const productivityTools: ProductivityTool[] = [
     platform: "Web · PWA",
     privacy: "Pixels stay local",
     status: "Live",
-    logo: "/brands/cloakimg-mark.svg",
+    logo: "/composer/cloakimg-light.webp",
   },
   {
     name: "CloakDrop",
@@ -73,8 +71,7 @@ export const productivityTools: ProductivityTool[] = [
     platform: "macOS 26+ · Apple silicon",
     privacy: "Zero telemetry",
     status: "Beta",
-    logo: "/brands/cloakdrop-mark.svg",
-    logoInset: 3 / 128,
+    logo: "/composer/cloakdrop-light.webp",
   },
   {
     name: "CloakRoll",
@@ -88,7 +85,7 @@ export const productivityTools: ProductivityTool[] = [
     platform: "macOS 26+ · Apple silicon",
     privacy: "Originals stay yours",
     status: "Beta",
-    logo: "/brands/cloakroll-mark.svg",
+    logo: "/composer/cloakroll-light.webp",
   },
   {
     name: "CloakTools",
@@ -102,7 +99,7 @@ export const productivityTools: ProductivityTool[] = [
     platform: "macOS 27+ · Apple silicon",
     privacy: "Files stay local",
     status: "Public beta",
-    logo: "/brands/cloaktools-mark.svg",
+    logo: "/composer/cloaktools-light.webp",
   },
 ];
 

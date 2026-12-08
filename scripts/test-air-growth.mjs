@@ -499,34 +499,29 @@ async function verifyFolioLeaves(page) {
   const book = page.locator(".principle-portfolio");
   const frame = book.locator(".portfolio-scene");
   await frame.scrollIntoViewIfNeeded();
-  for (const pose of [0, 1, 2]) {
+  const pages = new Set();
+  for (const [pose, suffix] of ["", "-open", "-care"].entries()) {
     const choice = book.locator(".principle-choice").nth(pose);
-    const plate = book.locator(`[data-folio-principle="${pose}"]`);
-    assert.equal(await plate.locator("text").textContent(), await choice.textContent());
     await choice.evaluate((button) => button.click());
-    await page.waitForFunction((pose) => {
-      const book = document.querySelector(".principle-portfolio");
+    await page.waitForFunction((suffix) => {
+      const image = document.querySelector(".portfolio-scene picture img");
+      const appearance = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       return (
-        Number(book.dataset.portfolio) === pose &&
-        !book
-          .querySelector(".portfolio-book")
-          .getAnimations({ subtree: true })
-          .some((a) => a.playState === "running")
+        image.complete &&
+        image.naturalWidth === 1200 &&
+        image.currentSrc.endsWith("cloakyard-folio" + suffix + "-" + appearance + ".webp") &&
+        !document.querySelector(".portfolio-scene .air-composer-frames")
       );
-    }, pose);
-    const ink = await paintedShare(page, frame, plate);
+    }, suffix);
+    assert.equal(await choice.getAttribute("aria-pressed"), "true");
+    const still = frame.locator("picture img");
     assert.ok(
-      ink > 0.001,
-      `Principle ${pose + 1} must visibly print its own illustration and title (share ${ink})`,
+      (await paintedShare(page, frame, still)) > 0.18,
+      "The complete spread must be visible",
     );
-    if (pose === 0) {
-      const coating = await paintedShare(page, frame, book.locator(".portfolio-cover"));
-      assert.ok(
-        coating > 0.018,
-        "The closed translucent cover must add visible material while the paper remains readable",
-      );
-    }
+    pages.add((await frame.screenshot()).toString("base64"));
   }
+  assert.equal(pages.size, 3, "All three principles must paint distinct pages");
 }
 
 /** The disk follows the native view timeline in either scroll direction. */
@@ -557,9 +552,7 @@ async function verifyBook(page) {
   const book = page.locator(".principle-portfolio");
   await book.evaluate(async (el) => {
     const choices = el.querySelectorAll(".principle-choice");
-    const binding = el.querySelector(".portfolio-binding");
-    const leaf = el.querySelector(".portfolio-sheet-front");
-    const cover = el.querySelector(".portfolio-cover");
+    const binding = el.querySelector(".portfolio-scene picture img");
     const middle = (node) => {
       const r = node.getBoundingClientRect();
       return r.x + r.width / 2;
@@ -592,20 +585,14 @@ async function verifyBook(page) {
     for (const pose of [0, 1, 2, 0]) {
       choices[pose].click();
       await frame();
-      do {
-        await frame();
-        if (Math.abs(middle(binding) - spine) > 2)
-          throw new Error("The bound spine slides while its cover or page is turning");
-      } while (
-        el
-          .querySelector(".portfolio-book")
-          .getAnimations({ subtree: true })
-          .some((effect) => effect.playState === "running")
-      );
-      const coverOnLeft = middle(cover) < spine;
-      const pageOnLeft = middle(leaf) < spine;
-      if (coverOnLeft !== pose > 0 || pageOnLeft !== (pose === 2))
-        throw new Error(`Cover or illustrated page landed on the wrong side in book pose ${pose}`);
+      await frame();
+      if (Math.abs(middle(binding) - spine) > 2)
+        throw new Error("The spread shifted while changing pages");
+      if (
+        Number(el.dataset.portfolio) !== pose ||
+        choices[pose].getAttribute("aria-pressed") !== "true"
+      )
+        throw new Error("The selected principle and the visible page disagree");
     }
   });
   for (const pose of [2, 0, 1, 2, 1, 0]) {
@@ -783,7 +770,7 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       const header = page.locator(".site-header .air-page-mark");
       assert.equal(
         await header.evaluate((img) => img.currentSrc.replace(location.origin, "")),
-        colorScheme === "dark" ? "/cloakyard-mark-dark.svg" : "/cloakyard-mark.svg",
+        colorScheme === "dark" ? "/composer/cloakyard-dark.webp" : "/composer/cloakyard-light.webp",
       );
       assert.equal(await page.locator("[data-paper-slot]").count(), productivityTools.length);
       await page.evaluate(() =>
@@ -802,7 +789,7 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         await page
           .locator("[data-paper-slot] img")
           .first()
-          .evaluate((i) => i.currentSrc.endsWith("-dark.svg")),
+          .evaluate((i) => i.currentSrc.endsWith("-dark.webp")),
         colorScheme === "dark",
       );
       for (const font of [16, 32]) {
@@ -902,7 +889,8 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         const slug = await piece.getAttribute("data-paper-piece");
         const tool = productivityTools.find((item) => item.slug === slug);
         const logo = tool.compactLogo ?? tool.logo;
-        const captionSrc = colorScheme === "dark" ? logo.replace(/\.svg$/, "-dark.svg") : logo;
+        const captionSrc =
+          colorScheme === "dark" ? logo.replace(/-light\.webp$/, "-dark.webp") : logo;
         await page.waitForFunction(
           ({ name, src }) => {
             const caption = document.querySelector(".paper-caption");
@@ -1073,9 +1061,14 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       await verifyFolioLeaves(page);
       const mark = page.locator("[data-paper-close]");
       assert.ok(
-        (await paintedShare(page, mark, mark.locator("svg"))) > 0.26,
+        (await paintedShare(page, mark, mark.locator(".closing-composer"))) > 0.26,
         "The static invitation must present a complete, visible mark",
       );
+      // Inspect the individual arrival layers behind the native settled image.
+      await mark
+        .locator(".closing-composer")
+        .evaluate((image) => (image.style.visibility = "hidden"));
+      await mark.locator("svg").evaluate((svg) => (svg.style.visibility = "visible"));
       const cells = mark.locator("[data-paper-cell]");
       // The first foundation cube is almost entirely behind the other six
       // once assembled. Isolating each cell distinguishes valid occlusion

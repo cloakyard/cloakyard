@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="4 5 119 119">
+  <title>Rear tray</title>
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2=".28" y2="1">
+      <stop offset="0" stop-color="#4884ed" stop-opacity="1"/>
+      <stop offset="0.42" stop-color="#1244aa" stop-opacity="1"/>
+      <stop offset="1" stop-color="#143987" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect x="25" y="58" width="78" height="39" rx="6" fill="url(#case)"/>
+</svg>

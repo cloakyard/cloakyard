@@ -7,15 +7,15 @@ peerDependencyRules:
   allowedVersions:
     vite: "*"
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vite-plus: 1.8.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
 overrides:
   "miniflare>ws": 8.23.1
   vite@*: "catalog:"
 minimumReleaseAgeExclude:
-  - lucide-react@1.86.0
-  - wrangler@4.170.0
-  - miniflare@5.20261129.0-beta
-  - "@cloudflare/workers-utils@0.60.0"
+  - lucide-react@1.88.0
+  - wrangler@4.171.1
+  - miniflare@5.20261203.0-beta
+  - "@cloudflare/workers-utils@0.62.0"
 patchedDependencies:
-  shaders@5.0.0: patches/shaders@5.0.0.patch
+  shaders@5.0.1: patches/shaders@5.0.1.patch

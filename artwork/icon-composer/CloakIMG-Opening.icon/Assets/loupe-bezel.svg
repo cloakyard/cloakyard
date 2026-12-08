@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Loupe bezel</title>
+  <defs>
+    <linearGradient id="lens-wall" x1=".03" y1=".06" x2=".89" y2=".96">
+      <stop stop-color="#fcfcf9"/>
+      <stop offset=".18" stop-color="#eddbd1"/>
+      <stop offset=".34" stop-color="#cfb2a6"/>
+      <stop offset=".67" stop-color="#faf1e9"/>
+      <stop offset=".81" stop-color="#ba9a90"/>
+      <stop offset="1" stop-color="#d2d5d4"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(204 145) scale(1.4) rotate(-8.8) translate(-126 -82)">
+    <g transform="translate(171 64) rotate(44)">
+      <rect x="42" y="-3.7" width="14" height="7.4" rx="2.2" fill="#aa8b80" stroke="#8c736c" stroke-width=".8"/>
+      <rect x="50" y="-5.2" width="43" height="10.4" rx="5.2" fill="url(#lens-wall)" stroke="#b29c90" stroke-width="1"/>
+      <path d="M55-2.8h31" fill="none" stroke="#fff8ef" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <circle cx="171" cy="64" r="42.5" fill="none" stroke="url(#lens-wall)" stroke-width="6.7"/>
+    <circle cx="171" cy="64" r="42.5" fill="none" stroke="#fff9ed" stroke-width=".65"/>
+    <path d="M127.9 60a43.4 43.4 0 0 1 46.7-39.2" fill="none" stroke="#fffcf6" stroke-width="1.9" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M210.4 81.8a43.2 43.2 0 0 1-20.8 21.2" fill="none" stroke="#d7957e" stroke-width="1.6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

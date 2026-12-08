@@ -29,8 +29,17 @@ test("a completed illustration uses the last visibility change delivered for its
     dataset: {},
     animate() {},
   };
-  const artwork = mountAirArtwork(root, { run: async () => {}, settle() {} });
+  let runs = 0;
+  const artwork = mountAirArtwork(root, {
+    run: async () => {
+      runs++;
+    },
+    settle() {},
+  });
   try {
+    assert.equal(runs, 0, "Do not fetch a frame sheet before the artwork enters view");
+    notify([{ isIntersecting: true }]);
+    assert.equal(runs, 1);
     artwork.finish();
     for (const visible of [true, false]) {
       notify([{ isIntersecting: !visible }, { isIntersecting: visible }]);

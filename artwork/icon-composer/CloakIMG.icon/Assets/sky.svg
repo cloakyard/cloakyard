@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="1024" height="1024">
+  <title>Sky</title>
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="42" y1="31" x2="82" y2="101">
+      <stop offset="0" stop-color="#fff8e7" stop-opacity="1"/>
+      <stop offset="0.48" stop-color="#ffe5c9" stop-opacity="1"/>
+      <stop offset="1" stop-color="#efbfac" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(64 64) scale(.90) translate(-64 -64)">
+    <rect fill="url(#sky)" id="picture-window" x="26.1" y="26.1" width="75.8" height="75.8" rx="3.75"/>
+  </g>
+</svg>

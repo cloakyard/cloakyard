@@ -1,0 +1,143 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Complete",
+          "image-name": "complete.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.08
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Progress",
+          "image-name": "progress.svg"
+        },
+        {
+          "name": "Download",
+          "image-name": "download.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Progress glass",
+          "image-name-specializations": [
+            {
+              "value": "progress-glass.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "progress-glass-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.67
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.22
+      },
+      "blur-material": 0.0216,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.396,
+        "depth": 0.0783
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Zip archive",
+          "image-name": "zip-archive.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.23
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Package",
+          "image-name": "package.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.18
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Disk image",
+          "image-name": "disk-image.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.17
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ],
+  "features": ["refractivity", "specular-location"]
+}

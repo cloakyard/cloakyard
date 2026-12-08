@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="1024" height="1024">
+  <title>Paper</title>
+  <defs>
+    <linearGradient id="paper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffef9" stop-opacity="1"/>
+      <stop offset="48%" stop-color="#faf8f1" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#e9e6d9" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(1.6 0) translate(0 7.5) rotate(2 80 80)">
+    <g transform="rotate(-7 80 84)">
+      <path d="M42 25Q42 21 46 21H100L119 41V109Q119 113 115 113H46Q42 113 42 109Z" fill="url(#paper)" stroke="#abb8b7" stroke-width=".65"/>
+    </g>
+  </g>
+</svg>

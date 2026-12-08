@@ -1,0 +1,130 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Notched sleeve",
+          "image-name-specializations": [
+            {
+              "value": "notched-sleeve.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "notched-sleeve-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.74
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.19
+      },
+      "blur-material": 0.0186,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.25,
+        "depth": 0.052
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Career history",
+          "image-name": "career-history.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.2
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Year tabs",
+          "image-name": "year-tabs.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.1
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Green binding",
+          "image-name-specializations": [
+            {
+              "value": "green-binding.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "green-binding-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Milestones",
+          "image-name": "milestones.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ],
+  "features": ["refractivity", "specular-location"]
+}

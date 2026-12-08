@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Privacy leaf</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".05">
+      <stop offset="0" stop-color="#e5dcca" stop-opacity="1"/>
+      <stop offset="0.07" stop-color="#fcf7ed" stop-opacity="1"/>
+      <stop offset="0.63" stop-color="#fffdf6" stop-opacity="1"/>
+      <stop offset="1" stop-color="#f7efdd" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(200 153) rotate(-11.15) skewY(-2) scale(.942) translate(-178 -110)">
+    <path d="M180 8Q195 4 222 4H319Q335 4 335 17V189Q335 201 321 201H215Q192 201 180 208Z" fill="url(#paper)" stroke="#c9bfaa" stroke-width=".9"/>
+  </g>
+</svg>

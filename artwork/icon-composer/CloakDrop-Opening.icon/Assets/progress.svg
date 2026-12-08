@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Progress</title>
+  <g transform="translate(59 97) translate(-1 0)">
+    <path d="M127 251H271" fill="none" stroke="#1d646b" stroke-width="5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

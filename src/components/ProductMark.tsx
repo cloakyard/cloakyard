@@ -6,7 +6,10 @@ type MarkProps = Omit<ComponentProps<"img">, "src" | "alt" | "srcSet"> & { src: 
 export function ProductMark({ src, width = 36, height = 36, ...props }: MarkProps) {
   return (
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcSet={src.replace(/\.svg$/, "-dark.svg")} />
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcSet={src.replace(/-light\.webp$/, "-dark.webp")}
+      />
       <img {...props} src={src} alt="" width={width} height={height} draggable={false} />
     </picture>
   );

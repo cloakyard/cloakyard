@@ -28,7 +28,7 @@ Serve the checkout over local HTTP and point `SITE_URL` at `docs/air/components.
 Run `node scripts/test-air-light-renderer.mjs` with `PUPPETEER_MODULE` to check
 actual GPU drawing, still mode and offscreen disposal in both appearances.
 
-The build is pinned to Shaders 5.0.0. Its core registers a built-in preset catalog.
+The build is pinned to Shaders 5.0.1. Its core registers a built-in preset catalog.
 Air registers one custom generator. The build adapter
 excludes that catalog after checking its exact SHA-256 and export interface.
 The pnpm patch simplifies the color-function matcher in the embedded Color.js

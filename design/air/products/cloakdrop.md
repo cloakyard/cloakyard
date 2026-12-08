@@ -25,17 +25,16 @@
 - Policy contents derive from the same imported Markdown headings. Preserve the
   displayed revision, real HTTP 404 and native link/no-JS recovery. Same-page
   enhancement preserves Back/Forward and the next keyboard destination.
-- `artwork/social.json` and the portable social template compose the static pixel
-  file from the built landing. `scripts/make-og.sh` renders 1200×630. Keep image and
+- `artwork/social.json` and the portable social template compose the settled file
+  tray from the built landing. `scripts/make-og.sh` renders 1200×630. Keep image and
   metadata aligned; preserve native screenshots and installation guarantees.
 - `scripts/test-air-site.mjs` checks the built site with external Puppeteer tooling;
   it is not a runtime dependency. Supplement it with native browser/zoom review and
   keep physical/assistive acceptance distinct from browser input emulation.
 
-- The hero assembles frosted glass with teal edge accents into the FILE, PKG, ISO and ZIP pixel silhouettes
-  using the portable artwork lifecycle and precomputed Lucide-derived pixel masks.
-  Use the same tint, bright rim and dark edge when the disc and its engraved
-  checksum receipt align. Keep the static/no-JS FILE and the shared finite replay.
+- The hero assembles PKG, ZIP and ISO files in a teal glass tray using the
+  portable artwork lifecycle and native Composer frames. Show all three files
+  without JavaScript. Carry the engraved detail into the checksum receipt.
   Suspend offscreen/hidden and retain completion across Back/Forward restoration.
   Keep real download actions immediately available and the actual native screenshot
   in the product section below the hero. No shader, React runtime or native UI change.

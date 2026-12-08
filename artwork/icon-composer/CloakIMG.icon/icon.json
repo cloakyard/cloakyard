@@ -1,0 +1,112 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Coral dune",
+          "image-name-specializations": [
+            {
+              "value": "coral-dune.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "coral-dune-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.7
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.17
+      },
+      "blur-material": 0.029,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.46,
+        "depth": 0.12
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Sun",
+          "image-name": "sun.svg"
+        },
+        {
+          "name": "Sky",
+          "image-name-specializations": [
+            {
+              "value": "sky.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "sky-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Mat",
+          "image-name": "mat.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.06
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Crop frame",
+          "image-name-specializations": [
+            {
+              "value": "crop-frame.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "crop-frame-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.17
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ],
+  "features": ["refractivity", "specular-location"]
+}

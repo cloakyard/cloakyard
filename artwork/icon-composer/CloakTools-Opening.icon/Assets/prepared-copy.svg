@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Prepared copy</title>
+  <defs>
+    <linearGradient id="sample-paper" x2=".85" y2="1">
+      <stop stop-color="#fffffc"/>
+      <stop offset=".68" stop-color="#f8f5ee"/>
+      <stop offset="1" stop-color="#eae5da"/>
+    </linearGradient>
+    <linearGradient id="proof-sky" x2=".28" y2="1">
+      <stop stop-color="#fdf0d9"/>
+      <stop offset="1" stop-color="#f7c68f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(199 156) scale(.876) translate(-234 -59)">
+    <g transform="translate(186 60) rotate(5 48 36) scale(1.22)">
+      <rect x="3" y="4" width="81" height="59" rx="4" fill="#aa9f94"/>
+      <rect x="2" y="2" width="81" height="59" rx="4" fill="url(#sample-paper)" stroke="#bfb6a7"/>
+      <rect x="8" y="8" width="69" height="43" rx="1" fill="url(#proof-sky)"/>
+      <circle cx="60" cy="20" r="7.5" fill="#f4a33c"/>
+      <path d="m8 39 20-18 16 15 10-8 23 13v10H8Z" fill="#ae87a2"/>
+      <path d="m8 45 19-11 16 8 14-7 20 10v6H8Z" fill="#665b78"/>
+    </g>
+  </g>
+</svg>

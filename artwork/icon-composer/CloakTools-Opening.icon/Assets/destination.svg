@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Destination</title>
+  <defs>
+    <linearGradient id="sample-paper" x2=".85" y2="1">
+      <stop stop-color="#fffffc"/>
+      <stop offset=".68" stop-color="#f8f5ee"/>
+      <stop offset="1" stop-color="#eae5da"/>
+    </linearGradient>
+    <linearGradient id="sample-glass" x1=".06" x2=".85" y2="1">
+      <stop stop-color="#eef6ff"/>
+      <stop offset=".32" stop-color="#c9d9ed"/>
+      <stop offset=".65" stop-color="#e3edf8"/>
+      <stop offset="1" stop-color="#a8c2e4"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(199 156) scale(.876) translate(-234 -59)">
+    <g transform="translate(284 -13) rotate(8 64 52) scale(1.73)">
+      <rect x="3" y="4" width="73" height="52" rx="6" fill="#94a2b3"/>
+      <rect x="1.5" y="1.5" width="73" height="52" rx="6" fill="url(#sample-paper)" stroke="#9ba9b9"/>
+      <path d="M2 15h72" stroke="#bbc3cc"/>
+      <g fill="#8396ad">
+        <circle cx="10" cy="9" r="1.6"/>
+        <circle cx="16" cy="9" r="1.6"/>
+        <circle cx="22" cy="9" r="1.6"/>
+      </g>
+      <circle cx="38" cy="34" r="12" fill="url(#sample-glass)" stroke="#839bb9"/>
+      <path d="m44.5 26.5-4 10-9 5 4-10Z" fill="#3767a9"/>
+    </g>
+  </g>
+</svg>

@@ -129,6 +129,13 @@ export function ClosingGlassMark({ completedOnReturn }: { completedOnReturn: boo
           </g>
         ))}
       </svg>
+      <img
+        className="closing-composer"
+        src={dark ? "/composer/cloakyard-dark.webp" : "/composer/cloakyard-light.webp"}
+        alt=""
+        width="512"
+        height="512"
+      />
       <button
         type="button"
         className="air-artwork-replay"
