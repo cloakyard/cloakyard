@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { folio, prepareFolio, sequence } from "./folio-motion.mjs";
 import { samplePoses, positionLayer } from "./composer-motion.mjs";
 
 const root = fileURLToPath(new URL("../artwork/icon-composer/", import.meta.url));
@@ -193,14 +194,16 @@ async function drawFrame(sheet, { png, masks, index, columns }) {
   output.drawImage(frame, (index % columns) * 512, Math.floor(index / columns) * 384, 512, 384);
 }
 
-async function exportMotion(page, work, bundle, appearance, layers, scenes) {
+async function exportMotion(page, work, bundle, appearance, layers, scenes, pose, outputs) {
   const files = layers.map((layer) => layer["image-name"]);
   const names = files.map((file) => file.replace(/(-dark)?\.svg$/, ""));
   const source = join(work, bundle);
   const assets = await Promise.all(
     files.map((file) => readFile(join(source, "Assets", file), "utf8")),
   );
-  const { poses, duration } = await page.evaluate(samplePoses, bundle, names, airStyles);
+  const { poses, duration } = pose
+    ? sequence
+    : await page.evaluate(samplePoses, bundle, names, airStyles);
   const frames = poses.length;
   const columns = 8;
   const rows = Math.ceil(frames / columns);
@@ -225,10 +228,14 @@ async function exportMotion(page, work, bundle, appearance, layers, scenes) {
         await rm(project, { force: true, recursive: true });
         await cp(source, project, { recursive: true });
         for (let index = slot; index < frames; index += workers) {
-          const layersForFrame = assets.map((svg, i) => positionLayer(svg, names[i], poses[index]));
+          const layersForFrame = assets.map((svg, i) =>
+            (pose?.layer ?? positionLayer)(svg, names[i], poses[index]),
+          );
           await Promise.all(
             layersForFrame.map((svg, i) => writeFile(join(project, "Assets", files[i]), svg)),
           );
+          const metadata = pose?.metadata(index);
+          if (metadata) await writeFile(join(project, "icon.json"), metadata);
           const png = await nativeRender(project, appearance, "macOS", 1024);
           const masks = layersForFrame.map(silhouette);
           await page.evaluate(drawFrame, sheet, { png, masks, index, columns });
@@ -240,7 +247,19 @@ async function exportMotion(page, work, bundle, appearance, layers, scenes) {
     const file = bundle.replace(".icon", "-motion-" + appearance + ".webp").toLowerCase();
     await writeFile(join(work, file), Buffer.from(url.split(",")[1], "base64"));
     console.log(bundle, appearance, frames, "native frames");
-    return file;
+    outputs.push(file);
+    if (pose) {
+      const preview = await sheet.evaluate((canvas) => {
+        const tile = document.createElement("canvas");
+        tile.width = 512;
+        tile.height = 384;
+        tile.getContext("2d").drawImage(canvas, 0, 0);
+        return tile.toDataURL("image/webp", 0.88);
+      });
+      const closed = file.replace("-motion-", "-closed-");
+      await writeFile(join(work, closed), Buffer.from(preview.split(",")[1], "base64"));
+      outputs.push(closed);
+    }
   } finally {
     await sheet.dispose();
   }
@@ -250,10 +269,11 @@ function silhouette(svg) {
   return svg.replaceAll(/ stop-opacity="[^"]*"/g, "");
 }
 
-async function render(page, work, bundle, appearance, scenes, files) {
+async function render(page, work, bundle, appearance, scenes, files, variant) {
   const project = join(work, bundle);
   const source = join(root, bundle);
   const document = JSON.parse(await readFile(join(source, "icon.json"), "utf8"));
+  const pose = bundle === folio ? await prepareFolio(root, project, document, variant) : undefined;
   const layers = selectAppearance(document, appearance);
   await writeFile(join(project, "icon.json"), JSON.stringify(document));
   const illustration = /-(Opening|Folio)\.icon$/.test(bundle);
@@ -269,14 +289,15 @@ async function render(page, work, bundle, appearance, scenes, files) {
     illustration ? "macOS" : "watchOS",
     illustration ? 1536 : 1024,
   );
-  if (illustration && scenes)
-    files.push(await exportMotion(page, work, bundle, appearance, layers, scenes));
+  if (illustration && !(pose && variant))
+    await exportMotion(page, work, bundle, appearance, layers, scenes, pose, files);
   const { url, field } = await page.evaluate(encode, { png, masks, illustration });
   assert.ok(url.startsWith("data:image/webp;base64,"));
   if (!illustration) assert.ok(appearance === "dark" ? field < 100 : field > 200, bundle);
   return Buffer.from(url.split(",")[1], "base64");
 }
 
+const folioOnly = process.argv.includes("--folio-only");
 const browser = await puppeteer.launch({
   executablePath:
     process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -290,18 +311,21 @@ try {
   // Alternate pages inherit the same glass, lighting, crop and mask as the opening.
   for (const [bundle, variants] of [
     ["CloakResume-Opening.icon", ["2018", "2021"]],
-    ["Cloakyard-Folio.icon", ["open", "care"]],
+    [folio, ["open", "care"]],
   ]) {
+    if (folioOnly && bundle !== folio) continue;
     const project = join(work, bundle);
     for (const variant of variants) {
       await cp(join(root, bundle), project, { recursive: true });
       await cp(join(root, "variants", variant), join(project, "Assets"), { recursive: true });
       for (const theme of ["light", "dark"]) {
         const sheets = [];
-        const bytes = await render(page, work, bundle, theme, scenes, sheets);
-        const motion = sheets[0].replace("-motion-", "-" + variant + "-motion-");
-        await rename(join(work, sheets[0]), join(work, motion));
-        files.push(motion);
+        const bytes = await render(page, work, bundle, theme, scenes, sheets, variant);
+        if (sheets.length) {
+          const motion = sheets[0].replace("-motion-", "-" + variant + "-motion-");
+          await rename(join(work, sheets[0]), join(work, motion));
+          files.push(motion);
+        }
         const file = bundle.replace(".icon", "-" + variant + "-" + theme + ".webp").toLowerCase();
         await writeFile(join(work, file), bytes);
         files.push(file);
@@ -313,6 +337,7 @@ try {
     for (const file of files) await rename(join(work, file), join(destination, file));
   } else {
     for (const bundle of (await readdir(root)).filter((name) => name.endsWith(".icon"))) {
+      if (folioOnly && bundle !== folio) continue;
       await cp(join(root, bundle), join(work, bundle), { recursive: true });
       const light = await render(page, work, bundle, "light", scenes, files);
       const dark = await render(page, work, bundle, "dark", scenes, files);
@@ -341,7 +366,7 @@ try {
       execFileSync("vp", ["fmt", "--stdin-filepath=replay.js"], { input: replay }),
     );
     await mkdir(destination, { recursive: true });
-    await rename(join(work, "replay.js"), join(destination, "replay.js"));
+    if (!folioOnly) await rename(join(work, "replay.js"), join(destination, "replay.js"));
     for (const file of files) await rename(join(work, file), join(destination, file));
     console.log(`Exported ${files.length} images to ${destination}`);
   }

@@ -102,11 +102,6 @@ export function samplePoses(project, names, css) {
         );
       }
       break;
-    case "Cloakyard-Folio.icon":
-      // The cover hinges around the tilted, stitched spine.
-      layers["frosted-cover"].style.transformOrigin = "50% 51%";
-      lift("frosted-cover", "rotate(-11.15deg) rotateY(152deg) rotate(11.15deg)", 2200);
-      break;
     case "CloakIMG-Opening.icon": {
       lift("loupe-bezel convex-lens enlarged-sailboat", "translate(-31%, 6%)", 1960);
       move(
