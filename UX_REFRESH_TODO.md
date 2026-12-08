@@ -25,6 +25,14 @@ deployment preparation. This supersedes older local-only notes for that final
 sequence, without closing any unresolved acceptance gate.
 The separately requested Drop installer now uses Air.
 
+## Icon Composer study — 2026-12-08
+
+- [x] Build an isolated [before-and-after study](artwork/icon-composer/index.html) of the seven round web marks and the static CloakPDF opening illustration. The [family sheet](artwork/icon-composer/family.png) shows both appearances. Product adoption and motion integration remain open.
+- [x] Match the visible foregrounds to a square. The seven drawings measured 0.999–1.003 width to height in both appearances before lighting. The more open Drop and Tools silhouettes occupy about 72% of the diameter, compared with 65% for the denser IMG and Roll frames.
+- [x] Render all eight editable documents with Xcode 27.2. Run `node scripts/export-composer.mjs` with the external `PUPPETEER_MODULE` and Chrome settings from the [social renderer](docs/air/social-previews.md). The script resolves each palette in a temporary copy for the circular watchOS mask, checks the foreground within 1% of square and exports 14 transparent 512 px WebPs. The PDF illustration uses the macOS render clipped to its five SVG layers at 1191 × 897.
+- [x] Inspect the comparison at 390, 768, 1280 and 1440 px in both themes. Chromium and WebKit passed all eleven Air sizes at normal and doubled root text size, including image decoding, reflow, system appearance changes, manual selection, keyboard focus and touch navigation. The study shows the 36 px and 16 px samples alongside full-size links. Both engines also passed the existing directory logo suite with 60 comparisons each.
+- [x] Pass `vp check`, TypeScript, `vp build`, Knip, the Air sync, design, portability, README, social and Yard logo export checks, and all 15 file and collection tests.
+
 ## Family entry and privacy — 2026-12-04
 
 The [release verification](docs/air/family-release-audit-2026-12-04.md) covers the seven candidate builds, per-view checks, the isolated CloakTools website and the pre-promotion production baseline.

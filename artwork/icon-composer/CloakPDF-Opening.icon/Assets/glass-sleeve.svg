@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 -76 512 512" width="1024" height="1024">
+  <title>Glass sleeve</title>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2=".56" y2="1">
+      <stop offset="0" stop-color="#b4e4ff" stop-opacity="0.75"/>
+      <stop offset="0.38" stop-color="#286afa" stop-opacity="0.64"/>
+      <stop offset="0.8" stop-color="#286afa" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#1546a9" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(1.5 295 172)">
+    <path d="M195 222q0-5 5-6.5l233-69.5q8-2 8 5.8v141q0 10-10 10H206q-11 0-11-11Z" fill="url(#glass)"/>
+  </g>
+</svg>

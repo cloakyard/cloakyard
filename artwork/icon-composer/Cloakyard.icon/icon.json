@@ -1,0 +1,137 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Open cell",
+          "image-name": "open-cell.svg"
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.56
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.12
+      },
+      "blur-material": 0.1
+    },
+    {
+      "layers": [
+        {
+          "name": "Upper left",
+          "image-name-specializations": [
+            {
+              "value": "upper-left.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "upper-left-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Upper rear",
+          "image-name-specializations": [
+            {
+              "value": "upper-rear.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "upper-rear-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.13
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Base front",
+          "image-name-specializations": [
+            {
+              "value": "base-front.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "base-front-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Base right",
+          "image-name-specializations": [
+            {
+              "value": "base-right.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "base-right-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Base left",
+          "image-name-specializations": [
+            {
+              "value": "base-left.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "base-left-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Base rear",
+          "image-name-specializations": [
+            {
+              "value": "base-rear.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "base-rear-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.08
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ]
+}

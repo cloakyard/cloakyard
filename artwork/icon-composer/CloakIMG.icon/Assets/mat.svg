@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="1024" height="1024">
+  <title>Mat</title>
+  <defs>
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="30" y1="24" x2="98" y2="104">
+      <stop offset="0" stop-color="#fffdf6" stop-opacity="1"/>
+      <stop offset="0.48" stop-color="#fff9eb" stop-opacity="1"/>
+      <stop offset="1" stop-color="#efe2cc" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(64 64) scale(.90) translate(-64 -64)">
+    <rect x="23" y="23" width="82" height="82" rx="3.85" fill="url(#paper)"/>
+  </g>
+</svg>

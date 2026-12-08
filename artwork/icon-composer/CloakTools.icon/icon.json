@@ -1,0 +1,142 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Latch",
+          "image-name": "11-latch.svg"
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.22
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Cobalt case",
+          "image-name-specializations": [
+            {
+              "value": "10-cobalt-case.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "10-cobalt-case-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.64
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.14
+      },
+      "blur-material": 0.055
+    },
+    {
+      "layers": [
+        {
+          "name": "Screwdriver",
+          "image-name-specializations": [
+            {
+              "value": "02-screwdriver.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "02-screwdriver-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Spanner",
+          "image-name-specializations": [
+            {
+              "value": "01-spanner.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "01-spanner-dark.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "extended-srgb:0.63921569,0.73725490,0.85490196,1.00000000"
+              }
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.02
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.14
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Rear tray",
+          "image-name-specializations": [
+            {
+              "value": "00-rear-tray.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "00-rear-tray-dark.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "extended-srgb:0.25882353,0.48235294,0.89411765,1.00000000"
+              }
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.12
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ]
+}

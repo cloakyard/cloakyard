@@ -1,0 +1,125 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Glass sleeve",
+          "image-name-specializations": [
+            {
+              "value": "glass-sleeve.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "glass-sleeve-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.77
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.13
+      },
+      "blur-material": 0.105
+    },
+    {
+      "layers": [
+        {
+          "name": "Experience",
+          "image-name-specializations": [
+            {
+              "value": "experience.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "experience-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Name",
+          "image-name-specializations": [
+            {
+              "value": "name.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "name-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Portrait",
+          "image-name-specializations": [
+            {
+              "value": "portrait.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "portrait-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Paper",
+          "image-name": "paper.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.18
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Backing",
+          "image-name-specializations": [
+            {
+              "value": "backing.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "backing-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.14
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ]
+}

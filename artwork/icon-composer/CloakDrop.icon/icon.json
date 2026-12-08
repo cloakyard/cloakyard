@@ -1,0 +1,109 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Teal meniscus",
+          "image-name-specializations": [
+            {
+              "value": "03-surface-optics.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "03-surface-optics-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.68
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.07
+      },
+      "blur-material": 0.06
+    },
+    {
+      "layers": [
+        {
+          "name": "Refracted submerged arrow",
+          "image-name-specializations": [
+            {
+              "value": "02-submerged-arrow.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "02-submerged-arrow-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Teal water volume",
+          "image-name-specializations": [
+            {
+              "value": "01-water-volume.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "01-water-volume-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.13
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Transfer arrow above water",
+          "image-name-specializations": [
+            {
+              "value": "00-dry-arrow.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "00-dry-arrow-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.08
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ]
+}
