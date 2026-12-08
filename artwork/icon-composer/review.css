@@ -167,6 +167,24 @@ a img {
 .parts {
   filter: drop-shadow(0 3px 4px rgb(10 28 50 / 14%));
 }
+/* Match the moving vectors to the lit still at the handoff. The SVGs alone
+   lack Composer's translucency. Keep ink, the film rim and metal opaque. */
+:root[data-air-theme="dark"] .parts {
+  --glass-opacity: 0.55;
+}
+.part:is(
+  [data-layer="frosted-cover"],
+  [data-layer="glass-sleeve"],
+  [data-layer="notched-sleeve"],
+  [data-layer="convex-lens"],
+  [data-layer="progress-glass"],
+  [data-layer="tray-front"]
+) {
+  opacity: var(--glass-opacity, 0.65);
+}
+.part[data-layer="film-backing"] {
+  opacity: 0.5;
+}
 /* Same 400 × 300 crop at (58, 97) as the 512-unit Composer export. */
 .part img {
   position: absolute;

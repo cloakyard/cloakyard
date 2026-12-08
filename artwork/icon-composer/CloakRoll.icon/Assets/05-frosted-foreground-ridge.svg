@@ -7,24 +7,15 @@
     <linearGradient id="material-pigment" x1="0" y1="0" x2=".28" y2="1">
       <stop offset="0" stop-color="#efdbff" stop-opacity="0.91"/>
       <stop offset="0.19" stop-color="#a27be2" stop-opacity="0.91"/>
-      <stop offset="0.45" stop-color="#5423ad" stop-opacity="1"/>
+      <stop offset="0.45" stop-color="#6f4abc" stop-opacity="1"/>
       <stop offset="0.76" stop-color="#401a85" stop-opacity="1"/>
       <stop offset="1" stop-color="#d2b9ff" stop-opacity="0.78"/>
-    </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/>
-      <stop offset="0.16" stop-color="#ffffff" stop-opacity="0.89"/>
-      <stop offset="0.37" stop-color="#ffffff" stop-opacity="0.99"/>
-      <stop offset="0.71" stop-color="#ffffff" stop-opacity="0.32"/>
-      <stop offset="0.92" stop-color="#ffffff" stop-opacity="0.82"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0.16"/>
     </linearGradient>
   </defs>
   <g transform="rotate(-4 64 64)">
     <g clip-path="url(#film-window)">
       <g transform="matrix(.68 0 0 .68 20.48 24.2)">
         <path id="pane" d="M-8 89C9 80 24 65 42 52c5.4-3.9 8.3-4 14 .1 14.9 10.5 23.9 23.6 39 32.5 13 8.1 26 14.2 42 18.8v31H-8Z" fill="url(#material-pigment)"/>
-        <path d="M-8 90C9 81 24 66 42 53c5.4-3.9 8.3-4 14 .1 14.9 10.5 23.9 23.6 39 32.5" stroke="url(#edge)" stroke-width="1.18" fill="none"/>
       </g>
     </g>
   </g>

@@ -13,6 +13,35 @@ const composer = resolve(
   "../Applications/Icon Composer.app/Contents/Executables/ictool",
 );
 const { default: puppeteer } = await import(process.env.PUPPETEER_MODULE || "puppeteer-core");
+const contract = await readFile(join(root, "../../design/air/contract.md"), "utf8");
+const pigments = new Map(
+  Array.from(
+    contract.matchAll(/^\|\s*(Cloak\w+)\s*\|\s*`(#[\da-f]{6})`\s*\|\s*`(#[\da-f]{6})`/gim),
+    ([, app, light, dark]) => [app, { light, dark }],
+  ),
+);
+
+function checkMaterial(document, bundle, appearance, masks) {
+  const label = `${bundle} (${appearance})`;
+  const pigment = pigments.get(bundle.split(/[.-]/)[0])?.[appearance];
+  assert.ok(pigment, `${label} has no Air pigment`);
+  const paint = new RegExp(`\\b(?:fill|stroke|stop-color)="${pigment}"`, "i");
+  assert.ok(
+    masks.some((svg) => paint.test(svg)),
+    `${label} is missing ${pigment}`,
+  );
+
+  const glass = document.groups.filter((group) => group.layers.some((layer) => layer.glass));
+  assert.equal(glass.length, 1, `${label} needs one glass group`);
+  const [surface] = glass;
+  assert.equal(surface.specular, "inside", label);
+  assert.ok(surface.translucency?.enabled && surface.translucency.value > 0, label);
+  const refraction = surface.refractivity;
+  assert.ok(
+    refraction?.enabled && Math.abs(refraction.strength) > 0 && refraction.depth > 0,
+    `${label} needs native refraction`,
+  );
+}
 
 // The circular target renders Default even when asked for Dark. Resolve the
 // appearance in a temporary copy so Composer lights the intended SVGs and field.
@@ -149,6 +178,7 @@ async function render(page, work, bundle, appearance, scenes) {
     const svg = await readFile(join(project, "Assets", layer["image-name"]), "utf8");
     masks.push(illustration ? svg.replaceAll(/ stop-opacity="[^"]*"/g, "") : svg);
   }
+  checkMaterial(document, bundle, appearance, masks);
   const png = "data:image/png;base64," + (await readFile(output)).toString("base64");
   const { url, field } = await page.evaluate(encode, { png, masks, illustration });
   assert.ok(url.startsWith("data:image/webp;base64,"));

@@ -13,7 +13,7 @@
       <stop offset="1" stop-color="#407cde" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="shade" x1=".97" y1="0" x2=".59" y2="1">
-      <stop offset="0" stop-color="#528bff" stop-opacity="1"/>
+      <stop offset="0" stop-color="#3975f6" stop-opacity="1"/>
       <stop offset="0.54" stop-color="#193fb8" stop-opacity="1"/>
       <stop offset="0.9" stop-color="#112683" stop-opacity="1"/>
       <stop offset="1" stop-color="#1b4abc" stop-opacity="1"/>
