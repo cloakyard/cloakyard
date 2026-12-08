@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import cubes from "../src/cube-motion.json" with { type: "json" };
 import { folio, prepareFolio, sequence } from "./folio-motion.mjs";
 import { samplePoses, positionLayer } from "./composer-motion.mjs";
 
@@ -194,6 +195,15 @@ async function drawFrame(sheet, { png, masks, index, columns }) {
   output.drawImage(frame, (index % columns) * 512, Math.floor(index / columns) * 384, 512, 384);
 }
 
+async function drawBadge(sheet, { png, index, columns, size }) {
+  const image = new Image();
+  image.src = png;
+  await image.decode();
+  const ctx = sheet.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(image, (index % columns) * size, Math.floor(index / columns) * size, size, size);
+}
+
 async function exportMotion(page, work, bundle, appearance, layers, scenes, pose, outputs) {
   const files = layers.map((layer) => layer["image-name"]);
   const names = files.map((file) => file.replace(/(-dark)?\.svg$/, ""));
@@ -201,23 +211,25 @@ async function exportMotion(page, work, bundle, appearance, layers, scenes, pose
   const assets = await Promise.all(
     files.map((file) => readFile(join(source, "Assets", file), "utf8")),
   );
+  const assembly = bundle === "Cloakyard.icon" ? cubes : undefined;
   const { poses, duration } = pose
     ? sequence
-    : await page.evaluate(samplePoses, bundle, names, airStyles);
+    : await page.evaluate(samplePoses, bundle, names, airStyles, assembly);
   const frames = poses.length;
-  const columns = 8;
+  const columns = assembly?.columns ?? 8;
   const rows = Math.ceil(frames / columns);
-  assert.ok(frames > 1 && rows <= 10, bundle);
-  scenes[bundle] = { columns, rows, frames, duration };
+  assert.ok(frames > 1 && rows * (assembly?.size ?? 384) <= 4096, bundle);
+  if (!assembly) scenes[bundle] = { columns, rows, frames, duration };
   const sheet = await page.evaluateHandle(
-    (columns, rows) => {
+    (columns, rows, size) => {
       const canvas = document.createElement("canvas");
-      canvas.width = columns * 512;
-      canvas.height = rows * 384;
+      canvas.width = columns * (size ?? 512);
+      canvas.height = rows * (size ?? 384);
       return canvas;
     },
     columns,
     rows,
+    assembly?.size,
   );
   // Each worker gets a private project so ictool always sees one complete pose.
   const workers = 5;
@@ -236,7 +248,11 @@ async function exportMotion(page, work, bundle, appearance, layers, scenes, pose
           );
           const metadata = pose?.metadata(index);
           if (metadata) await writeFile(join(project, "icon.json"), metadata);
-          const png = await nativeRender(project, appearance, "macOS", 1024);
+          const png = await nativeRender(project, appearance, assembly ? "watchOS" : "macOS", 1024);
+          if (assembly) {
+            await page.evaluate(drawBadge, sheet, { png, index, columns, size: assembly.size });
+            continue;
+          }
           const masks = layersForFrame.map(silhouette);
           await page.evaluate(drawFrame, sheet, { png, masks, index, columns });
         }
@@ -244,7 +260,9 @@ async function exportMotion(page, work, bundle, appearance, layers, scenes, pose
     );
     const url = await sheet.evaluate((canvas) => canvas.toDataURL("image/webp", 0.88));
     assert.ok(url.startsWith("data:image/webp;base64,"));
-    const file = bundle.replace(".icon", "-motion-" + appearance + ".webp").toLowerCase();
+    const file = bundle
+      .replace(".icon", (assembly ? "-assembly-motion-" : "-motion-") + appearance + ".webp")
+      .toLowerCase();
     await writeFile(join(work, file), Buffer.from(url.split(",")[1], "base64"));
     console.log(bundle, appearance, frames, "native frames");
     outputs.push(file);
@@ -289,7 +307,7 @@ async function render(page, work, bundle, appearance, scenes, files, variant) {
     illustration ? "macOS" : "watchOS",
     illustration ? 1536 : 1024,
   );
-  if (illustration && !(pose && variant))
+  if ((illustration && !(pose && variant)) || bundle === "Cloakyard.icon")
     await exportMotion(page, work, bundle, appearance, layers, scenes, pose, files);
   const { url, field } = await page.evaluate(encode, { png, masks, illustration });
   assert.ok(url.startsWith("data:image/webp;base64,"));
@@ -297,7 +315,11 @@ async function render(page, work, bundle, appearance, scenes, files, variant) {
   return Buffer.from(url.split(",")[1], "base64");
 }
 
-const folioOnly = process.argv.includes("--folio-only");
+const only = process.argv.includes("--folio-only")
+  ? folio
+  : process.argv.includes("--assembly-only")
+    ? "Cloakyard.icon"
+    : null;
 const browser = await puppeteer.launch({
   executablePath:
     process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -313,7 +335,7 @@ try {
     ["CloakResume-Opening.icon", ["2018", "2021"]],
     [folio, ["open", "care"]],
   ]) {
-    if (folioOnly && bundle !== folio) continue;
+    if (only && bundle !== only) continue;
     const project = join(work, bundle);
     for (const variant of variants) {
       await cp(join(root, bundle), project, { recursive: true });
@@ -337,11 +359,12 @@ try {
     for (const file of files) await rename(join(work, file), join(destination, file));
   } else {
     for (const bundle of (await readdir(root)).filter((name) => name.endsWith(".icon"))) {
-      if (folioOnly && bundle !== folio) continue;
+      if (only && bundle !== only) continue;
       await cp(join(root, bundle), join(work, bundle), { recursive: true });
       const light = await render(page, work, bundle, "light", scenes, files);
       const dark = await render(page, work, bundle, "dark", scenes, files);
       assert.ok(!light.equals(dark), bundle + " needs distinct appearances");
+      if (only === "Cloakyard.icon") continue;
       for (const [theme, bytes] of [
         ["light", light],
         ["dark", dark],
@@ -366,7 +389,7 @@ try {
       execFileSync("vp", ["fmt", "--stdin-filepath=replay.js"], { input: replay }),
     );
     await mkdir(destination, { recursive: true });
-    if (!folioOnly) await rename(join(work, "replay.js"), join(destination, "replay.js"));
+    if (!only) await rename(join(work, "replay.js"), join(destination, "replay.js"));
     for (const file of files) await rename(join(work, file), join(destination, file));
     console.log(`Exported ${files.length} images to ${destination}`);
   }

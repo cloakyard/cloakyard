@@ -1,141 +1,125 @@
-import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import { watchPaperMotionRestriction } from "./mobile/motion-preferences";
+import { useLayoutEffect, useRef } from "react";
+import { mountAirArtwork } from "../../docs/air/artwork.mjs";
+import timing from "../cube-motion.json";
+import { paperMotionRestriction, watchPaperMotionRestriction } from "./mobile/motion-preferences";
 import "../styles/glass-mark.css";
 
-const cells = ["0", "1", "2", "3", "4", "5", "open"] as const;
-const appearance = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
-const isDark = () => appearance?.matches ?? false;
+const { columns, size, layers, delay, stagger, openDuration, fps } = timing;
+const duration = delay + (layers.length - 1) * stagger + openDuration;
+const frames = Math.round((duration * fps) / 1000);
+const rows = Math.ceil(frames / columns);
 
-function watchAppearance(update: () => void) {
-  appearance?.addEventListener?.("change", update);
-  return () => appearance?.removeEventListener?.("change", update);
-}
+function mountAssembly(stage: HTMLElement, still: HTMLImageElement) {
+  const dark = window.matchMedia("(prefers-color-scheme: dark)");
+  let active: HTMLImageElement | undefined;
+  const artwork = mountAirArtwork(stage, {
+    async run(animate) {
+      const sheet = new Image();
+      active = sheet;
+      sheet.alt = "";
+      sheet.className = "closing-frames";
+      sheet.style.width = columns * 100 + "%";
+      sheet.style.height = rows * 100 + "%";
+      sheet.src = `/composer/cloakyard-assembly-motion-${dark.matches ? "dark" : "light"}.webp`;
+      await Promise.all([sheet.decode(), still.decode()]);
+      if (active !== sheet) return;
+      if (sheet.naturalWidth !== columns * size || sheet.naturalHeight !== rows * size)
+        throw new Error("Invalid Cloakyard assembly sheet");
 
-// The original mark builds its lower four cubes before the upper pair and the
-// open cell. They keep their artwork paint order throughout the descent.
-function cubeArrival(element: SVGGElement, index: number, ease: string) {
-  const open = element.dataset.paperCell === "open";
-  const dx = index % 2 === 0 ? -9 : 9;
-  const dy = open ? -32 : -42;
+      const tiles = Array.from({ length: frames }, (_, i) => ({
+        transform: `translate(${(-100 * (i % columns)) / columns}%, ${(-100 * Math.floor(i / columns)) / rows}%)`,
+        easing: "steps(1, end)",
+      }));
+      // Both images have the same native field, glass and alignment. Resolve
+      // to the full-resolution poster while the final cube is already at rest.
+      const press = getComputedStyle(stage).getPropertyValue("--air-motion-press").trim();
+      const fade = parseFloat(press) * (press.endsWith("ms") ? 1 : 1000);
+      const total = duration + fade;
+      const blend = [{ opacity: 0 }, { opacity: 0, offset: duration / total }, { opacity: 1 }];
+      const options = { duration: total, easing: "linear" };
+      stage.prepend(sheet);
+      stage.removeAttribute("data-glass-prepared");
+      await animate([
+        { element: sheet, keyframes: tiles, options: { duration, easing: "linear" } },
+        { element: still, keyframes: blend, options },
+        {
+          element: sheet,
+          keyframes: blend.map((frame) => ({ ...frame, opacity: 1 - frame.opacity })),
+          options,
+        },
+      ]);
+    },
+    settle() {
+      stage.removeAttribute("data-glass-prepared");
+      active?.remove();
+      active = undefined;
+    },
+  });
+  const finish = () => artwork.finish();
+  dark.addEventListener("change", finish);
   return {
-    element,
-    keyframes: [
-      { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 },
-      {
-        offset: 0.24,
-        transform: `translate(${dx * 0.8}px, ${dy * 0.8}px)`,
-        opacity: 1,
-        easing: ease,
-      },
-      { transform: "translate(0, 0)", opacity: 1 },
-    ],
-    options: { delay: 160 + index * 620, duration: open ? 480 : 600 },
+    finish,
+    destroy() {
+      dark.removeEventListener("change", finish);
+      artwork.destroy();
+    },
   };
 }
 
 export function ClosingGlassMark({ completedOnReturn }: { completedOnReturn: boolean }) {
   const mark = useRef<HTMLDivElement>(null);
-  const dark = useSyncExternalStore(watchAppearance, isDark, isDark);
-  const source = dark ? "/cloakyard-mark-dark.svg" : "/cloakyard-mark.svg";
+  const poster = useRef<HTMLImageElement>(null);
   useLayoutEffect(() => {
-    if (
-      !mark.current ||
-      !window.IntersectionObserver ||
-      !window.ResizeObserver ||
-      !window.PointerEvent ||
-      !window.matchMedia ||
-      !mark.current.animate
-    )
-      return;
     const stage = mark.current;
+    const still = poster.current;
+    if (!stage || !still?.decode || !stage.animate || paperMotionRestriction() === "unsupported")
+      return;
+    if (completedOnReturn || paperMotionRestriction()) {
+      const artwork = mountAssembly(stage, still);
+      artwork.finish();
+      return artwork.destroy;
+    }
 
-    let assembly: typeof import("../../docs/air/artwork.mjs") | undefined;
-    let requested = false;
-    let inReach = false;
-    let eligible = false;
-    let waiting = true;
-    let destroy: (() => void) | undefined;
+    // A sliver of the badge shouldn't spend the arrival or flash the finished logo.
+    stage.setAttribute("data-glass-prepared", "");
+    let artwork: ReturnType<typeof mountAssembly> | undefined;
     const entrance = new IntersectionObserver(
-      ([entry]) => {
-        inReach = entry.isIntersecting;
-        prepareOrPlay();
+      (entries) => {
+        if (entries.at(-1)!.intersectionRatio >= 0.6) start(false);
       },
-      { threshold: [0, 0.6] },
+      { threshold: 0.6 },
     );
-    // Prepare before the first paint, including direct fragments. Preferences
-    // may also reflow the page while only part of the emblem is in view.
-    const stopPreparing = watchPaperMotionRestriction((reason) => {
-      eligible = !reason;
-      stage.toggleAttribute("data-glass-prepared", eligible && !completedOnReturn);
-      inReach = false;
-      entrance.unobserve(stage);
-      if (eligible) entrance.observe(stage);
-    });
-    function finishPreparation() {
-      if (!waiting) return;
-      waiting = false;
+    function start(complete: boolean) {
+      if (artwork || !stage || !still) return;
       entrance.disconnect();
-      stopPreparing();
-      stage.removeAttribute("data-glass-prepared");
+      artwork = mountAssembly(stage, still);
+      if (complete) artwork.finish();
     }
-    function prepareOrPlay() {
-      if (!waiting || !eligible || !inReach) return;
-      if (!requested) {
-        requested = true;
-        // Loading on first contact keeps the finished mark as a failure fallback.
-        void import("../../docs/air/artwork.mjs")
-          .then((module) => {
-            assembly = module;
-            prepareOrPlay();
-          })
-          .catch(finishPreparation);
-      }
-      if (!assembly) return;
-      const rect = stage.getBoundingClientRect();
-      const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(0, rect.top);
-      if (visibleHeight + 0.5 < rect.height * 0.6) return;
-      finishPreparation();
-      const cubes = [...stage.querySelectorAll<SVGGElement>("[data-paper-cell]")];
-      const artwork = assembly.mountAirArtwork(stage, {
-        settle() {}, // Cancelling fills exposes the original, assembled SVG.
-        run(animate) {
-          const ease = getComputedStyle(stage).getPropertyValue("--air-ease-out").trim();
-          return animate(cubes.map((cube, index) => cubeArrival(cube, index, ease)));
-        },
-      });
-      if (completedOnReturn) artwork.finish();
-      destroy = artwork.destroy;
-    }
+    entrance.observe(stage);
+    const stop = watchPaperMotionRestriction((reason) => {
+      if (reason) start(true);
+    });
     return () => {
-      finishPreparation();
-      destroy?.();
+      entrance.disconnect();
+      stop();
+      artwork?.destroy();
+      stage.removeAttribute("data-glass-prepared");
     };
   }, [completedOnReturn]);
 
   return (
     <div ref={mark} className="paper-close-mark air-artwork" data-paper-close="">
-      <svg
-        className="closing-glass-mark"
-        viewBox="10 -26 108 144"
-        width="108"
-        height="144"
-        aria-hidden="true"
-        focusable="false"
-      >
-        {cells.map((cell) => (
-          <g data-paper-cell={cell} key={cell}>
-            {/* Keep fragment instances on a separate image cache key from the complete header badge. */}
-            <image href={`${source}?assembly#solo-${cell}`} width="128" height="128" />
-          </g>
-        ))}
-      </svg>
-      <img
-        className="closing-composer"
-        src={dark ? "/composer/cloakyard-dark.webp" : "/composer/cloakyard-light.webp"}
-        alt=""
-        width="512"
-        height="512"
-      />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcSet="/composer/cloakyard-dark.webp" />
+        <img
+          ref={poster}
+          className="closing-composer"
+          src="/composer/cloakyard-light.webp"
+          alt=""
+          width="512"
+          height="512"
+        />
+      </picture>
       <button
         type="button"
         className="air-artwork-replay"

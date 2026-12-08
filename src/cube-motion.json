@@ -1,0 +1,18 @@
+{
+  "layers": [
+    "base-rear",
+    "base-left",
+    "base-right",
+    "base-front",
+    "upper-rear",
+    "upper-left",
+    "open-cell"
+  ],
+  "delay": 160,
+  "stagger": 620,
+  "duration": 600,
+  "openDuration": 480,
+  "columns": 12,
+  "size": 320,
+  "fps": 30
+}

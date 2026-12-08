@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import cubes from "../src/cube-motion.json" with { type: "json" };
 import { productivityTools } from "../src/data/tools.ts";
 
 const sizes = [
@@ -674,62 +675,83 @@ async function verifyCubeAssembly(page, url, direct) {
       const box = el.getBoundingClientRect();
       scrollTo({ top: scrollY + box.top - innerHeight + box.height * 0.55, behavior: "instant" });
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-      const painted = [...el.querySelectorAll("[data-paper-cell]")].some(
-        (cell) => Number(getComputedStyle(cell).opacity) > 0,
-      );
+      const painted =
+        getComputedStyle(el.querySelector(".closing-composer")).visibility === "visible" ||
+        el.querySelector(".closing-frames");
       if (painted) throw new Error("The assembled mark flashed before the first cube arrived");
     });
     await mark.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   }
-  const markSource = await page.evaluate(() =>
-    matchMedia("(prefers-color-scheme: dark)").matches
-      ? "/cloakyard-mark-dark.svg"
-      : "/cloakyard-mark.svg",
-  );
-  assert.deepEqual(
-    await mark
-      .locator("[data-paper-cell] image")
-      .evaluateAll((images) => images.map((image) => image.getAttribute("href")).sort()),
-    ["0", "1", "2", "3", "4", "5", "open"].map((cell) => markSource + "?assembly#solo-" + cell),
-    "Assembly must use the original geometry of all seven canonical cells",
-  );
   const replay = mark.getByRole("button", { name: /Replay Cloakyard/i });
   for (const action of ["arrival", "replay"]) {
     if (action === "replay") await replay.press("Enter");
-    await page.waitForFunction(
-      () => {
-        const cells = [...document.querySelectorAll("[data-paper-cell]")];
-        const styles = cells.map((cell) => getComputedStyle(cell));
-        const moving = styles.some((style) => {
-          const { e, f } = new DOMMatrixReadOnly(
-            style.transform === "none" ? undefined : style.transform,
+    const sheet = mark.locator(".closing-frames");
+    await sheet.waitFor({ timeout: 6000 });
+    const result = await sheet.evaluate((image, timing) => {
+      const poster = image.parentElement.querySelector(".closing-composer");
+      const theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      const { columns, size, delay, stagger, layers, openDuration, fps } = timing;
+      const duration = delay + (layers.length - 1) * stagger + openDuration;
+      const count = Math.round((duration * fps) / 1000);
+      const animation = image.getAnimations().find((a) => a.effect.getKeyframes()[0].transform);
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 128;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      function sample(frame) {
+        ctx.clearRect(0, 0, 128, 128);
+        if (frame === undefined) ctx.drawImage(poster, 0, 0, 128, 128);
+        else
+          ctx.drawImage(
+            image,
+            (frame % columns) * size,
+            Math.floor(frame / columns) * size,
+            size,
+            size,
+            0,
+            0,
+            128,
+            128,
           );
-          return Number(style.opacity) > 0.1 && Math.hypot(e, f) > 2;
-        });
-        return moving && styles.some((style) => Number(style.opacity) < 0.1);
-      },
-      undefined,
-      { timeout: 6000 },
-    );
-    const sequence = await mark.evaluate((el) =>
-      el
-        .getAnimations({ subtree: true })
-        .filter((animation) => animation.effect.target.hasAttribute("data-paper-cell"))
-        .map(({ effect }) => [effect.target.dataset.paperCell, effect.getTiming().delay])
-        .sort((a, b) => a[1] - b[1]),
-    );
-    assert.equal(sequence.length, 7);
-    assert.equal(sequence.at(-1)[0], "open", "The hollow cell lands last");
-    assert.equal(new Set(sequence.map(([, delay]) => delay)).size, 7, "Each cube enters in turn");
-    await mark.locator('button[aria-disabled="false"]').waitFor();
+        return ctx.getImageData(0, 0, 128, 128).data;
+      }
+      function difference(a, b) {
+        let sum = 0;
+        for (let i = 0; i < a.length; i++) sum += Math.abs(a[i] - b[i]);
+        return sum / a.length;
+      }
+      // Inspect the actual pixels at every landing, including the open glass
+      // cell. A matching URL alone doesn't rule out a late artwork swap.
+      let previous = sample(0);
+      const arrivals = layers.map((_, i) => {
+        const time = Math.min(duration, delay + (i + 1) * stagger);
+        const next = sample(Math.round((time * (count - 1)) / duration));
+        const change = difference(previous, next);
+        previous = next;
+        return change;
+      });
+      return {
+        registered:
+          image.src.endsWith("/cloakyard-assembly-motion-" + theme + ".webp") &&
+          poster.currentSrc.endsWith("/cloakyard-" + theme + ".webp"),
+        moving:
+          animation?.playState === "running" && animation.effect.getKeyframes().length === count,
+        arrivals,
+        finish: difference(previous, sample()),
+      };
+    }, cubes);
     assert.ok(
-      await mark
-        .locator("[data-paper-cell]")
-        .evaluateAll(
-          (cells) =>
-            cells.length === 7 && cells.every((cell) => getComputedStyle(cell).opacity === "1"),
-        ),
+      result.registered && result.moving,
+      "Play the native assembly in the current appearance",
     );
+    assert.equal(result.arrivals.length, 7);
+    assert.ok(
+      result.arrivals.every((change) => change > 0.4),
+      "Missing cube arrival " + result.arrivals,
+    );
+    assert.ok(result.finish < 3, "Final assembly must match the registered logo " + result.finish);
+    await mark.locator('button[aria-disabled="false"]').waitFor();
+    assert.equal(await sheet.count(), 0);
+    assert.ok(await mark.locator(".closing-composer").isVisible());
   }
 }
 
@@ -958,18 +980,9 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         await page.evaluate(() =>
           scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
         );
-        await page.waitForFunction(() => {
-          const cells = [...document.querySelectorAll("[data-paper-cell]")];
-          return (
-            cells.length === 7 &&
-            cells.every(
-              (cell) =>
-                cell.closest("[data-paper-close]") &&
-                getComputedStyle(cell).opacity === "1" &&
-                getComputedStyle(cell).transform === "none",
-            )
-          );
-        });
+        await page
+          .locator('[data-paper-close][data-art-state="complete"] .closing-composer')
+          .waitFor();
         if (out)
           await page.screenshot({
             path: resolve(out, `invitation-${width}-${colorScheme}.jpg`),
@@ -1024,7 +1037,7 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       el.scrollIntoView({ block: "center", behavior: "instant" });
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     });
-    assert.equal(await page.locator("[data-paper-close] [data-paper-cell]").count(), 7);
+    assert.equal(await page.locator("[data-paper-close] .closing-frames").count(), 0);
     const expected = productivityTools.map((tool) => [tool.slug, tool.logo]);
     assert.ok(
       await page.evaluate(
@@ -1046,16 +1059,8 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
       `${mode}: static hanger and shelf must retain the registered marks`,
     );
     assert.equal(await page.getByRole("button", { name: /Replay Cloakyard/i }).count(), 0);
-    assert.ok(
-      await page
-        .locator("[data-paper-close] [data-paper-cell]")
-        .evaluateAll((cells) =>
-          cells.every(
-            (cell) =>
-              getComputedStyle(cell).opacity === "1" && getComputedStyle(cell).transform === "none",
-          ),
-        ),
-    );
+    assert.ok(await page.locator("[data-paper-close] .closing-composer").isVisible());
+    assert.ok(!requests.some((u) => u.includes("cloakyard-assembly-motion-")));
     if (mode === "reduced") {
       await verifyKerrPassage(page, true);
       await verifyFolioLeaves(page);
@@ -1064,27 +1069,6 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         (await paintedShare(page, mark, mark.locator(".closing-composer"))) > 0.26,
         "The static invitation must present a complete, visible mark",
       );
-      // Inspect the individual arrival layers behind the native settled image.
-      await mark
-        .locator(".closing-composer")
-        .evaluate((image) => (image.style.visibility = "hidden"));
-      await mark.locator("svg").evaluate((svg) => (svg.style.visibility = "visible"));
-      const cells = mark.locator("[data-paper-cell]");
-      // The first foundation cube is almost entirely behind the other six
-      // once assembled. Isolating each cell distinguishes valid occlusion
-      // from a broken fragment or a browser painting seven full badges.
-      for (const cell of await cells.all()) {
-        const id = await cell.getAttribute("data-paper-cell");
-        await cells.evaluateAll((nodes, id) => {
-          for (const node of nodes)
-            node.style.visibility = node.dataset.paperCell === id ? "" : "hidden";
-        }, id);
-        const share = await paintedShare(page, mark, cell);
-        assert.ok(share > 0.045 && share < 0.15, `Static cube ${id} painted ${share} of the frame`);
-      }
-      await cells.evaluateAll((nodes) => {
-        for (const node of nodes) node.style.removeProperty("visibility");
-      });
     }
     if (mode !== "live-reduced")
       assert.ok(!requests.some((u) => /\/paper-transit[^/]*\.js/.test(u)));
