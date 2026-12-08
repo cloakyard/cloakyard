@@ -18,7 +18,7 @@
       <stop offset="1" stop-color="#ffffff" stop-opacity="0.16"/>
     </linearGradient>
   </defs>
-  <g transform="rotate(1.5 295 172)">
+  <g transform="translate(3.5 -7) rotate(1.5 295 172)">
     <path d="M195 222q0-5 5-6.5l233-69.5q8-2 8 5.8v141q0 10-10 10H206q-11 0-11-11Z" fill="url(#glass)"/>
     <path d="M197 218.5 436 147.2" fill="none" stroke="url(#edge)" stroke-width="2.35" stroke-linecap="round"/>
     <path d="M196.7 290q0 11 11 11h220q10 0 11-10" fill="none" stroke="url(#edge)" stroke-opacity=".69" stroke-width="1.7"/>

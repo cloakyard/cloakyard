@@ -44,10 +44,10 @@ function update() {
     display(current, `../../public/${directory}${slug}-mark${suffix}.svg`);
     display(study, `web/${slug}-${theme}.webp`);
   }
-  display(
-    document.querySelector(".artwork figure:last-child"),
-    `web/cloakpdf-opening-${theme}.webp`,
-  );
+  for (const image of document.querySelectorAll('.artwork img[src$=".webp"]')) {
+    const src = image.getAttribute("src").replace(/-(light|dark)\.webp$/, `-${theme}.webp`);
+    display(image.closest("figure"), src);
+  }
 }
 
 appearance.addEventListener("change", update);

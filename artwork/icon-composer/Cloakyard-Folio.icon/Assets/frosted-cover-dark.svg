@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Frosted cover</title>
+  <defs>
+    <linearGradient id="glass" x1=".2" y1="0" x2=".56" y2="1">
+      <stop offset="0" stop-color="#e1f4ff" stop-opacity="0.91"/>
+      <stop offset="0.18" stop-color="#6FC3FF" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#6FC3FF" stop-opacity="0.54"/>
+      <stop offset="0.89" stop-color="#6FC3FF" stop-opacity="0.75"/>
+      <stop offset="0.966" stop-color="#274f9b" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#e1f4ff" stop-opacity="0.81"/>
+    </linearGradient>
+    <linearGradient id="reflection" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.12"/>
+      <stop offset="0.18" stop-color="#fff" stop-opacity="0.91"/>
+      <stop offset="0.39" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.76" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="0.96" stop-color="#fff" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(200 153) rotate(-11.15) skewY(-2) scale(.942) translate(-178 -110)">
+    <path d="M176 5 26 0Q8 0 8 17V196Q8 209 21 209L176 216Z" fill="url(#glass)"/>
+    <path d="M12 157V19Q12 4 27 4L166 8" fill="none" stroke="url(#reflection)" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 202Q19 205 27 205L167 212" fill="none" stroke="url(#reflection)" stroke-width="1.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(89 107) scale(.78) translate(-64 -64)">
+      <g transform="translate(64 43.85)">
+        <path d="M0-21.95 20.6-11.65 0-1.35-20.6-11.65Z" fill="#f9fdff" fill-opacity="0.78"/>
+        <path d="M-20.6-11.65 0-1.35V19.05L-20.6 8.75Z" fill="#dfedff" fill-opacity="0.53"/>
+        <path d="M0-1.35 20.6-11.65V8.75L0 19.05Z" fill="#124783" fill-opacity="0.41"/>
+        <path d="M0-21.95 20.6-11.65V8.75L0 19.05-20.6 8.75V-11.65ZM-20.6-11.65 0-1.35 20.6-11.65M0-1.35V19.05" fill="none" stroke="#fff" stroke-width="0.95" stroke-opacity="0.87" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(42.8 54.45)">
+        <path d="M0-21.95 20.6-11.65 0-1.35-20.6-11.65Z" fill="#f9fdff" fill-opacity="0.78"/>
+        <path d="M-20.6-11.65 0-1.35V19.05L-20.6 8.75Z" fill="#dfedff" fill-opacity="0.53"/>
+        <path d="M0-1.35 20.6-11.65V8.75L0 19.05Z" fill="#124783" fill-opacity="0.41"/>
+        <path d="M0-21.95 20.6-11.65V8.75L0 19.05-20.6 8.75V-11.65ZM-20.6-11.65 0-1.35 20.6-11.65M0-1.35V19.05" fill="none" stroke="#fff" stroke-width="0.95" stroke-opacity="0.87" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(85.2 54.45)">
+        <path d="M0-21.95 20.6-11.65 0-1.35-20.6-11.65Z" fill="#f9fdff" fill-opacity="0.1"/>
+        <path d="M-20.6-11.65 0-1.35V19.05L-20.6 8.75Z" fill="#dfedff" fill-opacity="0.09"/>
+        <path d="M0-1.35 20.6-11.65V8.75L0 19.05Z" fill="#124783" fill-opacity="0.09"/>
+        <path d="M0-21.95 20.6-11.65V8.75L0 19.05-20.6 8.75V-11.65ZM-20.6-11.65 0-1.35 20.6-11.65M0-1.35V19.05" fill="none" stroke="#fff" stroke-width="0.95" stroke-opacity="0.87" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(42.8 76.05)">
+        <path d="M0-21.95 20.6-11.65 0-1.35-20.6-11.65Z" fill="#f9fdff" fill-opacity="0.78"/>
+        <path d="M-20.6-11.65 0-1.35V19.05L-20.6 8.75Z" fill="#dfedff" fill-opacity="0.53"/>
+        <path d="M0-1.35 20.6-11.65V8.75L0 19.05Z" fill="#124783" fill-opacity="0.41"/>
+        <path d="M0-21.95 20.6-11.65V8.75L0 19.05-20.6 8.75V-11.65ZM-20.6-11.65 0-1.35 20.6-11.65M0-1.35V19.05" fill="none" stroke="#fff" stroke-width="0.95" stroke-opacity="0.87" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(85.2 76.05)">
+        <path d="M0-21.95 20.6-11.65 0-1.35-20.6-11.65Z" fill="#f9fdff" fill-opacity="0.78"/>
+        <path d="M-20.6-11.65 0-1.35V19.05L-20.6 8.75Z" fill="#dfedff" fill-opacity="0.53"/>
+        <path d="M0-1.35 20.6-11.65V8.75L0 19.05Z" fill="#124783" fill-opacity="0.41"/>
+        <path d="M0-21.95 20.6-11.65V8.75L0 19.05-20.6 8.75V-11.65ZM-20.6-11.65 0-1.35 20.6-11.65M0-1.35V19.05" fill="none" stroke="#fff" stroke-width="0.95" stroke-opacity="0.87" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(64 86.65)">
+        <path d="M0-21.95 20.6-11.65 0-1.35-20.6-11.65Z" fill="#f9fdff" fill-opacity="0.78"/>
+        <path d="M-20.6-11.65 0-1.35V19.05L-20.6 8.75Z" fill="#dfedff" fill-opacity="0.53"/>
+        <path d="M0-1.35 20.6-11.65V8.75L0 19.05Z" fill="#124783" fill-opacity="0.41"/>
+        <path d="M0-21.95 20.6-11.65V8.75L0 19.05-20.6 8.75V-11.65ZM-20.6-11.65 0-1.35 20.6-11.65M0-1.35V19.05" fill="none" stroke="#fff" stroke-width="0.95" stroke-opacity="0.87" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

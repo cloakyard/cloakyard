@@ -45,28 +45,16 @@ async function encode({ png, masks, illustration }) {
   const layers = await Promise.all(
     masks.map((mask) => decode("data:image/svg+xml;charset=utf-8," + encodeURIComponent(mask))),
   );
-  if (illustration) {
-    // Map the illustration's 512-unit Composer canvas back to the original
-    // 397 × 299 web viewBox. The opaque union of the leaves cuts out the field.
-    canvas.width = 397 * 3;
-    canvas.height = 299 * 3;
-    for (const layer of layers) ctx.drawImage(layer, -59 * 3, -97 * 3, 1536, 1536);
-    ctx.globalCompositeOperation = "source-in";
-    ctx.drawImage(image, -59 * 3, -97 * 3);
-  } else {
-    // Measure the drawing itself, before Composer adds the circular field and shadows.
-    // Sparse shapes like the arrow can occupy more space than a solid film frame.
-    canvas.width = canvas.height = 1024;
-    for (const layer of layers) ctx.drawImage(layer, 0, 0, 1024, 1024);
-    const { data } = ctx.getImageData(0, 0, 1024, 1024);
-    let left = 1024,
-      top = 1024,
+  function bounds() {
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let left = canvas.width,
+      top = canvas.height,
       right = -1,
       bottom = -1;
     for (let i = 0; i < data.length; i += 4) {
       if (data[i + 3] < 48) continue;
-      const x = (i / 4) % 1024;
-      const y = Math.floor(i / 4096);
+      const x = (i / 4) % canvas.width;
+      const y = Math.floor(i / (canvas.width * 4));
       left = Math.min(left, x);
       right = Math.max(right, x);
       top = Math.min(top, y);
@@ -74,6 +62,23 @@ async function encode({ png, masks, illustration }) {
     }
     const width = right - left + 1;
     const height = bottom - top + 1;
+    return { left, top, width, height };
+  }
+  if (illustration) {
+    // Crop the 512-unit Composer canvas to a 400 × 300 scene at 3x.
+    // The union of the SVG silhouettes removes Composer's opaque background.
+    canvas.width = 1200;
+    canvas.height = 900;
+    const x = -58 * 3;
+    const y = -97 * 3;
+    for (const layer of layers) ctx.drawImage(layer, x, y, image.width, image.height);
+    ctx.globalCompositeOperation = "source-in";
+    ctx.drawImage(image, x, y);
+  } else {
+    // Measure the drawing before Composer adds the circular field and shadows.
+    canvas.width = canvas.height = 1024;
+    for (const layer of layers) ctx.drawImage(layer, 0, 0, 1024, 1024);
+    const { width, height } = bounds();
     if (width <= 0 || height <= 0 || Math.abs(width / height - 1) > 0.01) {
       throw new Error(`Expected a square foreground, measured ${width} × ${height}`);
     }
@@ -86,7 +91,22 @@ async function encode({ png, masks, illustration }) {
   ctx.globalCompositeOperation = "copy";
   ctx.drawImage(result, 0, 0);
   const pixel = (x, y) => ctx.getImageData(x, y, 1, 1).data;
-  if (pixel(0, 0)[3] || pixel(canvas.width / 2, canvas.height / 2)[3] < 250) {
+  if (illustration) {
+    // Measure visible pixels after WebP encoding. The frame alone cannot ensure
+    // the same visual scale for a tall document and a wide work tray.
+    const { left, top, width, height } = bounds();
+    if (
+      Math.abs(width - 344 * 3) > 6 ||
+      Math.abs(height - 258 * 3) > 6 ||
+      Math.abs(width / height / (4 / 3) - 1) > 0.005 ||
+      Math.abs(left + width / 2 - canvas.width / 2) > 6 ||
+      Math.abs(top + height / 2 - canvas.height / 2) > 6
+    ) {
+      throw new Error(
+        `Expected centred 4:3 artwork, measured ${width} × ${height} at ${left}, ${top}`,
+      );
+    }
+  } else if (pixel(0, 0)[3] || pixel(canvas.width / 2, canvas.height / 2)[3] < 250) {
     throw new Error("Expected transparent corners and a solid centre");
   }
   return { url, field: pixel(256, 40)[0] };
@@ -98,7 +118,7 @@ async function render(page, work, bundle, appearance) {
   const document = JSON.parse(await readFile(join(source, "icon.json"), "utf8"));
   const layers = selectAppearance(document, appearance);
   await writeFile(join(project, "icon.json"), JSON.stringify(document));
-  const illustration = bundle === "CloakPDF-Opening.icon";
+  const illustration = /-(Opening|Folio)\.icon$/.test(bundle);
   const size = illustration ? "1536" : "1024";
   const output = join(work, "render.png");
   await rm(output, { force: true });

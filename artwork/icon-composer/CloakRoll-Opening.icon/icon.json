@@ -1,0 +1,125 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Frosted film",
+          "image-name-specializations": [
+            {
+              "value": "frosted-film.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "frosted-film-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.42
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.19
+      },
+      "blur-material": 0.004,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.095,
+        "depth": 0.019
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Coast",
+          "image-name": "coast.svg"
+        },
+        {
+          "name": "Flowers",
+          "image-name": "flowers.svg"
+        },
+        {
+          "name": "City",
+          "image-name": "city.svg"
+        },
+        {
+          "name": "Forest",
+          "image-name": "forest.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.12
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Film backing",
+          "image-name-specializations": [
+            {
+              "value": "film-backing.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "film-backing-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.22
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Harbor print",
+          "image-name": "harbor-print.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.22
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ],
+  "features": ["refractivity", "specular-location"]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Latch</title>
+  <g transform="translate(59 97) translate(199 156) scale(.876) translate(-234 -59)">
+    <rect x="224" y="153" width="20" height="15" rx="3" fill="#dceafb" stroke="#6488be"/>
+    <path d="M228 157h11" fill="none" stroke="#fff" stroke-width="1.4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

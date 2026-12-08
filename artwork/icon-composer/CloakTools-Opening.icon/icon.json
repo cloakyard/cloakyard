@@ -1,0 +1,147 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Latch",
+          "image-name": "latch.svg"
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.1
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Tray front",
+          "image-name-specializations": [
+            {
+              "value": "tray-front.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "tray-front-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.69
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.19
+      },
+      "blur-material": 0.023,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.24,
+        "depth": 0.052
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Template",
+          "image-name": "template.svg"
+        },
+        {
+          "name": "Address",
+          "image-name": "address.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.23
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Prepared copy",
+          "image-name": "prepared-copy.svg"
+        },
+        {
+          "name": "Original print",
+          "image-name": "original-print.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.25
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Destination",
+          "image-name": "destination.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.24
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Tray back",
+          "image-name": "tray-back.svg"
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ],
+  "features": ["refractivity", "specular-location"]
+}

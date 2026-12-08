@@ -12,7 +12,7 @@
       <stop offset="100%" stop-color="#f1e5d0" stop-opacity="1"/>
     </linearGradient>
   </defs>
-  <g transform="rotate(1.5 295 172)">
+  <g transform="translate(3.5 -7) rotate(1.5 295 172)">
     <g transform="translate(111 90) rotate(-16 75 64) scale(1.09)">
       <path d="M3 0h144q3 0 3 3v122q0 3-3 3h-144q-3 0-3-3v-122q0-3 3-3Z" fill="url(#opening-paper)" stroke="#a2ada9" stroke-width=".84"/>
       <g transform="translate(8 8) scale(0.8375 0.8333333333333334)">

@@ -1,0 +1,159 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Sewn spine",
+          "image-name-specializations": [
+            {
+              "value": "sewn-spine.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "sewn-spine-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.21
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Frosted cover",
+          "image-name-specializations": [
+            {
+              "value": "frosted-cover.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "frosted-cover-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.78
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      },
+      "blur-material": 0.037,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.21,
+        "depth": 0.046
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Sealed letter",
+          "image-name": "sealed-letter.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Privacy leaf",
+          "image-name": "privacy-leaf.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.15
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Open leaf",
+          "image-name": "open-leaf.svg"
+        },
+        {
+          "name": "Care leaf",
+          "image-name": "care-leaf.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.09
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Back board",
+          "image-name-specializations": [
+            {
+              "value": "back-board.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "back-board-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ],
+  "features": ["refractivity", "specular-location"]
+}

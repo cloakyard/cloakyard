@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Film backing</title>
+  <defs>
+    <linearGradient id="violet" x1=".2" y1="0" x2=".56" y2="1">
+      <stop offset="0" stop-color="#eacfff" stop-opacity="1"/>
+      <stop offset="0.15" stop-color="#55349f" stop-opacity="1"/>
+      <stop offset="0.6" stop-color="#503769" stop-opacity="1"/>
+      <stop offset="0.9" stop-color="#341d51" stop-opacity="1"/>
+      <stop offset="1" stop-color="#55349f" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(193 145) scale(.955) translate(-206 -125)">
+    <g transform="translate(129 177) rotate(5)">
+      <path d="M3.5 0h257q3.5 0 3.5 3.5V62q0 3.5-3.5 3.5H3.5Q0 65.5 0 62V3.5Q0 0 3.5 0ZM4.25 2.7h6.1v4.1h-6.1ZM4.25 59.1h6.1v4.1h-6.1ZM17.45 2.7h6.1v4.1h-6.1ZM17.45 59.1h6.1v4.1h-6.1ZM30.65 2.7h6.1v4.1h-6.1ZM30.65 59.1h6.1v4.1h-6.1ZM43.849999999999994 2.7h6.1v4.1h-6.1ZM43.849999999999994 59.1h6.1v4.1h-6.1ZM57.05 2.7h6.1v4.1h-6.1ZM57.05 59.1h6.1v4.1h-6.1ZM70.25 2.7h6.1v4.1h-6.1ZM70.25 59.1h6.1v4.1h-6.1ZM83.44999999999999 2.7h6.1v4.1h-6.1ZM83.44999999999999 59.1h6.1v4.1h-6.1ZM96.64999999999999 2.7h6.1v4.1h-6.1ZM96.64999999999999 59.1h6.1v4.1h-6.1ZM109.85 2.7h6.1v4.1h-6.1ZM109.85 59.1h6.1v4.1h-6.1ZM123.05 2.7h6.1v4.1h-6.1ZM123.05 59.1h6.1v4.1h-6.1ZM136.25 2.7h6.1v4.1h-6.1ZM136.25 59.1h6.1v4.1h-6.1ZM149.45 2.7h6.1v4.1h-6.1ZM149.45 59.1h6.1v4.1h-6.1ZM162.64999999999998 2.7h6.1v4.1h-6.1ZM162.64999999999998 59.1h6.1v4.1h-6.1ZM175.85 2.7h6.1v4.1h-6.1ZM175.85 59.1h6.1v4.1h-6.1ZM189.04999999999998 2.7h6.1v4.1h-6.1ZM189.04999999999998 59.1h6.1v4.1h-6.1ZM202.25 2.7h6.1v4.1h-6.1ZM202.25 59.1h6.1v4.1h-6.1ZM215.45 2.7h6.1v4.1h-6.1ZM215.45 59.1h6.1v4.1h-6.1ZM228.64999999999998 2.7h6.1v4.1h-6.1ZM228.64999999999998 59.1h6.1v4.1h-6.1ZM241.85 2.7h6.1v4.1h-6.1ZM241.85 59.1h6.1v4.1h-6.1ZM255.04999999999998 2.7h6.1v4.1h-6.1ZM255.04999999999998 59.1h6.1v4.1h-6.1Z" fill="url(#violet)" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Sewn spine</title>
+  <defs>
+    <linearGradient id="spine" x2="1" y2="0">
+      <stop offset="0" stop-color="#103d8d" stop-opacity="1"/>
+      <stop offset="0.2" stop-color="#3975F6" stop-opacity="1"/>
+      <stop offset="0.45" stop-color="#2653a9" stop-opacity="1"/>
+      <stop offset="0.84" stop-color="#163f87" stop-opacity="1"/>
+      <stop offset="1" stop-color="#3975F6" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(200 153) rotate(-11.15) skewY(-2) scale(.942) translate(-178 -110)">
+    <path d="M168 5Q176 1 184 5V216Q176 220 168 216Z" fill="url(#spine)"/>
+    <path d="M170 7V213" fill="none" stroke="#fbfdff" stroke-width="1.1" stroke-opacity="0.87" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M182 6V214" fill="none" stroke="#153b79" stroke-width="1" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 18v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 34v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 50v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 66v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 82v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 98v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 114v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 130v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 146v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 162v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 178v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 194v8" fill="none" stroke="#dceaff" stroke-width="1.6" stroke-opacity="0.93" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

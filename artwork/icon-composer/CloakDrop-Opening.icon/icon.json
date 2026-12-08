@@ -1,0 +1,130 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Transfer complete",
+          "image-name": "transfer-complete.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.06
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Glass basin",
+          "image-name-specializations": [
+            {
+              "value": "glass-basin.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "glass-basin-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.74
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.23
+      },
+      "blur-material": 0.046,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.28,
+        "depth": 0.078
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Archive details",
+          "image-name": "archive-details.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Folded ticket",
+          "image-name": "folded-ticket.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.21
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Receiving edge",
+          "image-name-specializations": [
+            {
+              "value": "receiving-edge.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "receiving-edge-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ],
+  "features": ["refractivity", "specular-location"]
+}

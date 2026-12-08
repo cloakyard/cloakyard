@@ -1,0 +1,130 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Convex lens",
+          "image-name-specializations": [
+            {
+              "value": "convex-lens.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "convex-lens-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.92
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.1
+      },
+      "blur-material": 0.002,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.095,
+        "depth": 0.029
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Loupe bezel",
+          "image-name": "loupe-bezel.svg"
+        }
+      ],
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.24
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Enlarged sailboat",
+          "image-name": "enlarged-sailboat.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Crop marks",
+          "image-name-specializations": [
+            {
+              "value": "crop-marks.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "crop-marks-dark.svg"
+            }
+          ]
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.05
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Coastal print",
+          "image-name": "coastal-print.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ],
+  "features": ["refractivity", "specular-location"]
+}

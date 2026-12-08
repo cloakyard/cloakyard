@@ -119,7 +119,16 @@ a img {
   font-size: 2rem;
   letter-spacing: -0.03em;
 }
-.artwork figure:last-child img {
+.scenes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 32px 24px;
+}
+.scenes figcaption {
+  font-weight: 500;
+  color: var(--air-ink);
+  margin-block-end: 12px;
+}
+.artwork img[src$=".webp"] {
   filter: drop-shadow(0 3px 4px rgb(10 28 50 / 14%));
 }
 @container (max-width: 64rem) {

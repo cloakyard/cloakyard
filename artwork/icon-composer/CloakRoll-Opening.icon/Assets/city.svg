@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>City</title>
+  <g transform="translate(59 97) translate(193 145) scale(.955) translate(-206 -125)">
+    <g transform="translate(129 177) rotate(5)">
+      <g transform="translate(135 9) scale(.6 .384)">
+        <rect x="0" y="0" width="100" height="124" rx="0" fill="#b3b0c9"/>
+        <path d="M77 15A12 12 0 1 0 89 29A12 12 0 0 1 77 15Z" fill="#f5dfb2"/>
+        <path d="M0 81H8V57H23V68H39V48H53V76H69V55H85V70H100V124H0Z" fill="#a4b1c9"/>
+        <path d="M0 94H13V73H35V124H0Z" fill="#6c819d"/>
+        <path d="M39 124V58H48V44H54V58H63V124Z" fill="#536b8c"/>
+        <path d="M70 124V82H91V93H100V124Z" fill="#7a8fa9"/>
+        <path d="M19 83H24M19 94H24M47 69H54M47 81H54M47 93H54M77 94H83M77 105H83" stroke="#f1d7a5" stroke-width="4"/>
+        <path d="M0 117H100V124H0Z" fill="#445b77"/>
+      </g>
+    </g>
+  </g>
+</svg>

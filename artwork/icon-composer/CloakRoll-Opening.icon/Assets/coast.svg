@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Coast</title>
+  <g transform="translate(59 97) translate(193 145) scale(.955) translate(-206 -125)">
+    <g transform="translate(129 177) rotate(5)">
+      <g transform="translate(3 9) scale(.6 .384)">
+        <rect x="0" y="0" width="100" height="124" rx="0" fill="#b9d2ce"/>
+        <path d="M8 28H38Q37 21 30 22Q24 11 17 22Q9 21 8 28Z" fill="#f5f4e9"/>
+        <path d="M0 48Q28 44 52 48T100 47V124H0Z" fill="#8dbbb8"/>
+        <path d="M0 70Q26 81 35 101T72 124H0Z" fill="#f0dfbd"/>
+        <path d="M0 64Q32 76 40 99T83 124" fill="none" stroke="#e8f1e9" stroke-width="3"/>
+        <path d="M53 66H81L75 73H59Z" fill="#456e79"/>
+        <path d="M66 35V62H50Z" fill="#faf7ed"/>
+        <path d="M69 43 80 62H69Z" fill="#d6e4df"/>
+        <path d="M57 79H76M70 92H91M9 54H28" stroke="#bfe0d7" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>
