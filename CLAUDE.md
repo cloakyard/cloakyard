@@ -23,6 +23,7 @@ Shared design commands:
   Set `AIR_TOUCH=1` for a touch device or `AIR_TOUCH=0` for a mouse at any width.
   Editable text uses the larger size on touch devices and at widths up to 640px.
 - `node scripts/test-air-family.mjs` compares built Yard/PDF/Drop/Resume/Roll/IMG/Tools public pages and secondary reading/recovery shells.
+- `node scripts/test-air-menu-motion.mjs` checks compact headers and reading menus in Chrome and WebKit with the same `AIR_FAMILY_URLS` order. Set `PLAYWRIGHT_MODULE` for external tooling and `CHROME_PATH` for an installed Chrome. Run `AIR_ACTION_MENUS=1 node scripts/test-air-presence.mjs` to check the three compact editor action sheets.
 - `node scripts/test-air-host-recovery.mjs` checks missing URLs at two path depths and follows the return link with JavaScript disabled. Supply `AIR_FAMILY_URLS` for the Workers previews or deployed origins and `PLAYWRIGHT_MODULE` for the browser driver.
 - `node scripts/test-air-growth.mjs` checks the homepage glass mobile, scroll handoffs, static preferences, responsive layout and directory links against the production build.
 - `node scripts/test-yard-logos.mjs` checks the registered light and dark marks on the hanger, in flight and on each shelf.

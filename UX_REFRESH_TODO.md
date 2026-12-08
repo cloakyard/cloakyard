@@ -1,6 +1,12 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.8.13 corrects artwork replay after rapid scroll and keyboard navigation. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.9.1 covers web navigation motion. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+
+### Web menu verification · 2026-12-09
+
+Compact headers and reading menus passed the seven-site checks. The
+[coverage ledger](docs/air/evidence/2026-12-09-menu-motion.md) records the
+responsive layouts, reduced-motion checks, editor actions and device limits.
 
 CloakIMG implementation and deployment are verified; see Phase 6 and the
 [release ledger](docs/air/cloakimg-release-2026-10-30.md). Physical device/assistive
