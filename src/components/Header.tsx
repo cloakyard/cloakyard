@@ -1,3 +1,4 @@
+import { closeNavigationMenu } from "../../docs/air/motion.mjs";
 import { useRef } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Brand } from "./Brand";
@@ -50,12 +51,8 @@ export function Header({ reading = false }: { reading?: boolean }) {
             className="air-page-nav"
             aria-label="Primary navigation"
             onClick={(event) => {
-              if ((event.target as Element).closest("a") && disclosure.current) {
-                disclosure.current.open = false;
-                // A new-tab link must not leave focus in the closed disclosure.
-                // Same-page navigation then moves focus to its destination.
-                disclosure.current.querySelector("summary")?.focus({ preventScroll: true });
-              }
+              const link = (event.target as Element).closest("a");
+              if (link && disclosure.current) closeNavigationMenu(disclosure.current, link);
             }}
           >
             {navigation.map((item) => (

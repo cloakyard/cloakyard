@@ -276,6 +276,15 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
             }
             dialog = p.locator(".air-modal");
           }
+          // Exercise the compact Actions sheet with the same real inputs, focus,
+          // exit and reduced-motion assertions as the export workflows.
+          if (process.env.AIR_ACTION_MENUS && width < 1024) {
+            opener = p.getByRole("button", { name: "More actions", exact: true });
+            close = p.getByRole("button", {
+              name: app === 5 ? "Close" : "Close actions",
+              exact: true,
+            });
+          }
           const motionRoot =
             app === 1
               ? ".pdf-modal-root"
