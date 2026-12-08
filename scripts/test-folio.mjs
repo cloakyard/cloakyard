@@ -10,6 +10,56 @@ if (!url) throw new Error("Pass the URL of the local build");
 if (out) await mkdir(out, { recursive: true });
 const [one, two, three] = timing.pages;
 
+// Correct timing alone cannot detect a spine drawn on top of the raised
+// paper. Sample the stitched strip in the native 512 × 384 frames.
+async function verifyBinding(sheet) {
+  const coverage = await sheet.evaluate((image, pages) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 384;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    function blueShare(frame) {
+      ctx.drawImage(
+        image,
+        (frame % 8) * 512,
+        Math.floor(frame / 8) * 384,
+        512,
+        384,
+        0,
+        0,
+        512,
+        384,
+      );
+      const { data } = ctx.getImageData(0, 0, 512, 384);
+      let blue = 0;
+      let samples = 0;
+      // Follow the 11.15° tilt along the middle of the sewn binding.
+      for (let y = 100; y < 265; y++) {
+        const center = Math.round(255 + (y - 196) * Math.tan((11.15 * Math.PI) / 180));
+        for (let x = center - 7; x <= center + 7; x++) {
+          const offset = (y * 512 + x) * 4;
+          if (data[offset + 3] < 240) throw new Error("Gap in the folio binding");
+          if (data[offset + 2] - data[offset] > 55) blue++;
+          samples++;
+        }
+      }
+      return blue / samples;
+    }
+    return {
+      still: pages.map(blueShare),
+      turning: pages.slice(1).map((end, i) => blueShare(Math.floor((pages[i] + end) / 2))),
+    };
+  }, timing.pages);
+  assert.ok(
+    coverage.still.every((share) => share > 0.9),
+    "The resting spine must remain visible",
+  );
+  assert.ok(
+    coverage.turning.every((share) => share < 0.2),
+    "The raised paper must cross above the binding",
+  );
+}
+
 async function verify(browser, width, height, colorScheme) {
   const page = await browser.newPage({ viewport: { width, height }, colorScheme });
   page.setDefaultTimeout(8000);
@@ -67,9 +117,10 @@ async function verify(browser, width, height, colorScheme) {
           Math.round(-matrix.e / rect.width) + 8 * Math.round(-matrix.f / rect.height) || 0,
         );
       }
-      animation.currentTime = duration * 0.34;
+      animation.currentTime = duration * 0.49;
       return result;
     });
+    if (name === "cover") await verifyBinding(sheet);
     const steps = tiles.filter((frame, i) => !i || frame !== tiles[i - 1]);
     assert.deepEqual(
       steps,
@@ -80,7 +131,7 @@ async function verify(browser, width, height, colorScheme) {
       name,
     );
     if (name) await shot(name);
-    if (interrupt) return tiles[Math.floor((tiles.length - 1) * 0.34)];
+    if (interrupt) return tiles[Math.floor((tiles.length - 1) * 0.49)];
     await sheet.evaluate((image) => image.getAnimations()[0].finish());
     await ready();
   }
