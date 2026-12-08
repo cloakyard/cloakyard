@@ -29,12 +29,13 @@ for (const product of products) {
 
 function display(figure, path) {
   figure.querySelector("a").href = path;
-  for (const image of figure.querySelectorAll("img")) image.src = path;
+  for (const image of figure.querySelectorAll("img:not(.part img)")) image.src = path;
 }
 
 function update() {
   const theme =
     appearance.value === "system" ? (system.matches ? "dark" : "light") : appearance.value;
+  if (document.documentElement.dataset.airTheme === theme) return;
   document.documentElement.dataset.airTheme = theme;
   const suffix = theme === "dark" ? "-dark" : "";
   for (const article of marks.querySelectorAll("article")) {

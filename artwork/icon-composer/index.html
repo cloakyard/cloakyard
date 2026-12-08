@@ -7,7 +7,9 @@
     <title>Cloakyard · Icon Composer study</title>
     <link rel="stylesheet" href="../../src/styles/air.css" />
     <link rel="stylesheet" href="review.css" />
+    <script src="web/replay.js" defer></script>
     <script src="review.js" defer></script>
+    <script src="motion.js" defer></script>
   </head>
   <body>
     <main>
@@ -41,71 +43,181 @@
       </template>
       <section class="artwork scenes" id="artwork">
         <h2>Family artwork</h2>
-        <figure>
-          <figcaption>Cloakyard</figcaption>
-          <a href="web/cloakyard-folio-light.webp"
-            ><img
+        <p>
+          <span id="replay-help" hidden>Select an illustration to replay it. </span>Open its name to
+          inspect the full-size export.
+        </p>
+        <figure data-project="Cloakyard-Folio.icon">
+          <div class="air-artwork">
+            <img
               loading="lazy"
               width="400"
               height="300"
               src="web/cloakyard-folio-light.webp"
               alt="An open folio with a frosted blue cover and a sealed letter on the privacy page"
-          /></a>
+            />
+            <button
+              hidden
+              type="button"
+              class="air-artwork-replay"
+              aria-label="Replay Cloakyard animation"
+              aria-disabled="true"
+              tabindex="-1"
+            ></button>
+          </div>
+          <figcaption>
+            <a href="web/cloakyard-folio-light.webp" aria-label="Open full-size Cloakyard artwork"
+              >Cloakyard</a
+            >
+          </figcaption>
         </figure>
-        <figure>
-          <figcaption>CloakResume</figcaption>
-          <a href="web/cloakresume-opening-light.webp"
-            ><img
+        <figure data-project="CloakPDF-Opening.icon">
+          <div class="air-artwork">
+            <img
+              loading="lazy"
+              width="400"
+              height="300"
+              src="web/cloakpdf-opening-light.webp"
+              alt="Tide report and estuary print behind a frosted blue sleeve"
+            />
+            <button
+              hidden
+              type="button"
+              class="air-artwork-replay"
+              aria-label="Replay CloakPDF animation"
+              aria-disabled="true"
+              tabindex="-1"
+            ></button>
+          </div>
+          <figcaption>
+            <a href="web/cloakpdf-opening-light.webp" aria-label="Open full-size CloakPDF artwork"
+              >CloakPDF</a
+            >
+          </figcaption>
+        </figure>
+        <figure data-project="CloakResume-Opening.icon">
+          <div class="air-artwork">
+            <img
               loading="lazy"
               width="400"
               height="300"
               src="web/cloakresume-opening-light.webp"
               alt="Tabbed résumé with a career timeline visible through a green glass pocket"
-          /></a>
+            />
+            <button
+              hidden
+              type="button"
+              class="air-artwork-replay"
+              aria-label="Replay CloakResume animation"
+              aria-disabled="true"
+              tabindex="-1"
+            ></button>
+          </div>
+          <figcaption>
+            <a
+              href="web/cloakresume-opening-light.webp"
+              aria-label="Open full-size CloakResume artwork"
+              >CloakResume</a
+            >
+          </figcaption>
         </figure>
-        <figure>
-          <figcaption>CloakIMG</figcaption>
-          <a href="web/cloakimg-opening-light.webp"
-            ><img
+        <figure data-project="CloakIMG-Opening.icon">
+          <div class="air-artwork">
+            <img
               loading="lazy"
               width="400"
               height="300"
               src="web/cloakimg-opening-light.webp"
               alt="A round loupe enlarging the sailboat on a coastal print"
-          /></a>
+            />
+            <button
+              hidden
+              type="button"
+              class="air-artwork-replay"
+              aria-label="Replay CloakIMG animation"
+              aria-disabled="true"
+              tabindex="-1"
+            ></button>
+          </div>
+          <figcaption>
+            <a href="web/cloakimg-opening-light.webp" aria-label="Open full-size CloakIMG artwork"
+              >CloakIMG</a
+            >
+          </figcaption>
         </figure>
-        <figure>
-          <figcaption>CloakDrop</figcaption>
-          <a href="web/cloakdrop-opening-light.webp"
-            ><img
+        <figure data-project="CloakDrop-Opening.icon">
+          <div class="air-artwork">
+            <img
               loading="lazy"
               width="400"
               height="300"
               src="web/cloakdrop-opening-light.webp"
-              alt="Atlas ZIP file seated in a teal glass tray with a completion check"
-          /></a>
+              alt="A package, ZIP archive and disk image with a completed download bar"
+            />
+            <button
+              hidden
+              type="button"
+              class="air-artwork-replay"
+              aria-label="Replay CloakDrop animation"
+              aria-disabled="true"
+              tabindex="-1"
+            ></button>
+          </div>
+          <figcaption>
+            <a href="web/cloakdrop-opening-light.webp" aria-label="Open full-size CloakDrop artwork"
+              >CloakDrop</a
+            >
+          </figcaption>
         </figure>
-        <figure>
-          <figcaption>CloakRoll</figcaption>
-          <a href="web/cloakroll-opening-light.webp"
-            ><img
+        <figure data-project="CloakRoll-Opening.icon">
+          <div class="air-artwork">
+            <img
               loading="lazy"
               width="400"
               height="300"
               src="web/cloakroll-opening-light.webp"
-              alt="A harbor photograph behind a violet filmstrip of four smaller exposures"
-          /></a>
+              alt="Two prints of a bird taking flight above a violet strip of four smaller exposures"
+            />
+            <button
+              hidden
+              type="button"
+              class="air-artwork-replay"
+              aria-label="Replay CloakRoll animation"
+              aria-disabled="true"
+              tabindex="-1"
+            ></button>
+          </div>
+          <figcaption>
+            <a href="web/cloakroll-opening-light.webp" aria-label="Open full-size CloakRoll artwork"
+              >CloakRoll</a
+            >
+          </figcaption>
         </figure>
-        <figure>
-          <figcaption>CloakTools</figcaption>
-          <a href="web/cloaktools-opening-light.webp"
-            ><img
+        <figure data-project="CloakTools-Opening.icon">
+          <div class="air-artwork">
+            <img
               loading="lazy"
               width="400"
               height="300"
               src="web/cloaktools-opening-light.webp"
               alt="A template, two sizes of one print and a browser destination in a cobalt work tray"
-          /></a>
+            />
+            <button
+              hidden
+              type="button"
+              class="air-artwork-replay"
+              aria-label="Replay CloakTools animation"
+              aria-disabled="true"
+              tabindex="-1"
+            ></button>
+          </div>
+          <figcaption>
+            <a
+              href="web/cloaktools-opening-light.webp"
+              aria-label="Open full-size CloakTools artwork"
+              >CloakTools</a
+            >
+          </figcaption>
         </figure>
       </section>
       <section class="artwork">

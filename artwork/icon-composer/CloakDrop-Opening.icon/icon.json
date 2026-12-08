@@ -3,8 +3,8 @@
     {
       "layers": [
         {
-          "name": "Transfer complete",
-          "image-name": "transfer-complete.svg"
+          "name": "Complete",
+          "image-name": "complete.svg"
         }
       ],
       "specular": false,
@@ -14,46 +14,18 @@
       },
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.06
+        "opacity": 0.08
       }
     },
     {
       "layers": [
         {
-          "name": "Glass basin",
-          "image-name-specializations": [
-            {
-              "value": "glass-basin.svg"
-            },
-            {
-              "appearance": "dark",
-              "value": "glass-basin-dark.svg"
-            }
-          ],
-          "glass": true
-        }
-      ],
-      "specular": "inside",
-      "translucency": {
-        "enabled": true,
-        "value": 0.74
-      },
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.23
-      },
-      "blur-material": 0.046,
-      "refractivity": {
-        "enabled": true,
-        "strength": -0.28,
-        "depth": 0.078
-      }
-    },
-    {
-      "layers": [
+          "name": "Progress",
+          "image-name": "progress.svg"
+        },
         {
-          "name": "Archive details",
-          "image-name": "archive-details.svg"
+          "name": "Download",
+          "image-name": "download.svg"
         }
       ],
       "specular": false,
@@ -69,8 +41,40 @@
     {
       "layers": [
         {
-          "name": "Folded ticket",
-          "image-name": "folded-ticket.svg"
+          "name": "Progress glass",
+          "image-name-specializations": [
+            {
+              "value": "progress-glass.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "progress-glass-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "specular": "inside",
+      "translucency": {
+        "enabled": true,
+        "value": 0.67
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.22
+      },
+      "blur-material": 0.036,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.24,
+        "depth": 0.054
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Zip archive",
+          "image-name": "zip-archive.svg"
         }
       ],
       "specular": false,
@@ -80,32 +84,41 @@
       },
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.21
+        "opacity": 0.23
       }
     },
     {
       "layers": [
         {
-          "name": "Receiving edge",
-          "image-name-specializations": [
-            {
-              "value": "receiving-edge.svg"
-            },
-            {
-              "appearance": "dark",
-              "value": "receiving-edge-dark.svg"
-            }
-          ]
+          "name": "Package",
+          "image-name": "package.svg"
         }
       ],
-      "specular": true,
+      "specular": false,
       "translucency": {
         "enabled": false,
         "value": 0
       },
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.16
+        "opacity": 0.18
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Disk image",
+          "image-name": "disk-image.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.17
       }
     }
   ],

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Zip archive</title>
+  <defs>
+    <linearGradient id="paper" x1=".2" y1="0" x2=".56" y2="1">
+      <stop offset="0" stop-color="#fffefa" stop-opacity="1"/>
+      <stop offset="0.6" stop-color="#faf8f1" stop-opacity="1"/>
+      <stop offset="1" stop-color="#e7e3d6" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".2" y1="0" x2=".56" y2="1">
+      <stop offset="0" stop-color="#f4ffff" stop-opacity="1"/>
+      <stop offset="0.8" stop-color="#b0d5d7" stop-opacity="1"/>
+      <stop offset="1" stop-color="#94c1c6" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(-1 0)">
+    <g transform="translate(128 22.5)">
+      <path d="M7 0H118l26 26V218q0 8-8 8H8q-8 0-8-8V8Q0 0 7 0Z" fill="url(#paper)" stroke="#a0aea7" stroke-width="1.1"/>
+      <g transform="translate(118 0)">
+        <path d="M0 0 26 26H6Q0 26 0 20Z" fill="url(#fold)" stroke="#97b5b5" stroke-width="1"/>
+      </g>
+      <path d="M3 59V10Q3 3 10 3H52" fill="none" stroke="#fff" stroke-width="1.4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path transform="translate(53.59 36)" fill="#254754" d="M13.63 -4.98L13.11 -0L0.3 -0L0.3 -0.39L10.33 -15.05L6.66 -15.05Q6.02 -15.05 5.59 -15.03Q5.15 -15 4.8 -14.94Q4.05 -14.79 3.13 -13.71Q2.2 -12.63 1.73 -11.43L0.94 -11.43L1.43 -15.94L13.36 -15.94L13.36 -15.54L3.34 -0.89L7.12 -0.89Q8.07 -0.89 9.15 -1.02Q10.23 -1.16 10.56 -1.48Q11.29 -2.18 11.92 -3.19Q12.54 -4.2 12.85 -4.98ZM21.9 -0L14.72 -0L14.72 -0.8Q15.03 -0.82 15.6 -0.86Q16.17 -0.91 16.41 -1Q16.78 -1.15 16.95 -1.4Q17.12 -1.65 17.12 -2.1L17.12 -13.65Q17.12 -14.04 16.99 -14.3Q16.87 -14.57 16.41 -14.75Q16.07 -14.88 15.56 -15Q15.05 -15.12 14.72 -15.14L14.72 -15.94L21.9 -15.94L21.9 -15.14Q21.55 -15.13 21.07 -15.05Q20.59 -14.98 20.23 -14.87Q19.8 -14.73 19.65 -14.43Q19.51 -14.13 19.51 -13.76L19.51 -2.22Q19.51 -1.85 19.67 -1.57Q19.83 -1.28 20.23 -1.11Q20.46 -1.02 21 -0.92Q21.53 -0.81 21.9 -0.8ZM36.09 -12.01Q36.09 -10.76 35.61 -9.8Q35.12 -8.84 34.25 -8.21Q33.4 -7.58 32.38 -7.29Q31.36 -7 30.21 -7L28.42 -7L28.42 -2.17Q28.42 -1.77 28.55 -1.48Q28.68 -1.18 29.09 -1.02Q29.29 -0.94 29.8 -0.88Q30.31 -0.81 30.74 -0.8L30.74 -0L23.9 -0L23.9 -0.8Q24.17 -0.82 24.68 -0.88Q25.19 -0.93 25.39 -1.02Q25.73 -1.17 25.88 -1.45Q26.03 -1.73 26.03 -2.17L26.03 -13.67Q26.03 -14.06 25.92 -14.38Q25.81 -14.69 25.39 -14.85Q24.97 -14.99 24.54 -15.05Q24.12 -15.12 23.82 -15.14L23.82 -15.94L31.1 -15.94Q33.32 -15.94 34.71 -14.86Q36.09 -13.79 36.09 -12.01ZM32.68 -9.29Q33.06 -9.83 33.19 -10.41Q33.31 -10.98 33.31 -11.44Q33.31 -12.08 33.16 -12.75Q33.01 -13.41 32.64 -13.9Q32.24 -14.43 31.6 -14.72Q30.96 -15.02 30.01 -15.02L28.42 -15.02L28.42 -7.97L29.57 -7.97Q30.78 -7.97 31.54 -8.35Q32.3 -8.73 32.68 -9.29Z">
+        <title>ZIP</title>
+      </path>
+      <path d="M18 47H126" fill="none" stroke="#a9beb9" stroke-width="1" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="58" y="51" width="28" height="111" rx="3" fill="#dae8df"/>
+      <rect x="60" y="51" width="17" height="5.25" rx="1.35" fill="#489da1"/>
+      <rect x="68" y="58.5" width="17" height="5.25" rx="1.35" fill="#277b81"/>
+      <rect x="60" y="66" width="17" height="5.25" rx="1.35" fill="#489da1"/>
+      <rect x="68" y="73.5" width="17" height="5.25" rx="1.35" fill="#277b81"/>
+      <rect x="60" y="81" width="17" height="5.25" rx="1.35" fill="#489da1"/>
+      <rect x="68" y="88.5" width="17" height="5.25" rx="1.35" fill="#277b81"/>
+      <rect x="60" y="96" width="17" height="5.25" rx="1.35" fill="#489da1"/>
+      <rect x="68" y="103.5" width="17" height="5.25" rx="1.35" fill="#277b81"/>
+      <path d="M57 111H87L82 129H62Z" fill="#2b6971"/>
+      <rect x="66" y="117" width="12" height="16" rx="4" fill="#cbf1eb" stroke="#254d56" stroke-width="1.8"/>
+      <path d="M67 128H77L83 151Q84 157 78 157H66Q60 157 61 151Z" fill="#eee6cf" stroke="#284e57" stroke-width="2.5"/>
+      <path d="M68 150h8" fill="none" stroke="#2d5d64" stroke-width="3.2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M25 180H119m-94 11h65" fill="none" stroke="#95aaa7" stroke-width="2.2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

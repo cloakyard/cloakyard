@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Download</title>
+  <g transform="translate(59 97) translate(-1 0)">
+    <circle cx="98" cy="250.5" r="15.5" fill="#f1ffff" stroke="#598b95" stroke-width="1"/>
+    <path d="M98 242v12m-6-6 6 6 6-6m-13 11h14" fill="none" stroke="#143e4c" stroke-width="2.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M127 251H271" fill="none" stroke="#e2f7f4" stroke-width="8" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

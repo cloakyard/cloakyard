@@ -102,6 +102,23 @@
         "kind": "neutral",
         "opacity": 0.22
       }
+    },
+    {
+      "layers": [
+        {
+          "name": "Gliding print",
+          "image-name": "gliding-print.svg"
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.22
+      }
     }
   ],
   "supported-platforms": {
