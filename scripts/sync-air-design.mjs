@@ -84,16 +84,11 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
       );
     }
     if (nativeProducts.has(slug)) {
-      for (const file of [
-        "background.swift",
-        "cloakyard-mark.svg",
-        "guide-icon.swift",
-        "install-guide.svg",
-      ]) {
-        await sync(
-          resolve(roots, slug, "apps/macos/scripts/dmg", file),
-          await readFile(resolve(installer, file), "utf8"),
-        );
+      const dmg = resolve(roots, slug, "apps/macos/scripts/dmg");
+      const badge = "cloakyard-light.webp";
+      await sync(resolve(dmg, badge), await readFile(resolve(web, badge)));
+      for (const file of ["background.swift", "guide-icon.swift", "install-guide.svg"]) {
+        await sync(resolve(dmg, file), await readFile(resolve(installer, file), "utf8"));
       }
     }
     if (["cloakyard", "cloakpdf", "cloakresume"].includes(slug)) {
