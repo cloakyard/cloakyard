@@ -1,7 +1,7 @@
-import { mountComposer } from "../../docs/air/composer.mjs";
+import { mountFolio, type BookPosition } from "./folio";
 import { ClosingGlassMark } from "./GlassMark";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { paperMotionRestriction, watchPaperMotionRestriction } from "./mobile/motion-preferences";
 import "../styles/principles.css";
 
@@ -25,9 +25,10 @@ const principles = [
 
 function PaperPortfolio({ selected }: { selected: number }) {
   const scene = useRef<HTMLDivElement>(null);
+  const book = useRef<BookPosition>({ frame: 0 });
   const page = ["", "-open", "-care"][selected];
-  useEffect(() => {
-    if (scene.current) return mountComposer(scene.current, 66, 2200);
+  useLayoutEffect(() => {
+    if (scene.current) return mountFolio(scene.current, selected, book.current);
   }, [selected]);
   return (
     <div className="portfolio-scene">
