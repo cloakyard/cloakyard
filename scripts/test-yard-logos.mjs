@@ -126,8 +126,7 @@ async function verifySource(page, selector, path) {
   );
 }
 
-/** WebKit can retain the old palette of a fragment from an external SVG even
- * after the wall changes appearance. Compare the painted mark with a fresh visit. */
+/** Compare the settled Composer image on live theme changes with a fresh visit. */
 async function verifyClosingAppearance(browser, base, output) {
   const fresh = new Map();
   const switched = new Map();
@@ -145,13 +144,7 @@ async function verifyClosingAppearance(browser, base, output) {
       if (theme !== initial) await page.emulateMedia({ colorScheme: theme });
       await mark.evaluate(async (element) => {
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-        await Promise.all(
-          [...element.querySelectorAll("image")].map((cell) => {
-            const image = new Image();
-            image.src = cell.getAttribute("href");
-            return image.decode();
-          }),
-        );
+        await element.querySelector(".closing-composer").decode();
       });
       const painted = await mark.screenshot({ scale: "css" });
       const switchedTheme = theme !== initial;

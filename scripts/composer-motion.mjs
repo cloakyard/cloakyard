@@ -1,6 +1,6 @@
 // Sample the authored Air motion at export time. Only the native renderer
 // sees these poses. No SVG substitute for the glass is needed in the browser.
-export function samplePoses(project, names, css) {
+export function samplePoses(project, names, css, assembly) {
   const stage = document.createElement("div");
   stage.style.cssText = "position:absolute;width:400px;height:300px";
   document.body.append(stage);
@@ -39,6 +39,30 @@ export function samplePoses(project, names, css) {
     }
   }
   switch (project) {
+    case "Cloakyard.icon":
+      // Keep the original arrival order and easing. Limit each lift to the
+      // space above that cell inside the circular watchOS field.
+      for (const [index, name] of assembly.layers.entries()) {
+        const dx = index % 2 === 0 ? -6 : 6;
+        const dy = -[32, 32, 32, 32, 14, 18, 18][index];
+        move(
+          layers[name],
+          [
+            { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 },
+            {
+              transform: `translate(${dx * 0.8}px, ${dy * 0.8}px)`,
+              opacity: 1,
+              offset: 0.24,
+              easing: out,
+            },
+            { transform: "none", opacity: 1 },
+          ],
+          name === "open-cell" ? assembly.openDuration : assembly.duration,
+          assembly.delay + index * assembly.stagger,
+          "linear",
+        );
+      }
+      break;
     case "CloakDrop-Opening.icon":
       lift("package", "translate(18%, -6%) rotate(12deg)", 1050);
       lift("disk-image", "translate(-18%, -6%) rotate(-12deg)", 1050, 80);
@@ -121,7 +145,7 @@ export function samplePoses(project, names, css) {
   });
   const duration = Math.max(...runs.map((a) => a.effect.getComputedTiming().endTime));
   // Include both registered endpoints in the 30 fps frame budget.
-  const frames = Math.round((duration * 30) / 1000);
+  const frames = Math.round((duration * (assembly?.fps ?? 30)) / 1000);
   const poses = Array.from({ length: frames }, (_, index) => {
     for (const a of runs) a.currentTime = (index * duration) / (frames - 1);
     const pose = {};
@@ -144,9 +168,9 @@ export function samplePoses(project, names, css) {
 export function positionLayer(svg, name, pose) {
   if (!pose[name]) return svg;
   const { matrix, opacity } = pose[name];
-  const [, left, top] = svg.match(/viewBox="(-?\d+) (-?\d+) 512 512"/);
-  const x = Number(left) + 58;
-  const y = Number(top) + 97;
+  const [, left, top, size] = svg.match(/viewBox="(-?\d+) (-?\d+) (512|122) \d+"/);
+  const x = size === "122" ? 0 : Number(left) + 58;
+  const y = size === "122" ? 0 : Number(top) + 97;
   if (name === "enlarged-sailboat") {
     // The aperture travels in screen space. Counter-translate the enlarged
     // print in its rotated, scaled local coordinates to sample the coast below.

@@ -1,19 +1,25 @@
-/* The upper third of the frame gives a falling cube room to clear its course. */
 .paper-close-mark.air-artwork {
   max-inline-size: 60svh;
-  aspect-ratio: 108 / 144;
-  /* Align the settled emblem with the invitation, allowing for the headroom. */
-  translate: 0 -12.5%;
+  overflow: clip;
 }
-.closing-glass-mark {
+.closing-composer {
   display: block;
   inline-size: 100%;
-  block-size: 100%;
-  overflow: hidden;
+  block-size: auto;
+}
+.closing-frames {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}
+.closing-frames + picture img {
+  mix-blend-mode: plus-lighter;
 }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  [data-glass-prepared] [data-paper-cell] {
-    opacity: 0;
+  [data-glass-prepared] .closing-composer {
+    visibility: hidden;
   }
 }
 @media (max-height: 16em) {
@@ -24,25 +30,11 @@
   }
 }
 @media print {
-  .closing-glass-mark [data-paper-cell] {
-    transform: none !important;
+  .closing-composer {
     opacity: 1 !important;
   }
+  .closing-frames,
   .paper-close-mark .air-artwork-replay {
     display: none;
   }
-}
-
-/* Retain the individual cube arrivals, then show the registered native mark. */
-.closing-composer {
-  position: absolute;
-  inset: auto 0 0;
-  inline-size: 100%;
-  block-size: auto;
-}
-.paper-close-mark:is([data-glass-prepared], [data-art-state="playing"], [data-art-state="paused"])
-  .closing-composer,
-.paper-close-mark:not([data-glass-prepared], [data-art-state="playing"], [data-art-state="paused"])
-  .closing-glass-mark {
-  visibility: hidden;
 }
