@@ -29,19 +29,25 @@
               "appearance": "dark",
               "value": "10-cobalt-case-dark.svg"
             }
-          ]
+          ],
+          "glass": true
         }
       ],
-      "specular": true,
+      "specular": "inside",
       "translucency": {
         "enabled": true,
-        "value": 0.64
+        "value": 0.8
       },
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.14
+        "opacity": 0.18
       },
-      "blur-material": 0.055
+      "blur-material": 0.037,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.31,
+        "depth": 0.1
+      }
     },
     {
       "layers": [
@@ -138,5 +144,6 @@
         "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
       }
     }
-  ]
+  ],
+  "features": ["refractivity", "specular-location"]
 }

@@ -4,19 +4,25 @@
       "layers": [
         {
           "name": "Open cell",
-          "image-name": "open-cell.svg"
+          "image-name": "open-cell.svg",
+          "glass": true
         }
       ],
-      "specular": true,
+      "specular": "inside",
       "translucency": {
         "enabled": true,
-        "value": 0.56
+        "value": 0.65
       },
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.12
+        "opacity": 0.18
       },
-      "blur-material": 0.1
+      "blur-material": 0.039,
+      "refractivity": {
+        "enabled": true,
+        "strength": 0.18,
+        "depth": 0.068
+      }
     },
     {
       "layers": [
@@ -48,12 +54,13 @@
       "specular": true,
       "translucency": {
         "enabled": true,
-        "value": 0.13
+        "value": 0.31
       },
       "shadow": {
         "kind": "neutral",
         "opacity": 0.16
-      }
+      },
+      "blur-material": 0.038
     },
     {
       "layers": [
@@ -109,12 +116,13 @@
       "specular": true,
       "translucency": {
         "enabled": true,
-        "value": 0.08
+        "value": 0.21
       },
       "shadow": {
         "kind": "neutral",
         "opacity": 0.16
-      }
+      },
+      "blur-material": 0.038
     }
   ],
   "supported-platforms": {
@@ -133,5 +141,6 @@
         "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
       }
     }
-  ]
+  ],
+  "features": ["refractivity", "specular-location"]
 }

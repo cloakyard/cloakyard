@@ -14,7 +14,8 @@
       "shadow": {
         "kind": "neutral",
         "opacity": 0
-      }
+      },
+      "specular": false
     },
     {
       "layers": [
@@ -28,18 +29,25 @@
               "appearance": "dark",
               "value": "05-frosted-foreground-ridge-dark.svg"
             }
-          ]
+          ],
+          "glass": true
         }
       ],
       "translucency": {
         "enabled": true,
-        "value": 0.57
+        "value": 0.56
       },
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.09
+        "opacity": 0.14
       },
-      "blur-material": 0.16
+      "blur-material": 0.085,
+      "specular": "inside",
+      "refractivity": {
+        "enabled": true,
+        "strength": 0.2,
+        "depth": 0.055
+      }
     },
     {
       "layers": [
@@ -95,7 +103,8 @@
       "shadow": {
         "kind": "neutral",
         "opacity": 0.14
-      }
+      },
+      "specular": false
     }
   ],
   "supported-platforms": {
@@ -114,5 +123,6 @@
         "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
       }
     }
-  ]
+  ],
+  "features": ["refractivity", "specular-location"]
 }

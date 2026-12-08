@@ -12,19 +12,25 @@
               "appearance": "dark",
               "value": "glass-sleeve-dark.svg"
             }
-          ]
+          ],
+          "glass": true
         }
       ],
-      "specular": true,
+      "specular": "inside",
       "translucency": {
         "enabled": true,
-        "value": 0.77
+        "value": 0.74
       },
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.13
+        "opacity": 0.19
       },
-      "blur-material": 0.055
+      "blur-material": 0.038,
+      "refractivity": {
+        "enabled": true,
+        "strength": -0.2,
+        "depth": 0.048
+      }
     },
     {
       "layers": [
@@ -114,5 +120,6 @@
         "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
       }
     }
-  ]
+  ],
+  "features": ["refractivity", "specular-location"]
 }

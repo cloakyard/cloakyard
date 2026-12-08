@@ -5,13 +5,18 @@
       <stop offset="0" stop-color="#f6fbff" stop-opacity="1"/>
       <stop offset="1" stop-color="#92bbff" stop-opacity="1"/>
     </linearGradient>
-    <linearGradient id="lit" x1="0" y1="0" x2=".18" y2="1">
-      <stop offset="0" stop-color="#87bdff" stop-opacity="1"/>
-      <stop offset="1" stop-color="#2967ed" stop-opacity="1"/>
+    <linearGradient id="lit" x1=".04" y1="0" x2=".32" y2="1">
+      <stop offset="0" stop-color="#e2f6ff" stop-opacity="1"/>
+      <stop offset="0.16" stop-color="#8bbfff" stop-opacity="1"/>
+      <stop offset="0.74" stop-color="#1559df" stop-opacity="1"/>
+      <stop offset="0.93" stop-color="#1448be" stop-opacity="1"/>
+      <stop offset="1" stop-color="#407cde" stop-opacity="1"/>
     </linearGradient>
-    <linearGradient id="shade" x1="0" y1="0" x2=".18" y2="1">
-      <stop offset="0" stop-color="#4a83f7" stop-opacity="1"/>
-      <stop offset="1" stop-color="#153ab0" stop-opacity="1"/>
+    <linearGradient id="shade" x1=".97" y1="0" x2=".59" y2="1">
+      <stop offset="0" stop-color="#528bff" stop-opacity="1"/>
+      <stop offset="0.54" stop-color="#193fb8" stop-opacity="1"/>
+      <stop offset="0.9" stop-color="#112683" stop-opacity="1"/>
+      <stop offset="1" stop-color="#1b4abc" stop-opacity="1"/>
     </linearGradient>
   </defs>
   <g transform="translate(64 43.85)">
@@ -19,5 +24,6 @@
     <path fill="url(#lit)" id="left" d="m-20.6-11.65 20.6 10.3v20.4l-20.6-10.3Z"/>
     <path fill="url(#shade)" id="right" d="m0-1.35 20.6-10.3v20.4L0 19.05Z"/>
     <path d="M-20.6-11.65 0-1.35 20.6-11.65M0-1.35V19.05" fill="none" stroke="#f5fcff" stroke-opacity=".76" stroke-width=".55"/>
+    <path d="M-19.95-10.8V7.9L-.2 17.8 19.95 7.9" fill="none" stroke="#d0f4ff" stroke-width=".54" opacity=".38"/>
   </g>
 </svg>

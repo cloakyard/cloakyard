@@ -12,19 +12,25 @@
               "appearance": "dark",
               "value": "coral-dune-dark.svg"
             }
-          ]
+          ],
+          "glass": true
         }
       ],
-      "specular": true,
+      "specular": "inside",
       "translucency": {
         "enabled": true,
-        "value": 0.58
+        "value": 0.57
       },
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.11
+        "opacity": 0.17
       },
-      "blur-material": 0.14
+      "blur-material": 0.08,
+      "refractivity": {
+        "enabled": true,
+        "strength": 0.28,
+        "depth": 0.09
+      }
     },
     {
       "layers": [
@@ -101,5 +107,6 @@
         "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
       }
     }
-  ]
+  ],
+  "features": ["refractivity", "specular-location"]
 }
