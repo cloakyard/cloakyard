@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Forest</title>
+  <g transform="translate(59 97) translate(193 145) scale(.955) translate(-206 -125)">
+    <g transform="translate(129 177) rotate(5)">
+      <g transform="translate(201 9) scale(.6 .384)">
+        <rect x="0" y="0" width="100" height="124" rx="0" fill="#d6d9b9"/>
+        <circle cx="65" cy="28" r="13" fill="#f1db9d"/>
+        <path d="M0 70Q28 43 58 65T100 59V124H0Z" fill="#b1c5ab"/>
+        <path d="M0 98Q44 71 100 92V124H0Z" fill="#7b9b81"/>
+        <path d="M62 124Q34 106 57 93Q68 85 59 76Q77 85 67 95Q50 109 86 124Z" fill="#d9d4af"/>
+        <path d="M8 82 22 50 36 82H29L39 98H5L15 82ZM67 68 78 43 89 68H84L93 83H63L72 68Z" fill="#648975"/>
+        <path d="M18 63 31 29 44 63H38L48 84H14L24 63Z" fill="#3f6b5b"/>
+        <path d="M31 82V106M78 81V94" stroke="#45695b" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+</svg>

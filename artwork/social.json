@@ -2,7 +2,7 @@
   "name": "Cloakyard",
   "url": "https://cloakyard.com/",
   "dist": "dist",
-  "logo": "public/cloakyard-mark.svg",
+  "logo": "public/composer/cloakyard-light.webp",
   "output": "public/og.png",
   "artwork": "[data-paper-hero]",
   "headline": ["Your work.", "A little lighter."],
@@ -12,5 +12,5 @@
   ],
   "artAlt": "A wire mobile holds the six circular app logos.",
   "imageAlt": "Cloakyard — Your work. A little lighter. A wire mobile holds the six app logos. The blue glass Cloakyard cube appears in the header.",
-  "imagePath": "/og.png?v=13551318e749"
+  "imagePath": "/og.png?v=8f354d10ef81"
 }

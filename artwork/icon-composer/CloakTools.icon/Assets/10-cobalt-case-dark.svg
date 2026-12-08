@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="4 5 119 119">
+  <title>Cobalt case</title>
+  <defs>
+    <linearGradient id="material-pigment" x1=".4" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#d1edff" stop-opacity="0.92"/>
+      <stop offset="0.12" stop-color="#86beff" stop-opacity="0.64"/>
+      <stop offset="0.4" stop-color="#4b90fd" stop-opacity="0.64"/>
+      <stop offset="0.8" stop-color="#1754ce" stop-opacity="0.89"/>
+      <stop offset="0.94" stop-color="#427BE4" stop-opacity="0.97"/>
+      <stop offset="1" stop-color="#b5ebff" stop-opacity="0.86"/>
+    </linearGradient>
+  </defs>
+  <path id="pane" d="M25.5 61H102.5Q106 61 105.4 64.5L101.4 98.3Q100.4 105 93 105H35Q27.6 105 26.6 98.3L22.6 64.5Q22 61 25.5 61Z" fill="url(#material-pigment)" fill-opacity=".92"/>
+</svg>

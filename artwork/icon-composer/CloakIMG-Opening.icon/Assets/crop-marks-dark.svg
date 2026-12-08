@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Crop marks</title>
+  <g transform="translate(59 97) translate(204 145) scale(1.4) rotate(-8.8) translate(-126 -82)">
+    <path d="M132 30V18h12m54 0h12v12m0 68v12h-12m-54 0h-12V98" fill="none" stroke="#fff7ee" stroke-width="3.6" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M132 30V18h12m54 0h12v12m0 68v12h-12m-54 0h-12V98" fill="none" stroke="#ff9a76" stroke-width="2.25" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

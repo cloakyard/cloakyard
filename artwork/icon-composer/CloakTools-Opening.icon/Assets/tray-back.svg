@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Tray back</title>
+  <defs>
+    <linearGradient id="tray-interior" x2=".16" y2="1">
+      <stop stop-color="#d9e8ff"/>
+      <stop offset=".44" stop-color="#769fdc"/>
+      <stop offset="1" stop-color="#345c9d"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(199 156) scale(.876) translate(-234 -59)">
+    <path d="M38 141 52 84q2-5 8-5h348q6 0 8 6l13 56-12 46H52Z" fill="url(#tray-interior)" stroke="#708bb2" stroke-width="1.4"/>
+    <path d="M45 139 57 87q1-3 5-3h343q4 0 5 3l12 52Z" fill="#446bb0"/>
+    <path d="M57 87h351" fill="none" stroke="#d5e6ff" stroke-width="2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

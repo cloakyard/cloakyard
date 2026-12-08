@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,8 +30,8 @@ const hash = createHash("sha256").update(contract).digest("hex");
 let failures = 0;
 async function sync(path, content) {
   if (check) {
-    const actual = await readFile(path, "utf8").catch(() => "");
-    if (actual !== content) {
+    const actual = await readFile(path).catch(() => null);
+    if (!actual?.equals(Buffer.from(content))) {
       console.error(`Drift: ${path.slice(roots.length + 1)}`);
       failures++;
     }
@@ -67,6 +67,22 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
     await sync(resolve(roots, slug, destination), content);
   }
   if (bundle) {
+    // Keep the release assets local to each standalone checkout. Only the
+    // directory needs all seven marks. No product ships another site's sheet.
+    const web = resolve(repository, "artwork/icon-composer/web");
+    const site = nativeProducts.has(slug) ? "apps/site" : ".";
+    for (const name of await readdir(web)) {
+      const mark = /^\w+-(light|dark)\.webp$/.test(name);
+      if (
+        !name.endsWith(".webp") ||
+        !(name.startsWith(slug + "-") || (slug === "cloakyard" && mark))
+      )
+        continue;
+      await sync(
+        resolve(roots, slug, site, "public/composer", name),
+        await readFile(resolve(web, name)),
+      );
+    }
     if (nativeProducts.has(slug)) {
       for (const file of [
         "background.swift",
@@ -145,6 +161,8 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
       "presence.tsx",
       "artwork.mjs",
       "artwork.d.mts",
+      "composer.mjs",
+      "composer.d.mts",
       "landing-reveal.css",
       "landing-reveal.mjs",
       "landing-reveal.d.mts",

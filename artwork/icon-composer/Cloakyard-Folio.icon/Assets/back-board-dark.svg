@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Back board</title>
+  <defs>
+    <linearGradient id="board" x1=".2" y1="0" x2=".56" y2="1">
+      <stop offset="0" stop-color="#9acfff" stop-opacity="1"/>
+      <stop offset="0.38" stop-color="#6FC3FF" stop-opacity="1"/>
+      <stop offset="0.94" stop-color="#164187" stop-opacity="1"/>
+      <stop offset="1" stop-color="#6FC3FF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="reflection" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.12"/>
+      <stop offset="0.18" stop-color="#fff" stop-opacity="0.91"/>
+      <stop offset="0.39" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.76" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="0.96" stop-color="#fff" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(200 153) rotate(-11.15) skewY(-2) scale(.942) translate(-178 -110)">
+    <rect x="175" y="3" width="171" height="212" rx="13" fill="url(#board)"/>
+    <path d="M339 11q4 3 4 10v176q0 13-12 14H189" fill="none" stroke="url(#reflection)" stroke-width="1.2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

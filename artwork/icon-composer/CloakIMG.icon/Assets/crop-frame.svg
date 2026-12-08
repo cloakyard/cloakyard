@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="1024" height="1024">
+  <title>Crop frame</title>
+  <defs>
+    <linearGradient id="frame-ink" x1="0" y1="0" x2=".88" y2="1">
+      <stop stop-color="#4f414d"/>
+      <stop offset=".54" stop-color="#6f565c"/>
+      <stop offset="1" stop-color="#493846"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(64 64) scale(.90) translate(-64 -64)">
+    <path fill="url(#frame-ink)" id="editor-frame" d="M22.5 17.75H35q2.45 0 2.45 2.55h64.05q6.2 0 6.2 6.2v64.05q2.55 0 2.55 2.45v12.5q0 4.75-4.75 4.75H93q-2.45 0-2.45-2.55H26.5q-6.2 0-6.2-6.2V37.45q-2.55 0-2.55-2.45V22.5q0-4.75 4.75-4.75Z"/>
+  </g>
+</svg>

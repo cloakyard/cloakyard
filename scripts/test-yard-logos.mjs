@@ -1,4 +1,4 @@
-/** Compare each displayed product mark with its registered, theme-specific SVG. */
+/** Compare each displayed product mark with its registered, theme-specific WebP. */
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -68,11 +68,11 @@ async function findFlights(page) {
 }
 
 function sourceFor(tool, theme) {
-  return theme === "dark" ? tool.logo.replace(/\.svg$/, "-dark.svg") : tool.logo;
+  return theme === "dark" ? tool.logo.replace(/-light\.webp$/, "-dark.webp") : tool.logo;
 }
 
 /** Compare each drawn cord endpoint with the first opaque pixel on the
- * corresponding master mark's vertical centreline. Drop has an inset rim. */
+ * corresponding master mark's vertical centreline. */
 async function verifyCords(page) {
   await page.evaluate(async () => {
     const cords = document.querySelector('.paper-wires [data-wire="cords"]');
@@ -86,7 +86,13 @@ async function verifyCords(page) {
         return path.getPointAtLength(path.getTotalLength()).matrixTransform(transform);
       });
     for (const mark of document.querySelectorAll("img[data-paper-piece]")) {
-      await mark.decode();
+      // A light-to-dark picture source change can invalidate a pending decode.
+      if (!mark.complete)
+        await new Promise((resolve) => {
+          mark.addEventListener("load", resolve, { once: true });
+          mark.addEventListener("error", resolve, { once: true });
+        });
+      if (!mark.naturalWidth) throw new Error("Missing registered mark: " + mark.currentSrc);
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 128;
       const ctx = canvas.getContext("2d");
@@ -295,7 +301,7 @@ try {
       assert.deepEqual(
         await response.body(),
         await readFile(new URL("../public" + source, import.meta.url)),
-        "The preview must serve the registered SVG",
+        "The preview must serve the registered WebP",
       );
       assert.ok(Number.isFinite(flights[tool.slug]), "No unobstructed flight for " + tool.name);
       const shelf = page.locator(stages.shelf(tool.slug));
@@ -356,7 +362,9 @@ try {
       for (const tool of productivityTools.filter((item) => item.compactLogo)) {
         await page.locator(`[data-paper-grip="${tool.slug}"]`).focus();
         const source =
-          theme === "dark" ? tool.compactLogo.replace(/\.svg$/, "-dark.svg") : tool.compactLogo;
+          theme === "dark"
+            ? tool.compactLogo.replace(/-light\.webp$/, "-dark.webp")
+            : tool.compactLogo;
         await verifySource(page, ".paper-caption-mark", source);
         if (output) {
           const caption = page.locator(".paper-caption");

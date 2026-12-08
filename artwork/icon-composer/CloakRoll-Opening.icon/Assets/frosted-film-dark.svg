@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Frosted film</title>
+  <defs>
+    <linearGradient id="glass" x1=".2" y1="0" x2=".56" y2="1">
+      <stop offset="0" stop-color="#ead9ff" stop-opacity="0.91"/>
+      <stop offset="0.18" stop-color="#B090EA" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#B090EA" stop-opacity="0.54"/>
+      <stop offset="0.89" stop-color="#B090EA" stop-opacity="0.75"/>
+      <stop offset="0.966" stop-color="#332159" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#ead9ff" stop-opacity="0.81"/>
+    </linearGradient>
+    <linearGradient id="reflection" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.12"/>
+      <stop offset="0.18" stop-color="#fff" stop-opacity="0.91"/>
+      <stop offset="0.39" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.76" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="0.96" stop-color="#fff" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(59 97) translate(193 145) scale(.955) translate(-206 -125)">
+    <g transform="translate(129 177) rotate(5)">
+      <path d="M3.5 0h257q3.5 0 3.5 3.5V62q0 3.5-3.5 3.5H3.5Q0 65.5 0 62V3.5Q0 0 3.5 0ZM4.25 2.7h6.1v4.1h-6.1ZM4.25 59.1h6.1v4.1h-6.1ZM17.45 2.7h6.1v4.1h-6.1ZM17.45 59.1h6.1v4.1h-6.1ZM30.65 2.7h6.1v4.1h-6.1ZM30.65 59.1h6.1v4.1h-6.1ZM43.849999999999994 2.7h6.1v4.1h-6.1ZM43.849999999999994 59.1h6.1v4.1h-6.1ZM57.05 2.7h6.1v4.1h-6.1ZM57.05 59.1h6.1v4.1h-6.1ZM70.25 2.7h6.1v4.1h-6.1ZM70.25 59.1h6.1v4.1h-6.1ZM83.44999999999999 2.7h6.1v4.1h-6.1ZM83.44999999999999 59.1h6.1v4.1h-6.1ZM96.64999999999999 2.7h6.1v4.1h-6.1ZM96.64999999999999 59.1h6.1v4.1h-6.1ZM109.85 2.7h6.1v4.1h-6.1ZM109.85 59.1h6.1v4.1h-6.1ZM123.05 2.7h6.1v4.1h-6.1ZM123.05 59.1h6.1v4.1h-6.1ZM136.25 2.7h6.1v4.1h-6.1ZM136.25 59.1h6.1v4.1h-6.1ZM149.45 2.7h6.1v4.1h-6.1ZM149.45 59.1h6.1v4.1h-6.1ZM162.64999999999998 2.7h6.1v4.1h-6.1ZM162.64999999999998 59.1h6.1v4.1h-6.1ZM175.85 2.7h6.1v4.1h-6.1ZM175.85 59.1h6.1v4.1h-6.1ZM189.04999999999998 2.7h6.1v4.1h-6.1ZM189.04999999999998 59.1h6.1v4.1h-6.1ZM202.25 2.7h6.1v4.1h-6.1ZM202.25 59.1h6.1v4.1h-6.1ZM215.45 2.7h6.1v4.1h-6.1ZM215.45 59.1h6.1v4.1h-6.1ZM228.64999999999998 2.7h6.1v4.1h-6.1ZM228.64999999999998 59.1h6.1v4.1h-6.1ZM241.85 2.7h6.1v4.1h-6.1ZM241.85 59.1h6.1v4.1h-6.1ZM255.04999999999998 2.7h6.1v4.1h-6.1ZM255.04999999999998 59.1h6.1v4.1h-6.1ZM3.4 9.4h59.2v46.8h-59.2ZM69.4 9.4h59.2v46.8h-59.2ZM135.4 9.4h59.2v46.8h-59.2ZM201.4 9.4h59.2v46.8h-59.2Z" fill="url(#glass)" fill-rule="evenodd"/>
+      <path d="M3 8.4h60m0 49h-60" fill="none" stroke="#fceafa" stroke-width="0.72" stroke-opacity="0.74" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M69 8.4h60m0 49h-60" fill="none" stroke="#fceafa" stroke-width="0.72" stroke-opacity="0.74" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M135 8.4h60m0 49h-60" fill="none" stroke="#fceafa" stroke-width="0.72" stroke-opacity="0.74" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M201 8.4h60m0 49h-60" fill="none" stroke="#fceafa" stroke-width="0.72" stroke-opacity="0.74" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M3 1H261M3 64.5H261" fill="none" stroke="url(#reflection)" stroke-width="1.2" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

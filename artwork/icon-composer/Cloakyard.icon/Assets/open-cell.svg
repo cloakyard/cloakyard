@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 122 122" width="1024" height="1024">
+  <title>Open cell</title>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2=".18" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.6" stop-color="#b4dbff" stop-opacity="0.54"/>
+      <stop offset="1" stop-color="#6aaeff" stop-opacity="0.53"/>
+    </linearGradient>
+    <linearGradient id="lit" x1="0" y1="0" x2=".18" y2="1">
+      <stop offset="0" stop-color="#b2dbff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#64aeef" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2=".18" y2="1">
+      <stop offset="0" stop-color="#7bb4fa" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#daeaff" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(85.2 54.45)">
+    <path fill="url(#glass)" id="roof" d="M0-21.95 20.6-11.65 0-1.35-20.6-11.65Z"/>
+    <path fill="url(#lit)" id="left" d="m-20.6-11.65 20.6 10.3v20.4l-20.6-10.3Z"/>
+    <path fill="url(#shade)" id="right" d="m0-1.35 20.6-10.3v20.4L0 19.05Z"/>
+    <path d="M-20.6-11.65 0-1.35 20.6-11.65M0-1.35V19.05" fill="none" stroke="#f5fcff" stroke-opacity=".76" stroke-width=".55"/>
+  </g>
+</svg>

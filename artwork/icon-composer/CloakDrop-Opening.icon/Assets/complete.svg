@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Complete</title>
+  <g transform="translate(59 97) translate(-1 0)">
+    <circle cx="301" cy="250.5" r="15.5" fill="#fcfffa" stroke="#458986" stroke-width="1"/>
+    <path d="m294 250 5 5 9-10" fill="none" stroke="#166359" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

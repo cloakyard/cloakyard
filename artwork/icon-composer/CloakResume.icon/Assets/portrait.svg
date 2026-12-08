@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="1024" height="1024">
+  <title>Portrait</title>
+  <defs>
+    <linearGradient id="pigment" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cae5d7" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#248665" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#235b49" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(.45 0) translate(0 7) rotate(-1.5 80 80)">
+    <g transform="rotate(-2 79 89)">
+      <circle cx="63" cy="42" r="13.4" fill="url(#pigment)"/>
+      <circle cx="63" cy="38.7" r="4.1" fill="#f8fbf5"/>
+      <path d="M55 48.9q1.5-6.4 8-6.4t8 6.4q-8 5.5-16 0Z" fill="#f8fbf5"/>
+    </g>
+  </g>
+</svg>

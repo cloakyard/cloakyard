@@ -1,0 +1,128 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Exposure keyline",
+          "image-name": "06-exposure-keyline.svg"
+        }
+      ],
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "specular": false
+    },
+    {
+      "layers": [
+        {
+          "name": "Frosted foreground ridge",
+          "image-name-specializations": [
+            {
+              "value": "05-frosted-foreground-ridge.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "05-frosted-foreground-ridge-dark.svg"
+            }
+          ],
+          "glass": true
+        }
+      ],
+      "translucency": {
+        "enabled": true,
+        "value": 0.56
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.14
+      },
+      "blur-material": 0.051,
+      "specular": "inside",
+      "refractivity": {
+        "enabled": true,
+        "strength": 0.34,
+        "depth": 0.084
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "Nearby mountains",
+          "image-name-specializations": [
+            {
+              "value": "04-nearby-mountains.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "04-nearby-mountains-dark.svg"
+            }
+          ]
+        },
+        {
+          "name": "Distant mountains",
+          "image-name-specializations": [
+            {
+              "value": "03-distant-mountains.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "03-distant-mountains-dark.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "extended-srgb:0.76862745,0.63921569,0.94117647,1.00000000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Apricot sun",
+          "image-name": "02-apricot-sun.svg"
+        },
+        {
+          "name": "Exposure sky",
+          "image-name": "01-exposure-sky.svg"
+        },
+        {
+          "name": "Perforated 35 mm film stock",
+          "image-name": "00-perforated-35-mm-film-stock.svg"
+        }
+      ],
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.14
+      },
+      "specular": false
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared",
+    "circles": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "extended-srgb:0.94117647,0.94901961,0.96470588,1.00000000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.13725490,0.15686275,0.18823529,1.00000000"
+      }
+    }
+  ],
+  "features": ["refractivity", "specular-location"]
+}
