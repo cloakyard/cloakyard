@@ -8,6 +8,10 @@ for (const engine of [chromium, webkit]) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, hasTouch: true });
     page.setDefaultTimeout(6500);
     const errors = [];
+    const sheets = [];
+    page.on("request", (r) => {
+      if (r.url().includes("-motion-")) sheets.push(r.url());
+    });
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("requestfailed", (r) => errors.push(r.url()));
     await page.addInitScript(() => {
@@ -29,6 +33,7 @@ for (const engine of [chromium, webkit]) {
         Promise.all(roots.map((r) => r.querySelector("img").decode())),
       );
       const still = await page.locator(".scenes").screenshot();
+      if (theme === "light") assert.deepEqual(sheets, [], "Replay assets loaded at rest");
       await all.evaluateAll((roots) => roots.forEach((r) => r.querySelector("button").click()));
       await page.waitForFunction((s) => document.querySelectorAll(s).length === 7, playing);
       const runs = await all.evaluateAll((roots) =>
@@ -45,6 +50,33 @@ for (const engine of [chromium, webkit]) {
         }),
       );
       assert.ok(runs.every(Boolean));
+      const samples = await all.evaluateAll((roots) =>
+        roots.map((root) => {
+          const sheet = root.querySelector(".parts img");
+          const project = root.closest("[data-project]").dataset.project;
+          const { columns, rows, frames, duration } = window.composerMotion[project];
+          const [animation] = sheet.getAnimations();
+          // Seek across a row boundary. A smooth transition between these
+          // tiles would flash unrelated frames during playback.
+          const saved = animation.currentTime;
+          const { delay } = animation.effect.getTiming();
+          const valid = [columns - 1, columns, frames - 2].every((frame) => {
+            animation.currentTime = delay + ((frame + 0.5) * duration) / (frames - 1);
+            const matrix = new DOMMatrix(getComputedStyle(sheet).transform);
+            const { width, height } = sheet.getBoundingClientRect();
+            return (
+              Math.abs(matrix.e + (frame % columns) * (width / columns)) < 0.1 &&
+              Math.abs(matrix.f + Math.floor(frame / columns) * (height / rows)) < 0.1
+            );
+          });
+          animation.currentTime = saved;
+          return (
+            valid &&
+            sheet.src.endsWith("-motion-" + document.documentElement.dataset.airTheme + ".webp")
+          );
+        }),
+      );
+      assert.ok(samples.every(Boolean), "Replay must display complete native frames");
       await page.waitForFunction((s) => document.querySelectorAll(s).length === 7, ready);
       assert.equal(await page.locator(playing).count(), 0);
       assert.deepEqual(await page.locator(".scenes").screenshot(), still);

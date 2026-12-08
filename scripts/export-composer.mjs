@@ -1,10 +1,12 @@
 /** Export the isolated Icon Composer study with Xcode 27 and local Chrome. */
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { samplePoses, positionLayer } from "./composer-motion.mjs";
 
 const root = fileURLToPath(new URL("../artwork/icon-composer/", import.meta.url));
 const developer = execFileSync("/usr/bin/xcode-select", ["-p"], { encoding: "utf8" }).trim();
@@ -141,45 +143,133 @@ async function encode({ png, masks, illustration }) {
   return { url, field: pixel(256, 40)[0] };
 }
 
-async function render(page, work, bundle, appearance, scenes) {
+const runFile = promisify(execFile);
+const airStyles = await readFile(join(root, "../../src/styles/air.css"), "utf8");
+
+async function nativeRender(project, appearance, platform, size) {
+  const output = project + ".png";
+  await rm(output, { force: true });
+  await runFile(composer, [
+    project,
+    "--export-image",
+    "--output-file",
+    output,
+    "--platform",
+    platform,
+    "--rendition",
+    appearance === "dark" ? "Dark" : "Default",
+    "--width",
+    String(size),
+    "--height",
+    String(size),
+    "--scale",
+    "1",
+    "--design-generation",
+    "27",
+  ]);
+  return "data:image/png;base64," + (await readFile(output)).toString("base64");
+}
+
+async function drawFrame(sheet, { png, masks, index, columns }) {
+  async function decode(src) {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    return image;
+  }
+  const [image, ...layers] = await Promise.all([
+    decode(png),
+    ...masks.map((svg) => decode("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg))),
+  ]);
+  const frame = document.createElement("canvas");
+  frame.width = 800;
+  frame.height = 600;
+  const ctx = frame.getContext("2d");
+  for (const layer of layers) ctx.drawImage(layer, -116, -194, 1024, 1024);
+  ctx.globalCompositeOperation = "source-in";
+  ctx.drawImage(image, -116, -194);
+  const output = sheet.getContext("2d");
+  output.imageSmoothingQuality = "high";
+  output.drawImage(frame, (index % columns) * 512, Math.floor(index / columns) * 384, 512, 384);
+}
+
+async function exportMotion(page, work, bundle, appearance, layers, scenes) {
+  const files = layers.map((layer) => layer["image-name"]);
+  const names = files.map((file) => file.replace(/(-dark)?\.svg$/, ""));
+  const source = join(work, bundle);
+  const assets = await Promise.all(
+    files.map((file) => readFile(join(source, "Assets", file), "utf8")),
+  );
+  const { poses, duration } = await page.evaluate(samplePoses, bundle, names, airStyles);
+  const frames = poses.length;
+  const columns = 8;
+  const rows = Math.ceil(frames / columns);
+  assert.ok(frames > 1 && rows <= 10, bundle);
+  scenes[bundle] = { columns, rows, frames, duration };
+  const sheet = await page.evaluateHandle(
+    (columns, rows) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = columns * 512;
+      canvas.height = rows * 384;
+      return canvas;
+    },
+    columns,
+    rows,
+  );
+  // Each worker gets a private project so ictool always sees one complete pose.
+  const workers = 5;
+  try {
+    await Promise.all(
+      Array.from({ length: workers }, async (_, slot) => {
+        const project = join(work, "pose-" + slot + ".icon");
+        await rm(project, { force: true, recursive: true });
+        await cp(source, project, { recursive: true });
+        for (let index = slot; index < frames; index += workers) {
+          const layersForFrame = assets.map((svg, i) => positionLayer(svg, names[i], poses[index]));
+          await Promise.all(
+            layersForFrame.map((svg, i) => writeFile(join(project, "Assets", files[i]), svg)),
+          );
+          const png = await nativeRender(project, appearance, "macOS", 1024);
+          const masks = layersForFrame.map(silhouette);
+          await page.evaluate(drawFrame, sheet, { png, masks, index, columns });
+        }
+      }),
+    );
+    const url = await sheet.evaluate((canvas) => canvas.toDataURL("image/webp", 0.88));
+    assert.ok(url.startsWith("data:image/webp;base64,"));
+    const file = bundle.replace(".icon", "-motion-" + appearance + ".webp").toLowerCase();
+    await writeFile(join(work, file), Buffer.from(url.split(",")[1], "base64"));
+    console.log(bundle, appearance, frames, "native frames");
+    return file;
+  } finally {
+    await sheet.dispose();
+  }
+}
+
+function silhouette(svg) {
+  return svg.replaceAll(/ stop-opacity="[^"]*"/g, "");
+}
+
+async function render(page, work, bundle, appearance, scenes, files) {
   const project = join(work, bundle);
   const source = join(root, bundle);
   const document = JSON.parse(await readFile(join(source, "icon.json"), "utf8"));
   const layers = selectAppearance(document, appearance);
   await writeFile(join(project, "icon.json"), JSON.stringify(document));
   const illustration = /-(Opening|Folio)\.icon$/.test(bundle);
-  if (illustration) {
-    scenes[bundle] ??= {};
-    scenes[bundle][appearance] = layers.map((layer) => layer["image-name"]);
-  }
-  const size = illustration ? "1536" : "1024";
-  const output = join(work, "render.png");
-  await rm(output, { force: true });
-  execFileSync(composer, [
-    project,
-    "--export-image",
-    "--output-file",
-    output,
-    "--platform",
-    illustration ? "macOS" : "watchOS",
-    "--rendition",
-    appearance === "dark" ? "Dark" : "Default",
-    "--width",
-    size,
-    "--height",
-    size,
-    "--scale",
-    "1",
-    "--design-generation",
-    "27",
-  ]);
   const masks = [];
   for (const layer of layers) {
     const svg = await readFile(join(project, "Assets", layer["image-name"]), "utf8");
-    masks.push(illustration ? svg.replaceAll(/ stop-opacity="[^"]*"/g, "") : svg);
+    masks.push(illustration ? silhouette(svg) : svg);
   }
   checkMaterial(document, bundle, appearance, masks);
-  const png = "data:image/png;base64," + (await readFile(output)).toString("base64");
+  const png = await nativeRender(
+    project,
+    appearance,
+    illustration ? "macOS" : "watchOS",
+    illustration ? 1536 : 1024,
+  );
+  if (illustration) files.push(await exportMotion(page, work, bundle, appearance, layers, scenes));
   const { url, field } = await page.evaluate(encode, { png, masks, illustration });
   assert.ok(url.startsWith("data:image/webp;base64,"));
   if (!illustration) assert.ok(appearance === "dark" ? field < 100 : field > 200, bundle);
@@ -198,8 +288,8 @@ try {
   const scenes = {};
   for (const bundle of (await readdir(root)).filter((name) => name.endsWith(".icon"))) {
     await cp(join(root, bundle), join(work, bundle), { recursive: true });
-    const light = await render(page, work, bundle, "light", scenes);
-    const dark = await render(page, work, bundle, "dark", scenes);
+    const light = await render(page, work, bundle, "light", scenes, files);
+    const dark = await render(page, work, bundle, "dark", scenes, files);
     assert.ok(!light.equals(dark), bundle + " needs distinct appearances");
     for (const [theme, bytes] of [
       ["light", light],
@@ -217,7 +307,7 @@ try {
   const replay =
     "// Generated by scripts/export-composer.mjs from docs/air/artwork.mjs and the .icon projects.\n" +
     lifecycle.replace("export function mountAirArtwork", "window.mountAirArtwork = function") +
-    "\nwindow.composerLayers = " +
+    "\nwindow.composerMotion = " +
     JSON.stringify(scenes, null, 2) +
     ";\n";
   await writeFile(

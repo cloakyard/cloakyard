@@ -29,7 +29,7 @@ for (const product of products) {
 
 function display(figure, path) {
   figure.querySelector("a").href = path;
-  for (const image of figure.querySelectorAll("img:not(.part img)")) image.src = path;
+  for (const image of figure.querySelectorAll("img:not(.parts img)")) image.src = path;
 }
 
 function update() {
@@ -45,7 +45,7 @@ function update() {
     display(current, `../../public/${directory}${slug}-mark${suffix}.svg`);
     display(study, `web/${slug}-${theme}.webp`);
   }
-  for (const image of document.querySelectorAll('.artwork img[src$=".webp"]')) {
+  for (const image of document.querySelectorAll('.artwork img[src$=".webp"]:not(.parts img)')) {
     const src = image.getAttribute("src").replace(/-(light|dark)\.webp$/, `-${theme}.webp`);
     display(image.closest("figure"), src);
   }

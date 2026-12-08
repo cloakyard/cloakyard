@@ -158,41 +158,16 @@ a img {
   width: 100%;
   height: auto;
 }
-.parts,
-.part {
+.parts {
   position: absolute;
   inset: 0;
+  overflow: clip;
   pointer-events: none;
-}
-.parts {
   filter: drop-shadow(0 3px 4px rgb(10 28 50 / 14%));
 }
-/* Match the moving vectors to the lit still at the handoff. The SVGs alone
-   lack Composer's translucency. Keep ink, the film rim and metal opaque. */
-:root[data-air-theme="dark"] .parts {
-  --glass-opacity: 0.55;
-}
-.part:is(
-  [data-layer="frosted-cover"],
-  [data-layer="glass-sleeve"],
-  [data-layer="notched-sleeve"],
-  [data-layer="convex-lens"],
-  [data-layer="progress-glass"],
-  [data-layer="tray-front"]
-) {
-  opacity: var(--glass-opacity, 0.65);
-}
-.part[data-layer="film-backing"] {
-  opacity: 0.5;
-}
-/* Same 400 × 300 crop at (58, 97) as the 512-unit Composer export. */
-.part img {
-  position: absolute;
-  width: 128%;
+.parts img {
+  display: block;
   max-width: none;
-  height: auto;
-  left: -14.5%;
-  top: -32.333333%;
 }
 @container (max-width: 68rem) {
   .scenes figure {
@@ -204,7 +179,7 @@ a img {
     flex-basis: min(100%, 25rem);
   }
 }
-.artwork img[src$=".webp"] {
+.artwork img[src$=".webp"]:not(.parts img) {
   filter: drop-shadow(0 3px 4px rgb(10 28 50 / 14%));
 }
 @container (max-width: 64rem) {

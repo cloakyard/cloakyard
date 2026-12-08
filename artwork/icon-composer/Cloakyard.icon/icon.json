@@ -17,11 +17,11 @@
         "kind": "neutral",
         "opacity": 0.18
       },
-      "blur-material": 0.039,
+      "blur-material": 0.0234,
       "refractivity": {
         "enabled": true,
-        "strength": 0.18,
-        "depth": 0.068
+        "strength": 0.297,
+        "depth": 0.0986
       }
     },
     {

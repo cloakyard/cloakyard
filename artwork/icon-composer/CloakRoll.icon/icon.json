@@ -41,12 +41,12 @@
         "kind": "neutral",
         "opacity": 0.14
       },
-      "blur-material": 0.085,
+      "blur-material": 0.051,
       "specular": "inside",
       "refractivity": {
         "enabled": true,
-        "strength": 0.2,
-        "depth": 0.055
+        "strength": 0.34,
+        "depth": 0.084
       }
     },
     {
