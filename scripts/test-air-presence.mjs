@@ -259,7 +259,8 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
               .locator("input[type=file]")
               .first()
               .setInputFiles(
-                new URL("../../cloakpdf/tests/fixtures/sample.pdf", import.meta.url).pathname,
+                process.env.AIR_PDF_FIXTURE ||
+                  new URL("../../cloakpdf/tests/fixtures/sample.pdf", import.meta.url).pathname,
               );
             await p.getByRole("button", { name: "Export", exact: true }).waitFor();
             opener = p.getByRole("button", { name: "Export", exact: true });

@@ -1,5 +1,17 @@
 # Air refresh — validation evidence
 
+## Air 1.11.1 · 2026-12-13
+
+The [cleanup review](evidence/2026-12-13-cleanup.md) covers unused code,
+shared styles, forced colours and the editor and landing page checks.
+
+## Air 1.11.0 · 2026-12-13
+
+The [web refinement and dependency review](evidence/2026-12-13-refinement.md)
+records the seven local builds, shared menu feedback and simulated cutout
+checks. See the [UI comparisons](evidence/2026-12-13-ui.md) for the landing
+pages, toolbars and compact editor changes. Device acceptance remains open.
+
 ## 2026-10-26 — Storyline and family chrome
 
 Air 1.2.0 now owns the shared four-product public chrome and approved Resume

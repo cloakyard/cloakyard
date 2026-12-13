@@ -1,11 +1,23 @@
 # Air refresh — current handoff
 
-## Start here in a new conversation — saved 2026-12-01
+## Start here in a new conversation — saved 2026-12-13
 
 This section is the current entry point. The dated checkpoints below preserve the
 implementation history and evidence. Older “Next” suggestions are historical;
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
+
+### Air 1.11.1 · 2026-12-13
+
+The [cleanup review](evidence/2026-12-13-cleanup.md) covers unused code,
+shared styles, forced colours and the editor and landing page checks.
+
+### Air 1.11.0 · 2026-12-13
+
+The [web refinement and dependency review](evidence/2026-12-13-refinement.md)
+records the seven local builds, shared menu feedback and simulated cutout
+checks. See the [UI comparisons](evidence/2026-12-13-ui.md) for the landing
+pages, toolbars and compact editor changes. Device acceptance remains open.
 
 ### Air family icons — 2026-12-01
 

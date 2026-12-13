@@ -91,6 +91,9 @@ const sizes = [
   [375, 812],
   [390, 844],
   [430, 932],
+  [536, 320],
+  [568, 320],
+  [667, 375],
   [844, 390],
   [768, 1024],
   [1024, 768],
@@ -434,6 +437,23 @@ try {
                 near(heading.tracking, heading.size * -0.045),
               "hero typography",
             );
+            const lead = document.querySelector(".air-hero .air-hero-lead");
+            const compact =
+              innerWidth <= 40 * root || (innerHeight <= 500 && innerWidth > innerHeight);
+            const intro = style(lead);
+            check(
+              near(intro.size, root * (compact ? 1 : 1.125)) &&
+                near(intro.line, intro.size * 1.6) &&
+                near(parseFloat(getComputedStyle(lead).marginTop), compact ? 16 : 24),
+              "hero introduction",
+            );
+            if (root === 16 && innerWidth > innerHeight && innerHeight <= 500) {
+              const action = document.querySelector(".air-hero .air-button--primary");
+              check(
+                action && visible(action) && action.getBoundingClientRect().bottom <= innerHeight,
+                "primary action visible in short landscape",
+              );
+            }
             const sections = [...document.querySelectorAll(p.sections)].map(style);
             for (const h of sections)
               check(

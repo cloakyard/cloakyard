@@ -48,7 +48,7 @@
 - Keep at least 40% of the visible editor height for the photo viewport on phones;
   preserve image aspect ratio and persistent canvas/history. The top toolbar uses
   the same canvas plane with unboxed compact actions and the shared Export/More
-  actions order; desktop may retain its small opaque action group. All file, mode,
+  actions order. Desktop uses the shared full-width header above both sidebars. All file, mode,
   history, compare, zoom and export operations remain reachable. Respect safe
   areas, browser chrome, software keyboards and enlarged text.
 - Compact editing keeps labelled Adjust / Crop / Retouch / Protect / Add / Tools
@@ -57,9 +57,10 @@
   in the scrollable body; the fixed header retains its tool title and actions.
   Phone shows one exact parameter/slider at a time; tablet groups related values.
   Curves and All adjustments remain reachable views without shrinking the preview.
-  At 768px use the tablet split; wide phones at 640px and above with at most 500px
-  height place controls beside the photo and dock below both. Enlarged text may
-  grow the rail; intentional horizontal dock/parameter scrolling stays local.
+  At 768px use the tablet split. Phones from 536px wide and at most 500px
+  high place controls beside the photo and the dock below both. Enlarged text
+  may grow the rail or wrap the dock into two rows. Only the parameter strip
+  may scroll horizontally. Keep a visible results list below search in Tools.
 - The landing artwork moves a circular glass loupe across an original coastal print.
   Refraction stays registered to the scene beneath the lens. The coral frame
   settles around the subject at 2,300ms. Use transform and opacity, local assets and legible boundaries at

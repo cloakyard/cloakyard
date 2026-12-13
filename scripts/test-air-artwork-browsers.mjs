@@ -86,7 +86,13 @@ async function visit(index, width, height, theme, mode = "normal") {
 }
 const state = (page, value) =>
   page.waitForFunction(
-    (value) => document.querySelector("[data-art-state]")?.dataset.artState === value,
+    (value) => {
+      const root = document.querySelector("[data-art-state]");
+      if (root?.dataset.artState !== value) return false;
+      // Composer disables replay while the frame sheet decodes. Wait for
+      // the real effects before sampling movement or testing interruption.
+      return value !== "playing" || root.getAnimations({ subtree: true }).length > 0;
+    },
     value,
     { timeout: 10000 },
   );
