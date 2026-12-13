@@ -24,6 +24,7 @@ Shared design commands:
   Editable text uses the larger size on touch devices and at widths up to 640px.
 - `node scripts/test-air-family.mjs` compares built Yard/PDF/Drop/Resume/Roll/IMG/Tools public pages and secondary reading/recovery shells.
 - `node scripts/test-air-menu-motion.mjs` checks compact headers and reading menus in Chrome and WebKit with the same `AIR_FAMILY_URLS` order. Set `PLAYWRIGHT_MODULE` for external tooling and `CHROME_PATH` for an installed Chrome. Run `AIR_ACTION_MENUS=1 node scripts/test-air-presence.mjs` to check the three compact editor action sheets.
+- `node scripts/test-air-docks.mjs` checks mobile toolbar entry, inspector direction, exit, interruption, focus and reduced motion in the three editors. Supply `AIR_PDF_FIXTURE` or generate the demo PDF. Both menu and dock checks accept `AIR_BROWSER=chromium` or `webkit` for a single-engine run.
 - `node scripts/test-air-host-recovery.mjs` checks missing URLs at two path depths and follows the return link with JavaScript disabled. Supply `AIR_FAMILY_URLS` for the Workers previews or deployed origins and `PLAYWRIGHT_MODULE` for the browser driver.
 - `node scripts/test-air-growth.mjs` checks the homepage glass mobile, scroll handoffs, static preferences, responsive layout and directory links against the production build.
 - `node scripts/test-yard-logos.mjs` checks the registered light and dark marks on the hanger, in flight and on each shelf.
@@ -96,7 +97,7 @@ completion, and do not push or deploy without authorization.
 
 ## Dead-code audit
 
-Run `npx --yes knip@6.50.0` for the declared web graph in `knip.json`. The pinned
+Run `npx --yes knip@6.55.0` for the declared web graph in `knip.json`. The pinned
 CLI can also be supplied externally; no runtime package is required. Manual audit
 commands and portable Air library entries are deliberate public entry points.
 

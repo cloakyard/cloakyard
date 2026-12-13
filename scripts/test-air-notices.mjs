@@ -312,6 +312,7 @@ try {
           if (app === "cloakresume") {
             await page.locator("button::-p-text(Start blank)").click();
             await page.waitForSelector('.resume-root[data-template-ready="true"]');
+            if (coarse) await page.locator('[aria-label="Show preview"]').click();
           } else {
             const fixture =
               app === "cloakpdf"
@@ -324,8 +325,12 @@ try {
           }
           await page.waitForSelector('.air-update[data-state="update"]', { visible: true });
           await frame(page);
+          if (coarse)
+            await page.waitForSelector('.air-editor-dock[data-air-presence="open"] button', {
+              visible: true,
+            });
           const covered = await page.$$eval(
-            ".editor-mobile-dock button, .resume-preview-tools button",
+            ".air-editor-dock button, .resume-preview-tools button",
             (buttons) =>
               buttons
                 .filter((button) => {

@@ -1,6 +1,7 @@
 # Air — the Cloakyard family design system
 
-Air **1.9.0** is the current approved contract. The original direction was locked
+The [Air contract](contract.md) gives the current version and update date.
+The original direction was locked
 after the user-authorized review on 2026-10-13. Product adoption and feature/device
 evidence remain separate.
 See [the review record](../../docs/air/DESIGN_FREEZE.md).

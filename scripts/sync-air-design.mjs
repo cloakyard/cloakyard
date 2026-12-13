@@ -26,6 +26,9 @@ const revision = contract.match(
 );
 if (!revision) throw new Error("The canonical Air contract requires a version and update date.");
 const [, version, date] = revision;
+const css = await readFile(resolve(repository, "design/air/air.css"), "utf8");
+if (!css.startsWith(`/* Cloakyard Air ${version} —`))
+  throw new Error(`Update the air.css banner to match Air ${version} before syncing.`);
 const hash = createHash("sha256").update(contract).digest("hex");
 let failures = 0;
 async function sync(path, content) {
@@ -103,7 +106,6 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
         );
       }
     }
-    const css = await readFile(resolve(repository, "design/air/air.css"), "utf8");
     const cssHash = createHash("sha256").update(css).digest("hex");
     const pagesHash = createHash("sha256")
       .update(await readFile(resolve(repository, "design/air/pages.mjs")))

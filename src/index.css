@@ -126,7 +126,6 @@ summary:focus-visible {
 .hero-copy {
   min-inline-size: 0;
 }
-.hero-actions,
 .tool-heading,
 .tool-meta {
   display: flex;
@@ -143,14 +142,7 @@ summary:focus-visible {
   color: var(--air-ink-secondary);
 }
 .hero-description {
-  max-width: 34ch;
-  margin-top: var(--air-space-24);
-  color: var(--air-ink-secondary);
-  text-wrap: pretty;
-}
-.hero-actions {
-  gap: var(--air-space-8);
-  margin-top: var(--air-space-24);
+  max-width: 38ch;
 }
 .tools-section {
   --tool-columns: 3;
@@ -369,12 +361,6 @@ summary:focus-visible {
   .air-button--quiet:hover {
     background: var(--air-surface-hover);
   }
-  .text-link > svg {
-    transition: transform var(--air-motion-hover) var(--air-ease-out);
-  }
-  .text-link:hover:not(:focus-visible) > svg {
-    transform: translate(2px, -2px);
-  }
 }
 @container (width <= 60em) {
   .site-frame {
@@ -492,12 +478,6 @@ summary:focus-visible {
   .site-frame {
     padding-inline: var(--air-space-16);
   }
-  .hero-description {
-    margin-top: var(--air-space-16);
-  }
-  .hero-actions {
-    margin-top: var(--air-space-16);
-  }
   .tools-section {
     padding-block-start: var(--air-space-12);
   }
@@ -510,16 +490,12 @@ summary:focus-visible {
     display: none;
   }
 }
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 500px) and (orientation: landscape) {
   .hero {
     padding-top: var(--air-space-24);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .text-link > svg,
-  .text-link:hover:not(:focus-visible) > svg {
-    transform: none;
-    transition: none;
+  .hero-description {
+    max-width: 48ch;
   }
 }
 @media (forced-colors: active) {

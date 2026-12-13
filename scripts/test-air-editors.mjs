@@ -207,6 +207,8 @@ try {
         }, selectors);
         rows.push({ app, width, height, theme, ...metrics });
         assert.equal(metrics.overflow, false, `${app} horizontal overflow`);
+        assert.equal(metrics.header.rect.width, metrics.shell.rect.width, `${app} header width`);
+        assert.equal(metrics.header.rect.height, 64, `${app} header height at default text size`);
         assert.equal(metrics.field.length > 0, true, `${app} control missing`);
         const control = metrics.field[0];
         assert.equal(control.radius, "10px", `${app} field radius`);

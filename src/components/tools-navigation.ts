@@ -1,12 +1,11 @@
+import { prepareSectionScroll } from "../../docs/air/motion.mjs";
 import { paperMotionRestriction } from "./mobile/motion-preferences";
 
 export function mountToolsNavigation(
   shell: HTMLElement,
   rememberDeparture: (link: HTMLAnchorElement) => void,
 ) {
-  let source: { href: string; left: number; top: number } | undefined;
-  let restoreStyles: (() => void) | undefined;
-  let timer = 0;
+  let source: { destination: string; href: string; left: number; top: number } | undefined;
   let recoveryFrame = 0;
 
   function choose(event: MouseEvent) {
@@ -42,37 +41,22 @@ export function mountToolsNavigation(
     // New fragment entries should keep their native scroll restoration.
     history.scrollRestoration = "auto";
     if (
-      !link.matches('.site-header a[href="#tools"], .hero-actions a[href="#tools"]') ||
-      link.href !== new URL("#tools", location.href).href ||
-      !document.getElementById("tools")
+      !link.matches('.site-header a[href^="#"], .hero-actions a[href^="#"]') ||
+      !document.getElementById(link.hash.slice(1))
     ) {
       source = undefined;
       return;
     }
-    if (location.href !== link.href) source = { href: location.href, left: scrollX, top: scrollY };
+    if (location.href !== link.href)
+      source = { destination: link.href, href: location.href, left: scrollX, top: scrollY };
 
-    // Let the anchor perform its default action, including focus, :target and history.
-    // Scope the viewport's scroll behavior to that action's event turn.
-    clearTimeout(timer);
-    restoreStyles?.();
-    const viewport = document.documentElement.style;
-    const behavior = viewport.scrollBehavior;
-    viewport.scrollBehavior = paperMotionRestriction() ? "auto" : "smooth";
-    // Chromium keeps the closing disclosure in layout until its opacity fade ends.
-    const menu = link.closest<HTMLElement>("details:not([open]) nav");
-    const display = menu?.style.display;
-    if (menu) menu.style.display = "none";
-    restoreStyles = () => {
-      viewport.scrollBehavior = behavior;
-      if (menu) menu.style.display = display ?? "";
-      restoreStyles = undefined;
-    };
-    timer = window.setTimeout(restoreStyles, 0);
+    // The shared disclosure closes before the browser computes the fragment offset.
+    if (!paperMotionRestriction()) prepareSectionScroll(event);
   }
 
   function recover(event: HashChangeEvent) {
     const saved = source;
-    if (!saved || event.oldURL !== new URL("#tools", saved.href).href) return;
+    if (!saved || event.oldURL !== saved.destination) return;
     source = undefined;
     if (saved.href !== event.newURL) return;
     // Cancel the animation, then discard any final composited scroll delta that
@@ -93,8 +77,6 @@ export function mountToolsNavigation(
   return () => {
     document.removeEventListener("click", choose);
     window.removeEventListener("hashchange", recover);
-    clearTimeout(timer);
     cancelAnimationFrame(recoveryFrame);
-    restoreStyles?.();
   };
 }

@@ -51,7 +51,10 @@ async function exercise(menu) {
   if (document.documentElement.scrollWidth > innerWidth + 1) throw Error("Horizontal overflow");
 }
 let count = 0;
-for (const engine of [chromium, webkit]) {
+const engines = process.env.AIR_BROWSER
+  ? [{ chromium, webkit }[process.env.AIR_BROWSER]]
+  : [chromium, webkit];
+for (const engine of engines) {
   const browser = await engine.launch(
     engine === chromium ? { executablePath: process.env.CHROME_PATH } : {},
   );
@@ -91,27 +94,50 @@ for (const engine of [chromium, webkit]) {
         const hash = await section.getAttribute("href");
         await section.tap();
         await page.waitForFunction((hash) => location.hash === hash, hash);
-        await page.waitForTimeout(300);
-        const y = await page.locator(hash).evaluate((el) => el.getBoundingClientRect().top);
-        assert(y >= -1 && y < 100, url + " jumped past " + hash + " at " + y);
+        // A native scroll may take longer than the menu transition. The URL
+        // changes at the start, so measure the destination after arrival.
+        await page.locator(hash).evaluate(async (target) => {
+          const until = performance.now() + 3000;
+          let previous;
+          let stable = 0;
+          while (performance.now() < until) {
+            await new Promise(requestAnimationFrame);
+            const top = target.getBoundingClientRect().top;
+            stable = top === previous && top >= -1 && top < 100 ? stable + 1 : 0;
+            if (stable >= 2) return;
+            previous = top;
+          }
+          throw Error("Unsettled destination " + target.id + " at " + previous);
+        });
         assert.equal(await header.getAttribute("open"), null);
         await page.evaluate(() => scrollTo(0, 0));
-        await page.emulateMedia({ reducedMotion: "reduce" });
-        const immediate = await header.evaluate((menu) => {
-          const summary = menu.querySelector("summary");
-          const heights = [menu.offsetHeight];
-          summary.click();
-          heights.push(menu.offsetHeight);
-          summary.click();
-          heights.push(menu.offsetHeight);
-          return heights;
-        });
-        assert(
-          immediate[0] === immediate[2] && immediate[1] > immediate[0],
-          "Delayed reduced motion",
-        );
+        for (const mode of [
+          { reducedMotion: "reduce", forcedColors: "none" },
+          ...(engine === chromium
+            ? [{ reducedMotion: "no-preference", forcedColors: "active" }]
+            : []),
+        ]) {
+          await page.emulateMedia(mode);
+          const immediate = await header.evaluate((menu) => {
+            const summary = menu.querySelector("summary");
+            const heights = [menu.offsetHeight];
+            summary.click();
+            heights.push(menu.offsetHeight);
+            summary.click();
+            heights.push(menu.offsetHeight);
+            return heights;
+          });
+          assert(
+            immediate[0] === immediate[2] && immediate[1] > immediate[0],
+            "Delayed disclosure " + JSON.stringify(mode),
+          );
+        }
         count++;
-        await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "dark" });
+        await page.emulateMedia({
+          reducedMotion: "no-preference",
+          forcedColors: "none",
+          colorScheme: "dark",
+        });
         await page.setViewportSize({ width: 768, height: 1024 });
         await page.evaluate(() => {
           document.documentElement.style.fontSize = "32px";

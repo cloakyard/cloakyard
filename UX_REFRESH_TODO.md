@@ -1,6 +1,36 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.9.1 covers web navigation motion. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.11.1 covers safe areas, page gutters and compact navigation. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+
+### Web cleanup · 2026-12-13
+
+- [x] Review unused code, selectors and animation fallbacks. Verify the
+      [family layouts and editor controls](docs/air/evidence/2026-12-13-cleanup.md).
+
+### Air contract and web dependencies · 2026-12-13
+
+- [x] Sync the contract, product appendices and working examples. Recheck
+      menu feedback and shortcut geometry with portrait and landscape insets.
+- [x] Check direct packages and native release tags. Verify the seven web
+      builds and audits. See the [refinement report](docs/air/evidence/2026-12-13-refinement.md).
+
+### Responsive web layouts · 2026-12-13
+
+- [x] Align introduction type and spacing on all seven sites. Check primary
+      actions on short phones, including 536 × 320 and 568 × 320.
+- [x] Compare PDF, IMG and Resume headers, inspectors and bottom bars. Keep
+      all shortcuts reachable at 320px with doubled text. See the
+      [UI review and screenshots](docs/air/evidence/2026-12-13-ui.md).
+- [ ] Verify physical safe areas, on-screen keyboards, WebKit and assistive
+      technology on devices.
+
+### Compact editors and landing pages · 2026-12-12
+
+- [x] Check mobile bars, panels and Actions in Chromium on the three editors,
+      including short landscape, rapid reopening, focus and reduced motion.
+- [x] Check section links, arrow direction, disclosures and landing reveals on
+      all seven local sites. See the [coverage ledger](docs/air/evidence/2026-12-12-motion.md).
+- [ ] Repeat on WebKit and physical touch devices. WebKit downloads were blocked here.
 
 ### Web menu verification · 2026-12-09
 

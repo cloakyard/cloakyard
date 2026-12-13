@@ -70,6 +70,7 @@ try {
             const policy = document.querySelector(".air-policy"),
               prose = policy.querySelector(".air-prose"),
               back = policy.querySelector(".air-policy-back"),
+              eyebrow = policy.querySelector(".air-policy-intro .air-page-eyebrow"),
               contents = policy.querySelector(".air-contents");
             const root = parseFloat(css(document.documentElement).fontSize),
               near = (a, b) => Math.abs(a - b) < 0.2;
@@ -97,6 +98,15 @@ try {
               "title type and rhythm",
             );
             check(near(parseFloat(css(back).lineHeight), root * 0.875 * 1.6), "return line height");
+            // At doubled text the product name can wrap. Measure both gaps
+            // independently so an extra line neither fails nor masks a spacing change.
+            check(
+              near(parseFloat(css(eyebrow).lineHeight), root * 0.875 * 1.6),
+              "eyebrow line height",
+            );
+            const afterReturn = box(eyebrow).top - box(back).bottom;
+            const beforeTitle = box(policy.querySelector("h1")).top - box(eyebrow).bottom;
+            check(near(afterReturn, 32) && near(beforeTitle, 16), "policy title spacing");
             check(
               back.getAttribute("href") === "/" &&
                 back.textContent.trim().startsWith("Back to Cloak"),
@@ -154,7 +164,8 @@ try {
               headerHeight: box(document.querySelector("header.air-page-header")).height,
               footerHeight: box(footer).height,
               backY: box(back).y,
-              titleAfterReturn: box(policy.querySelector("h1")).y - box(back).bottom,
+              afterReturn,
+              beforeTitle,
               proseWidth: box(prose).width,
               columns: css(prose.parentElement).gridTemplateColumns,
               footer: [...footer.querySelectorAll("nav a,nav button")].map((n) =>
@@ -289,7 +300,7 @@ try {
       (r) =>
         r.app === "yard" && r.theme === row.theme && r.font === row.font && r.width === row.width,
     );
-    for (const key of ["headerHeight", "footerHeight", "backY", "titleAfterReturn"])
+    for (const key of ["headerHeight", "footerHeight", "backY", "afterReturn", "beforeTitle"])
       if (Math.abs(row[key] - reference[key]) > 0.2)
         result.failures.push({
           app: row.app,
