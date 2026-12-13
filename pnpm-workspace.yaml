@@ -9,3 +9,7 @@ overrides:
   vite@*: "catalog:"
 patchedDependencies:
   shaders@5.0.1: patches/shaders@5.0.1.patch
+
+# Reviewed 2026-12-13. Remove after the 24-hour release window.
+minimumReleaseAgeExclude:
+  - lucide-react@1.91.0
