@@ -57,6 +57,14 @@ shared issue. A complete prototype is not user approval or product migration.
 Air 1.0.2 makes a hue/saturation wheel the shared author-colour pattern. The inline
 `components.html#colour-study` uses the same portable math and CSS as PDF. PDF's
 real adapter covers native ranges, invalid hex, pointer capture/cancel, external
-values and clipped-panel popovers. IMG and Resume runtime adoption remains pending;
-their existing picker/eyedropper features must survive that migration. Physical
-touch/software-keyboard and spoken assistive checks remain open.
+values and clipped-panel popovers. IMG and Resume subsequently adopted
+the shared wheel and colour conversions. Physical touch, software keyboards
+and spoken assistive checks remain open.
+
+## 2026-12-13 control review
+
+Air 1.11.2 gives selected radio, tab and button segments a common bottom marker
+in both themes and in forced colours. PDF and IMG use `air-precision-value`
+for compact numeric entry beside a unit. The
+[control review](../../docs/air/evidence/2026-12-13-controls.md) records
+product coverage and remaining device checks.
