@@ -7,6 +7,13 @@ implementation history and evidence. Older “Next” suggestions are historical
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
 
+### Air 1.11.2 · 2026-12-13
+
+The [control review](evidence/2026-12-13-controls.md) covers selection and
+focus in forced colours, precision inputs, busy actions and touch targets.
+Run `node scripts/test-air-control-states.mjs` with Playwright and Chromium
+to check the shared states independently of the product layouts.
+
 ### Air 1.11.1 · 2026-12-13
 
 The [cleanup review](evidence/2026-12-13-cleanup.md) covers unused code,

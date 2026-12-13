@@ -1,6 +1,11 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.11.1 covers safe areas, page gutters and compact navigation. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.11.2 covers selection, focus, precision inputs and busy actions. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+
+### Air controls · 2026-12-13
+
+- [x] Compare the shared control states with the three web editors and the seven
+      public sites. See the [control audit](docs/air/evidence/2026-12-13-controls.md).
 
 ### Web cleanup · 2026-12-13
 
