@@ -25,6 +25,8 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Refine [in-dialog recovery](design/air/glass-web.md#recovering-an-export) in the offline study. Check focus, held inputs, cancellation, late results and retry across responsive layouts.
 - [x] Audit [control proportions](design/air/glass-proportions.md) across 21 families and compare progress, selection, sliders and switches beside unchanged inputs in both themes.
 - [x] Verify the visible shapes and input bounds separately. Keep the picker attached during text enlargement and keyboard focus on the committed choice after dragging.
+- [x] Compare the [four control sizes](design/air/glass-proportions.md#the-scale) and test safe areas, edge taps and focus in an installed Chromium window at phone, tablet and desktop sizes.
+- [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.
 - [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.

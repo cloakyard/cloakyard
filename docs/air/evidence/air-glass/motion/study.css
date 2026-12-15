@@ -12,6 +12,23 @@
   --travel-width: 28px;
   --switch-width: 48px;
   --switch-height: 28px;
+  --bar-inset: 0px;
+  --segment-inset: 0px;
+  --action-inset: 0px;
+  --number-inset: 0px;
+  --field-inset: 0px;
+  --rail-height: 6px;
+  --marker-width: 20px;
+  --marker-height: 3px;
+  --chevron: 20px;
+  --title: 1.375rem;
+  --press-scale: calc(26 / 22);
+  --move-scale: calc(28 / 22);
+  --hold-scale: calc(24 / 22);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
   --field: var(--air-text-body);
   --boundary: color-mix(in srgb, var(--air-line-control) 82%, var(--air-ink));
   --panel: color-mix(in srgb, var(--air-surface) 50%, var(--air-surface-soft));
@@ -42,10 +59,10 @@ main {
   position: relative;
   isolation: isolate;
   height: 100dvh;
-  --top: max(var(--gap), env(safe-area-inset-top));
-  --left: max(var(--gap), env(safe-area-inset-left));
-  --right: max(var(--gap), env(safe-area-inset-right));
-  --bottom: max(var(--gap), env(safe-area-inset-bottom));
+  --top: max(var(--gap), var(--safe-top));
+  --left: max(var(--gap), var(--safe-left));
+  --right: max(var(--gap), var(--safe-right));
+  --bottom: max(var(--gap), var(--safe-bottom));
 }
 .art {
   position: absolute;
@@ -107,13 +124,42 @@ header {
   gap: 12px;
   justify-content: space-between;
 }
-.glass {
+/* The native controls own the entire hit area. Only the paint moves inward. */
+.toolbar,
+.toolbar button,
+#open,
+.segments,
+button.face {
+  position: relative;
+}
+.glass,
+.toolbar button,
+.segments,
+[role="radio"],
+button.face {
+  isolation: isolate;
+}
+.glass::before,
+.toolbar button::before,
+.segments::before,
+[role="radio"]::before,
+button.face::before {
+  content: "";
+  position: absolute;
+  inset: var(--bar-inset) 0;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: inherit;
+}
+.glass::before {
   --fill: var(--air-surface);
   background: var(--fill);
   --elevation:
     inset 0 1px 2px var(--glint), inset 0 -1px 2px var(--glint), inset 0 0 0 1px #132c451f,
     0 2px 4px #0a13222b, 0 12px 24px #14213714;
   box-shadow: var(--elevation);
+}
+.glass {
   display: flex;
   border-radius: 999px;
   padding: 4px;
@@ -121,7 +167,7 @@ header {
   align-items: center;
 }
 @supports (backdrop-filter: blur(12px)) {
-  .glass {
+  .glass::before {
     --fill: var(--tint);
     backdrop-filter: blur(12px) saturate(125%);
   }
@@ -167,8 +213,16 @@ header {
   min-height: max(var(--target), 1.4em + 20px);
 }
 /* Light fades into the local fill within 4px. Nothing overlays the glyphs. */
-[role="radio"][aria-checked="true"],
-.face {
+.toolbar button::before,
+[role="radio"]::before {
+  inset-block: var(--segment-inset);
+}
+button.face::before {
+  inset-block: var(--action-inset);
+}
+[role="radio"][aria-checked="true"]::before,
+button.face::before,
+svg.face {
   --fill: var(--air-surface);
   --crest: light-dark(#ffffffba, #ffffff1f);
   --rim:
@@ -185,13 +239,15 @@ header {
   box-shadow: var(--elevation);
   border-radius: 999px;
 }
-.primary {
+button.face.primary::before {
   --fill: var(--air-action);
   --crest: light-dark(#ffffff2b, #ffffff49);
   --rim:
     inset 0 1px 1px light-dark(transparent, #ffffffa6),
     inset 0 -1px 1px light-dark(transparent, #ffffffa6),
     inset 0 0 2.5px 2px light-dark(#ffffff4b, #1421372e);
+}
+button.face.primary {
   color: var(--air-on-action);
 }
 .glass :focus-visible,
@@ -204,13 +260,13 @@ header {
 [role="radio"][aria-checked="true"]::after {
   content: "";
   position: absolute;
-  bottom: 4px;
-  width: 20px;
-  height: 3px;
+  bottom: calc(var(--segment-inset) + var(--marker-gap, 4px));
+  width: var(--marker-width);
+  height: var(--marker-height);
   background: var(--air-accent);
   border-radius: 2px;
 }
-[role="radio"][aria-checked="false"].candidate {
+[role="radio"][aria-checked="false"].candidate::before {
   background: var(--air-surface-hover);
 }
 .raised {
@@ -253,7 +309,7 @@ header {
 h1,
 h2 {
   margin: 0;
-  font-size: 1.375rem;
+  font-size: var(--title);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.025em;
@@ -285,16 +341,18 @@ h2 {
   padding: 8px 8px 6px;
   scrollbar-width: thin;
 }
-.segments,
+.segments::before,
 input[type="number"],
 #format {
   background: linear-gradient(var(--air-line), var(--well, var(--air-surface)) 5px) border-box;
 }
-.segments {
+.segments::before {
   --well: var(--air-surface-soft);
+  box-shadow: inset 0 0 0 1px var(--air-line);
+}
+.segments {
   display: flex;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--air-line);
   padding: 4px;
   gap: 4px;
 }
@@ -302,7 +360,7 @@ input[type="number"],
   flex: 1;
 }
 /* The mark and new values appear immediately. Only the selected face settles. */
-.segments [aria-checked="true"] {
+.segments [aria-checked="true"]::before {
   transition: background-color var(--response);
 }
 .control {
@@ -358,15 +416,21 @@ small,
 }
 input[type="number"],
 #format {
+  --trim: var(--field-inset);
+  --edge: var(--boundary);
   border-radius: 14px;
   color: var(--air-ink);
-  border: 1px solid var(--boundary);
+  border-block: var(--trim) solid transparent;
+  background-clip: padding-box;
+  background-origin: padding-box;
+  box-shadow: inset 0 0 0 var(--stroke-width, 1px) var(--edge);
   font-size: var(--field);
   font-weight: 400;
   line-height: 1.5;
-  padding: 4px 12px;
+  padding: 3px 12px;
 }
 input[type="number"] {
+  --trim: var(--number-inset);
   appearance: textfield;
   width: max(80px, 5ch + 26px);
   text-align: end;
@@ -378,12 +442,13 @@ input::-webkit-outer-spin-button {
   margin: 0;
 }
 input[type="number"][aria-invalid="true"]:not(:focus) {
-  border-color: var(--air-danger);
+  --edge: var(--air-danger);
 }
 input[type="number"]:focus,
 #format:focus-visible {
-  outline: 2px solid var(--air-accent);
-  outline-offset: -2px;
+  outline: none;
+  --edge: var(--air-accent);
+  --stroke-width: 2px;
 }
 .range {
   height: var(--target);
@@ -415,7 +480,7 @@ input[type="range"]::-moz-range-thumb {
 }
 .rail {
   pointer-events: none;
-  height: 6px;
+  height: var(--rail-height);
   width: 100%;
   position: relative;
   background: var(--boundary);
@@ -519,14 +584,14 @@ input:focus-visible + .rail .knob {
   outline-offset: 3px;
 }
 [data-contact] .knob::before {
-  transform: scaleX(calc(26 / 22));
+  transform: scaleX(var(--press-scale));
   background: color-mix(in srgb, var(--lens) 74%, transparent);
 }
 [data-contact="move"] .knob::before {
-  transform: scaleX(calc(28 / 22));
+  transform: scaleX(var(--move-scale));
 }
 [data-contact="hold"] .knob::before {
-  transform: scaleX(calc(24 / 22));
+  transform: scaleX(var(--hold-scale));
 }
 [data-drag] .knob {
   transition: none;
@@ -545,13 +610,13 @@ input:focus-visible + .rail .knob {
   min-width: min-content;
 }
 /* Tone and shadow settle on contact. Release immediately, including on leave. */
-.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible),
+button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::before,
 #close:is([data-down], :active:focus-visible) .face {
   --elevation: var(--rim), 0 1px 2px var(--shadow);
 }
-.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible),
+button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::before,
 #close:is([data-down], :active:focus-visible) .face,
-#open:is([data-down], :active:focus-visible) {
+#open:is([data-down], :active:focus-visible)::before {
   background-color: color-mix(in srgb, var(--fill) 92%, light-dark(black, white));
   @supports (color: rgb(from white max(0, r - 20) g b)) {
     background-color: light-dark(
@@ -564,14 +629,16 @@ input:focus-visible + .rail .knob {
     box-shadow var(--response);
 }
 @media (hover: hover) and (pointer: fine) {
-  button:not(.glass, .face, #format, #preview, #close, [aria-checked="true"]):hover,
+  button:not(.glass, .face, #format, #preview, #close, [role="radio"], .toolbar *):hover,
+  [role="radio"][aria-checked="false"]:hover::before,
+  .toolbar button:hover::before,
   [role="option"]:hover {
     background: var(--air-surface-hover);
   }
 }
 #discard:is([data-down], :active:focus-visible),
 #reset:is([data-down], :active:focus-visible),
-.toolbar button:is([data-down], :active:focus-visible) {
+.toolbar button:is([data-down], :active:focus-visible)::before {
   background-color: color-mix(in srgb, var(--air-surface-hover) 94%, var(--air-ink));
 }
 dialog {
@@ -603,6 +670,13 @@ dialog .raised {
   max-height: calc(100% - 32px);
   box-shadow: var(--glow), var(--air-shadow-dialog);
   border-radius: 26px;
+}
+@media (width > 640px) {
+  dialog .raised {
+    inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    width: min(576px, 100% - var(--safe-left) - var(--safe-right) - 48px);
+    max-height: calc(100% - max(16px, var(--safe-top)) - max(16px, var(--safe-bottom)));
+  }
 }
 #close {
   height: 44px;
@@ -693,8 +767,8 @@ dialog[data-export="busy"] #format svg {
   text-align: start;
 }
 #format svg {
-  width: 20px;
-  height: 20px;
+  width: var(--chevron);
+  height: var(--chevron);
 }
 #format[aria-expanded="true"] svg {
   transform: rotate(180deg);
@@ -764,16 +838,33 @@ dialog:has(#picker:not([hidden])) > * {
   outline: 2px solid var(--air-accent);
   outline-offset: -2px;
 }
-@media (pointer: coarse), (max-width: 640px) {
+/* On a hybrid laptop, connecting a pointer must not remove touch access. */
+@media (any-pointer: coarse), (width < 768px), (height < 500px) {
   :root {
     --target: 44px;
     --field: var(--air-text-editable);
+    --title: 1.25rem;
+    --segment-inset: 4px;
+    --action-inset: 2px;
+    --number-inset: 4px;
+    --field-inset: 2px;
+  }
+  .glass,
+  .segments {
+    padding-block: 0;
+  }
+  #open {
+    min-height: var(--target);
   }
   input[type="number"] {
     min-height: 44px;
   }
   .actions button {
     min-height: 48px;
+  }
+  button.face:focus-visible,
+  [role="radio"]:focus-visible {
+    outline-offset: 1px;
   }
 }
 .compact {
@@ -789,6 +880,50 @@ dialog:has(#picker:not([hidden])) > * {
   display: none;
 }
 @media (width < 768px), (height < 500px) {
+  :root {
+    --title: 1.125rem;
+    --bar-inset: 2px;
+    --segment-inset: 5px;
+    --marker-gap: 3px;
+    --marker-height: 2px;
+    --marker-width: 18px;
+    --action-inset: 4px;
+    --apply-inset: 6px;
+    --field-inset: 3px;
+    --number-inset: 5px;
+    --chevron: 18px;
+    --thumb: 20px;
+    --travel-width: 26px;
+    --switch-width: 44px;
+    --switch-height: 26px;
+    --rail-height: 5px;
+    --press-scale: calc(24 / 20);
+    --move-scale: calc(26 / 20);
+    --hold-scale: calc(22 / 20);
+  }
+  #accept::before {
+    inset: var(--apply-inset);
+  }
+  #adjust {
+    padding-inline: 6px 10px;
+  }
+  #open {
+    padding-inline: 14px;
+    gap: 6px;
+  }
+  .file {
+    margin-bottom: 12px;
+  }
+  #format {
+    margin-top: 4px;
+  }
+  input[type="number"] {
+    width: max(68px, 5ch + 18px);
+    padding-inline: 9px;
+  }
+  .reading {
+    gap: 6px;
+  }
   #panel .heading {
     gap: 4px;
   }
@@ -796,7 +931,7 @@ dialog:has(#picker:not([hidden])) > * {
     margin-right: auto;
   }
   #panel {
-    padding: 8px 16px;
+    padding: 6px 16px;
     max-height: min(60dvh, calc(100% - var(--top) - var(--bottom) - var(--target) - 24px));
   }
   #discard {
@@ -809,10 +944,27 @@ dialog:has(#picker:not([hidden])) > * {
     margin-right: 0;
   }
   #panel .tools {
-    padding-block: 8px;
+    padding-block: 4px;
+  }
+  #preview {
+    margin-block: 0;
   }
   .control {
-    margin-top: 8px;
+    margin-top: 6px;
+  }
+}
+@media (width <= 360px), (height < 500px) {
+  :root {
+    --bar-inset: 4px;
+    --segment-inset: 7px;
+    --marker-gap: 2px;
+    --action-inset: 5px;
+    --apply-inset: 8px;
+    --field-inset: 4px;
+    --number-inset: 6px;
+  }
+  [role="radio"] {
+    min-height: max(var(--target), 1.4em + 24px);
   }
 }
 @media (width < 768px) {
@@ -851,9 +1003,8 @@ dialog:has(#picker:not([hidden])) > * {
     min-width: 52px;
   }
 }
-/* A 376px bottom panel exceeds 60% of the window below 627px. A full
-   side panel needs 472px plus 116px for the header and outer insets. */
-@media (width < 768px) and (height < 627px), (height < 588px) {
+/* Keep the full target when the available height contracts. */
+@media (width < 768px) and (height < 568px), (height < 588px) {
   #panel .tools {
     padding-block: 4px 0;
   }
@@ -864,12 +1015,12 @@ dialog:has(#picker:not([hidden])) > * {
     margin-block: 0;
   }
 }
-@media (width < 768px) and (height < 627px) {
+@media (width < 768px) and (height < 568px) {
   #panel {
     padding-block: 4px;
   }
 }
-/* At 320 × 480 the bottom panel has 288px for the three rows. */
+/* Keep both values visible in a short bottom panel. */
 @media (width < 536px) and (height < 490px) {
   #panel .tools {
     padding-block-start: 2px;
@@ -899,7 +1050,7 @@ dialog:has(#picker:not([hidden])) > * {
     left: var(--left);
   }
   #panel .tools {
-    padding-block-start: 6px;
+    padding-block-start: 2px;
   }
 }
 @media (width >= 768px) and (500px <= height < 588px) {
@@ -910,12 +1061,9 @@ dialog:has(#picker:not([hidden])) > * {
     padding-block-start: 8px;
   }
 }
-/* The full-width tracks need 342px in landscape and 340px in a bottom
-   panel. Keep the field beside its track when vertical space runs out. */
-@media (height < 366px),
-  (width < 536px) and (height < 567px),
-  (500px <= height < 567px),
-  (width >= 768px) and (500px <= height < 588px) {
+/* A label above the rail and a value beside it free space for the image.
+   Text enlargement gives the range its own row again. */
+@media (width < 768px), (height < 588px) {
   @container controls (width >= 16rem) {
     #panel .control {
       display: grid;
@@ -925,9 +1073,12 @@ dialog:has(#picker:not([hidden])) > * {
     #panel .row {
       display: contents;
     }
+    #panel .row label {
+      grid-column: 1 / -1;
+    }
     #panel .reading {
       grid-column: 2;
-      grid-row: 1 / span 2;
+      grid-row: 2;
       align-self: end;
     }
     #panel .range {
@@ -940,9 +1091,9 @@ dialog:has(#picker:not([hidden])) > * {
     width: 100%;
     top: auto;
     border-radius: 26px 26px 0 0;
-    padding: 16px max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
-      max(24px, env(safe-area-inset-left));
-    max-height: calc(100% - max(16px, env(safe-area-inset-top)));
+    padding: 8px max(20px, var(--safe-right)) max(16px, var(--safe-bottom))
+      max(20px, var(--safe-left));
+    max-height: calc(100% - max(16px, var(--safe-top)));
   }
 }
 @media (max-height: 499px) {
@@ -950,11 +1101,22 @@ dialog:has(#picker:not([hidden])) > * {
     --gap: 12px;
   }
   dialog .raised {
-    padding: 8px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
-      max(16px, env(safe-area-inset-left));
+    padding: 6px 16px 12px;
   }
   #quality .control {
-    margin-top: 8px;
+    margin-top: 4px;
+  }
+}
+@media (width > 640px) and (height < 500px) {
+  dialog .raised {
+    max-height: calc(100% - max(8px, var(--safe-top)) - max(8px, var(--safe-bottom)));
+    padding-bottom: 8px;
+  }
+}
+@media (width <= 640px) and (height < 500px) {
+  dialog .raised {
+    padding-inline: max(16px, var(--safe-left)) max(16px, var(--safe-right));
+    padding-bottom: max(12px, var(--safe-bottom));
   }
 }
 /* In a very short split view with enlarged text, use the same concise
@@ -1080,7 +1242,7 @@ dialog:has(#picker:not([hidden])) > * {
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
-  .glass,
+  .glass::before,
   .raised {
     --fill: var(--air-surface);
     background: var(--air-surface);
@@ -1088,6 +1250,19 @@ dialog:has(#picker:not([hidden])) > * {
   }
 }
 @media (forced-colors: active) {
+  #format,
+  input[type="number"] {
+    /* Forced colours can paint transparent borders as solid bands. */
+    border-block-width: 0;
+    padding-block: calc(3px + var(--trim));
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  #format:focus-visible,
+  input[type="number"]:focus {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
   /* Draw inside the existing bounds. A border takes the short inspector
      below its 16rem layout threshold and moves the switch when toggled. */
   :where(.glass, .raised, .face, .segments, [role="radio"][aria-checked="true"]),

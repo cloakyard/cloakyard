@@ -556,9 +556,10 @@ try {
           align = "center",
           baseline = role,
         ) {
-          const line = y + baselines[baseline][textScale];
+          const factor = role === "title" ? sizes.title / (roles.title.size * 16) : 1;
+          const line = y + Math.round(baselines[baseline][textScale] * factor);
           commands?.push(["label", value, x, line, role, align]);
-          Object.assign(ctx, face(role, textScale));
+          Object.assign(ctx, face(role, textScale * factor));
           ctx.textBaseline = "alphabetic";
           ctx.textAlign = align;
           ctx.fillStyle = fill;
@@ -770,7 +771,7 @@ try {
         function marker(x, y) {
           box(
             x - sizes.marker / 2,
-            y - sizes.inset - sizes.markerThickness,
+            y - (sizes.markerGap ?? sizes.inset) - sizes.markerThickness,
             sizes.marker,
             sizes.markerThickness,
             sizes.markerThickness / 2,
@@ -834,20 +835,20 @@ try {
           await button(x, y, w, h);
           marker(x + w / 2, y + h);
         }
-        async function segments(x, y, w, names, current, h = sizes.normal) {
+        async function segments(x, y, w, names, current, h = sizes.normal, pad = sizes.inset) {
           const { inset, gap } = sizes;
-          well(x, y, w, h + 2 * inset, { group: true });
+          well(x, y, w, h + 2 * pad, { group: true });
           const pitch = (w - 2 * inset + gap) / names.length;
           for (const [i, name] of names.entries()) {
             const start = x + inset + Math.round(pitch * i);
             const end = x + inset + Math.round(pitch * (i + 1)) - gap;
-            if (i === current) await selection(start, y + inset, end - start, h);
-            label(name, (start + end) / 2, y + inset + h / 2);
+            if (i === current) await selection(start, y + pad, end - start, h);
+            label(name, (start + end) / 2, y + pad + h / 2);
           }
         }
         async function dialogTitle(name, x, cy, closeX) {
           const lines = name.split("\n");
-          const lineHeight = roles.title.size * 16 * textScale * roles.title.leading;
+          const lineHeight = sizes.title * textScale * roles.title.leading;
           for (const [i, line] of lines.entries())
             label(
               line,
@@ -892,7 +893,7 @@ try {
         }
         return plate.canvas.toDataURL();
       }
-      async function proportionStudy() {
+      async function proportionStudy(adaptive = false) {
         // Freeze the previous study for a like-for-like comparison. Both
         // columns have the same text, row centres, field and selection.
         const previous = {
@@ -906,10 +907,14 @@ try {
           switchWidth: 40,
           switchHeight: 24,
         };
-        const plate = make(720 * 2, 704 * 2);
+        const profiles = adaptive
+          ? [layouts.small, layouts.portrait, layouts.tablet, layouts.desktop].map((p) => p.scale)
+          : [previous, sizes];
+        const height = adaptive ? 412 : 352;
+        const plate = make(profiles.length * 720, height * 4);
         for (const [index, colors] of themes.entries()) {
-          for (const [column, profile] of [previous, sizes].entries()) {
-            const ctx = make(360 * 2, 352 * 2);
+          for (const [column, profile] of profiles.entries()) {
+            const ctx = make(360 * 2, height * 2);
             ctx.scale(2, 2);
             ctx.lineCap = "round";
             const {
@@ -923,24 +928,41 @@ try {
               range,
               progress,
               verifyPair,
+              actions,
             } = drawingTools(ctx, colors, 2, "proportions" + column, 1, profile);
             const text = (s, y, role = "body") => label(s, 24, y, role, colors.ink, "left");
-            box(0, 0, 360, 352, 0, colors.surface);
-            if (column) rule(0.5, 24, 0.5, 328, colors.line, 1);
-            text(column ? "Revised" : "Previous", 29, "action");
-            await segments(24, 52, 312, ["JPEG", "WebP", "PNG"], 0, sizes.touch);
+            box(0, 0, 360, height, 0, colors.surface);
+            if (column) rule(0.5, 24, 0.5, height - 24, colors.line, 1);
+            if (adaptive) text(profile.name, 29, "title");
+            else text(column ? "Revised" : "Previous", 29, "action");
+            const group = adaptive ? profile.bar : 52;
+            const selected = adaptive ? profile.segment : sizes.touch;
+            const field = adaptive ? profile.numberFace : sizes.touch;
+            const editable = profile.name === "Pointer" ? "body" : "editable";
+            await segments(
+              24,
+              78 - group / 2,
+              312,
+              ["JPEG", "WebP", "PNG"],
+              0,
+              selected,
+              (group - selected) / 2,
+            );
             text("Quality", 142);
-            well(244, 120, 68, sizes.touch);
-            label("85", 300, 142, "editable", colors.ink, "right");
-            label("%", 320, 142, "note", colors["ink-secondary"], "left", "editable");
-            await range(38, 190, 284, 0.85);
+            well(244, 142 - field / 2, 68, field);
+            label("85", 300, 142, editable, colors.ink, "right");
+            label("%", 320, 142, "note", colors["ink-secondary"], "left", editable);
+            const travel = adaptive ? profile.travelling : 28;
+            await range(24 + travel / 2, 190, 312 - travel, 0.85);
             metadata(24, 242, "mixed");
             await previewSwitch(220, 242, 116);
             text("Preparing images", 296);
             label("3 of 5", 336, 296, "body", colors["ink-secondary"], "right");
-            progress(24, 324, 312, 3 / 5, column === 1);
+            progress(24, 324, 312, 3 / 5, adaptive || column === 1);
+            if (adaptive)
+              await actions(24, 366 - profile.actionFace / 2, 312, profile.actionFace, "Download");
             verifyPair();
-            plate.drawImage(ctx.canvas, column * 720, index * 704);
+            plate.drawImage(ctx.canvas, column * 720, index * height * 2);
           }
         }
         return plate.canvas.toDataURL();
@@ -1061,6 +1083,7 @@ try {
           cancel,
           download,
         } = plan;
+        const sizes = plan.scale;
         const enlarged = plan.textScale === 2;
         if (!enlarged && viewport.h < plan.bodyHeight)
           throw new Error("A still image must expose all settings");
@@ -1080,7 +1103,7 @@ try {
           previewSwitch,
           dialogTitle,
           verifyPair,
-        } = drawingTools(ctx, colors, scale, pair, plan.textScale);
+        } = drawingTools(ctx, colors, scale, pair, plan.textScale, sizes);
         ctx.scale(scale, scale);
         ctx.lineCap = "round";
         const artWidth = Math.max(width, height * 1.5);
@@ -1126,7 +1149,8 @@ try {
         } else label("1800 × 1200 px", nameX, nameY + 22, "note", colors["ink-secondary"], "left");
         const { x, y, w, h } = format;
         label("Format", x, y - (enlarged ? 30 : 18), "label", colors.ink, "left");
-        well(x, y, w, h, { focus: state === "focus" });
+        const fieldFace = enlarged ? h : sizes.fieldFace;
+        well(x, y + (h - fieldFace) / 2, w, fieldFace, { focus: state === "focus" });
         const cy = y + h / 2;
         label("JPEG", x + 12, cy, plan.editable, colors.ink, "left");
         const rise = ((state === "open" ? -1 : 1) * sizes.chevron) / 8;
@@ -1134,7 +1158,8 @@ try {
           rule(x + w - 22 + (sizes.chevron / 4) * s, cy - rise, x + w - 22, cy + rise);
         const qy = quality.y + quality.h / 2;
         label("Quality", x, qy, "body", colors.ink, "left", plan.editable);
-        well(quality.x, quality.y, quality.w - plan.suffix, quality.h);
+        const numberFace = enlarged ? quality.h : sizes.numberFace;
+        well(quality.x, qy - numberFace / 2, quality.w - plan.suffix, numberFace);
         label("85", x + w - plan.suffix - 12, qy, plan.editable, colors.ink, "right");
         label(
           "%",
@@ -1154,11 +1179,12 @@ try {
         metadata(plan.metadata.x, plan.metadata.y + plan.metadata.h / 2);
         await previewSwitch(setting.x, setting.y + setting.h / 2, setting.w);
         ctx.restore();
+        const actionFace = enlarged ? cancel.h : sizes.actionFace;
         await actions(
           cancel.x,
-          cancel.y,
+          cancel.y + (cancel.h - actionFace) / 2,
           download.x + download.w - cancel.x,
-          cancel.h,
+          actionFace,
           "Download",
           undefined,
           plan.stacked,
@@ -1267,7 +1293,7 @@ try {
             well,
             segments,
             range,
-          } = drawingTools(ctx, colors, scale);
+          } = drawingTools(ctx, colors, scale, undefined, 1, compact ? layouts.small.scale : sizes);
           ctx.scale(scale, scale);
           ctx.drawImage(art, 0, compact ? -46 : -60, width, (width * 2) / 3);
           const pixels = ctx.getImageData(0, 0, width * scale, height * scale).data;
@@ -1327,7 +1353,8 @@ try {
           const options = ["Natural", "Vivid", "Warm", "Cool", "Mono"];
           // Share the same 260px of compact target space by label length.
           const widths = compact ? [64, 44, 54, 46, 52] : options.map(() => 76);
-          const target = compact ? sizes.touch : sizes.normal;
+          const profile = compact ? layouts.small.scale : sizes;
+          const target = profile.segment;
           let groupWidth = sizes.inset;
           const cells = widths.map((cell) => {
             const centre = groupWidth + cell / 2;
@@ -1336,8 +1363,8 @@ try {
           });
           groupWidth += sizes.inset - sizes.gap;
           const left = compact ? (width - groupWidth) / 2 : 24;
-          const top = height - (compact ? 16 : 24) - target - 8;
-          await surface(left, top, groupWidth, target + 8, cells);
+          const top = height - (compact ? 16 : 24) - profile.bar;
+          await surface(left, top, groupWidth, profile.bar, cells);
           if (scale === 2 && !compact && !dark) {
             await presets("rest");
             await inspector();
@@ -1362,7 +1389,7 @@ try {
               const cell = widths[i],
                 [centre, span] = cells[i];
               const x = left + centre - cell / 2,
-                y = top + sizes.inset;
+                y = top + (profile.bar - target) / 2;
               if (state === "focus" && i === active) {
                 box(x - 6, y - 6, cell + 12, target + 12, target / 2 + 6, colors.surface);
                 box(x - 4, y - 4, cell + 8, target + 8, target / 2 + 4, null, colors.accent, 2);
@@ -1417,6 +1444,7 @@ try {
       await art.decode();
       out.details = await detailStudy();
       out.proportions = await proportionStudy();
+      out.scales = await proportionStudy(true);
       out.press = await pressStudy();
       out.family = await familyStudy();
       await exportStudies();

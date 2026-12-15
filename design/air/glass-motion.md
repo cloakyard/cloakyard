@@ -41,14 +41,14 @@ short enough for that frame. Measure on the intended hardware.
    on contact. Release or leave clears it immediately. No compression, moving
    label or second activation on touch. Show the same response while Space
    is held. Keep native keyboard activation timing and the focus gap intact.
-2. **Move.** A 22px thumb widens to 26px on contact, up to 28px in travel.
-   Its height stays 22px. Clip the local highlight to the lens. Move the
+2. **Move.** The resting thumb is 20px on compact layouts and 22px elsewhere.
+   Add 4px of width on contact and up to 6px during travel. Keep its height. Clip the local highlight to the lens. Move the
    centre directly with the value, including on reversal. Leave the
-   hit target and mapping alone. A switch has 20px of centre travel.
-3. **Pause.** After one press interval without movement, ease toward 24px.
+   hit target and mapping alone. A switch travels 18px on compact layouts and 20px elsewhere.
+3. **Pause.** After one press interval without movement, ease to 2px wider than rest.
    A new sample takes over from the visible width. Keep a switch’s confirmed
    state until release. A continuous range updates its draft throughout.
-4. **Up.** Clear the highlight immediately and settle the outline to 22px.
+4. **Up.** Clear the highlight immediately and settle to the resting diameter.
    A switch tap or Space updates its state immediately. Its thumb can settle
    over the press interval. A new drag takes control straight away. Escape,
    cancellation or lost capture restores the starting draft exactly once.
@@ -204,6 +204,19 @@ For the [extended viewport checks](glass-coverage.md#resizing-the-editor), run
 the same command with `--sweep` after the HTML path. It checks which element
 receives a hit at the centre of each tested target, plus initial and return
 focus on every opening.
+
+For a separate installed-window check on Linux with a Chromium build
+supporting the DevTools PWA domain, run the following on the packed study.
+
+```sh
+node docs/air/evidence/air-glass/motion/standalone.mjs /tmp/air-glass-motion.html
+```
+
+The [test](../../docs/air/evidence/air-glass/motion/standalone.mjs) serves the
+study and a temporary manifest on loopback. It creates a separate profile,
+installs the example, launches a standalone window and checks both themes,
+safe insets, control edges and focus. It uninstalls the example and removes
+the profile on exit. This test adds no installation code to the study.
 
 Profile a sustained drag, rapid open and close, and the first interaction
 after idle on a phone and a tablet. Check for missed frames, expensive

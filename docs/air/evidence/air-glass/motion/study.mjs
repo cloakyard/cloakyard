@@ -529,15 +529,22 @@ function place() {
   const after = y + format.offsetHeight + 8,
     before = y - 8;
   // A sheet can meet the viewport edge. Keep the menu clear of both edges.
+  const styles = getComputedStyle(dialog);
+  const inset = (side) => Math.max(16, parseFloat(styles.getPropertyValue("--safe-" + side)) || 0);
   const bottom = Math.min(
     surfaceBox.clientHeight - 8,
-    dialog.clientHeight - surfaceBox.offsetTop - 16,
+    dialog.clientHeight - surfaceBox.offsetTop - inset("bottom"),
   );
   const below = bottom - after;
-  const aboveSpace = before - Math.max(8, 16 - surfaceBox.offsetTop);
+  const aboveSpace = before - Math.max(8, inset("top") - surfaceBox.offsetTop);
   const preferred = 15 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const width = Math.min(surfaceBox.clientWidth - 32, Math.max(preferred, format.offsetWidth));
-  const x = Math.min(options.offsetLeft + format.offsetLeft, surfaceBox.clientWidth - width - 16);
+  const start = Math.max(16, inset("left") - surfaceBox.offsetLeft);
+  const end = Math.min(
+    surfaceBox.clientWidth - 16,
+    dialog.clientWidth - surfaceBox.offsetLeft - inset("right"),
+  );
+  const width = Math.min(end - start, Math.max(preferred, format.offsetWidth));
+  const x = Math.min(options.offsetLeft + format.offsetLeft, end - width);
   picker.style.left = x + "px";
   picker.style.width = width + "px";
   const above = below < picker.scrollHeight && aboveSpace > below;

@@ -2,7 +2,7 @@
 // Pass --family <directory> to include the seven web source trees.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { exportLayout, reviewSizes, sizes } from "../docs/air/evidence/air-glass/layout.mjs";
+import { controlScale, exportLayout, reviewSizes } from "../docs/air/evidence/air-glass/layout.mjs";
 import { roles } from "../docs/air/evidence/air-glass/typography.mjs";
 import { checkViews } from "./check-air-glass-views.mjs";
 
@@ -50,26 +50,49 @@ assert.deepEqual(
   families,
   "Compare all Air families to the control scale",
 );
+const scales = [
+  controlScale(360, 640, true),
+  controlScale(390, 844, true),
+  controlScale(768, 1024, true),
+  controlScale(1280, 720, false),
+];
+const dimensions = {
+  "Tool group": (s) => s.bar,
+  "Selected face": (s) => s.segment,
+  "Field or select": (s) => s.fieldFace,
+  "Precision input": (s) => s.numberFace,
+  "Footer action": (s) => s.actionFace,
+  "Header Apply": (s) => s.applyFace ?? "—",
+  Title: (s) => s.title,
+  "Select chevron box": (s) => s.chevron,
+  "Selection marker": (s) => [s.marker, s.markerThickness].join("×"),
+  "Checkbox or radio": (s) => s.choice,
+  "Switch track": (s) => [s.switchWidth, s.switchHeight].join("×"),
+  "Resting thumb": (s) => s.thumb,
+  "Press / travel / hold widths": (s) => [s.pressed, s.travelling, s.held].join(" / "),
+  "Slider rail": (s) => s.track,
+  "Measured progress": (s) => s.progress,
+};
 assert.deepEqual(
-  rows(proportions, "Part", "Previous (px)").map(([part, , value]) => [part, value]),
-  [
-    ["Field", [sizes.normal, sizes.touch].join(" / ")],
-    ["Precision input", [sizes.dense, sizes.touch].join(" / ")],
-    ["Select chevron box", String(sizes.chevron)],
-    ["Selection marker", [sizes.marker, sizes.markerThickness].join("×")],
-    ["Checkbox or radio", String(sizes.choice)],
-    ["Switch track", [sizes.switchWidth, sizes.switchHeight].join("×")],
-    ["Resting thumb", String(sizes.thumb)],
-    ["Press / travel / hold widths", [sizes.pressed, sizes.travelling, sizes.held].join(" / ")],
-    ["Slider rail", String(sizes.track)],
-    ["Measured progress", String(sizes.progress)],
-  ],
-  "Keep the proposed control scale aligned with the rendered figures",
+  rows(proportions, "Visible part", "Small or short"),
+  Object.entries(dimensions).map(([part, value]) => [part, ...scales.map((s) => String(value(s)))]),
+  "Align the four control scales with the study",
 );
-assert.equal(sizes.choice, sizes.thumb, "Choices and thumbs share a diameter");
-assert.equal(sizes.thumb * 2, sizes.touch, "The thumb is half a touch field");
-assert(sizes.travelling <= sizes.switchHeight, "The moving thumb must fit at either end");
-assert(sizes.progress > sizes.track, "Measured progress needs more weight than a slider rail");
+for (const s of scales) {
+  assert.equal(s.choice, s.thumb, "Choices and thumbs share a diameter");
+  assert.equal(s.switchHeight - s.thumb, 6, "Leave 3px around the thumb");
+  assert(s.travelling <= s.switchHeight, "The moving thumb must fit at either end");
+  assert(s.progress > s.track, "Measured progress needs more weight than a slider rail");
+  assert(s.segment < s.bar && s.segment >= s.title + 10, "Leave room for the label and mark");
+}
+for (const [width, height, touch, expected] of [
+  [361, 640, true, "Compact"],
+  [767, 720, false, "Compact"],
+  [768, 499, true, "Small or short"],
+  [768, 500, false, "Pointer"],
+  [1280, 720, true, "Touch"],
+])
+  assert.equal(controlScale(width, height, touch).name, expected);
 assert.deepEqual(
   names(rows(layers, "Component", "Usual owner")),
   families,
@@ -213,7 +236,10 @@ for (const [width, height] of profiles) {
       const inset = extra.safe;
       const needsSheet = width <= 640;
       check(plan.sheet === needsSheet, "Incorrect presentation");
-      check(plan.editable === (needsSheet || coarse ? "editable" : "body"), "Wrong field type");
+      check(
+        plan.editable === (width < 768 || height < 500 || coarse ? "editable" : "body"),
+        "Wrong field type",
+      );
       check(plan.textScale === (extra.large ? 2 : 1), "Wrong text scale");
       check(plan.sheet ? frame.w === width : frame.w <= 576, "Incorrect panel width");
       check(frame.y >= (inset?.top ?? 0) + 16, "Missing top clearance");
@@ -234,7 +260,7 @@ for (const [width, height] of profiles) {
           frame.x + r.x >= (inset?.left ?? 0) && frame.x + right(r) <= width - (inset?.right ?? 0),
           "Outside safe width",
         );
-        const target = coarse ? 44 : r === plan.quality ? 32 : 40;
+        const target = plan.editable === "editable" ? 44 : r === plan.quality ? 32 : 40;
         check(r.w >= target && r.h >= target, "Target too small");
       }
       for (const r of body) {

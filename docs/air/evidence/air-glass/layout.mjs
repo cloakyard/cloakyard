@@ -36,7 +36,56 @@ export const sizes = {
   held: 24,
   switchWidth: 48,
   switchHeight: 28,
+  title: 22,
+  bar: 48,
+  segment: 40,
+  fieldFace: 40,
+  numberFace: 32,
+  actionFace: 40,
 };
+
+// Painted dimensions are independent of the hit rectangles below.
+// A narrow split window and a landscape phone use the compact editor.
+export function controlScale(width, height, coarse) {
+  const short = height < 500;
+  if (width >= 768 && !short) {
+    if (!coarse) return { ...sizes, name: "Pointer" };
+    return {
+      ...sizes,
+      name: "Touch",
+      title: 20,
+      bar: 44,
+      segment: 36,
+      numberFace: 36,
+      actionFace: 44,
+    };
+  }
+  const tight = width <= 360 || short;
+  return {
+    ...sizes,
+    name: tight ? "Small or short" : "Compact",
+    title: 18,
+    bar: tight ? 36 : 40,
+    segment: tight ? 30 : 34,
+    fieldFace: tight ? 36 : 38,
+    numberFace: tight ? 32 : 34,
+    actionFace: tight ? 38 : 40,
+    applyFace: tight ? 32 : 36,
+    marker: 18,
+    markerGap: tight ? 2 : 3,
+    markerThickness: 2,
+    choice: 20,
+    chevron: 18,
+    progress: 8,
+    track: 5,
+    thumb: 20,
+    pressed: 24,
+    travelling: 26,
+    held: 22,
+    switchWidth: 44,
+    switchHeight: 26,
+  };
+}
 
 // Single source for a sheet, a short landscape view and a centred dialog.
 // Coordinates inside the frame are local. Only the body scrolls.
@@ -48,24 +97,26 @@ export function exportLayout(
   const { left = 0, right = 0, top = 0, bottom = 0 } = safe;
   const sheet = width <= 640;
   const viewHeight = height - top - Math.max(bottom, keyboard);
-  const short = viewHeight < 500;
+  const short = height < 500;
   const available = width - left - right;
   const w = sheet ? width : Math.min(576, available - 48);
-  const pad = short ? 16 : 24;
-  const start = pad + (sheet ? left : 0);
-  const end = w - pad - (sheet ? right : 0);
+  const pad = short ? 16 : sheet ? 20 : 24;
+  const start = sheet ? Math.max(pad, left) : pad;
+  const end = w - (sheet ? Math.max(pad, right) : pad);
   const span = end - start;
   const columns = !large && (!sheet || (short && span >= 400));
   const gap = short ? 16 : 24;
   const fieldWidth = columns ? Math.floor((span - gap) / 2) : span;
   const fieldX = end - fieldWidth;
-  const target = coarse ? sizes.touch : sizes.normal;
+  const scale = controlScale(width, height, coarse);
+  const touchSize = scale.name !== "Pointer";
+  const target = touchSize ? sizes.touch : sizes.normal;
   const unitHeight = large ? 64 : target;
-  const valueHeight = large ? 64 : coarse ? sizes.touch : sizes.dense;
+  const valueHeight = large ? 64 : touchSize ? sizes.touch : sizes.dense;
   const constrained = viewHeight < 240;
   // Leave two title lines next to the dismiss target at double text size.
-  const header = large ? (span < 352 ? 134 : 88) : constrained ? 52 : short ? 60 : 76;
-  const actionHeight = large ? 64 : coarse ? sizes.compactAction : sizes.normal;
+  const header = large ? (span < 352 ? 134 : 88) : constrained ? 52 : short ? 56 : sheet ? 64 : 76;
+  const actionHeight = large ? 64 : touchSize ? sizes.compactAction : sizes.normal;
   const stacked = large && span < 416;
   const footer =
     actionHeight * (stacked ? 2 : 1) + (stacked ? 12 : 0) + (constrained ? 12 : short ? 24 : 40);
@@ -102,8 +153,9 @@ export function exportLayout(
     sheet,
     short,
     coarse,
+    scale,
     textScale: large ? 2 : 1,
-    editable: coarse || sheet ? "editable" : "body",
+    editable: touchSize ? "editable" : "body",
     inline,
     stacked,
     target,

@@ -11,12 +11,12 @@ resolve them against the latest checkpoint and source before repeating work.
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
-Reviews 20–22 compare [control proportions](../../design/air/glass-proportions.md)
-across all 21 families. Start with the [before and after comparison](evidence/air-glass/proportions.png).
-Keep the same input and type while comparing measured progress, a slider,
-selection and a switch. Try doubling text with the format picker open.
-The [review record](validation.md#air-glass-control-proportions) distinguishes
-the rendered examples from the product source checks.
+Review 23 adapts [control sizes](../../design/air/glass-proportions.md)
+across all 21 families. Start with the [phone comparison](evidence/air-glass/mobile-sizing.webp)
+and [four scales](evidence/air-glass/scales.png). Keep the painted surface
+inside the full target. Repeat the [installed window check](../../design/air/glass-motion.md#verification)
+after changing insets, spacing or control sizes. The [review record](validation.md#air-glass-adaptive-sizing)
+separates browser measurements from physical phone acceptance.
 
 Review 19 adds [export recovery](../../design/air/glass-web.md#recovering-an-export)
 to the isolated example. Pack it [with `--recovery`](../../design/air/glass-motion.md#try-the-study)

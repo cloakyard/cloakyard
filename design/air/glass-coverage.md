@@ -96,6 +96,17 @@ in view. Holding Enter should make one selection and leave the list closed.
 For measured progress, compare the bar against the slider and input on
 the [plain surface](glass-web.md#feedback-on-a-plain-surface).
 
+### Installed app sizes
+
+Run the [standalone check](glass-motion.md#verification) separately. The
+temporary app repeats the 14 reference sizes, then adds cutouts, tablet
+insets, split views and changes between touch and pointer. Check the
+[control scale](glass-proportions.md#the-scale) on either side of 360px
+width and 500px height. A 641×320 window with 59px cutouts on both sides
+must fit the dialog and footer above the 21px bottom inset. At 390×844
+with 59px above and 34px below, tap one pixel inside the top edge of
+Export and Format. Each tap must open its own surface.
+
 ### Control edges and focus
 
 Start with [the tablet at 100% text](glass-web.md#press-drag-and-release).
@@ -107,8 +118,8 @@ Repeat in both themes.
   the gap at the curved ends and the outside edge of the scroll area.
 - On a laptop, press Apply and move outside without releasing. The contact
   shadow should recover immediately. Check that the baseline stays put.
-- On a phone, compare the 48px Apply action to the 32px Close face in
-  Export. Both take the same light as their full-size counterparts.
+- On a phone, compare the 32px or 36px Apply circle in its 48px target
+  to the 32px Close face in Export. Both take the same light as their full-size counterparts.
   The Close target remains at least 44px.
 
 ### Numeric entry and recovery
@@ -135,7 +146,7 @@ tablet at 2× density. Repeat at 200% text.
 At 536×320 the panel is 288px wide and its side padding uses 32px.
 The remaining 256px fits a reading beside its slider exactly. An extra
 1px border on each side forces a new row. Draw the system outline inside
-the panel. Keep a distinct off track inside the switch focus ring.
+the panel. Replace transparent field borders with equal padding to prevent thick system-colour bands. Keep a distinct off track inside the switch focus ring.
 
 With Adjust open, enable forced colours and press Space on Preview.
 Compare the panel, settings, rails and switch bounds before and after.
@@ -181,15 +192,15 @@ focus Apply. Narrow the window from 768px to 767px. The tick should receive
 focus and the value should remain uncommitted. Widen again and repeat with
 Cancel. Test the same handoff when the height crosses 500px.
 
-| Space available   | What to check                                                                                                                                                                                                                                   |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Short landscape   | From 536px wide, keep the side panel and Export visible together. Check both sides of 1024px. Below 366px high, the full-width tracks would need 342px plus two 12px insets. Place the readings beside their tracks when they fit.              |
-| Bottom panel      | Keep 40% of the editor for the image. Below 627px high, tighten gaps around the 376px panel. Below 567px, even the 340px arrangement needs shorter rows. At 320×480 the three rows fit in 288px. In shorter windows scroll within the settings. |
-| Tablet and laptop | Below 588px high, the 472px touch panel and 116px reserved for the header and insets cannot fit together. Tighten the gaps and pair each field with its track. At 200% text, wrap the presets before they reach the inspector.                  |
-| Enlarged fields   | Resize with Contrast, Preview or Quality focused. Reveal the group when it fits and the individual field otherwise. In the 320×320 sheet, short action labels can share a line while longer ones can stack.                                     |
+| Space available   | What to check                                                                                                                                                                                                          |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Short landscape   | From 536px wide, keep the side panel and Export visible together. Check both sides of 1024px. At 536×320 with 44px on the left, 22px on the right and 21px below, the 284px panel must show Preview and both readings. |
+| Bottom panel      | Reserve at least 40% of the editor for the image. Check 290px at 320×568 and 298px at 390×844. Keep the value beside the slider when the label fits above both. In shorter windows scroll within the settings.         |
+| Tablet and laptop | Below 588px high, allow for the 464px touch panel, header and safe insets. Tighten the gaps and pair each field with its track. At 200% text, wrap the presets before they reach the inspector.                        |
+| Enlarged fields   | Resize with Contrast, Preview or Quality focused. Reveal the group when it fits and the individual field otherwise. In the 320×320 sheet, short action labels can share a line while longer ones can stack.            |
 
 The optional [viewport sweep](../../docs/air/evidence/air-glass/motion/viewports.mjs)
-checks 211 sizes from 320×320 through 3440×1440, including the 14 Air
+checks 217 sizes from 320×320 through 3440×1440, including the 14 Air
 sizes. It runs with touch in dark mode and a fine pointer in light mode,
 each at 100% and 200% text. Check panel clearance, the Export action,
 internal scrolling, invalid draft and focus recovery, menu insets, Format

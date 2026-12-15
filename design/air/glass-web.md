@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Reviews 20–22 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 23 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -45,10 +45,10 @@ what the download will contain. The switch changes what the user sees now.
 Keep those meanings when the controls move into a sheet. The pictured
 values illustrate a draft. Preserve each product’s privacy defaults.
 
-Give each segment the same 4px inset and 4px gap as the preset dock. On a
-fine pointer the 40px faces sit in a 48px group. Use 44px faces in a 52px
-group on touch. The selected face, baseline and mark stay aligned across
-an inspector, tab strip or format choice.
+Give segments and presets the same 4px horizontal gap and end insets.
+Use [the window’s control scale](glass-proportions.md#the-scale) for both.
+A small phone has a 30px selection in a 36px group. A tablet has a 36px
+selection in a 44px group. Both accept a 44px tap across the full height.
 
 ### What would change in Air
 
@@ -85,12 +85,21 @@ or shared runtime is required.
 
 ## Phone and tablet layouts
 
+**Size the visible controls for the window and the targets for the hand.**
+Use [four control scales](glass-proportions.md#the-scale) across the family.
+In a 390×844 installed window, moving the values beside the sliders gives
+78px back to the photo. In standalone mode the extra height belongs to the
+work. Keep tool positions clear of system gestures, respect safe insets and
+omit redundant install UI. [Review installed windows](glass-proportions.md#installed-windows).
+
+![Previous and revised Air Glass controls at the same scale on a phone. The compact inspector reveals more of the image.](../../docs/air/evidence/air-glass/mobile-sizing.webp)
+
 ### The editor at 100% text
 
 ![The same landscape phone at 100% text. When Adjust opens, Export moves beneath the toolbar and the panel shows both readings and Preview.](../../docs/air/evidence/air-glass/landscape-editor.webp)
 
-At normal size the title is 22px, settings and actions are 14px, and
-touch fields are 16px. On the shortest phones, put each slider under its
+At normal size the phone title is 18px, settings and actions are 14px, and
+editable fields are 16px. On phones, put each slider under its
 name and the number beside the slider. Both readings and Preview fit in
 the panel. Keep the 48px Cancel and Apply targets in the header. Give
 Export a second line when it cannot sit beside Adjust.
@@ -102,10 +111,10 @@ When text grows, [give the reading its own line](#at-twice-the-text-size).
 
 **Give extra space to the preview first.** On the phone, a thumbnail and
 file details sit above the controls. On the tablet, a larger preview sits
-next to them. In both, a thumb can reach a 44px format field, a 44px quality
-field and 48px actions. Keep touch targets when a hardware keyboard is attached or the viewport grows.
+next to them. In both, Format and Quality respond across 44px, and
+footer actions across 48px. Keep touch targets when a hardware keyboard is attached or the viewport grows.
 
-- **Portrait phone.** At 320px, two 24px gutters leave 272px for controls.
+- **Portrait phone.** At 320px, two 20px gutters leave 280px for controls.
   Keep title and actions outside the scrolling body. Wrap the metadata and
   Preview rows when the labels need space. Stack the actions in reading
   order when they no longer fit.
@@ -117,8 +126,8 @@ field and 48px actions. Keep touch targets when a hardware keyboard is attached 
 
 ![A 536×320 touch sheet in both themes with file information and choices to the left, format and precision controls to the right.](../../docs/air/evidence/air-glass/landscape.webp)
 
-- **Short landscape.** At 536×320, the sheet leaves 16px above it. A
-  60px heading and 72px action area leave 172px for settings. Place the
+- **Short landscape.** At 536×320, the sheet leaves 16px above it. In the
+  rendered example a 56px heading and 72px action area leave 176px for settings. Place the
   thumbnail, metadata and Preview together beside format and quality.
   The two columns need at least 400px of usable width in this example.
   Keep a single column with internal scrolling when space or text requires it.
@@ -156,15 +165,15 @@ It lets the system choose the face on Android and Linux without downloading
 fonts. Some systems map 400 and 500 to the same face. The title, label and
 value must still be distinct through size, position and space.
 
-| Text role | Size (rem) | Weight | Line height | Tracking (em) | Use                                                                                                                    |
-| --------- | ---------: | -----: | ----------: | ------------: | ---------------------------------------------------------------------------------------------------------------------- |
-| Title     |      1.375 |    500 |        1.25 |        -0.025 | 22px for the task heading in an inspector, dialog or sheet.                                                            |
-| Action    |      0.875 |    500 |         1.4 |             0 | 14px for buttons, tabs, segments, rail tools and named commands.                                                       |
-| Label     |     0.8125 |    500 |         1.4 |             0 | 13px for captions above fields, group headings and menu sections.                                                      |
-| Body      |      0.875 |    400 |         1.5 |             0 | 14px for inline setting names, values, menu options, rows, notices and progress.                                       |
-| Editable  |          1 |    400 |         1.5 |             0 | 16px minimum for fields and select triggers at ≤640px or with a coarse pointer, including tablets. Use Body otherwise. |
-| Note      |     0.8125 |    400 |         1.5 |             0 | 13px for suffixes, shortcuts, dimensions, hints and inline corrections.                                                |
-| Meta      |       0.75 |    400 |         1.5 |             0 | 12px floor for optional timestamps or provenance. Keep essential instructions at Note or larger.                       |
+| Text role | Size (rem) | Weight | Line height | Tracking (em) | Use                                                                                                                            |
+| --------- | ---------: | -----: | ----------: | ------------: | ------------------------------------------------------------------------------------------------------------------------------ |
+| Title     |      1.375 |    500 |        1.25 |        -0.025 | 22px on Pointer. Use 1.25rem (20px) on Touch and 1.125rem (18px) on Compact and Small or short.                                |
+| Action    |      0.875 |    500 |         1.4 |             0 | 14px for buttons, tabs, segments, rail tools and named commands.                                                               |
+| Label     |     0.8125 |    500 |         1.4 |             0 | 13px for captions above fields, group headings and menu sections.                                                              |
+| Body      |      0.875 |    400 |         1.5 |             0 | 14px for inline setting names, values, menu options, rows, notices and progress.                                               |
+| Editable  |          1 |    400 |         1.5 |             0 | 16px minimum for fields and select triggers below 768px wide, below 500px high or with any coarse pointer. Use Body otherwise. |
+| Note      |     0.8125 |    400 |         1.5 |             0 | 13px for suffixes, shortcuts, dimensions, hints and inline corrections.                                                        |
+| Meta      |       0.75 |    400 |         1.5 |             0 | 12px floor for optional timestamps or provenance. Keep essential instructions at Note or larger.                               |
 
 Sizes in pixels assume a 16px root. Use Air’s relative `text-body`,
 `text-label`, `text-editable` and `text-meta` sizes. Line heights are
@@ -230,8 +239,8 @@ and browser zoom independently.
 
 ## Shared measurements
 
-**Compare each small control with a nearby input.** A 22px checkbox,
-radio or resting thumb is half the height of a 44px field. The switch
+**Compare each small control with a nearby input.** Match the checkbox,
+radio and resting thumb at 20px on phones and 22px on larger layouts. The switch
 leaves 3px around that thumb. The progress bar is heavier than an
 adjustable rail and has no handle. Keep these proportions in a toolbar,
 an inspector and a sheet.
@@ -245,29 +254,29 @@ are proposed additions. Product styles continue to consume the family values.
 | Property        | Rule                                                                                                                                                                                                                                                      |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Type            | Follow the [seven text roles](#typography) across themes and input methods. Let text reflow and preserve the minimum target.                                                                                                                              |
-| Icons and space | Lucide at 1.6 stroke, 16–18px action icons. Keep 8px within a control, 12px between related controls, 24px between tasks and 16px button side padding.                                                                                                    |
+| Icons and space | Lucide at 1.6 stroke, 16–18px action icons. Start with 8px inside, 12px between controls, 24px between tasks and 16px button side padding. On phones use 6px beside units and 4–6px between adjustment rows.                                              |
 | Corners         | A 5px checkbox, 10px row or chip, 14px field, 18px popup, 24px floating panel and 26px dialog. Round only the upper corners of a sheet. Leave edges attached to the viewport square.                                                                      |
 | Targets         | 40px normal. Reserve 32px for dense fine-pointer controls. Provide at least 44×44px on coarse input at every width, including secondary actions. Keep 48px compact editor Cancel and Apply targets. Centre a 32px circular dismiss face in a 44px target. |
 | State colour    | `action` with `on-action` for the dominant action. `accent` for focus, selection and active values. Use `paper-accent` on white paper in both themes. Use the existing semantic colours with an icon or explicit text.                                    |
-| Selection       | A neutral selected surface carries a 20×3px bottom marker on a horizontal dock or segment. Turn it to 3×20px at the leading edge of a vertical rail. Options use a trailing check.                                                                        |
+| Selection       | Centre an 18×2px mark on compact layouts or 20×3px on larger ones. Rotate it on the leading edge of vertical rails. Options use a trailing check.                                                                                                         |
 | Depth           | Use `shadow-surface`, `shadow-menu` or `shadow-dialog` once at the corresponding elevation. Keep `line` for separation. Use `glass-line` where a boundary communicates a control.                                                                         |
 
 ### Proposed material values
 
-| Name           | Starting value                                                                       | Use                                                                                                                                                                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `glass-tint`   | 60% `surface` in light, 68% in dark                                                  | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content.                                                                                                                                     |
-| `glass-blur`   | 12px for the CSS approximation                                                       | Soften the backing layer once. Skip this filter when the material renderer already samples the backdrop.                                                                                                                                  |
-| `glass-rim`    | A narrow reflection in the colour of the face                                        | Keep the crest strongest along horizontal edges and let it fade at the shoulders. Preserve the dark side edge.                                                                                                                            |
-| `glass-inset`  | 4px                                                                                  | Space inside the shared outline. Keep separate, non-overlapping targets and enough room for focus.                                                                                                                                        |
-| `glass-radius` | Half the shorter side                                                                | Standalone actions, selected segments, single-row or single-column groups and switches. A wrapping group uses the floating panel curve. Multiline actions can expand vertically, with their radius capped at half the single-line height. |
-| `glass-face`   | Equal parts `surface` and `surface-soft`                                             | Base for raised surfaces. A detached dialog or panel over artwork may borrow up to 8% diffuse scene colour. Keep other reading surfaces opaque.                                                                                           |
-| `glass-line`   | 82% `line-control` and 18% `ink` in sRGB                                             | Essential boundaries, empty checks and slider tracks. A focus contour replaces the field boundary.                                                                                                                                        |
-| `glass-press`  | −20 in light, +20 in dark per 8-bit sRGB channel                                     | On neutral button faces clamp at 0 or 255. Leave text, icons and focus unchanged.                                                                                                                                                         |
-| `glass-thumb`  | 22px diameter at rest, 26×22px pressed, up to 28×22px travelling, 24×22px held still | Expand the painted thumb around the current value. Return to rest on release. Keep the track, input bounds and value mapping fixed.                                                                                                       |
+| Name           | Starting value                                                         | Use                                                                                                                                                                                                                                       |
+| -------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `glass-tint`   | 60% `surface` in light, 68% in dark                                    | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content.                                                                                                                                     |
+| `glass-blur`   | 12px for the CSS approximation                                         | Soften the backing layer once. Skip this filter when the material renderer already samples the backdrop.                                                                                                                                  |
+| `glass-rim`    | A narrow reflection in the colour of the face                          | Keep the crest strongest along horizontal edges and let it fade at the shoulders. Preserve the dark side edge.                                                                                                                            |
+| `glass-inset`  | 4px                                                                    | Horizontal end inset. Use 3px above and below selected faces on compact layouts and 4px elsewhere. Leave room for focus.                                                                                                                  |
+| `glass-radius` | Half the shorter side                                                  | Standalone actions, selected segments, single-row or single-column groups and switches. A wrapping group uses the floating panel curve. Multiline actions can expand vertically, with their radius capped at half the single-line height. |
+| `glass-face`   | Equal parts `surface` and `surface-soft`                               | Base for raised surfaces. A detached dialog or panel over artwork may borrow up to 8% diffuse scene colour. Keep other reading surfaces opaque.                                                                                           |
+| `glass-line`   | 82% `line-control` and 18% `ink` in sRGB                               | Essential boundaries, empty checks and slider tracks. A focus contour replaces the field boundary.                                                                                                                                        |
+| `glass-press`  | −20 in light, +20 in dark per 8-bit sRGB channel                       | On neutral button faces clamp at 0 or 255. Leave text, icons and focus unchanged.                                                                                                                                                         |
+| `glass-thumb`  | 20px or 22px at rest. Add 4px on press, 6px in travel and 2px on hold. | Expand the painted thumb around the current value. Return to rest on release. Keep the track, input bounds and value mapping fixed.                                                                                                       |
 
 For a fine-pointer zoom pair, two 40px targets, an 8px gap and two 4px insets
-give a 96×48px group. On touch the same pair is 104×52px. A label can grow the
+give a 96×48px group. On touch the same pair occupies 104×44px with a 36, 40 or 44px visible shell. A label can grow the
 group. Reflow the actions before reducing the target or text size.
 
 Paint the backdrop, tint, rim, state, content and focus in that order. Clip
@@ -370,15 +379,15 @@ Each crop is 320px wide. The picture is held still to isolate the feedback.
    tile. Tab away and only the outline disappears. Lifting a finger over
    Warm commits the same selection without adding a keyboard ring.
 
-In this 284px group the five 44px-high targets measure 64, 44, 54, 46 and
+In this 284×36px group the five 44px-high targets measure 64, 44, 54, 46 and
 52px across. Four 4px gaps and two 4px insets complete the row. The longer
 word **Natural** gets more room. Measure the actual labels first. For longer
 translations or larger text, wrap or open a labelled picker with the same
 choices, order and current value. Preserve the selected name in the trigger.
 
 Use the same capsule for a selected tile on a dock or segmented control.
-Centre the mark under the label with 4px clear below it. Draw focus last.
-Leave space outside the 4px inset for the outline's 5px reach.
+Centre the mark under the label with [2–4px clear below it](glass-proportions.md#the-scale).
+Draw focus last and leave enough room for the outline outside the target.
 
 ### Six choices on a phone
 
@@ -413,7 +422,7 @@ image behind the controls.
 - **Batch selection.** A 10×2px dash means the files have different values.
   An empty checkbox means none are selected. Off moves the switch thumb
   to the start. Only the slider thumb widens during the drag.
-- **Progress.** Three of five images give a 60% fill. Keep the 10px bar
+- **Progress.** Three of five images give a 60% fill. Keep the 8px compact or 10px regular bar
   thumb-free. A 6px track with a thumb signals an adjustable value. When
   the total is unknown, show the current phase and omit the fill.
 
@@ -464,7 +473,7 @@ Compare [the same actions on phone, tablet and laptop](glass-coverage.md#control
   the committed choice so Space keeps that value. Release on the original, in a gap, on a
   disabled item or outside restores the original. Native radio, tab, menu and
   keyboard selection keep their usual immediate behaviour.
-- **Switches** use a 48×28px track, 22px resting thumb and 20px travel.
+- **Switches** use a 44×26px track, 20px resting thumb and 18px travel on compact layouts. On larger layouts use 48×28px, 22px and 20px respectively.
   Use `ink-secondary` on `surface-soft` when off and `surface` on `accent` when
   on. Tap, label click or Space toggles once. On a horizontal drag preview the
   side under the pointer. Resolve the side from the actual release position.
@@ -498,7 +507,7 @@ contract, shared classes and product-specific variations.
 | Buttons / icon actions           | [Actions](components.html#action-study), `.air-button`, `.air-icon-button`               | One monochrome primary and a neutral secondary share the lit capsule. Keep tertiary actions quiet. Keep danger explicit and separate. Only a detached tool uses the floating outline. Give icon actions names and unfamiliar ones tooltips.     |
 | Text / multiline fields          | [Fields](components.html#field-study), [compound fields](components.html#compound-study) | Recessed face, continuous 1px boundary, persistent label and one replacement focus contour. Keep clear and stepper actions inside. Reserve a 20px slot beside a precision field for its unit. Preserve caret, composition, undo and validation. |
 | Select                           | [Select](components.html#select-study), [collection picker](collections.tsx)             | A recessed trigger with a reserved chevron opens a raised option list. Keep selection, active option and hover distinct. Preserve form value, typeahead, disabled choices and nesting.                                                          |
-| Checkbox / radio                 | [Choices](components.html#choice-study), `.air-check`                                    | Use a 22px glyph, 12px gap and 44px label target. Use an accent fill and a surface tick, dot or dash for checked, radio or mixed. Keep native inputs. Group with a legend.                                                                      |
+| Checkbox / radio                 | [Choices](components.html#choice-study), `.air-check`                                    | Use a 20 or 22px glyph, 12px gap and 44px label target. Use an accent fill and a surface tick, dot or dash for checked, radio or mixed. Keep native inputs. Group with a legend.                                                                |
 | Segmented choices                | `.air-segments`, `.air-segment`                                                          | Use a recessed group, one raised capsule and the bottom marker. Reserve drag preview for reversible presets. Preserve tab panels, radio groups and spatial grids.                                                                               |
 | Switch                           | [Switch](components.html#reference-switch), `.air-switch-row`                            | Keep an open label row and a lit thumb in a recessed track. Neutral off, accent on. Position communicates state. Apply the thumb behaviour above.                                                                                               |
 | Slider / numeric entry           | [Range study](components.html#workspace), `.air-precision-value`                         | Pair the live track and thumb with a tabular value and unit. Preserve the last valid value during incomplete entry. Reset only the intended parameter or clearly labelled group.                                                                |
@@ -547,7 +556,7 @@ the list is open, reposition it and keep the active option in view.
   on keyboard focus. Allow Escape and pointer travel to the hint. Put required
   instructions and actions in the interface itself.
 - **Modal.** Use the existing top layer or accessible primitive, named title,
-  44px dismiss action, 24px padding and `scrim`. Use 16px inline padding on short screens. Prefer 576px width, up to
+  44px dismiss action, 24px padding and `scrim`. Use 20px inline padding on sheets and 16px on short screens. Prefer 576px width, up to
   1040px for a wide review. Keep the background inert. Contain focus, start
   on a safe target and return to the opener or a persistent recovery control.
   A menu handing off to a dialog releases focus first. Keep the parent draft

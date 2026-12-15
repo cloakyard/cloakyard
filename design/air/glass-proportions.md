@@ -1,47 +1,97 @@
 # Air Glass control proportions
 
-[Web direction](glass-web.md#shared-measurements) · [Motion](glass-motion.md#contact-and-release) · [Component checks](glass-coverage.md) · [Review record](../../docs/air/validation.md#air-glass-control-proportions)
+[Web direction](glass-web.md#shared-measurements) · [Motion](glass-motion.md#contact-and-release) · [Component checks](glass-coverage.md) · [Review record](../../docs/air/validation.md#air-glass-adaptive-sizing)
 
-**Start with the field.** In the right column the slider thumb, checkbox
-and switch thumb are each half the height of the 44px input. The progress
-bar has enough weight to read from across the panel. Only the slider has
-a handle. Compare the same values, labels and row centres in each theme.
+**Keep the photo in view.** Compare the same 390×844 installed window
+at the same scale. On the right, each value sits beside its slider. The
+Adjust panel uses 298px instead of 376px. The tools above it have a
+40px visible edge and still respond across 44px. The Apply check sits
+in a 36px circle with a 48px target.
 
-![Previous and revised controls at the same scale in light and dark. The 85 percent input stays fixed as the JPEG marker, slider, mixed checkbox, switch and three-of-five progress bar become clearer.](../../docs/air/evidence/air-glass/proportions.png)
+![Earlier and revised Adjust panels in a 390×844 standalone Chromium window. The new panel reveals more of the lake and mountains.](../../docs/air/evidence/air-glass/mobile-sizing.webp)
 
 ## The scale
 
-All dimensions are CSS pixels at default text size. “Previous” is the
-earlier **web study**. [Air 1.11.4](contract.md) remains the shipping
-contract. The new dimensions describe the visible shape. Keep its hit
-area separate.
+Use the available window in CSS pixels, including split views. Recalculate
+when the window or available input devices change. Choose the first matching
+row. Use one column of measurements for the entire task, including its
+menus, dialog and recovery states. [Air 1.11.4](contract.md) continues to
+govern shipping controls.
 
-| Part                         | Previous (px) | Air Glass (px) | Placement                                                                                         |
-| ---------------------------- | ------------- | -------------- | ------------------------------------------------------------------------------------------------- |
-| Field                        | 40 / 44       | 40 / 44        | Normal / touch minimum. Give a select the same height and baseline as its neighbouring field.     |
-| Precision input              | 32 / 44       | 32 / 44        | Reserve 32 for dense fine-pointer work. Keep the number and unit together.                        |
-| Select chevron box           | 18            | 20             | Centre the 10×5 chevron in this box, 12 from the field edge. Preserve it when the value wraps.    |
-| Selection marker             | 16×2          | 20×3           | Centre under the label, 4 from the bottom. Rotate to 3×20 on the leading edge of a vertical rail. |
-| Checkbox or radio            | 18            | 22             | Use a 10px dot or 10×2 mixed dash. Leave 12 before the label.                                     |
-| Switch track                 | 40×24         | 48×28          | Inset the resting thumb by 3 on both axes. The centre moves 20.                                   |
-| Resting thumb                | 18            | 22             | Same circle on a slider and a switch. Keep its centre on the value.                               |
-| Press / travel / hold widths | 22 / 24 / 20  | 26 / 28 / 24   | Keep the height at 22. Reserve 14 at each end of a range for the widest shape.                    |
-| Slider rail                  | 4             | 6              | Centre the thumb and active fill on the rail. Extend the signed zero tick 2 above and below it.   |
-| Measured progress            | 6             | 10             | A continuous bar with a 1px inside edge. Align both ends with the content column.                 |
+| Profile        | When to use it                            | Example                                      |
+| -------------- | ----------------------------------------- | -------------------------------------------- |
+| Small or short | Width ≤360px or height <500px             | Small phone, landscape phone, shallow window |
+| Compact        | Remaining windows narrower than 768px     | Portrait phone or tablet in split view       |
+| Touch          | Remaining windows with any coarse pointer | Tablet with a keyboard or touch laptop       |
+| Pointer        | Remaining windows                         | Laptop or desktop using a mouse or trackpad  |
 
-**Preserve the row.** Keep ordinary actions at least 40px tall and coarse
-targets at least 44×44px at every width. Checkbox, radio and switch labels
-have a 44px minimum row even on a laptop. Reserve at least 48px of width for the switch itself. Keep 48px completion targets in compact editors.
-The same painted parts fit normal and touch layouts. At 200% text let
-fields, labels and rows grow. Keep the image and the user's work at their
-own scale. Browser zoom scales the whole interface.
+![The four profiles at the same scale in light and dark. Compare the selected JPEG face with the value, rail, choices, progress and footer below it.](../../docs/air/evidence/air-glass/scales.png)
 
-**Measure the space for the words.** The 320px sheet leaves 272px inside
-the gutters. **Keep metadata** gets 144px, the gap takes 12px and **Preview**
-gets 116px. In a tablet dialog the control column is only 252px wide,
-so each setting gets a full row. Re-evaluate with actual labels, fonts
-and writing direction. On wrapped labels align the choice to the first
-line. A short landscape screen can put settings beside the other fields.
+These are **visible** dimensions at default text size. Heights are in CSS
+pixels. Measure the title in rem, using 1.125, 1.25 and 1.375 at a 16px
+root. Allow surfaces and rows to grow with enlarged or translated text.
+
+| Visible part                 | Small or short |      Compact |        Touch |      Pointer |
+| ---------------------------- | -------------: | -----------: | -----------: | -----------: |
+| Tool group                   |             36 |           40 |           44 |           48 |
+| Selected face                |             30 |           34 |           36 |           40 |
+| Field or select              |             36 |           38 |           40 |           40 |
+| Precision input              |             32 |           34 |           36 |           32 |
+| Footer action                |             38 |           40 |           44 |           40 |
+| Header Apply                 |             32 |           36 |            — |            — |
+| Title                        |             18 |           18 |           20 |           22 |
+| Select chevron box           |             18 |           18 |           20 |           20 |
+| Selection marker             |           18×2 |         18×2 |         20×3 |         20×3 |
+| Checkbox or radio            |             20 |           20 |           22 |           22 |
+| Switch track                 |          44×26 |        44×26 |        48×28 |        48×28 |
+| Resting thumb                |             20 |           20 |           22 |           22 |
+| Press / travel / hold widths |   24 / 26 / 22 | 24 / 26 / 22 | 26 / 28 / 24 | 26 / 28 / 24 |
+| Slider rail                  |              5 |            5 |            6 |            6 |
+| Measured progress            |              8 |            8 |           10 |           10 |
+
+**Touch and pointer targets.** Give the first three profiles a 44×44px
+minimum. Use 48px for compact editor Cancel and Apply and for the touch
+footer. On Pointer use 40px, with 32px reserved for dense precision work.
+Keep a 44px row for labelled switches, checkboxes and radios everywhere.
+Let the native element own the full rectangle and paint its face inside.
+Hit areas never overlap. Test the outermost pixel, the visible edge, the
+icon and the label. Draw focus around the whole target.
+
+**Alignment.** Leave 3px around the switch thumb, with 18px or 20px of
+centre travel. Reserve 13px or 14px at each end of a slider. The signed
+zero tick extends 2px each side of the rail. Leave 12px between a choice
+and its label. Centre the selection mark 2, 3, 4 or 4px above the lower
+edge of its face respectively. Turn the mark vertically for a side rail.
+Check descenders where the face is 30px high. Use a 4px horizontal gap
+between adjacent segments and 4px at the ends.
+
+**Space for words.** The 320px sheet has 280px between its gutters.
+A 152px setting, a 12px gap and 116px Preview row can fit side by side.
+A 252px tablet column gives each setting a row. Use actual text widths
+and writing direction. Align a choice to the first line of wrapped copy.
+At 200% text give the reading and slider their own lines as needed.
+
+## Installed windows
+
+[Apple’s interface tips](https://developer.apple.com/design/tips/) give a
+44pt hit area. [Android’s touch target guidance](https://support.google.com/accessibility/android/answer/7101858?hl=en)
+shows how a smaller icon can have a 48dp target. The web proposal borrows
+that separation. Its CSS measurements are specific to Air Glass.
+
+- Keep the same scale in a browser and in standalone mode at the same
+  window size. Use the space recovered from browser chrome for the work.
+  Keep 14px labels and 16px editable text at default touch sizes.
+- Let the background reach the edges. Keep controls clear of all four
+  safe insets. At each edge use the larger of the gutter and the inset.
+  Avoid duplicate status bars, home indicators and install prompts.
+- Anchor Adjust above the bottom inset. At 320×568 the panel uses 290px.
+  Below 500px high, move it beside the image when at least 536px wide.
+  At 536×320 it uses 284px of height. In tighter spaces scroll the settings
+  with completion actions in reach. Preserve the draft, focus and selected
+  item during rotation, split view changes and keyboard appearance.
+- Validate the [installed window](../../docs/air/evidence/air-glass/motion/standalone.mjs)
+  in light and dark, then check physical phones for text settings, keyboard
+  overlap, system gestures and comfortable one-handed use.
 
 ## Progress and adjustment
 
@@ -76,34 +126,38 @@ repeated parts wherever the control appears.
 | Buttons / icon actions           | Adjacent field          | Match ordinary heights. Centre 16–18px icons optically. Keep a 32px circular Close face inside its 44px target.                                |
 | Text / multiline fields          | Single-line input       | Share the first baseline, inset and boundary. Grow the text area by lines. Leave room for clear, password, date and error actions.             |
 | Select                           | Text field and list     | Match the trigger to the field. Reserve the chevron slot and a trailing check in the list. Keep the active row in view when text grows.        |
-| Checkbox / radio                 | Switch thumb            | Use the same 22px extent for unchecked, checked and mixed. Keep the full label clickable.                                                      |
-| Segmented choices                | Button row              | A 4px inset around 40 or 44px faces makes a 48 or 52px group. Keep the mark clear of descenders and focus. Reflow long choices in order.       |
+| Checkbox / radio                 | Switch thumb            | Use the current thumb diameter for unchecked, checked and mixed. Keep the full label clickable.                                                |
+| Segmented choices                | Button row              | Inset the painted face by 3px on phones or 4px in wider layouts. Keep the mark clear of descenders and focus. Reflow long choices in order.    |
 | Switch                           | Checkbox row            | Keep the label baseline and 12px minimum gap. Hold the track fixed through off, drag, on and reversal.                                         |
 | Slider / numeric entry           | Precision input         | Centre the rail in a 40 or 44px target. Keep the thumb, signed origin and unit clear at both limits.                                           |
 | Navigation / tool rail           | Segmented choices       | Share the selection mark and icon scale across tabs, tools and bottom navigation. Keep overflow controls reachable.                            |
 | Dialog / sheet                   | Form inside it          | Preserve field widths where possible. Stack competing settings before shrinking them. Leave one whole row between fixed actions and heading.   |
 | Popover / context menu / tooltip | Trigger                 | Use full option rows with aligned icons, checks and shortcuts. A tooltip sizes to its text and supplies no competing target.                   |
-| Notices / toast / progress       | Field and slider        | Use the 10px measured bar, a stable count and normal actions. Keep Retry or Stop separate from the readout.                                    |
+| Notices / toast / progress       | Field and slider        | Use the 8 or 10px measured bar, a stable count and normal actions. Keep Retry or Stop separate from the readout.                               |
 | Lists / layers / history         | Check and icon rows     | Keep thumbnails independent of check, visibility and reorder targets. A history scrubber uses the slider scale.                                |
-| Upload / drop zone               | Browse button and queue | Keep Browse at normal size and the per-file bar at 10px. Let filenames wrap before narrowing Cancel.                                           |
+| Upload / drop zone               | Browse button and queue | Keep Browse at normal size and the per-file bar at 8 or 10px. Let filenames wrap before narrowing Cancel.                                      |
 | Rich writing                     | Editor toolbar          | Group style pickers with normal triggers and pressed actions. Keep document fonts and text selection handles independent.                      |
 | Signature / drawing              | Stroke settings         | Apply the slider scale to thickness. Show a stroke sample at the true width. Keep Undo and Clear reachable beside the drawing.                 |
 | Colour / curves / levels         | Numeric slider          | Use the common thumb for linear values. Preserve colour samples and precise curve points. Provide enlarged hit areas and numeric alternatives. |
 | Canvas / document chrome         | Tool rail               | Keep zoom and compare controls at UI scale while the page zooms. Maintain target spacing around edge handles.                                  |
-| Search / template / icon library | Search input            | Align filter triggers and clear actions with the field. Use the same selected mark on filters and 22px checks on multi-select tiles.           |
+| Search / template / icon library | Search input            | Align filter triggers and clear actions with the field. Use the same selected mark on filters and 20 or 22px checks on multi-select tiles.     |
 | AI / privacy / recovery          | Settings and progress   | Reuse full consent rows and the measured bar for known byte totals. Keep phase, size and retry readable at enlarged text.                      |
-| PWA / install / update           | Notice actions          | Keep Install, Later, Update and Close reachable above safe insets. Use measured progress only when the platform reports it.                    |
+| PWA / install / update           | Notice actions          | Hide Install in standalone. Fit Update, Later and Close above the bottom inset without covering actions.                                       |
 | Landing / reading / footer       | Standard actions        | Match search, navigation and disclosures to their UI peers. Keep inline reading links in the text rhythm. Preserve artwork proportions.        |
 
 ## Where to compare the proposal
+
+The [earlier proportion study](../../docs/air/evidence/air-glass/proportions.png)
+held a 44px input fixed to compare small parts. Use the table above for
+the current phone, tablet and desktop measurements.
 
 **Range controls.** The [Air gallery](components.html#workspace) and
 [CloakPDF precision range][precision] specify a 3px rail with a 14px
 WebKit thumb. CloakIMG pairs its [3px rail][track] with a [14px thumb
 that grows to 22px for coarse input][thumb]. That explains how a large
-touch target can still look slight beside a field. The proposal gives
-both input methods a 22px resting thumb and a 6px rail. On a colour
-wheel keep the 22px cursor centred on the sampled point, including at
+touch target can still look slight beside a field. The proposal pairs a
+20px thumb with a 5px rail on compact screens and a 22px thumb with a
+6px rail on wider screens. On a colour wheel centre the cursor on the sampled point, including at
 the rim. Leave the selected colour visible inside it.
 
 **Progress and selection.** The [PDF file progress component][pdf] and [résumé review][ats] use

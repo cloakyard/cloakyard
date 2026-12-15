@@ -97,7 +97,7 @@ tinted backing before painting state, text or icons.
 | --------------------------- | -------: | -------: | ------: | ------: |
 | Compare and zoom · 208 × 48 |  14.23:1 |  14.19:1 |  8.09:1 |  8.06:1 |
 | Presets · 404 × 48          |   9.72:1 |   9.72:1 |  8.77:1 |  8.74:1 |
-| Compact presets · 284 × 52  |  10.27:1 |  10.25:1 |  8.65:1 |  8.65:1 |
+| Compact presets · 284 × 36  |  10.14:1 |  10.07:1 |  8.74:1 |  8.71:1 |
 
 Sample a 20px-high band centred on each foreground item. Use 20px width for
 an icon, 44px for the zoom value and 52px for a wide preset. The compact
@@ -144,9 +144,12 @@ action and the selected format. The file name sits in a shallow recess.
   outline. Resting thumbs use a small local highlight on an opaque fill.
   Use the resting treatment throughout for reduced transparency.
 
-The [proportion comparison](glass-proportions.md) uses identical 44px
-fields, type, row centres and values on each side. The left column freezes
-the previous shapes. The right uses the current [layout dimensions](../../docs/air/evidence/air-glass/layout.mjs).
+The [earlier size comparison](../../docs/air/evidence/air-glass/proportions.png)
+holds a 44px field, type and row centres fixed to isolate individual parts.
+For the current phone, tablet and desktop drawings, use the
+[adaptive sizes](glass-proportions.md#the-scale) in the
+[layout model](../../docs/air/evidence/air-glass/layout.mjs). The 284×36px
+capsule sits inside a 44px target. Measure contrast on the visible glass.
 The progress fill and remainder must contrast by at least 3:1. The renderer
 checks the colours before encoding, independently of the bar outline.
 
@@ -301,7 +304,7 @@ node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-glass-re
 
 The renderer prints the measurements as JSON and writes `material.png`,
 `labels.png`, `split.png`, `editor.webp`, `states.png`, `family.webp`,
-`press.png`, `details.png`, `proportions.png`, `export.webp`, `touch.webp`, `landscape.webp`,
+`press.png`, `details.png`, `proportions.png`, `scales.png`, `export.webp`, `touch.webp`, `landscape.webp`,
 `typography.webp` and `viewports.webp`. The [responsive checks](glass-coverage.md#responsive-export-checks)
 use the same export layout for all the device figures. The contact sheet
 uses 1× frames. The larger detail figures use 2× frames. For matched

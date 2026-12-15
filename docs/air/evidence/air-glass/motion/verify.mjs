@@ -1,7 +1,7 @@
 // Headless checks for the standalone study. No network, GPU or app server.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { exportLayout, inspectionSizes, sizes } from "../layout.mjs";
+import { controlScale, exportLayout, inspectionSizes, sizes } from "../layout.mjs";
 import { roles } from "../typography.mjs";
 import { checkRecovery } from "./recovery.mjs";
 import { sweep } from "./viewports.mjs";
@@ -93,13 +93,13 @@ async function checkPress(scale) {
 
 // Compare the study's real controls to the roles used for the rendered plates.
 async function checkType(p, surface) {
+  const { width, height } = p.viewportSize();
+  const coarse = await p.evaluate(() => matchMedia("(any-pointer: coarse)").matches);
   const differences = await p.evaluate(
-    ({ roles, surface }) => {
+    ({ roles, surface, scale }) => {
       const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
       const family = getComputedStyle(document.body).fontFamily;
-      const field = matchMedia("(pointer: coarse), (max-width: 640px)").matches
-        ? "editable"
-        : "body";
+      const field = scale.name !== "Pointer" ? "editable" : "body";
       const errors = [];
       const selectors = {
         title: "h1, h2",
@@ -111,7 +111,7 @@ async function checkType(p, surface) {
       };
       for (const [name, selector] of Object.entries(selectors)) {
         const role = roles[name === "field" ? field : name];
-        const px = root * role.size;
+        const px = root * (name === "title" ? scale.title / 16 : role.size);
         for (const node of document.querySelector(surface).querySelectorAll(selector)) {
           if (!node.getClientRects().length) continue;
           const style = getComputedStyle(node);
@@ -135,7 +135,7 @@ async function checkType(p, surface) {
       }
       return errors;
     },
-    { roles, surface },
+    { roles, surface, scale: controlScale(width, height, coarse) },
   );
   assert.deepEqual(differences, []);
 }
@@ -145,7 +145,10 @@ async function checkProportions(s) {
   const $ = (selector) => document.querySelector(selector);
   const rect = (selector) => $(selector).getBoundingClientRect();
   const failures = [];
-  const target = matchMedia("(pointer:coarse), (max-width:640px)").matches ? s.touch : s.normal;
+  const target = s.name === "Pointer" ? s.normal : s.touch;
+  const face = (selector) => parseFloat(getComputedStyle($(selector), "::before").height);
+  const well = (selector) =>
+    rect(selector).height - 2 * parseFloat(getComputedStyle($(selector)).borderTopWidth);
   const check = (ok, name) => {
     if (!ok)
       failures.push([innerWidth, innerHeight, document.documentElement.style.fontSize, name]);
@@ -155,6 +158,15 @@ async function checkProportions(s) {
   if ($("#panel").hidden) $("#adjust").click();
   for (const scale of [100, 200]) {
     document.documentElement.style.fontSize = scale + "%";
+    if (scale === 100) {
+      check(face(".segments") === s.bar && face(".toolbar") === s.bar, "glass bands");
+      check(face('.segments [aria-checked="true"]') === s.segment, "selection face");
+      check(well("#levels input[type=number]") === s.numberFace, "number face");
+      check(
+        s.applyFace ? face("#accept") === s.applyFace : face("#apply") === s.actionFace,
+        "apply face",
+      );
+    }
     const track = rect(".track");
     const marker = getComputedStyle($('.segments [aria-checked="true"]'), "::after");
     check(
@@ -203,6 +215,10 @@ async function checkProportions(s) {
     const field = rect("#format"),
       menu = rect("#picker"),
       active = rect("#png");
+    if (scale === 100) {
+      check(well("#format") === s.fieldFace, "select face");
+      check(face("#download") === s.actionFace, "action face");
+    }
     check(field.height >= target && rect("#format svg").width === s.chevron, "select");
     check(
       document.activeElement === $("#picker") && menu.width >= field.width - 1,
@@ -665,7 +681,8 @@ try {
       delete box.dataset.contact;
       return result;
     });
-    assert.deepEqual(widths, [sizes.pressed, sizes.travelling, sizes.held]);
+    const profile = controlScale(p.viewportSize().width, p.viewportSize().height, small);
+    assert.deepEqual(widths, [profile.pressed, profile.travelling, profile.held]);
     const slider = p.locator("#Exposure");
     const original = await slider.inputValue();
     const reading = p.locator("#levels input[type=number]").first();
@@ -888,7 +905,10 @@ try {
       const p = width <= 1024 ? phone : desktop;
       await p.emulateMedia({ colorScheme });
       await p.setViewportSize({ width, height });
-      assert.deepEqual(await p.evaluate(checkProportions, sizes), []);
+      assert.deepEqual(
+        await p.evaluate(checkProportions, controlScale(width, height, p === phone)),
+        [],
+      );
       proportions += 2;
     }
   }

@@ -353,6 +353,42 @@ and registries covering 141 views. These are source checks. The new
 measurements cover the proposal in Chromium. Product screens, other
 engines, physical devices and assistive technology still need acceptance.
 
+### Air Glass adaptive sizing
+
+**Review 23 · Visible size and touch area.** The
+[four profiles](../../design/air/glass-proportions.md#the-scale) refine
+Reviews 20–22. Compare [the same controls](evidence/air-glass/scales.png)
+in both themes. In [the 390×844 example](evidence/air-glass/mobile-sizing.webp)
+the Adjust panel fell from 376px to 298px and the toolbar from 52px to 40px.
+At 320×568 the panel fell from 340px to 290px and the toolbar to 36px.
+Touch controls kept 44px targets and compact Cancel and Apply kept 48px.
+In forced colours, padding now replaces transparent borders to keep number
+fields free of heavy horizontal bands.
+
+**Installed Chromium.** Launched the [packed study](../../design/air/glass-motion.md#verification)
+as a temporary standalone app in a separate Linux Chromium 156 profile.
+Passed 31 configurations in two themes, including the 14 reference sizes,
+safe insets, compact windows with a mouse and a touch laptop. A 536×320
+window with a 21px bottom inset previously clipped Preview. The 284px
+editor now fits. At 641×320 with two 59px cutouts the dialog keeps the
+full form visible. Verified the outer edges of visible actions by hit
+testing. At 390×844, dispatched touch events one pixel inside the top
+of Export and Format and verified both openings.
+
+**Regression checks.** The [viewport sweep](../../design/air/glass-coverage.md#resizing-the-editor)
+covered 217 sizes with two input configurations and two text sizes
+(868 combinations). The browser also passed 56 proportion, 168 reflow
+and 80 recovery cases. The pinned Glassloom run measured at least 8.71:1
+for foreground ink on the 284×36px group at both densities and in both
+themes. The layout and type checks covered 136 cases plus 32 translated
+text samples. The comparison images use the same illustration and draft.
+
+Device sizes and insets were emulated. The keyboard reserve is a layout
+calculation. Physical iOS and Android keyboards, OS text settings, gesture
+areas, screen readers and sustained drag performance remain device checks.
+This evidence covers the isolated design study. Live controls and web
+products remain on the approved Air baseline.
+
 ## Air 1.11.4 · 2026-12-15
 
 The [phone and tablet motion review](evidence/2026-12-15-motion.md) includes the

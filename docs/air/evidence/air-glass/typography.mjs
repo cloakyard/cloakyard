@@ -10,7 +10,7 @@ export const roles = {
 };
 
 // Run in Chromium against the same boxes used by the export figures.
-export function measureType({ roles, plans, sizes }) {
+export function measureType({ roles, plans }) {
   const root = document.documentElement;
   const air = getComputedStyle(root).getPropertyValue("--air-font").trim();
   const family = air.replace(/sans-serif$/, "system-ui, sans-serif");
@@ -20,6 +20,7 @@ export function measureType({ roles, plans, sizes }) {
   const report = { family, cases: 0, reflow: 0, presets: [] };
   for (const stack of [air, family]) {
     for (const { plan, large } of plans) {
+      const sizes = plan.scale;
       const {
         width,
         height,
@@ -36,7 +37,8 @@ export function measureType({ roles, plans, sizes }) {
       root.style.fontSize = large ? "32px" : "16px";
       const context = JSON.stringify({ width, height, coarse, large, stack });
       function fit(text, role, w, h, wrap = false) {
-        const { size, leading, weight, tracking } = roles[role];
+        const { leading, weight, tracking } = roles[role];
+        const size = role === "title" ? plan.scale.title / 16 : roles[role].size;
         probe.style.font = `${weight} ${size}rem/${leading} ${stack}`;
         probe.style.letterSpacing = tracking + "em";
         probe.style.fontVariantNumeric = "tabular-nums";
