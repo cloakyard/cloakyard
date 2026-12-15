@@ -41,14 +41,14 @@ short enough for that frame. Measure on the intended hardware.
    on contact. Release or leave clears it immediately. No compression, moving
    label or second activation on touch. Show the same response while Space
    is held. Keep native keyboard activation timing and the focus gap intact.
-2. **Move.** An 18px thumb widens to 22px on contact, up to 24px in travel.
-   Its height stays 18px. Clip the local highlight to the lens. Move the
+2. **Move.** A 22px thumb widens to 26px on contact, up to 28px in travel.
+   Its height stays 22px. Clip the local highlight to the lens. Move the
    centre directly with the value, including on reversal. Leave the
-   hit target and mapping alone. A switch has only 16px of centre travel.
-3. **Pause.** After one press interval without movement, ease toward 20px.
+   hit target and mapping alone. A switch has 20px of centre travel.
+3. **Pause.** After one press interval without movement, ease toward 24px.
    A new sample takes over from the visible width. Keep a switch’s confirmed
    state until release. A continuous range updates its draft throughout.
-4. **Up.** Clear the highlight immediately and settle the outline to 18px.
+4. **Up.** Clear the highlight immediately and settle the outline to 22px.
    A switch tap or Space updates its state immediately. Its thumb can settle
    over the press interval. A new drag takes control straight away. Escape,
    cancellation or lost capture restores the starting draft exactly once.
@@ -176,7 +176,10 @@ node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
 ```
 
 The check compares the inspector, sheet, dialog and picker to the
-[type roles](glass-web.md#typography). At 1× and 2× it samples resting
+[type roles](glass-web.md#typography) and [control scale](glass-proportions.md#the-scale).
+It measures the three thumb widths during contact, switch end positions,
+visible rail and input bounds, and the picker as text doubles in place.
+At 1× and 2× it samples resting
 and pressed Cancel and Apply against the [Glassloom plate](glass-rendering.md#panels-and-button-faces)
 in each theme. It checks recovery on pointer leave, focus on both switch
 positions and thumb opacity during a reduced-transparency drag.

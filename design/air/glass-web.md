@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 19 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Reviews 20–22 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -12,7 +12,7 @@ trees and the right end catches the sunset. **Vivid** holds the same short
 blue mark as **Light** in the inspector. The numeric fields stay opaque so
 that a minus sign is as clear as the digit beside it.
 
-[Design changes](#what-would-change-in-air) · [Typography](#typography) · [Measurements](#shared-measurements) ·
+[Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Measurements](#shared-measurements) ·
 [Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [App scenarios](glass-scenarios.md) · [Glassloom study](glass-rendering.md)
 
@@ -52,13 +52,13 @@ an inspector, tab strip or format choice.
 
 ### What would change in Air
 
-| Existing rule                                                   | Proposed exception                                                                                                                                                  |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Matte surfaces](contract.md#matte-surfaces-and-precise-edges)  | Allow a lit edge on pressable faces, a recessed value surface and a bounded tint on detached tools and panels over images.                                          |
-| [Geometry](contract.md#geometry)                                | Use the role-specific curves below, including on solid backgrounds. Keep all hit areas fixed.                                                                       |
-| [Press](contract.md#action-states-and-stability)                | Change face brightness in place. Remove the inherited 0.98 scale from these actions.                                                                                |
-| [Immediate selection](contract.md#choice-anatomy-and-semantics) | Allow reversible pointer preview before release. Commit and update the marker in the same event.                                                                    |
-| [Type](contract.md#type)                                        | Add `system-ui` before the generic sans fallback. Use the same action size for buttons and segments, and the same reading size for checkbox, radio and switch text. |
+| Existing rule                                                   | Proposed exception                                                                                                                                                      |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Matte surfaces](contract.md#matte-surfaces-and-precise-edges)  | Allow a lit edge on pressable faces, a recessed value surface and a bounded tint on detached tools and panels over images.                                              |
+| [Geometry](contract.md#geometry)                                | Use the proposed curves and [control proportions](glass-proportions.md#the-scale) on every surface. Preserve target minima and keep hit areas still during interaction. |
+| [Press](contract.md#action-states-and-stability)                | Change face brightness in place. Remove the inherited 0.98 scale from these actions.                                                                                    |
+| [Immediate selection](contract.md#choice-anatomy-and-semantics) | Allow reversible pointer preview before release. Commit and update the marker in the same event.                                                                        |
+| [Type](contract.md#type)                                        | Add `system-ui` before the generic sans fallback. Use the same action size for buttons and segments, and the same reading size for checkbox, radio and switch text.     |
 
 All other Air rules continue to apply. A new control should reuse the closest
 role, state behaviour and input semantics below. Record any genuinely new
@@ -230,6 +230,14 @@ and browser zoom independently.
 
 ## Shared measurements
 
+**Compare each small control with a nearby input.** A 22px checkbox,
+radio or resting thumb is half the height of a 44px field. The switch
+leaves 3px around that thumb. The progress bar is heavier than an
+adjustable rail and has no handle. Keep these proportions in a toolbar,
+an inspector and a sheet.
+
+[Compare the previous and revised controls](glass-proportions.md) · [Check all 21 families](glass-proportions.md#component-audit)
+
 Use the [Air foundations](contract.md#3-portable-foundations) on every surface.
 Token names here omit the `--air-` prefix. Only names beginning with `glass-`
 are proposed additions. Product styles continue to consume the family values.
@@ -241,7 +249,7 @@ are proposed additions. Product styles continue to consume the family values.
 | Corners         | A 5px checkbox, 10px row or chip, 14px field, 18px popup, 24px floating panel and 26px dialog. Round only the upper corners of a sheet. Leave edges attached to the viewport square.                                                                      |
 | Targets         | 40px normal. Reserve 32px for dense fine-pointer controls. Provide at least 44×44px on coarse input at every width, including secondary actions. Keep 48px compact editor Cancel and Apply targets. Centre a 32px circular dismiss face in a 44px target. |
 | State colour    | `action` with `on-action` for the dominant action. `accent` for focus, selection and active values. Use `paper-accent` on white paper in both themes. Use the existing semantic colours with an icon or explicit text.                                    |
-| Selection       | A neutral selected surface carries a 16×2px bottom marker on a horizontal dock or segment. Turn it to 2×16px at the leading edge of a vertical rail. Options use a trailing check.                                                                        |
+| Selection       | A neutral selected surface carries a 20×3px bottom marker on a horizontal dock or segment. Turn it to 3×20px at the leading edge of a vertical rail. Options use a trailing check.                                                                        |
 | Depth           | Use `shadow-surface`, `shadow-menu` or `shadow-dialog` once at the corresponding elevation. Keep `line` for separation. Use `glass-line` where a boundary communicates a control.                                                                         |
 
 ### Proposed material values
@@ -256,7 +264,7 @@ are proposed additions. Product styles continue to consume the family values.
 | `glass-face`   | Equal parts `surface` and `surface-soft`                                             | Base for raised surfaces. A detached dialog or panel over artwork may borrow up to 8% diffuse scene colour. Keep other reading surfaces opaque.                                                                                           |
 | `glass-line`   | 82% `line-control` and 18% `ink` in sRGB                                             | Essential boundaries, empty checks and slider tracks. A focus contour replaces the field boundary.                                                                                                                                        |
 | `glass-press`  | −20 in light, +20 in dark per 8-bit sRGB channel                                     | On neutral button faces clamp at 0 or 255. Leave text, icons and focus unchanged.                                                                                                                                                         |
-| `glass-thumb`  | 18px diameter at rest, 22×18px pressed, up to 24×18px travelling, 20×18px held still | Expand the painted thumb around the current value. Return to rest on release. Keep the track, input bounds and value mapping fixed.                                                                                                       |
+| `glass-thumb`  | 22px diameter at rest, 26×22px pressed, up to 28×22px travelling, 24×22px held still | Expand the painted thumb around the current value. Return to rest on release. Keep the track, input bounds and value mapping fixed.                                                                                                       |
 
 For a fine-pointer zoom pair, two 40px targets, an 8px gap and two 4px insets
 give a 96×48px group. On touch the same pair is 104×52px. A label can grow the
@@ -355,7 +363,7 @@ off around the exact value. The label, rail and hit area stay still.
 
 Each crop is 320px wide. The picture is held still to isolate the feedback.
 
-1. **Rest.** The solid tile and 16px mark identify Vivid.
+1. **Rest.** The solid tile and 20px mark identify Vivid.
 2. **Preview.** Warm takes `surface-hover` under the pointer. The mark stays
    on Vivid. A second mark here would imply two choices.
 3. **Keyboard.** With Warm committed and focused, the outline surrounds the
@@ -402,11 +410,11 @@ image behind the controls.
 
 - **Correction.** The focus contour replaces the invalid field edge. Keep
   the error icon, correction and draft visible as the user types.
-- **Batch selection.** An 8×2px dash means the files have different values.
+- **Batch selection.** A 10×2px dash means the files have different values.
   An empty checkbox means none are selected. Off moves the switch thumb
   to the start. Only the slider thumb widens during the drag.
-- **Progress.** Three of five images give a 60% fill. Keep the 6px bar
-  thumb-free. A 4px track with a thumb signals an adjustable value. When
+- **Progress.** Three of five images give a 60% fill. Keep the 10px bar
+  thumb-free. A 6px track with a thumb signals an adjustable value. When
   the total is unknown, show the current phase and omit the fill.
 
 ### Correcting a number
@@ -448,13 +456,15 @@ Compare [the same actions on phone, tablet and laptop](glass-coverage.md#control
 - **Buttons** activate once on a valid click. Leaving cancels the pressed
   appearance. Re-entry can restore it. Press alone never starts a destructive
   action. Carry the same pressed face onto compact Apply and the circular
-  Close button. Keep native Enter and Space behaviour.
+  Close button. Keep native Enter and Space behaviour. Escape cancels a
+  held press, including the click that its release would produce.
 - **Discrete presets** may preview only when the operation is reversible.
   Track the enabled choice under the pointer, including reversals. Release on
-  another enabled choice commits once. Release on the original, in a gap, on a
+  another enabled choice commits once. If the group has focus, move it to
+  the committed choice so Space keeps that value. Release on the original, in a gap, on a
   disabled item or outside restores the original. Native radio, tab, menu and
   keyboard selection keep their usual immediate behaviour.
-- **Switches** retain the 40×24px track, 18px resting thumb and 16px travel.
+- **Switches** use a 48×28px track, 22px resting thumb and 20px travel.
   Use `ink-secondary` on `surface-soft` when off and `surface` on `accent` when
   on. Tap, label click or Space toggles once. On a horizontal drag preview the
   side under the pointer. Resolve the side from the actual release position.
@@ -488,7 +498,7 @@ contract, shared classes and product-specific variations.
 | Buttons / icon actions           | [Actions](components.html#action-study), `.air-button`, `.air-icon-button`               | One monochrome primary and a neutral secondary share the lit capsule. Keep tertiary actions quiet. Keep danger explicit and separate. Only a detached tool uses the floating outline. Give icon actions names and unfamiliar ones tooltips.     |
 | Text / multiline fields          | [Fields](components.html#field-study), [compound fields](components.html#compound-study) | Recessed face, continuous 1px boundary, persistent label and one replacement focus contour. Keep clear and stepper actions inside. Reserve a 20px slot beside a precision field for its unit. Preserve caret, composition, undo and validation. |
 | Select                           | [Select](components.html#select-study), [collection picker](collections.tsx)             | A recessed trigger with a reserved chevron opens a raised option list. Keep selection, active option and hover distinct. Preserve form value, typeahead, disabled choices and nesting.                                                          |
-| Checkbox / radio                 | [Choices](components.html#choice-study), `.air-check`                                    | Keep the 18px glyph, 12px gap and 44px label target. Use an accent fill and a surface tick, dot or dash for checked, radio or mixed. Keep native inputs. Group with a legend.                                                                   |
+| Checkbox / radio                 | [Choices](components.html#choice-study), `.air-check`                                    | Use a 22px glyph, 12px gap and 44px label target. Use an accent fill and a surface tick, dot or dash for checked, radio or mixed. Keep native inputs. Group with a legend.                                                                      |
 | Segmented choices                | `.air-segments`, `.air-segment`                                                          | Use a recessed group, one raised capsule and the bottom marker. Reserve drag preview for reversible presets. Preserve tab panels, radio groups and spatial grids.                                                                               |
 | Switch                           | [Switch](components.html#reference-switch), `.air-switch-row`                            | Keep an open label row and a lit thumb in a recessed track. Neutral off, accent on. Position communicates state. Apply the thumb behaviour above.                                                                                               |
 | Slider / numeric entry           | [Range study](components.html#workspace), `.air-precision-value`                         | Pair the live track and thumb with a tabular value and unit. Preserve the last valid value during incomplete entry. Reset only the intended parameter or clearly labelled group.                                                                |

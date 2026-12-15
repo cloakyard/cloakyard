@@ -11,7 +11,9 @@ sheet follows exactly the same order.
 
 Try the [working example](glass-motion.md#try-the-study). Press Escape once
 to return to Format, again to return to Export. The adjustment draft is
-still there.
+still there. Keep the [picker anchored](glass-coverage.md#control-proportions)
+through a change in text size. The exploded view shows stacking order.
+Use the [control comparison](glass-proportions.md) for current dimensions.
 
 ## Back to front
 

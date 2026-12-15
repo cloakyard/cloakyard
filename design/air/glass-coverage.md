@@ -1,6 +1,6 @@
 # Air Glass component coverage
 
-[Web direction](glass-web.md) · [Motion by component](glass-motion.md#component-review) · [Material study](glass-rendering.md) · [Air matrix](COMPONENTS.md)
+[Web direction](glass-web.md) · [Control proportions](glass-proportions.md) · [Motion by component](glass-motion.md#component-review) · [Material study](glass-rendering.md) · [Air matrix](COMPONENTS.md)
 
 This is a design review against Air 1.11.4. The [shared treatments](glass-web.md#one-language-across-the-interface)
 apply to a control wherever it appears. Start by checking the control on a
@@ -84,6 +84,17 @@ before scrolling. The export controls fit as well.
 | Landscape phone       | At 536×320 and 568×320 the values sit beside their sliders. Export keeps the file visible beside the fields. At 667×375 and 844×390 the dialog centres in the window. |
 | Tablet and split view | The 576px dialog has a 252×168 preview. From 641px to 640px it becomes a sheet. Keep the active option visible and the previous format selected until commit.         |
 | Laptop and desktop    | Keep the same preview and dialog width. Allow fine-pointer density in the inspector, and leave the remaining space to the image.                                      |
+
+### Control proportions
+
+[Compare the controls at equal scale](glass-proportions.md#the-scale).
+Run the [browser check](glass-motion.md#verification) at the 14 inspection
+sizes in both themes. Compare the painted shapes and their input bounds
+at 100% and 200% text. Leave the format picker open during the change.
+The list follows the field with an 8px gap and keeps the active option
+in view. Holding Enter should make one selection and leave the list closed.
+For measured progress, compare the bar against the slider and input on
+the [plain surface](glass-web.md#feedback-on-a-plain-surface).
 
 ### Control edges and focus
 
@@ -201,7 +212,7 @@ after padding, icons, the switch track and the dismiss target.
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Compact tools                                      | The **Natural** label measured 45.14px with the current stack and 49.17px with the proposed stack on Linux. A 52px reading area inside a 64px target keeps the label clear of the rim.                                                                                                |
 | [320px sheet](glass-web.md#at-twice-the-text-size) | At double text size the title has two lines beside Close. The name and two lines of dimensions need 120px before spacing. The preview block grew from 108px to 128px. The percentage slot grew from 28px to 36px.                                                                     |
-| Tablet                                             | At 1024px with touch, keep 16px field text. In the 252px column, reserve 134px for Keep metadata, 12px between controls and 106px for Preview. Give each a full row as text grows.                                                                                                    |
+| Tablet                                             | At 1024px with touch, keep 16px field text. In the 252px column give Keep metadata and Preview separate rows. Sharing a row needs 272px in the English study with the wider switch.                                                                                                   |
 | Translation and filenames                          | In **32 additional samples**, a German action, Arabic checkbox text, a Japanese correction and a French filename fit within three lines after reflow. These use the full available row at 320px and 1024px with both stacks and text sizes. The Arabic sample resolves right to left. |
 
 The [standalone study](glass-motion.md#verification) checks the computed

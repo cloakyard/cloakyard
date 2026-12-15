@@ -417,6 +417,7 @@ try {
           accent = rgb(tone.accent);
         data[v].preview = ratio(rgb(tone["surface-hover"]), ink);
         data[v].marker = ratio(surface, accent);
+        data[v].progress = ratio(rgb(tone.line), accent);
         data[v].check = ratio(rgb(tone["surface-soft"]), accent);
         data[v].bound = ratio(
           surface.map((c) => Math.round(c * mix + (dark ? 255 : 0) * (1 - mix))),
@@ -515,7 +516,8 @@ try {
       // Matched pairs must keep the content, state and drawing coordinates.
       // Exclude paint colours so a palette change alone always passes.
       const traces = new Map();
-      function drawingTools(ctx, colors, scale, pair, textScale = 1) {
+      function drawingTools(ctx, colors, scale, pair, textScale = 1, profile = sizes) {
+        const sizes = profile;
         const commands = pair ? [] : null;
         function verifyPair() {
           const trace = JSON.stringify(commands);
@@ -715,13 +717,33 @@ try {
           cy,
           { width = sizes.thumb, fill = colors.surface, outline = colors.accent } = {},
         ) {
+          const r = sizes.thumb / 2;
+          const contour = (face) =>
+            box(
+              cx - width / 2 + 0.75,
+              cy - r + 0.75,
+              width - 1.5,
+              sizes.thumb - 1.5,
+              r - 0.75,
+              face,
+              outline,
+              1.5,
+            );
           if (width > sizes.thumb) {
-            const draw = await edge(cx - width / 2, cy - 9, width, 18, 9, rgb(fill), "thumb");
+            const draw = await edge(
+              cx - width / 2,
+              cy - r,
+              width,
+              sizes.thumb,
+              r,
+              rgb(fill),
+              "thumb",
+            );
             draw();
-            box(cx - width / 2 + 0.75, cy - 8.25, width - 1.5, 16.5, 8.25, null, outline, 1.5);
+            contour(null);
             return;
           }
-          const face = ctx.createLinearGradient(0, cy - 9, 0, cy + 9);
+          const face = ctx.createLinearGradient(0, cy - r, 0, cy + r);
           face.addColorStop(0, css(mix(fill, "rgb(255,255,255)", 0.42)));
           face.addColorStop(0.2, fill);
           face.addColorStop(0.68, fill);
@@ -730,7 +752,7 @@ try {
           ctx.shadowColor = shadow;
           ctx.shadowBlur = 4 * scale;
           ctx.shadowOffsetY = 1.5 * scale;
-          box(cx - width / 2 + 0.75, cy - 8.25, width - 1.5, 16.5, 8.25, face, outline, 1.5);
+          contour(face);
           ctx.restore();
         }
         async function toggle(x, y, on) {
@@ -746,7 +768,14 @@ try {
           });
         }
         function marker(x, y) {
-          box(x - sizes.marker / 2, y - sizes.inset - 2, sizes.marker, 2, 1, colors.accent);
+          box(
+            x - sizes.marker / 2,
+            y - sizes.inset - sizes.markerThickness,
+            sizes.marker,
+            sizes.markerThickness,
+            sizes.markerThickness / 2,
+            colors.accent,
+          );
         }
         function choice(cx, cy, kind, selected) {
           const radio = kind === "radio",
@@ -762,11 +791,13 @@ try {
             selected ? accent : boundary,
           );
           if (!selected) return;
-          if (radio) box(cx - 4.5, cy - 4.5, 9, 9, 4.5, colors.surface);
-          else if (selected === "mixed") box(cx - 4, cy - 1, 8, 2, 1, colors.surface);
-          else {
-            rule(cx - 4.5, cy, cx - 1.5, cy + 3, colors.surface, 2);
-            rule(cx - 1.5, cy + 3, cx + 4.5, cy - 3, colors.surface, 2);
+          if (radio) box(cx - 5, cy - 5, 10, 10, 5, colors.surface);
+          else if (selected === "mixed") {
+            const half = Math.floor(sizes.choice / 4);
+            box(cx - half, cy - 1, half * 2, 2, 1, colors.surface);
+          } else {
+            rule(cx - 6, cy, cx - 2, cy + 4, colors.surface, 2);
+            rule(cx - 2, cy + 4, cx + 6, cy - 4, colors.surface, 2);
           }
         }
         function metadata(x, y, state = true) {
@@ -783,15 +814,28 @@ try {
             to = x + w * fraction;
           box(x, y - h / 2, w, h, h / 2, boundary);
           box(Math.min(from, to), y - h / 2, Math.abs(to - from), h, h / 2, colors.accent);
-          if (origin) rule(from, y - 4, from, y + 4, colors.ink, 1);
+          if (origin) rule(from, y - h / 2 - 2, from, y + h / 2 + 2, colors.ink, 1);
           await thumb(to, y, { width: moving ? sizes.travelling : sizes.thumb });
+        }
+        function progress(x, cy, width, fraction, outlined = true) {
+          const h = sizes.progress;
+          box(x, cy - h / 2, width, h, h / 2, colors.line);
+          if (outlined)
+            box(x + 0.5, cy - (h - 1) / 2, width - 1, h - 1, (h - 1) / 2, null, boundary);
+          // Clip the original cap at the true value. Short fills need no minimum.
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x, cy - h / 2, width * fraction, h);
+          ctx.clip();
+          box(x, cy - h / 2, Math.max(h, width * fraction), h, h / 2, colors.accent);
+          ctx.restore();
         }
         async function selection(x, y, w, h) {
           await button(x, y, w, h);
           marker(x + w / 2, y + h);
         }
-        async function segments(x, y, w, names, current) {
-          const { normal: h, inset, gap } = sizes;
+        async function segments(x, y, w, names, current, h = sizes.normal) {
+          const { inset, gap } = sizes;
           well(x, y, w, h + 2 * inset, { group: true });
           const pitch = (w - 2 * inset + gap) / names.length;
           for (const [i, name] of names.entries()) {
@@ -831,6 +875,7 @@ try {
           selection,
           choice,
           range,
+          progress,
           segments,
           dialogTitle,
         };
@@ -847,6 +892,59 @@ try {
         }
         return plate.canvas.toDataURL();
       }
+      async function proportionStudy() {
+        // Freeze the previous study for a like-for-like comparison. Both
+        // columns have the same text, row centres, field and selection.
+        const previous = {
+          ...sizes,
+          marker: 16,
+          markerThickness: 2,
+          choice: 18,
+          track: 4,
+          progress: 6,
+          thumb: 18,
+          switchWidth: 40,
+          switchHeight: 24,
+        };
+        const plate = make(720 * 2, 704 * 2);
+        for (const [index, colors] of themes.entries()) {
+          for (const [column, profile] of [previous, sizes].entries()) {
+            const ctx = make(360 * 2, 352 * 2);
+            ctx.scale(2, 2);
+            ctx.lineCap = "round";
+            const {
+              box,
+              label,
+              rule,
+              well,
+              metadata,
+              previewSwitch,
+              segments,
+              range,
+              progress,
+              verifyPair,
+            } = drawingTools(ctx, colors, 2, "proportions" + column, 1, profile);
+            const text = (s, y, role = "body") => label(s, 24, y, role, colors.ink, "left");
+            box(0, 0, 360, 352, 0, colors.surface);
+            if (column) rule(0.5, 24, 0.5, 328, colors.line, 1);
+            text(column ? "Revised" : "Previous", 29, "action");
+            await segments(24, 52, 312, ["JPEG", "WebP", "PNG"], 0, sizes.touch);
+            text("Quality", 142);
+            well(244, 120, 68, sizes.touch);
+            label("85", 300, 142, "editable", colors.ink, "right");
+            label("%", 320, 142, "note", colors["ink-secondary"], "left", "editable");
+            await range(38, 190, 284, 0.85);
+            metadata(24, 242, "mixed");
+            await previewSwitch(220, 242, 116);
+            text("Preparing images", 296);
+            label("3 of 5", 336, 296, "body", colors["ink-secondary"], "right");
+            progress(24, 324, 312, 3 / 5, column === 1);
+            verifyPair();
+            plate.drawImage(ctx.canvas, column * 720, index * 704);
+          }
+        }
+        return plate.canvas.toDataURL();
+      }
       // Independent 320px-wide samples on solid surfaces.
       async function detailStudy() {
         const result = make(960 * 2, 312 * 2);
@@ -854,8 +952,18 @@ try {
           const ctx = make(960 * 2, 156 * 2);
           ctx.scale(2, 2);
           ctx.lineCap = "round";
-          const { box, rule, label, well, range, metadata, previewSwitch, button, verifyPair } =
-            drawingTools(ctx, colors, 2, "details");
+          const {
+            box,
+            rule,
+            label,
+            well,
+            range,
+            metadata,
+            previewSwitch,
+            button,
+            progress,
+            verifyPair,
+          } = drawingTools(ctx, colors, 2, "details");
           const left = (text, x, y, role = "label") => label(text, x, y, role, colors.ink, "left");
           box(0, 0, 960, 156, 0, colors.surface);
           for (const x of [320, 640]) rule(x + 0.5, 24, x + 0.5, 132, colors.line, 1);
@@ -868,16 +976,15 @@ try {
           box(30, 122.4, 2, 2, 1, colors.danger);
           label("Remove the slash from the name.", 46, 120, "note", colors.danger, "left");
           metadata(344, 33, "mixed");
-          await previewSwitch(512, 33, 104, false);
+          await previewSwitch(500, 33, 116, false);
           label("Quality", 344, 82, "body", colors.ink, "left", "editable");
           well(520, 60, 68, 44);
           label("85", 576, 82, "editable", colors.ink, "right");
           label("%", 596, 82, "note", colors["ink-secondary"], "left", "editable");
-          await range(356, 130, 248, 0.85, 0, true);
+          await range(358, 130, 244, 0.85, 0, true);
           left("Preparing images", 664, 33, "body");
           label("3 of 5", 936, 33, "body", colors["ink-secondary"], "right");
-          box(664, 57, 272, 6, 3, colors.line);
-          box(664, 57, (272 * 3) / 5, 6, 3, colors.accent);
+          progress(664, 60, 272, 3 / 5);
           label("Cancel", 754, 110);
           await button(816, 88, 120, 44);
           label("Pause", 876, 110);
@@ -924,14 +1031,14 @@ try {
           well(264, 226, 68, 32);
           label("85", 320, 242, "body", colors.ink, "right");
           label("%", 340, 242, "note", colors["ink-secondary"], "left", "body");
-          await range(36, 278, 312, 0.85);
+          await range(38, 278, 308, 0.85);
           left("Size", 24, 314, "body");
           for (const [i, name] of ["Original", "Half"].entries()) {
-            choice(181 + 107 * i, 314, "radio", !i);
+            choice(179 + 107 * i, 314, "radio", !i);
             left(name, 202 + 107 * i, 314, "body");
           }
           metadata(24, 366);
-          await previewSwitch(256, 366, 104);
+          await previewSwitch(244, 366, 116);
           rule(24, 402.5, 360, 402.5, colors.line, 1);
           await actions(24, 416, 336, 40, "Download");
           verifyPair();
@@ -1022,8 +1129,9 @@ try {
         well(x, y, w, h, { focus: state === "focus" });
         const cy = y + h / 2;
         label("JPEG", x + 12, cy, plan.editable, colors.ink, "left");
-        const rise = state === "open" ? -2 : 2;
-        for (const s of [-1, 1]) rule(x + w - 20 + 4 * s, cy - rise, x + w - 20, cy + rise);
+        const rise = ((state === "open" ? -1 : 1) * sizes.chevron) / 8;
+        for (const s of [-1, 1])
+          rule(x + w - 22 + (sizes.chevron / 4) * s, cy - rise, x + w - 22, cy + rise);
         const qy = quality.y + quality.h / 2;
         label("Quality", x, qy, "body", colors.ink, "left", plan.editable);
         well(quality.x, quality.y, quality.w - plan.suffix, quality.h);
@@ -1037,7 +1145,12 @@ try {
           "left",
           plan.editable,
         );
-        await range(slider.x + 12, slider.y + slider.h / 2, slider.w - 24, 0.85);
+        await range(
+          slider.x + sizes.travelling / 2,
+          slider.y + slider.h / 2,
+          slider.w - sizes.travelling,
+          0.85,
+        );
         metadata(plan.metadata.x, plan.metadata.y + plan.metadata.h / 2);
         await previewSwitch(setting.x, setting.y + setting.h / 2, setting.w);
         ctx.restore();
@@ -1283,7 +1396,7 @@ try {
               well(172, y - 16, 80, 32);
               label(value, 242, y, "body", colors.ink, "right");
               label(unit, 260, y, "note", colors["ink-secondary"], "left", "body");
-              await range(36, y + 36, 232, (amount + 1) / 2, 0.5);
+              await range(38, y + 36, 228, (amount + 1) / 2, 0.5);
             };
             await measure("Exposure", 146, "−0.6", "EV", -0.3);
             await measure("Contrast", 226, "24", "%", 0.24);
@@ -1303,6 +1416,7 @@ try {
       art.src = "data:image/webp;base64," + illustration;
       await art.decode();
       out.details = await detailStudy();
+      out.proportions = await proportionStudy();
       out.press = await pressStudy();
       out.family = await familyStudy();
       await exportStudies();
@@ -1352,7 +1466,7 @@ try {
     const samples = data["grey-" + index];
     assert(samples[1][0] > samples[2][0] && samples[2][0] > samples.at(-1)[0], "Missing crest");
     assert(
-      data[mode].marker >= 3 && data[mode].check >= 3,
+      data[mode].marker >= 3 && data[mode].check >= 3 && data[mode].progress >= 3,
       "Insufficient indicator contrast in " + mode,
     );
     assert(

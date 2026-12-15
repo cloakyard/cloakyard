@@ -8,6 +8,10 @@
 :root {
   --gap: 24px;
   --target: 40px;
+  --thumb: 22px;
+  --travel-width: 28px;
+  --switch-width: 48px;
+  --switch-height: 28px;
   --field: var(--air-text-body);
   --boundary: color-mix(in srgb, var(--air-line-control) 82%, var(--air-ink));
   --panel: color-mix(in srgb, var(--air-surface) 50%, var(--air-surface-soft));
@@ -201,8 +205,8 @@ header {
   content: "";
   position: absolute;
   bottom: 4px;
-  width: 16px;
-  height: 2px;
+  width: 20px;
+  height: 3px;
   background: var(--air-accent);
   border-radius: 2px;
 }
@@ -386,7 +390,7 @@ input[type="number"]:focus,
   position: relative;
   display: flex;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 calc(var(--travel-width) / 2);
 }
 input[type="range"] {
   position: absolute;
@@ -401,21 +405,21 @@ input[type="range"] {
 }
 input[type="range"]::-webkit-slider-thumb {
   appearance: none;
-  width: 24px;
-  height: 24px;
+  width: var(--travel-width);
+  height: var(--thumb);
 }
 input[type="range"]::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
+  width: var(--travel-width);
+  height: var(--thumb);
   border: 0;
 }
 .rail {
   pointer-events: none;
-  height: 4px;
+  height: 6px;
   width: 100%;
   position: relative;
   background: var(--boundary);
-  border-radius: 2px;
+  border-radius: 3px;
 }
 .rail::before,
 .rail.signed::after {
@@ -423,7 +427,7 @@ input[type="range"]::-moz-range-thumb {
   position: absolute;
   background: var(--air-accent);
   height: 100%;
-  border-radius: 2px;
+  border-radius: inherit;
   left: min(var(--p), var(--zero));
   width: max(calc(var(--p) - var(--zero)), calc(var(--zero) - var(--p)));
 }
@@ -432,16 +436,16 @@ input[type="range"]::-moz-range-thumb {
   transform: translateX(-50%);
   width: 1px;
   top: -2px;
-  height: 8px;
+  height: calc(100% + 4px);
   background: var(--air-ink);
 }
 .knob {
   position: absolute;
   left: var(--p);
   top: 50%;
-  margin: -9px;
-  width: 18px;
-  height: 18px;
+  margin: calc(var(--thumb) / -2);
+  width: var(--thumb);
+  height: var(--thumb);
   z-index: 1;
   pointer-events: none;
 }
@@ -449,7 +453,7 @@ input[type="range"]::-moz-range-thumb {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 9px;
+  border-radius: 50%;
   --lens: var(--air-surface);
   --stroke: var(--air-accent);
   background: linear-gradient(
@@ -465,10 +469,11 @@ input[type="range"]::-moz-range-thumb {
 input:focus-visible + .rail .knob {
   outline: 2px solid var(--air-accent);
   outline-offset: 3px;
-  border-radius: 9px;
+  border-radius: 50%;
 }
 #preview {
   width: 100%;
+  min-height: 44px;
   font: inherit;
   margin: 4px 0;
   border-radius: 10px;
@@ -477,25 +482,26 @@ input:focus-visible + .rail .knob {
 .track {
   --track: var(--air-surface-soft);
   position: relative;
-  width: 40px;
-  height: 24px;
+  flex: none;
+  width: var(--switch-width);
+  height: var(--switch-height);
   background: linear-gradient(
     color-mix(in srgb, var(--track) 72%, var(--boundary)),
     var(--track) 5px
   );
   box-shadow: inset 0 0 0 1px var(--track-line, var(--boundary));
-  border-radius: 12px;
+  border-radius: calc(var(--switch-height) / 2);
   pointer-events: none;
 }
 .track .knob {
-  left: 12px;
+  left: calc(var(--switch-height) / 2);
   transition: transform var(--response);
   transform: translateX(var(--x, 0px));
 }
 #preview[aria-checked="true"] .track {
   --track: var(--air-accent);
   --track-line: var(--track);
-  --x: 16px;
+  --x: calc(var(--switch-width) - var(--switch-height));
 }
 #preview[aria-checked="false"] .knob::before {
   --lens: var(--air-ink-secondary);
@@ -513,14 +519,14 @@ input:focus-visible + .rail .knob {
   outline-offset: 3px;
 }
 [data-contact] .knob::before {
-  transform: scaleX(1.22222);
+  transform: scaleX(calc(26 / 22));
   background: color-mix(in srgb, var(--lens) 74%, transparent);
 }
 [data-contact="move"] .knob::before {
-  transform: scaleX(1.33333);
+  transform: scaleX(calc(28 / 22));
 }
 [data-contact="hold"] .knob::before {
-  transform: scaleX(1.11111);
+  transform: scaleX(calc(24 / 22));
 }
 [data-drag] .knob {
   transition: none;
@@ -686,6 +692,10 @@ dialog[data-export="busy"] #format svg {
   margin: 8px 0 0;
   text-align: start;
 }
+#format svg {
+  width: 20px;
+  height: 20px;
+}
 #format[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
@@ -743,9 +753,10 @@ dialog:has(#picker:not([hidden])) > * {
 }
 [role="option"][aria-selected="true"]::after {
   content: "";
-  width: 11px;
-  height: 6px;
-  transform: rotate(-45deg);
+  flex: none;
+  width: 14px;
+  height: 8px;
+  transform: translateY(-2px) rotate(-45deg);
   border: solid var(--air-accent);
   border-width: 0 0 2px 2px;
 }
@@ -1092,7 +1103,8 @@ dialog:has(#picker:not([hidden])) > * {
   }
   .rail {
     forced-color-adjust: none;
-    background: linear-gradient(CanvasText, CanvasText) center / 100% 2px no-repeat;
+    background: Canvas;
+    box-shadow: inset 0 0 0 1px CanvasText;
   }
   .rail::before,
   [role="radio"][aria-checked="true"]::after,

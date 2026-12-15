@@ -23,14 +23,19 @@ export const sizes = {
   dense: 32,
   inset: 4,
   gap: 4,
-  marker: 16,
-  choice: 18,
+  marker: 20,
+  markerThickness: 3,
+  choice: 22,
+  chevron: 20,
   choiceGap: 12,
-  track: 4,
-  thumb: 18,
-  travelling: 24,
-  switchWidth: 40,
-  switchHeight: 24,
+  progress: 10,
+  track: 6,
+  thumb: 22,
+  pressed: 26,
+  travelling: 28,
+  held: 24,
+  switchWidth: 48,
+  switchHeight: 28,
 };
 
 // Single source for a sheet, a short landscape view and a centred dialog.
@@ -76,9 +81,9 @@ export function exportLayout(
   const beside = short && columns;
   const optionsX = beside ? start : fieldX;
   const optionsY = beside ? previewBlock + 12 : trackY + target + 8;
-  const split = beside || large || fieldWidth < 252;
+  const split = beside || large || fieldWidth < 272;
   const optionHeight = large ? 80 : 44;
-  const toggleWidth = split ? fieldWidth : 106;
+  const toggleWidth = split ? fieldWidth : 116;
   const toggleY = optionsY + (split ? optionHeight : 0);
   const bodyHeight = Math.max(previewBlock, trackY + target, toggleY + optionHeight);
   const viewportHeight = Math.min(

@@ -319,6 +319,40 @@ The full study also passed 168 text checks and 844 viewport combinations.
 Product adapters, other engines, hardware input and screen reader
 announcements still need separate verification.
 
+### Air Glass control proportions
+
+**Review 20 · Relative size.** The earlier study placed 4px rails, 6px
+progress bars and 18px choices beside a 44px field. The [matched
+comparison](evidence/air-glass/proportions.png) holds labels, values,
+centres and field size still. The [scale and component audit](../../design/air/glass-proportions.md)
+cover all 21 Air families. The new rail is 6px, progress is 10px and
+resting thumbs and choices are 22px. The review keeps the seven type
+roles. In the 252px column the two settings now take separate rows.
+
+**Review 21 · Rendering.** Replayed the [pinned shaders](../../design/air/glass-rendering.md)
+in Chromium 156 with SwiftShader. Measured fill against the remaining
+track before encoding at 4.70:1 in light and 5.78:1 in dark. Compared
+light and dark layouts at 14 sizes and ran 136 export geometry checks
+and 32 translated text samples. The forced-colour slider previously
+painted just 2px of its rail. Its outline now occupies the full height.
+
+**Review 22 · Interaction.** The [packed browser study](../../design/air/glass-motion.md#verification)
+passed 56 comparisons across the 14 sizes, two themes and 100% and 200%
+root text. Checked slider bounds, switch endpoints, selection mark, field,
+chevron and active option. At 1280×720, doubling text previously left
+the open list 252px wide over a 528px field. Both now measure 528px with
+the list clear of the field and the active option visible. Repeated
+Enter leaves the list closed. After dragging a preset, Space retains
+that selection. Escape during a held press cancels the release click.
+The browser run also passed 168 text reflow cases, 80 recovery layouts
+and the 844 viewport, input and text combinations.
+
+Run `node scripts/check-air-glass.mjs` for the family and dimension tables.
+The optional `--family` check matched the seven pinned source inventories
+and registries covering 141 views. These are source checks. The new
+measurements cover the proposal in Chromium. Product screens, other
+engines, physical devices and assistive technology still need acceptance.
+
 ## Air 1.11.4 · 2026-12-15
 
 The [phone and tablet motion review](evidence/2026-12-15-motion.md) includes the

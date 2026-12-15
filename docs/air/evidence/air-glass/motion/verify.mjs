@@ -140,6 +140,87 @@ async function checkType(p, surface) {
   assert.deepEqual(differences, []);
 }
 
+// Measure the painted shape independently of the input that receives the hit.
+async function checkProportions(s) {
+  const $ = (selector) => document.querySelector(selector);
+  const rect = (selector) => $(selector).getBoundingClientRect();
+  const failures = [];
+  const target = matchMedia("(pointer:coarse), (max-width:640px)").matches ? s.touch : s.normal;
+  const check = (ok, name) => {
+    if (!ok)
+      failures.push([innerWidth, innerHeight, document.documentElement.style.fontSize, name]);
+  };
+  const frame = () =>
+    new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  if ($("#panel").hidden) $("#adjust").click();
+  for (const scale of [100, 200]) {
+    document.documentElement.style.fontSize = scale + "%";
+    const track = rect(".track");
+    const marker = getComputedStyle($('.segments [aria-checked="true"]'), "::after");
+    check(
+      parseFloat(marker.width) === s.marker && parseFloat(marker.height) === s.markerThickness,
+      "segment",
+    );
+    check(track.width === s.switchWidth && track.height === s.switchHeight, "switch track");
+    check(rect("#preview").height >= s.touch, "switch row");
+    for (const side of ["right", "left"]) {
+      const knob = rect(".track .knob");
+      check(
+        knob.width === s.thumb &&
+          Math.abs(knob[side] - track[side]) === (track.height - s.thumb) / 2,
+        "switch " + side,
+      );
+      $("#preview").click();
+    }
+    const input = rect("#Exposure");
+    const rail = rect("#Exposure + .rail");
+    const thumb = rect("#Exposure + .rail .knob");
+    check(rail.height === s.track && input.height >= target, "slider and hit area");
+    check(
+      input.width - rail.width === s.travelling && rail.left - input.left === s.travelling / 2,
+      "end stops",
+    );
+    check(
+      thumb.width === s.thumb &&
+        thumb.height === s.thumb &&
+        Math.abs(thumb.y + thumb.height / 2 - rail.y - rail.height / 2) < 0.1,
+      "thumb",
+    );
+    check(
+      rect("#levels input[type=number]").height >= (target === s.touch ? target : s.dense),
+      "numeric input",
+    );
+  }
+  document.documentElement.style.fontSize = "100%";
+  $("#open").click();
+  $("#format").scrollIntoView({ block: "nearest" });
+  $("#format").click();
+  $("#picker").dispatchEvent(new KeyboardEvent("keydown", { key: "End" }));
+  // Leave the list open while text grows, without a window resize.
+  for (const scale of [100, 200]) {
+    document.documentElement.style.fontSize = scale + "%";
+    await frame();
+    const field = rect("#format"),
+      menu = rect("#picker"),
+      active = rect("#png");
+    check(field.height >= target && rect("#format svg").width === s.chevron, "select");
+    check(
+      document.activeElement === $("#picker") && menu.width >= field.width - 1,
+      "picker width or focus",
+    );
+    check(menu.top >= field.bottom + 7 || menu.bottom <= field.top - 7, "anchor clearance");
+    check(
+      active.height >= target && active.y >= menu.y - 1 && active.bottom <= menu.bottom + 1,
+      "visible option",
+    );
+  }
+  $("#jpeg").click();
+  $("#close").click();
+  $("#adjust").click();
+  document.documentElement.style.removeProperty("font-size");
+  return failures;
+}
+
 // Run with motion reduced so each layout can be measured on the same event.
 function checkReflow() {
   const $ = (selector) => document.querySelector(selector);
@@ -570,6 +651,21 @@ try {
     });
     assert.equal(opacity, "1");
     const range = "#Exposure + .rail";
+    // Resolve each contact shape without relying on wall-clock animation timing.
+    const widths = await p.locator("#Exposure").evaluate((input) => {
+      const box = input.closest(".range");
+      const knob = box.querySelector(".knob");
+      const result = ["press", "move", "hold"].map((phase) => {
+        box.dataset.contact = phase;
+        getComputedStyle(knob, "::before").transform;
+        for (const a of knob.getAnimations({ subtree: true })) a.finish();
+        const matrix = new DOMMatrix(getComputedStyle(knob, "::before").transform);
+        return Math.round(matrix.a * knob.offsetWidth);
+      });
+      delete box.dataset.contact;
+      return result;
+    });
+    assert.deepEqual(widths, [sizes.pressed, sizes.travelling, sizes.held]);
     const slider = p.locator("#Exposure");
     const original = await slider.inputValue();
     const reading = p.locator("#levels input[type=number]").first();
@@ -635,6 +731,12 @@ try {
     assert.equal(await p.textContent(".dock [aria-checked=true]"), "Vivid");
     await p.locator(".dock [aria-checked=true]").press("ArrowRight");
     assert.equal(await p.textContent(".dock [aria-checked=true]"), "Warm");
+    await mouse.move(...(await point(p, ".dock button:nth-child(3)")));
+    await mouse.down();
+    await mouse.move(...(await point(p, ".dock button:nth-child(4)")));
+    await mouse.up();
+    await p.keyboard.press("Space");
+    assert.equal(await p.textContent(".dock [aria-checked=true]"), "Cool");
 
     // Freeze an opening partway, then inspect the first exit keyframe.
     const motion = await p.evaluate(() => {
@@ -698,8 +800,16 @@ try {
     await p.click("#open");
     await p.click("#format");
     await p.keyboard.press("ArrowDown");
-    await p.keyboard.press("Enter");
+    await p.keyboard.down("Enter");
+    await p.keyboard.down("Enter");
+    await p.keyboard.up("Enter");
+    assert.equal(await p.getAttribute("#format", "aria-expanded"), "false");
     assert.equal(await p.textContent("#value"), "WebP");
+    await p.mouse.move(...(await point(p, "#close")));
+    await p.mouse.down();
+    await p.keyboard.press("Escape");
+    await p.mouse.up();
+    assert(await p.locator("dialog").isVisible(), "Cancelled close fired on release");
     assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
     if (small) await p.keyboard.press("Escape");
     else {
@@ -772,6 +882,18 @@ try {
     cases += result.count;
   }
   console.log("Verified", cases, "text reflow cases.");
+  let proportions = 0;
+  for (const colorScheme of ["light", "dark"]) {
+    for (const [width, height] of inspectionSizes(contract)) {
+      const p = width <= 1024 ? phone : desktop;
+      await p.emulateMedia({ colorScheme });
+      await p.setViewportSize({ width, height });
+      assert.deepEqual(await p.evaluate(checkProportions, sizes), []);
+      proportions += 2;
+    }
+  }
+  await desktop.emulateMedia({ colorScheme: "light" });
+  console.log("Verified", proportions, "control proportions and live text changes.");
   for (const [p, width, height] of [
     [desktop, 1280, 720],
     [phone, 390, 844],

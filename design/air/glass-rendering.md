@@ -144,6 +144,12 @@ action and the selected format. The file name sits in a shallow recess.
   outline. Resting thumbs use a small local highlight on an opaque fill.
   Use the resting treatment throughout for reduced transparency.
 
+The [proportion comparison](glass-proportions.md) uses identical 44px
+fields, type, row centres and values on each side. The left column freezes
+the previous shapes. The right uses the current [layout dimensions](../../docs/air/evidence/air-glass/layout.mjs).
+The progress fill and remainder must contrast by at least 3:1. The renderer
+checks the colours before encoding, independently of the bar outline.
+
 These are proposed web values. Glassloom supplies the optical passes.
 Air supplies the colour limits, geometry, shadows and foreground. For
 ordinary CSS retain the same curves, upper reflection, field recess and
@@ -295,7 +301,7 @@ node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-glass-re
 
 The renderer prints the measurements as JSON and writes `material.png`,
 `labels.png`, `split.png`, `editor.webp`, `states.png`, `family.webp`,
-`press.png`, `details.png`, `export.webp`, `touch.webp`, `landscape.webp`,
+`press.png`, `details.png`, `proportions.png`, `export.webp`, `touch.webp`, `landscape.webp`,
 `typography.webp` and `viewports.webp`. The [responsive checks](glass-coverage.md#responsive-export-checks)
 use the same export layout for all the device figures. The contact sheet
 uses 1× frames. The larger detail figures use 2× frames. For matched

@@ -2,7 +2,7 @@
 // Pass --family <directory> to include the seven web source trees.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { exportLayout, reviewSizes } from "../docs/air/evidence/air-glass/layout.mjs";
+import { exportLayout, reviewSizes, sizes } from "../docs/air/evidence/air-glass/layout.mjs";
 import { roles } from "../docs/air/evidence/air-glass/typography.mjs";
 import { checkViews } from "./check-air-glass-views.mjs";
 
@@ -11,6 +11,7 @@ const coverage = read("glass-coverage.md");
 const proposal = read("glass-web.md");
 const motion = read("glass-motion.md");
 const layers = read("glass-layers.md");
+const proportions = read("glass-proportions.md");
 
 // These tables use plain names in their first two columns, without inline pipes.
 function rows(doc, first, second) {
@@ -44,6 +45,31 @@ const map = rows(proposal, "Component", "Current Air reference");
 const checks = rows(coverage, "Family", "Air contract");
 assert.deepEqual(names(map), families, "Align the Air Glass map with COMPONENTS.md");
 assert.deepEqual(names(checks), families, "Supply a variant check for each Air family");
+assert.deepEqual(
+  names(rows(proportions, "Component", "Compare with")),
+  families,
+  "Compare all Air families to the control scale",
+);
+assert.deepEqual(
+  rows(proportions, "Part", "Previous (px)").map(([part, , value]) => [part, value]),
+  [
+    ["Field", [sizes.normal, sizes.touch].join(" / ")],
+    ["Precision input", [sizes.dense, sizes.touch].join(" / ")],
+    ["Select chevron box", String(sizes.chevron)],
+    ["Selection marker", [sizes.marker, sizes.markerThickness].join("×")],
+    ["Checkbox or radio", String(sizes.choice)],
+    ["Switch track", [sizes.switchWidth, sizes.switchHeight].join("×")],
+    ["Resting thumb", String(sizes.thumb)],
+    ["Press / travel / hold widths", [sizes.pressed, sizes.travelling, sizes.held].join(" / ")],
+    ["Slider rail", String(sizes.track)],
+    ["Measured progress", String(sizes.progress)],
+  ],
+  "Keep the proposed control scale aligned with the rendered figures",
+);
+assert.equal(sizes.choice, sizes.thumb, "Choices and thumbs share a diameter");
+assert.equal(sizes.thumb * 2, sizes.touch, "The thumb is half a touch field");
+assert(sizes.travelling <= sizes.switchHeight, "The moving thumb must fit at either end");
+assert(sizes.progress > sizes.track, "Measured progress needs more weight than a slider rail");
 assert.deepEqual(
   names(rows(layers, "Component", "Usual owner")),
   families,

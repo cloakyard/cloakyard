@@ -169,9 +169,22 @@ document.addEventListener("visibilitychange", () => {
 for (const button of document.querySelectorAll(
   "button.face, #close, #open, #discard, #reset, .toolbar button",
 )) {
+  // Escape can cancel a press without suppressing the browser's later click.
+  let cancelled = false;
+  button.addEventListener(
+    "click",
+    (e) => {
+      if (cancelled && e.detail) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    },
+    true,
+  );
   contact(
     button,
     () => {
+      cancelled = false;
       if (button.getAttribute("aria-disabled") === "true") return;
       button.dataset.down = "";
       return {
@@ -180,7 +193,10 @@ for (const button of document.querySelectorAll(
             "data-down",
             button.contains(document.elementFromPoint(e.clientX, e.clientY)),
           ),
-        end: () => delete button.dataset.down,
+        end: (valid) => {
+          cancelled = !valid;
+          delete button.dataset.down;
+        },
       };
     },
     { capture: false },
@@ -235,6 +251,7 @@ function choices(group, initial, commit, tryLook) {
         const i = valid ? indexAt(release) : -1;
         visit(-1);
         if (i >= 0 && i !== selected) choose(i);
+        if (group.contains(document.activeElement)) items[selected].focus({ preventScroll: true });
       },
     };
   });
@@ -263,9 +280,10 @@ contact(
   (e) => {
     dragged = false;
     const track = preview.querySelector(".track");
-    const { left, width } = track.getBoundingClientRect();
+    const { left, width, height } = track.getBoundingClientRect();
+    const travel = width - height;
     function pos(x) {
-      return clamp(x - left - 12, 0, width - 24);
+      return clamp(x - left - height / 2, 0, travel);
     }
     return {
       move: (event) => {
@@ -277,7 +295,7 @@ contact(
       end: (valid, event) => {
         const inside =
           valid && preview.contains(document.elementFromPoint(event.clientX, event.clientY));
-        if (inside && dragged) setPreview(pos(event.clientX) >= 8);
+        if (inside && dragged) setPreview(pos(event.clientX) >= travel / 2);
         if (!inside) dragged = true;
         track.style.removeProperty("--x");
         delete preview.dataset.drag;
@@ -556,6 +574,7 @@ function chooseFormat(i) {
 format.onclick = () => pick(!picking);
 format.onkeydown = (e) => {
   if (composing(e)) return;
+  if (e.key === "Enter" && e.repeat) return e.preventDefault();
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     e.preventDefault();
     pick(true);
@@ -563,6 +582,7 @@ format.onkeydown = (e) => {
 };
 picker.onkeydown = (e) => {
   if (composing(e)) return;
+  if (e.key === "Enter" && e.repeat) return e.preventDefault();
   const next = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: rows.length - 1 }[e.key];
   if (next !== undefined) highlight(next);
   else if (e.key === "Enter" || e.key === " ") chooseFormat(active);
@@ -615,6 +635,15 @@ function reveal(field) {
     region.scrollTop += scrollDelta(target, region, target === field && fitsHint ? hint : target);
   }
 }
+// Text enlargement can move the anchor without resizing the window.
+const anchorObserver = new ResizeObserver(() => {
+  if (picking) {
+    reveal(format);
+    place();
+  }
+});
+anchorObserver.observe(format);
+anchorObserver.observe(options);
 window.addEventListener("resize", () => {
   // Preserve the draft and scroll only the region that owns the current field.
   if (
