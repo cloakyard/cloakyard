@@ -1,0 +1,291 @@
+# Air Glass for web
+
+**Draft for review · Based on [Air 1.11.4](contract.md) · Implementation pending approval**
+
+Keep the work in focus. A floating tool picks up a little of the image beneath
+it. A slider thumb catches light as it moves. The value, selection and keyboard
+focus stay clear throughout.
+
+[Design changes](#what-would-change-in-air) · [Measurements](#shared-measurements) ·
+[Interaction](#interaction-rules) · [Component map](#component-map) ·
+[Device checks](#device-and-accessibility-checks)
+
+This proposal covers the Cloakyard web family, including product sites, installed
+web apps, custom controls and third-party adapters. The [Air contract](contract.md),
+[shared styles](air.css) and product appendices remain authoritative. This draft
+changes no shipped tokens, components, reference pages or generated bundles.
+Native apps, KERR, brand artwork and user documents remain outside its scope.
+
+## One language across the interface
+
+Choose the surface by what the user is doing. The same Export action, selection
+mark or switch should be recognisable in a compact editor, a popup and a modal.
+
+| Role           | Where it belongs                                                        | What the user sees                                                                              |
+| -------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Foundation     | Page, attached rail, inspector, form, text field, list, canvas surround | Opaque Air surface, precise edge and open spacing.                                              |
+| Raised surface | Select popup, menu, popover, tooltip, notice, dialog, sheet             | Opaque interior, one fine rim on the outer edge and the existing shadow for the role.           |
+| Floating tools | A detached control or small related group over an image or canvas       | One continuous, softly tinted outline around the group. Each action has its own target.         |
+| Feedback       | Pressed action, moving switch or slider thumb, preset under the pointer | A local highlight or lens, confined to the moving part. The label, layout and focus stay still. |
+
+Start with the foundation. Raise a surface when it opens above another. Use
+transparency only for detached tools over visual content. A menu opened from a
+glass button has a solid reading surface. An attached toolbar remains flush.
+Inside a group, draw **one outer rim**. A selected item gets a neutral fill and
+its state mark. Give ordinary neighbours space instead of individual outlines.
+
+### What would change in Air
+
+| Existing rule                                                   | Proposed exception                                                                                                           |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [Matte surfaces](contract.md#matte-surfaces-and-precise-edges)  | Allow a tinted backing on detached tools over visual content. Carry the same fine edge onto solid raised surfaces.           |
+| [Geometry](contract.md#geometry)                                | Allow a continuous capsule around detached actions and temporary width changes on a pressed thumb. Keep all hit areas fixed. |
+| [Immediate selection](contract.md#choice-anatomy-and-semantics) | Allow reversible pointer preview before release. Commit and update the marker in the same event.                             |
+
+All other Air rules continue to apply. A new control should reuse the closest
+role, state behaviour and input semantics below. Record any genuinely new
+pattern in the family matrix before introducing a product-specific treatment.
+
+### Three decisions in the photo editor
+
+1. **Choose a look.** Compare and zoom share one capsule. A separate preset
+   group carries a short blue line under Vivid. Drag over Mono to preview it.
+   The line stays on Vivid until release. Slide out and release to keep Vivid.
+2. **Adjust the image.** Open the inspector. Exposure fills from zero while
+   the thumb widens under the pointer. The numeric field stays sharp. Preview
+   temporarily bypasses the changes. Cancel restores the entry state and Apply
+   accepts the edit once. A magnifier, when available, enlarges only the image.
+3. **Export.** Open the format picker inside the export dialog. The chosen
+   format has a trailing check. Escape closes the picker first. A second Escape
+   follows the dialog's dismissal policy. Keep the draft and focus through
+   rotation or a change to the sheet layout. Distinguish Preview from Download.
+
+The [Glassloom research][loom] informs the [shared toolbar][toolbar],
+[picker preview][picker], [slider lift][slider] and [switch reversal][switch].
+The values below are proposed web measurements in CSS pixels. The web controls
+keep native HTML or their existing accessible primitives. No Rust, GPU renderer
+or shared runtime is required.
+
+## Shared measurements
+
+Use the [Air foundations](contract.md#3-portable-foundations) on every surface.
+Token names here omit the `--air-` prefix. Only names beginning with `glass-`
+are proposed additions. Product styles continue to consume the family values.
+
+| Property        | Rule                                                                                                                                                                                                                   |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Type            | `font`, sentence case, 400 body and 500 labels. Use `text-body` for actions, `text-label` for supporting labels, tabular values and 20–24px workspace headings. Preserve relative sizing.                              |
+| Icons and space | Lucide at 1.6 stroke, 16–18px action icons. Keep 8px within a control, 12px between related controls, 24px between tasks and 16px button side padding.                                                                 |
+| Corners         | Checkbox 4px, chip and segment 8px, control 10px, menu 12px, panel 18px, dialog 20px. A sheet rounds only its top corners. Full-bleed and attached edges stay square.                                                  |
+| Targets         | 40px normal. Reserve 32px for dense fine-pointer controls. Provide at least 44×44px on coarse input at every width, including secondary actions. Keep the 48px compact editor Cancel and Apply targets.                |
+| State colour    | `action` with `on-action` for the dominant action. `accent` for focus, selection and active values. Use `paper-accent` on white paper in both themes. Use the existing semantic colours with an icon or explicit text. |
+| Selection       | A neutral selected surface carries a 16×2px bottom marker on a horizontal dock or segment. Turn it to 2×16px at the leading edge of a vertical rail. Options use a trailing check.                                     |
+| Depth           | Use one of `shadow-surface`, `shadow-menu` or `shadow-dialog` at the corresponding elevation. Keep `line` for separation and `line-control` for required boundaries.                                                   |
+
+### Proposed material values
+
+| Name           | Starting value                                                                       | Use                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `glass-tint`   | 76% `surface` over the backdrop in both themes                                       | Use full-strength `ink` for floating labels and icons. Keep secondary copy on solid surfaces.                                       |
+| `glass-blur`   | 12px                                                                                 | Blur the backing layer once, clipped to the detached group. Leave foreground content untouched.                                     |
+| `glass-rim`    | 1px inside the silhouette, white at 60% in light and 16% in dark                     | Catch light on the upper edge, fading towards the sides. Leave the lower edge to the contact shadow.                                |
+| `glass-inset`  | 4px                                                                                  | Space inside the shared outline. Keep separate, non-overlapping targets and enough room for focus.                                  |
+| `glass-radius` | Half the shorter side of a single-row or single-column floating group                | Use a circle for a detached square icon. A wrapping group uses the 18px panel radius. Ordinary buttons retain 10px corners.         |
+| `glass-thumb`  | 18px diameter at rest, 22×18px pressed, up to 24×18px travelling, 20×18px held still | Expand the painted thumb around the current value. Return to rest on release. Keep the track, input bounds and value mapping fixed. |
+
+For a fine-pointer zoom pair, two 40px targets, an 8px gap and two 4px insets
+give a 96×48px group. On touch the same pair is 104×52px. A label can grow the
+group. Reflow the actions before reducing the target or text size.
+
+Paint the backdrop, tint, rim, state, content and focus in that order. Clip
+only the backing layer so the focus ring can extend beyond the inset. The rim
+is decorative. Keep it off field contours and selected markers. A pressed thumb
+may reveal the track locally while its outline and exact value remain legible.
+Never bend a label, the focus indicator, nearby controls or the underlying work.
+Avoid stacked blur, glow, animated shine and permanent reflections on every key.
+
+For a first contrast check, composite the tint over black in light mode and
+over white in dark mode. With 8-bit sRGB rounding the resulting backgrounds are
+`#c2c2c2` and `#515358`. Air `ink` yields 8.84:1 and 6.93:1 respectively.
+Air `accent` yields 3.34:1 and 4.07:1, so reserve it for indicators on glass.
+These estimates cover the uniform interior. Verify the actual rendering near
+edges, under hover and during movement.
+
+## Interaction rules
+
+| State                     | Shared response                                                                                                                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rest and hover            | Keep the silhouette stable. Fine-pointer hover changes only the target to `surface-hover` or the matching button state. Touch has no hover dependency.                                                              |
+| Keyboard focus            | Show one immediate 2px `accent` outline with a 3px offset. On variable imagery give the outline a solid `surface` backing. Use an inset ring on menu rows. Fields and switches replace their border at zero offset. |
+| Pointer press             | Use the existing 0.98 action press over 120ms or a local thumb lift. Use just one response. Keyboard activation keeps geometry steady.                                                                              |
+| Preview                   | A reversible candidate can change the image or the thumb position. Preserve the committed marker, form value, accessible selection and history until a discrete choice commits.                                     |
+| Selected                  | Update state and mark together, immediately. Keep the mark visible when focus moves. Focus, pointer hover and the current selection may be on different items.                                                      |
+| Unavailable and read-only | Disable activation and remove press feedback. Give a reason where needed. Preserve visible focus for a focusable unavailable action. Read-only values remain legible and selectable.                                |
+| Busy and complete         | Reserve the longest translated label. Block duplicate execution, keep the label readable and announce real progress or the result outside the busy subtree. Ignore stale completions.                               |
+| Empty, error and recovery | Keep the field, draft or selection in place. State what happened and provide the next available action. Pair invalid fields with associated error text. Keep recovery reachable at large text sizes.                |
+
+### Press, drag and release
+
+- **Buttons** activate once on a valid click. Leaving cancels the pressed
+  appearance. Re-entry can restore it. Press alone never starts a destructive
+  action. Keep native Enter and Space behaviour.
+- **Discrete presets** may preview only when the operation is reversible.
+  Track the enabled choice under the pointer, including reversals. Release on
+  another enabled choice commits once. Release on the original, in a gap, on a
+  disabled item or outside restores the original. Native radio, tab, menu and
+  keyboard selection keep their usual immediate behaviour.
+- **Switches** retain the 40×24px track, 18px resting thumb and 16px travel.
+  Use `ink-secondary` on `surface-soft` when off and `surface` on `accent` when
+  on. Tap, label click or Space toggles once. On a horizontal drag preview the
+  side under the pointer. Resolve the side from the actual release position.
+  Returning to the start side makes no change. Keep the thumb within the track.
+  If saving fails, restore the confirmed value and offer retry.
+- **Continuous ranges** update the preview and accessible value as the user
+  moves. Keep the thumb centred on the value. Draw signed fill from zero and
+  unsigned fill from the minimum. For an asymmetric signed range, locate zero at
+  `(0 − min) / (max − min)`. Preserve min, max, step, units, arrows, Home/End
+  and a precise entry path. A drag produces at most one undo step. In a staged
+  tool it changes the draft until Apply.
+- **Interruption** clears temporary feedback on pointer cancellation, capture
+  loss before release, disabling, unmount or Escape. Discard a pending choice
+  and restore an interrupted range's starting draft. Consume the gesture once,
+  including any generated click. Retain native page scrolling across a slider
+  and provide a non-drag path. Escape resolves the innermost active operation.
+
+Use [Air motion and presence](contract.md#7-motion-and-shader-discipline).
+Use the 120ms press timing for thumb width only. Position follows input
+immediately. Retarget from the current width on reversal. Drop the highlight on release.
+No travelling selection pill or delayed commit. Preserve 180ms popup and notice
+entry, 240ms dialog and working-panel entry, 160ms exit and the current sheet
+easing. Move focus immediately. On reversal only the incoming surface accepts
+input. Keep the document mounted throughout.
+
+## Component map
+
+These rows follow the [Air component matrix](COMPONENTS.md) in order. The
+shared rules above apply to every row, including custom implementations.
+The references identify today's starting points for a future review.
+
+| Component                        | Current Air reference                                                                    | Air Glass treatment                                                                                                                                                                                       |
+| -------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Buttons / icon actions           | [Actions](components.html#action-study), `.air-button`, `.air-icon-button`               | One solid monochrome primary, neutral secondary, quiet tertiary. Keep danger explicit and separate. Only a detached tool uses the floating outline. Give icon actions names and unfamiliar ones tooltips. |
+| Text / multiline fields          | [Fields](components.html#field-study), [compound fields](components.html#compound-study) | Solid fill, continuous 1px boundary, persistent label and one replacement focus contour. Keep clear, unit and stepper actions inside the group. Preserve caret, composition, undo and validation.         |
+| Select                           | [Select](components.html#select-study), [collection picker](collections.tsx)             | A field trigger with a reserved chevron opens a raised option list. Keep selection, active option and hover distinct. Preserve form value, typeahead, disabled choices and nesting.                       |
+| Checkbox / radio                 | [Choices](components.html#choice-study), `.air-check`                                    | Keep the 18px glyph, 12px gap, whole label target and native input. Tick for checked, dot for radio, dash for mixed. Group with a legend.                                                                 |
+| Segmented choices                | `.air-segments`, `.air-segment`                                                          | Use a shared neutral group, one selected face and the bottom marker. Reserve drag preview for reversible presets. Preserve tab panels, radio groups and spatial grids.                                    |
+| Switch                           | [Switch](components.html#reference-switch), `.air-switch-row`                            | Use an unboxed label and help beside one switch. Neutral off, accent on. Position communicates state. Apply the thumb behaviour above.                                                                    |
+| Slider / numeric entry           | [Range study](components.html#workspace), `.air-precision-value`                         | Pair the live track and thumb with a tabular value and unit. Preserve the last valid value during incomplete entry. Reset only the intended parameter or clearly labelled group.                          |
+| Navigation / tool rail           | `.air-page-nav`, `.air-editor-dock`, `.air-editor-shortcuts`                             | Keep page links and attached bars on the foundation. A detached group shares one outline and independent targets. Maintain order, active marker, labelled alternatives and access to overflow actions.    |
+| Dialog / sheet                   | [Export dialog](components.html#export-dialog), `.air-modal`, `.air-dismiss`             | One raised surface and shared scrim. Keep title, dismissal and completion reachable around a scrolling body. Preserve the same draft and transaction on compact sheets.                                   |
+| Popover / context menu / tooltip | [Floating controls](overlays.tsx), `.air-menu`, `.air-popover`, `.air-tooltip`           | Use a solid raised surface. Preserve distinct command, settings and hint semantics. Provide a visible equivalent to a context gesture.                                                                    |
+| Notices / toast / progress       | `.air-notice`, [file progress](files.html)                                               | Solid message, semantic icon and labelled recovery. Use measured progress when known and a named phase otherwise. Announce once. Keep essential actions visible.                                          |
+| Lists / layers / history         | [Collections](collections.html), `.air-collection-row`                                   | Open rows, neutral selection and an independent focus outline. Keep visibility, reorder alternatives and undo reachable. Preserve identity across search, rename, removal and recovery.                   |
+| Upload / drop zone               | [File intake](files.html), `.air-file-drop`                                              | Solid target with a clear browse action. Highlight the drop boundary, explain rejection, retain the last valid file and keep cancellation available.                                                      |
+| Rich writing                     | [Writing and structured entry](contract.md#writing-and-structured-entry)                 | Keep text and formatting on opaque surfaces. Share the action and pressed states in the toolbar. Preserve selection, paste, undo, autosave and template output.                                           |
+| Signature / drawing              | [Dense editor controls](contract.md#dense-editor-controls)                               | Put Draw and Choose in one mode group. Share switches and clear actions. Keep real ink, alpha, pointer paths and placement independent of the control material.                                           |
+| Colour / curves / levels         | [Colour study](components.html#colour-study), `.air-colour-wheel`                        | Keep colour, histogram and curve data exact. Use common labels, input contours and thumb feedback. Supply precise alternatives to dragging, including for curve points.                                   |
+| Canvas / document chrome         | [Editor studies](components.html#workspace), `.air-editor-actions`                       | Group compare and zoom over the work. Keep handles, guides and object selection distinct from tool selection. A loupe cannot intercept drawing or appear in output.                                       |
+| Search / template / icon library | [Search](components.html#compound-study), [collections](collections.html)                | Share the field and clear action. Use solid result rows with explicit selection. Preserve focus, loading, no results, retry and long names.                                                               |
+| AI / privacy / recovery          | [Reading](reading.html), [recovery](recovery.html), [file workflow](files.mjs)           | Keep disclosure, consent, download size, cache state and recovery text opaque. Preserve local data, retry and cancellation. Confirm destructive loss explicitly.                                          |
+| PWA / install / update           | [Update notice](update-notice.tsx), [lifecycle](pwa-updates.ts)                          | Share the notice and modal patterns. Distinguish offline, downloading and ready. Protect unsaved work and preserve defer and retry actions.                                                               |
+| Landing / reading / footer       | [Reading shell](reading.html), `.air-page-header`, `.air-page-footer`                    | Keep copy, navigation, links, disclosures and skip targets clear on solid backgrounds. Confine product colours and decorative light to artwork.                                                           |
+
+### Popups, menus and modals
+
+- **Select and action menu.** Keep an 8px gap from the trigger and 16px
+  viewport clearance. Flip or shift before clipping. Use 8px inner padding,
+  8px row corners, 12px inline row padding and 40/44px minimum row height.
+  A select follows its trigger with a 15rem preferred minimum. A command menu
+  prefers 18rem. Cap both to available space. Wrap labels, scroll long lists
+  and preserve arrow keys, typeahead, Home/End and topmost dismissal.
+- **Settings popover.** Prefer 20rem with 20px padding. Keep controls and
+  validation on the opaque interior. Allow non-modal dismissal. On touch,
+  opening should avoid summoning a keyboard until the user chooses a field.
+- **Date and time.** Keep the field trigger and raised calendar on the same
+  scale as Select. Preserve restricted dates, partial dates and time semantics.
+  On a 320px touch screen, use a full-width sheet with seven 44px columns and
+  at most 4px grid inset on each side. Keep normal gutters for the other content.
+- **Tooltip.** Show supplemental text after 400ms on hover and immediately
+  on keyboard focus. Allow Escape and pointer travel to the hint. Put required
+  instructions and actions in the interface itself.
+- **Modal.** Use the existing top layer or accessible primitive, named title,
+  44px dismiss action, 24px padding and `scrim`. Prefer 576px width, up to
+  1040px for a wide review. Keep the background inert. Contain focus, start
+  on a safe target and return to the opener or a persistent recovery control.
+  A menu handing off to a dialog releases focus first. Keep the parent draft
+  mounted beneath a nested confirmation. Escape closes one layer at a time.
+- **Sheet.** At 640px and below, carry the same modal into a full-width
+  sheet with 16px clearance above and safe-area padding below. Keep the heading
+  and actions outside the scrolling body. Verify a short screen, a software
+  keyboard, a nested picker, long validation and a rapid dismiss and reopen.
+
+## Device and accessibility checks
+
+Follow [Air's responsive contract](contract.md#6-responsive-and-accessibility-contract)
+and [editor layout](contract.md#editors-and-canvases). Layout follows available
+space. Target size follows input capability independently.
+
+- **Compact.** At the 768px editor breakpoint move between side controls and
+  the compact preview with a persistent tool selector. Keep at least 40% of the
+  working area for the preview in normal editing. Keep the tool and completion
+  actions reachable when the keyboard takes priority. Never shrink targets to
+  fit a single row. Wrap shortcuts or use the shared tool picker.
+- **Tablet and short landscape.** Keep touch targets at desktop widths. At
+  536–1023px wide and under 500px high, reveal working panels from the inline
+  edge. Keep the bottom bar in place and reserve at least one 44px scrolling
+  row. Account for cutouts once using the safe frame and visible viewport.
+- **Laptop and desktop.** Restore full rail and inspector density at 1024px.
+  Keep the editor header and its primary Export action. Desktop staged tools
+  use labelled Cancel and Apply. Compact PDF and IMG use one named X and tick
+  pair in the panel header. Inspection uses Close. Autosaved writing keeps its
+  current save behaviour.
+- **Contrast.** Test final pixels in both themes on white, black, saturated
+  and detailed imagery, including while scrolling. Require 4.5:1 for ordinary
+  text, 3:1 for large text and essential indicators. If the backing cannot
+  guarantee this, use the opaque surface. Never depend on the rim for contrast.
+- **Fallbacks.** Start opaque. Enable blur only where supported and responsive.
+  Reduced transparency, increased contrast and constrained rendering keep the
+  opaque version. Forced colours use system colours, native glyphs, explicit
+  outlines and visible selection. Reduced motion keeps immediate state changes
+  and removes lift, stretch and spatial transitions. Respond to live changes
+  without resetting values, focus or scroll.
+- **Rendering.** Keep effects local to the background or thumb. Avoid reading
+  document pixels back into UI code, uploading content, continuous idle frames
+  and per-frame component renders. Skip backdrop work while hidden. The complete
+  interaction must work with effects disabled, including a native picker fallback.
+
+## Review before adoption
+
+**The next step requires explicit approval to refresh the controls.** Until then,
+keep this document separate from the versioned contract, reference gallery,
+shared stylesheet and product bundles.
+
+After approval, compare the existing studies with the proposed equivalents in
+three sequences before wider adoption.
+
+1. Drag a preset across two choices, reverse, cancel outside, then select by
+   keyboard. Verify one change, a stable marker and unchanged history on cancel.
+2. Reverse a switch before release, move a signed slider through zero and enter
+   an invalid number. Verify the announced state, precise value, failed save
+   recovery, Cancel and a single Apply.
+3. Open a menu, hand off to a modal, open a nested select, resize to a sheet and
+   dismiss in reverse. Verify draft, focus, scroll, safe-area clearance and the
+   actual exported document. No decoration may reach the output.
+
+Record each applicable state against [the component matrix](COMPONENTS.md)
+and the product surface inventory. Cover every [required inspection size](contract.md#6-responsive-and-accessibility-contract)
+in light and dark, Chromium and WebKit, fine and coarse input, keyboard and
+screen reader use. Check 200% zoom and 200% text separately. Include motion
+reduction, opaque fallback, forced colours, long content, empty, busy and error
+states. Record omissions and untested hardware explicitly.
+
+Any approved change to the family contract follows the existing
+[versioning and sync process](README.md#how-apps-derive-from-the-source).
+Review reference behaviour and product adoption separately. Keep output and
+feature tests alongside visual comparisons.
+
+[loom]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md
+[toolbar]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#shared-toolbar-capsule
+[picker]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#desktop-segmented-picker
+[slider]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#desktop-glass-slider
+[switch]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#switch-reversals-and-reduce-motion

@@ -6,6 +6,10 @@ after the user-authorized review on 2026-10-13. Product adoption and feature/dev
 evidence remain separate.
 See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
+The [Air Glass web proposal](glass-web.md) maps the current component families
+to a shared material and interaction design. It is pending review. Air 1.11.4
+remains the approved contract and the shipped controls are unchanged.
+
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
 
 The [Finder installer sources](installer/guidance.md) provide the shared Air background and document icon for the three Mac products. `node scripts/sync-air-design.mjs --bundle` puts editable copies in each native checkout; each product supplies its own installer configuration and app icon.
