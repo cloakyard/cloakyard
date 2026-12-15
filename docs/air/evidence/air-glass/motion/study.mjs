@@ -391,21 +391,31 @@ function place() {
   const y = options.offsetTop + format.offsetTop - options.scrollTop;
   const after = y + format.offsetHeight + 8,
     before = y - 8;
-  const below = surfaceBox.clientHeight - after - 8;
-  const above = below < picker.scrollHeight && before > below;
+  // A sheet can meet the viewport edge. Keep the menu clear of both edges.
+  const bottom = Math.min(
+    surfaceBox.clientHeight - 8,
+    dialog.clientHeight - surfaceBox.offsetTop - 16,
+  );
+  const below = bottom - after;
+  const aboveSpace = before - Math.max(8, 16 - surfaceBox.offsetTop);
+  const preferred = 15 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const width = Math.min(surfaceBox.clientWidth - 32, Math.max(preferred, format.offsetWidth));
+  const x = Math.min(options.offsetLeft + format.offsetLeft, surfaceBox.clientWidth - width - 16);
+  picker.style.left = x + "px";
+  picker.style.width = width + "px";
+  const above = below < picker.scrollHeight && aboveSpace > below;
   picker.dataset.placement = above ? "above" : "below";
-  picker.style.left = options.offsetLeft + format.offsetLeft + "px";
-  picker.style.width = format.offsetWidth + "px";
-  picker.style.maxHeight = Math.max(44, above ? before - 8 : below) + "px";
+  picker.style.maxHeight = Math.max(44, above ? aboveSpace : below) + "px";
   picker.style.top = (above ? before - picker.offsetHeight : after) + "px";
+  highlight(active);
 }
 function pick(open) {
   picking = open;
   format.setAttribute("aria-expanded", open);
   if (open) {
     picker.hidden = false;
+    active = chosen;
     place();
-    highlight(chosen);
   }
   showPicker(open);
   (open ? picker : format).focus({ preventScroll: true });

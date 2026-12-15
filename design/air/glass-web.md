@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 9 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 10 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -85,6 +85,18 @@ or shared runtime is required.
 
 ## Phone and tablet layouts
 
+### The editor at 100% text
+
+![A 536×320 landscape phone with default text. The presets sit along the bottom in light mode. In dark mode the inspector shows Exposure, Contrast and Preview together.](../../docs/air/evidence/air-glass/landscape-editor.webp)
+
+At normal size the title is 22px, settings and actions are 14px, and
+touch fields are 16px. On the shortest phones, put each slider under its
+name and the number beside the slider. Both readings and Preview fit in
+the panel. Keep the 48px Cancel and Apply targets in the header.
+When text grows, [give the reading its own line](#at-twice-the-text-size).
+
+### Export across layouts
+
 ![The same export draft on a 375×812 phone sheet and a 1024×768 tablet dialog. Both have an 85% quality field, metadata checked and Preview on.](../../docs/air/evidence/air-glass/touch.webp)
 
 **Give extra space to the preview first.** On the phone, a thumbnail and
@@ -120,7 +132,7 @@ field and 48px actions. Keep touch targets when a hardware keyboard is attached 
 
 ## Typography
 
-![Close views of Adjust on desktop and phone, then Export image on a tablet. Exposure, Contrast, Preview and Quality share a left edge within their panels.](../../docs/air/evidence/air-glass/inspector.webp)
+![At 100% text, Adjust on a laptop and phone, then Export image on a tablet. The 576px dialog places a larger preview beside the fields.](../../docs/air/evidence/air-glass/inspector.webp)
 
 Read down the left edge of **Adjust**. Exposure, Contrast and Preview form
 one column of equally important settings. They share a size and weight even
@@ -187,6 +199,10 @@ in both themes, including the pressed state.
   Preserve the author’s fonts, line breaks, signatures and exported pixels.
 
 ### At twice the text size
+
+**Accessibility check at 200%.** Compare the enlarged views below with
+the [same phone at 100%](#the-editor-at-100-text). Only the text setting
+changes between the landscape examples.
 
 ![A 320px export sheet at normal text size, then the top and bottom of the same sheet at 200% text. The title wraps and both actions remain visible.](../../docs/air/evidence/air-glass/typography.webp)
 

@@ -1,7 +1,7 @@
 // Headless checks for the standalone study. No network, GPU or app server.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { inspectionSizes } from "../layout.mjs";
+import { exportLayout, inspectionSizes, sizes } from "../layout.mjs";
 import { roles } from "../typography.mjs";
 
 const html = await readFile(process.argv[2], "utf8");
@@ -338,19 +338,37 @@ try {
     await hit("#adjust");
     await fit("#panel");
     await checkType(p, "main");
-    if (width === 320 && height === 568) {
-      const tools = await p.locator("#panel .tools").boundingBox();
-      const preview = await p.locator("#preview").boundingBox();
-      assert(preview.y + preview.height <= tools.y + tools.height);
-    }
+    const tools = await p.locator("#panel .tools").boundingBox();
+    const preview = await p.locator("#preview").boundingBox();
+    assert(preview.y + preview.height <= tools.y + tools.height + 1, "Preview at " + width);
     const apply = width < 768 || height < 500 ? "#accept" : "#apply";
+    if (apply === "#accept") {
+      for (const selector of ["#discard", "#accept"]) {
+        const box = await p.locator(selector).boundingBox();
+        assert(box.width >= sizes.compactAction && box.height >= sizes.compactAction, selector);
+      }
+    }
     await fit(apply);
     await hit(apply);
     await hit("#open");
     await fit("[data-air-surface]");
     await fit("#download");
+    const plan = exportLayout(width, height, { coarse: p === phone });
+    const surface = await p.locator("[data-air-surface]").boundingBox();
+    assert.equal(surface.width, plan.frame.w);
+    const thumb = await p.locator("#thumb").boundingBox();
+    const field = await p.locator("#format").boundingBox();
+    assert(thumb && thumb.width >= plan.preview.w, "Missing export preview at " + width);
+    if (plan.inline || plan.short) assert(thumb.x + thumb.width < field.x);
+    else assert(thumb.y + thumb.height < field.y);
+    assert(
+      await p.locator(".options").evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
+      "Export scroll at " + width,
+    );
     await hit("#format");
     await fit("#picker");
+    const menu = await p.locator("#picker").boundingBox();
+    assert(menu.y >= 16 && menu.y + menu.height <= height - 16, "Menu inset at " + width);
     await checkType(p, "dialog");
     await p.keyboard.press("Escape");
     await p.keyboard.press("Escape");
@@ -360,6 +378,32 @@ try {
     cases += result.count;
   }
   console.log("Verified", cases, "text reflow cases.");
+  // Move between a tablet dialog, split view and landscape while choosing a format.
+  await phone.setViewportSize({ width: 1024, height: 768 });
+  await phone.tap("#open");
+  await phone.tap("#format");
+  await phone.keyboard.press("End");
+  for (const [width, height] of [
+    [641, 720],
+    [640, 720],
+    [536, 320],
+    [768, 1024],
+  ]) {
+    await phone.setViewportSize({ width, height });
+    await phone.waitForFunction(() => {
+      const picker = document.querySelector("#picker").getBoundingClientRect();
+      const field = document.querySelector("#format").getBoundingClientRect();
+      return Math.abs(picker.x - field.x) < 1 && Math.abs(picker.width - field.width) < 1;
+    });
+    assert.equal(await phone.evaluate(() => document.activeElement.id), "picker");
+    assert.equal(await phone.locator("#picker").getAttribute("aria-activedescendant"), "png");
+    assert.equal(await phone.textContent("#value"), "WebP");
+    const menu = await phone.locator("#picker").boundingBox();
+    const row = await phone.locator("#png").boundingBox();
+    assert(row.y >= menu.y && row.y + row.height <= menu.y + menu.height);
+  }
+  await phone.keyboard.press("Escape");
+  await phone.keyboard.press("Escape");
   // Check computed roles and actual taps on the compact enlarged sheet as well.
   await phone.setViewportSize({ width: 320, height: 568 });
   await phone.evaluate(() => (document.documentElement.style.fontSize = "200%"));

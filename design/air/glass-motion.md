@@ -124,8 +124,9 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
   stay in place. Type `1` and press Tab. The field should read `1.0`.
   Try Preview and Apply. Drag from Vivid to Warm and back. Release
   outside to keep the old preset.
-- **Phone and tablet.** Tap Adjust. Try a narrow split view and short
-  landscape. Open Export, then Format. Move to WebP and dismiss without
+- **Phone and tablet.** Compare the [default landscape view](glass-web.md#the-editor-at-100-text)
+  with enlarged text. Open Export, then Format. Change the width while
+  the picker is open. Move to WebP and dismiss without
   choosing. The illustration stays local. Download saves a sample copy
   when the browser supports the selected encoder and Canvas filters.
 - **Keyboard.** Tab to a group and use the arrows. Toggle Preview with
@@ -153,6 +154,8 @@ The check compares the inspector, sheet, dialog and picker to the
 precision, the slider’s accessible value and the draft before committing.
 It checks section opacity on the switch to Color and repeats the
 [reflow checks](glass-coverage.md#typography-checks) at each inspection size.
+It also checks [default layouts](glass-coverage.md#default-layouts-in-the-interactive-study),
+including focus and the active option as a tablet dialog becomes a sheet.
 
 Profile a sustained drag, rapid open and close, and the first interaction
 after idle on a phone and a tablet. Check for missed frames, expensive

@@ -10,10 +10,11 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
-and [coverage checklist](../../design/air/glass-coverage.md) together. Review 9
-checks [text reflow](../../design/air/glass-coverage.md#typography-checks)
-and [unit contrast](../../design/air/glass-rendering.md#panels-and-button-faces)
-when changing sections in the [offline study](../../design/air/glass-motion.md#try-the-study).
+and [coverage checklist](../../design/air/glass-coverage.md) together. Review 10
+checks [default layouts](../../design/air/glass-coverage.md#default-layouts-in-the-interactive-study)
+in the [offline study](../../design/air/glass-motion.md#try-the-study).
+Start with [100% text](../../design/air/glass-web.md#the-editor-at-100-text)
+before checking [enlarged controls](../../design/air/glass-web.md#at-twice-the-text-size).
 Check the seven text roles alongside [motion for each family](../../design/air/glass-motion.md#component-review).
 Compare the [320px sheet at 200% text](../../design/air/glass-web.md#at-twice-the-text-size)
 with the [phone and tablet layouts](../../design/air/glass-web.md#phone-and-tablet-layouts).

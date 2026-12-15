@@ -69,6 +69,16 @@ together. Switching from Light to Color also faded the units. The study
 now keeps them at full opacity, preserving the [calculated contrast bounds](../../design/air/glass-rendering.md#panels-and-button-faces)
 of 5.45:1 in light mode and 6.59:1 in dark mode.
 
+The [tenth review](../../design/air/glass-coverage.md#default-layouts-in-the-interactive-study)
+compared four states at 14 sizes in both themes in headless Chromium.
+The [536×320 editor](evidence/air-glass/landscape-editor.webp) previously
+needed 60px of scrolling to show Preview. At 100% text it now needs none.
+Compact Cancel and Apply grew from 44px to 48px. The export dialog grew
+from 384px to 576px, and short landscape views regained the image preview.
+The picker kept focus and PNG active while WebP stayed selected through
+1024, 641, 640, 536 and 768px widths. The [film](evidence/air-glass/motion.mp4)
+and [inspector comparison](evidence/air-glass/inspector.webp) show the new layout.
+
 These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.

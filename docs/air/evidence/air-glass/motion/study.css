@@ -537,7 +537,7 @@ dialog::backdrop {
 }
 dialog .raised {
   inset: 0;
-  width: min(24rem, 100% - 48px);
+  width: min(576px, 100% - 48px);
   margin: auto;
   height: max-content;
   max-height: calc(100% - 32px);
@@ -631,6 +631,9 @@ dialog .raised {
 @media (max-width: 767px), (max-height: 499px) {
   .compact {
     display: flex;
+    flex: none;
+    width: 48px;
+    height: 48px;
   }
   #panel .actions {
     display: none;
@@ -726,7 +729,31 @@ dialog .raised {
     left: var(--left);
   }
   #panel .tools {
-    padding-bottom: 0;
+    padding-block: 6px 0;
+  }
+  #panel .control {
+    margin-top: 4px;
+  }
+  #preview {
+    margin-block: 0;
+  }
+  /* On the shortest phones, keep both readings and Preview in view. */
+  @media (max-height: 365px) {
+    @container controls (width >= 16rem) {
+      #panel .control {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 12px;
+      }
+      #panel .row {
+        display: contents;
+      }
+      #panel .reading {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: end;
+      }
+    }
   }
 }
 @media (max-width: 640px) {
@@ -744,11 +771,52 @@ dialog .raised {
     --gap: 12px;
   }
   dialog .raised {
-    padding-top: 8px;
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 8px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
   }
-  .file {
-    display: none;
+  #quality .control {
+    margin-top: 8px;
+  }
+}
+/* Keep the preview beside the form when both columns fit at the user's text size. */
+@media (min-width: 641px), (max-height: 499px) {
+  @container controls (width >= 25rem) {
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: max-content max-content max-content 1fr;
+      column-gap: 24px;
+      align-items: start;
+    }
+    .file {
+      grid-column: 1;
+      grid-row: 1 / 5;
+      flex-direction: column;
+      align-items: start;
+      gap: 8px;
+      margin-bottom: 0;
+    }
+    .file img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: contain;
+    }
+    dialog .actions {
+      margin-inline-start: auto;
+      width: calc(50% - 12px);
+    }
+    @media (max-height: 499px) {
+      .options {
+        column-gap: 16px;
+      }
+      .file img {
+        max-width: 168px;
+      }
+      dialog .actions {
+        width: max(224px, 50% - 8px);
+      }
+    }
   }
 }
 @media (max-width: 24rem) {
@@ -788,12 +856,6 @@ dialog .raised {
     }
   }
   @media (min-width: 536px) and (max-height: 499px) {
-    #panel .tools {
-      padding-block-start: 6px;
-    }
-    #panel .control {
-      margin-top: 4px;
-    }
     #panel .row {
       row-gap: 4px;
     }

@@ -69,6 +69,20 @@ These are independent stress cases for this example. The checks compare
 rectangles, target sizes and scrollable extents. The separate browser pass
 below measures type.
 
+### Default layouts in the interactive study
+
+Compare [the study](glass-motion.md#try-the-study) at 100% text in both
+themes. Check the preset bar, adjustment panel, export surface and open
+format picker. In all 14 sizes the two adjustment rows and Preview fit
+before scrolling. The export controls fit as well.
+
+| Layout                | What to check                                                                                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Portrait phone        | The sheet spans the window. The 84×56 thumbnail sits above Format. Compact Cancel and Apply each have a 48×48 target.                                                 |
+| Landscape phone       | At 536×320 and 568×320 the values sit beside their sliders. Export keeps the file visible beside the fields. At 667×375 and 844×390 the dialog centres in the window. |
+| Tablet and split view | The 576px dialog has a 252×168 preview. From 641px to 640px it becomes a sheet. Keep the active option visible and the previous format selected until commit.         |
+| Laptop and desktop    | Keep the same preview and dialog width. Allow fine-pointer density in the inspector, and leave the remaining space to the image.                                      |
+
 ## Typography checks
 
 The [renderer](glass-rendering.md#reproduce-the-plates) measures the
