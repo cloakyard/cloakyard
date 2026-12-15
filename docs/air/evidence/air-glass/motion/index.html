@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Air Glass · Motion study</title>
+    <link rel="stylesheet" href="../../../../../design/air/air.css" />
+    <link rel="stylesheet" href="./study.css" />
+  </head>
+  <body>
+    <main aria-label="Air Glass motion study">
+      <img class="art" src="../alpine.webp" alt="A sailboat crossing an alpine lake at sunset" />
+      <header>
+        <div class="glass toolbar">
+          <button
+            id="theme"
+            aria-label="Dark appearance"
+            aria-pressed="false"
+            title="Switch appearance"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z" />
+            </svg>
+          </button>
+          <span class="divider"></span>
+          <button id="adjust" aria-controls="panel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+              <circle cx="9" cy="7" r="3" />
+              <circle cx="15" cy="17" r="3" />
+            </svg>
+            Adjust
+          </button>
+        </div>
+        <button class="glass" id="open" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5" />
+          </svg>
+          Export
+        </button>
+      </header>
+      <div class="dock glass" role="radiogroup" aria-label="Image preset">
+        <button role="radio">Natural</button><button role="radio">Vivid</button>
+        <button role="radio">Warm</button><button role="radio">Cool</button
+        ><button role="radio">Mono</button>
+      </div>
+      <section id="panel" class="raised" aria-labelledby="heading" hidden>
+        <div class="heading">
+          <button id="discard" class="compact" aria-label="Cancel adjustments">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" /></svg>
+          </button>
+          <h1 id="heading">Adjust</h1>
+          <button id="reset">Reset</button>
+          <button id="accept" class="compact" aria-label="Apply adjustments">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6" /></svg>
+          </button>
+        </div>
+        <div class="tools">
+          <div class="segments" role="radiogroup" aria-label="Adjustment section">
+            <button role="radio">Light</button><button role="radio">Color</button>
+          </div>
+          <div id="levels"></div>
+          <button role="switch" id="preview" aria-checked="true">
+            Preview
+            <span class="track"><span class="knob"></span></span>
+          </button>
+        </div>
+        <div class="actions">
+          <button class="face" id="cancel">Cancel</button
+          ><button class="face primary" id="apply">Apply</button>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="title">
+      <div data-air-backdrop></div>
+      <section class="raised" data-air-surface>
+        <div class="heading">
+          <h2 id="title">Export image</h2>
+          <button id="close" aria-label="Close" autofocus>
+            <svg class="face" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+        <div class="options">
+          <div class="file">
+            <img id="thumb" alt="" src="../alpine.webp" />
+            <div>Alpine lake<small>1800 × 1200&nbsp;px</small></div>
+          </div>
+          <label id="format-label" for="format">Format</label>
+          <button
+            id="format"
+            aria-labelledby="format-label value"
+            aria-haspopup="listbox"
+            aria-controls="picker"
+            aria-expanded="false"
+          >
+            <span id="value">JPEG</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div id="quality"></div>
+          <div id="message" role="status"></div>
+        </div>
+        <div class="actions">
+          <button class="face" id="back">Cancel</button
+          ><button class="face primary" id="download">Download</button>
+        </div>
+        <div id="picker" role="listbox" tabindex="-1" aria-labelledby="format-label" hidden>
+          <div role="option" id="jpeg" aria-selected="true">JPEG</div>
+          <div role="option" id="webp" aria-selected="false">WebP</div>
+          <div role="option" id="png" aria-selected="false">PNG</div>
+        </div>
+      </section>
+    </dialog>
+    <script type="module" src="./study.mjs"></script>
+  </body>
+</html>

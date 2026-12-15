@@ -10,12 +10,16 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
-and [coverage checklist](../../design/air/glass-coverage.md) together. Review 6
-maps [seven text roles](../../design/air/glass-web.md#typography) across all
+and [coverage checklist](../../design/air/glass-coverage.md) together. Review 7
+adds an [offline motion study](../../design/air/glass-motion.md#try-the-study)
+and pairs [motion](../../design/air/glass-motion.md#component-review)
+with [seven text roles](../../design/air/glass-web.md#typography) across all
 21 families. Compare the [320px sheet at 200% text](../../design/air/glass-web.md#at-twice-the-text-size)
 with the [phone and tablet layouts](../../design/air/glass-web.md#phone-and-tablet-layouts).
 Run `node scripts/check-air-glass.mjs` after changing the examples. It checks
-coverage, type sizes and 136 geometry cases. The separate [offline renderer](../../design/air/glass-rendering.md#reproduce-the-plates)
+coverage, timing, type sizes and 136 geometry cases.
+Run the [browser check](../../design/air/glass-motion.md#verification) against
+the packed motion study. The separate [offline renderer](../../design/air/glass-rendering.md#reproduce-the-plates)
 checks browser text fit, reflow and matched light and dark drawings. Check
 custom controls against their product inventory too.
 The seven product appendices identify first review cases. The gallery and

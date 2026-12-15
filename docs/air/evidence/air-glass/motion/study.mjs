@@ -1,0 +1,502 @@
+// An isolated interaction study. Only the bundled sample image is used.
+import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
+import { motionMilliseconds } from "../../../../../design/air/motion.mjs";
+
+const $ = (selector) => document.querySelector(selector);
+const panel = $("#panel"),
+  dock = $(".dock"),
+  preview = $("#preview");
+const dialog = $("dialog"),
+  picker = $("#picker"),
+  format = $("#format");
+const compact = matchMedia("(max-width:767px), (max-height:499px)");
+const reduced = matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)");
+const pressTime = () =>
+  motionMilliseconds(
+    getComputedStyle(document.documentElement).getPropertyValue("--air-motion-press"),
+  );
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+const defaults = { Exposure: 0, Contrast: 0, Saturation: 0, Hue: 0 };
+const styles = [
+  "",
+  "saturate(1.28) contrast(1.06)",
+  "sepia(.29) saturate(1.4)",
+  "hue-rotate(18deg) saturate(1.1)",
+  "grayscale(1) contrast(1.12)",
+];
+let committed = { ...defaults },
+  draft = { ...defaults },
+  preset = 1,
+  quality = 85,
+  live = true;
+let exportSession = 0;
+let adjusting = !compact.matches,
+  modal = false,
+  picking = false;
+
+function render(look = preset) {
+  const v = adjusting && live ? draft : committed;
+  const filter = `${styles[look]} brightness(${2 ** v.Exposure}) contrast(${1 + v.Contrast / 100}) saturate(${1 + v.Saturation / 100}) hue-rotate(${v.Hue}deg)`;
+  $(".art").style.filter = $("#thumb").style.filter = filter;
+}
+
+function surface(element, kind, finished) {
+  const motion = createPresenceMotion(element, kind, () => {
+    element.hidden = true;
+    finished?.();
+  });
+  return (open) => {
+    element.inert = !open;
+    if (open) element.hidden = false;
+    motion.update(open);
+  };
+}
+const showDock = surface(dock, "dock");
+const showPanel = surface(panel, "panel");
+const showPicker = surface(picker, "popover");
+const showDialog = createPresenceMotion(dialog, "dialog", () => dialog.close());
+function layout() {
+  $("#adjust").setAttribute("aria-expanded", adjusting);
+  showPanel(adjusting);
+  showDock(!compact.matches || !adjusting);
+}
+function adjust(open, apply = false) {
+  if (open === adjusting) return;
+  cancelGesture();
+  if (apply) committed = { ...draft };
+  draft = { ...committed };
+  adjusting = open;
+  if (!open && panel.contains(document.activeElement)) $("#adjust").focus({ preventScroll: true });
+  layout();
+  if (open) {
+    setPreview(true);
+    syncLevels();
+    $("#reset").focus({ preventScroll: true });
+  }
+  render();
+}
+$("#adjust").onclick = () => adjust(!adjusting);
+$("#accept").onclick = $("#apply").onclick = () => adjust(false, true);
+$("#discard").onclick = $("#cancel").onclick = () => adjust(false);
+$("#reset").onclick = () => {
+  draft = { ...defaults };
+  syncLevels();
+  render();
+};
+compact.addEventListener("change", layout);
+const theme = $("#theme");
+theme.setAttribute("aria-pressed", matchMedia("(prefers-color-scheme:dark)").matches);
+theme.onclick = () => {
+  const dark = theme.getAttribute("aria-pressed") !== "true";
+  document.documentElement.dataset.airTheme = dark ? "dark" : "light";
+  theme.setAttribute("aria-pressed", dark);
+};
+
+// One contact owns the draft. A capture lost after release cannot undo it.
+let gesture;
+function cancelGesture() {
+  gesture?.end(false);
+}
+function contact(element, start, { capture = true, lift = false } = {}) {
+  let timer, holdAfter;
+  function phase(state) {
+    clearTimeout(timer);
+    if (!lift) return;
+    if (!state) {
+      delete element.dataset.contact;
+      return;
+    }
+    element.dataset.contact = state;
+    timer = setTimeout(() => (element.dataset.contact = "hold"), holdAfter);
+  }
+  element.addEventListener("pointerdown", (event) => {
+    if (gesture || event.button !== 0 || !event.isPrimary) return;
+    const interaction = start(event);
+    if (!interaction) return;
+    const id = event.pointerId;
+    if (capture) element.setPointerCapture(id);
+    if (lift) holdAfter = pressTime();
+    phase("press");
+    const controller = new AbortController();
+    function on(name, fn) {
+      window.addEventListener(
+        name,
+        (e) => {
+          if (e.pointerId === id) fn(e);
+        },
+        { capture: true, signal: controller.signal },
+      );
+    }
+    function end(valid, release) {
+      controller.abort();
+      gesture = undefined;
+      phase();
+      if (element.hasPointerCapture(id)) element.releasePointerCapture(id);
+      interaction.end(valid, release);
+    }
+    gesture = { end };
+    on("pointermove", (e) => {
+      phase("move");
+      interaction.move?.(e);
+    });
+    on("pointerup", (e) => end(true, e));
+    on("pointercancel", () => end(false));
+    on("lostpointercapture", (e) => {
+      if (element.contains(e.target)) end(false);
+    });
+  });
+}
+window.addEventListener("blur", cancelGesture);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) cancelGesture();
+});
+for (const button of document.querySelectorAll(".actions button,#open")) {
+  contact(
+    button,
+    () => {
+      button.dataset.down = "";
+      return {
+        move: (e) =>
+          button.toggleAttribute(
+            "data-down",
+            button.contains(document.elementFromPoint(e.clientX, e.clientY)),
+          ),
+        end: () => delete button.dataset.down,
+      };
+    },
+    { capture: false },
+  );
+}
+
+function choices(group, initial, commit, tryLook) {
+  const items = [...group.querySelectorAll("button")];
+  let selected = initial;
+  function choose(index) {
+    selected = index;
+    items.forEach((item, i) => {
+      item.tabIndex = i === index ? 0 : -1;
+      item.setAttribute("aria-checked", i === index);
+    });
+    commit(index);
+  }
+  choose(initial);
+  group.addEventListener("keydown", (e) => {
+    const to = {
+      ArrowLeft: selected - 1,
+      ArrowUp: selected - 1,
+      ArrowRight: selected + 1,
+      ArrowDown: selected + 1,
+      Home: 0,
+      End: items.length - 1,
+    }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    choose((to + items.length) % items.length);
+    items[selected].focus();
+  });
+  for (const [i, item] of items.entries()) {
+    item.onclick = (e) => {
+      if (e.detail === 0) choose(i);
+    };
+  }
+  const indexAt = (e) => items.indexOf(document.elementFromPoint(e.clientX, e.clientY));
+  contact(group, (e) => {
+    if (!items.includes(e.target)) return;
+    let last = -1;
+    function visit(index) {
+      if (last === index) return;
+      last = index;
+      items.forEach((item, i) => item.classList.toggle("candidate", index === i));
+      tryLook?.(index === -1 ? selected : index);
+    }
+    visit(indexAt(e));
+    return {
+      move: (e) => visit(indexAt(e)),
+      end: (valid, release) => {
+        const i = valid ? indexAt(release) : -1;
+        visit(-1);
+        if (i >= 0 && i !== selected) choose(i);
+      },
+    };
+  });
+}
+choices(
+  dock,
+  1,
+  (i) => {
+    preset = i;
+    render();
+  },
+  render,
+);
+function setPreview(value) {
+  live = value;
+  preview.setAttribute("aria-checked", live);
+  render();
+}
+let dragged = false;
+preview.onclick = (e) => {
+  if (!e.detail || !dragged) setPreview(!live);
+};
+contact(
+  preview,
+  (e) => {
+    dragged = false;
+    const track = preview.querySelector(".track");
+    const { left, width } = track.getBoundingClientRect();
+    function pos(x) {
+      return clamp(x - left - 12, 0, width - 24);
+    }
+    return {
+      move: (event) => {
+        if (!dragged && Math.abs(event.clientX - e.clientX) < 3) return;
+        dragged = true;
+        preview.dataset.drag = "";
+        track.style.setProperty("--x", pos(event.clientX) + "px");
+      },
+      end: (valid, event) => {
+        const inside =
+          valid && preview.contains(document.elementFromPoint(event.clientX, event.clientY));
+        if (inside && dragged) setPreview(pos(event.clientX) >= 8);
+        if (!inside) dragged = true;
+        track.style.removeProperty("--x");
+        delete preview.dataset.drag;
+      },
+    };
+  },
+  { lift: true },
+);
+
+const controls = {};
+function level(name, unit, min, max, step = 1) {
+  const box = document.createElement("div");
+  box.className = "control";
+  box.innerHTML = `<div class="row"><label for="${name}">${name}</label>
+    <span class="reading"><input type="number" aria-label="${name} (${unit})"><span class="unit">${unit}</span></span></div>
+    <div class="range"><input type="range" id="${name}"><span class="rail"><span class="knob"></span></span></div>`;
+  const [number, slider] = box.querySelectorAll("input"),
+    rail = box.querySelector(".rail");
+  for (const field of [number, slider]) Object.assign(field, { min, max, step });
+  function percent(value) {
+    return ((value - min) * 100) / (max - min) + "%";
+  }
+  rail.classList.toggle("signed", min < 0);
+  rail.style.setProperty("--zero", percent(0));
+  function set(value, typing = false) {
+    slider.value = value;
+    const v = slider.valueAsNumber;
+    if (!typing) number.value = v;
+    rail.style.setProperty("--p", percent(v));
+    slider.setAttribute("aria-valuetext", v + " " + unit);
+    if (name === "Quality") quality = v;
+    else {
+      draft[name] = v;
+      render();
+    }
+  }
+  slider.oninput = () => set(slider.value);
+  number.oninput = () => {
+    if (number.value && number.validity.valid) set(number.value, true);
+  };
+  number.onchange = number.onblur = () => set(slider.value);
+  contact(
+    box.querySelector(".range"),
+    (event) => {
+      // Map the painted rail. Ignore the native drag so Escape can cancel
+      // even while the pointer is still held. Keyboard input stays native.
+      event.preventDefault();
+      slider.focus({ preventScroll: true });
+      const initial = slider.value;
+      const { left, width } = rail.getBoundingClientRect();
+      const move = (e) => set(min + clamp((e.clientX - left) / width, 0, 1) * (max - min));
+      move(event);
+      return {
+        move,
+        end: (valid, e) => {
+          if (valid) move(e);
+          else set(initial);
+        },
+      };
+    },
+    { lift: true },
+  );
+  controls[name] = { box, set };
+  return box;
+}
+$("#levels").append(
+  level("Exposure", "EV", -2, 2, 0.1),
+  level("Contrast", "%", -100, 100),
+  level("Saturation", "%", -100, 100),
+  level("Hue", "°", -180, 180),
+);
+$("#quality").append(level("Quality", "%", 0, 100));
+controls.Quality.set(quality);
+function syncLevels() {
+  for (const key of Object.keys(draft)) controls[key].set(draft[key]);
+}
+syncLevels();
+const levels = $("#levels");
+let fade;
+choices($(".segments"), 0, (i) => {
+  Object.keys(draft).forEach((name, n) => (controls[name].box.hidden = Math.floor(n / 2) !== i));
+  if (!reduced.matches && !panel.hidden) {
+    const cs = getComputedStyle(levels);
+    const from = fade?.playState === "running" ? cs.opacity : 0.7;
+    fade?.cancel();
+    fade = levels.animate([{ opacity: from }, { opacity: 1 }], {
+      duration: motionMilliseconds(cs.getPropertyValue("--air-motion-popover")),
+      easing: cs.getPropertyValue("--air-ease-out").trim(),
+    });
+  }
+});
+reduced.addEventListener("change", () => {
+  if (reduced.matches) fade?.cancel();
+});
+
+// The native dialog owns modality. Keep a closing surface inert until it leaves.
+const surfaceBox = $("[data-air-surface]"),
+  options = $(".options");
+function show(open) {
+  if (modal === open) return;
+  cancelGesture();
+  if (picking) pick(false);
+  modal = open;
+  exportSession++;
+  surfaceBox.inert = !open;
+  if (open) {
+    $("#message").textContent = "";
+    dialog.showModal();
+    options.scrollTop = 0;
+  }
+  showDialog.update(open);
+}
+$("#open").onclick = () => show(true);
+$("#back").onclick = $("#close").onclick = $("[data-air-backdrop]").onclick = () => show(false);
+dialog.oncancel = (e) => {
+  e.preventDefault();
+  if (picking) pick(false);
+  else show(false);
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (gesture) cancelGesture();
+  else if (picking) pick(false);
+  else if (modal) show(false);
+  else if (adjusting) adjust(false);
+  else return;
+  e.preventDefault();
+});
+const rows = [...picker.children];
+let active = 0,
+  chosen = 0;
+function highlight(i) {
+  active = clamp(i, 0, rows.length - 1);
+  rows.forEach((row, n) => row.classList.toggle("active", n === active));
+  picker.setAttribute("aria-activedescendant", rows[active].id);
+  const row = rows[active];
+  if (row.offsetTop < picker.scrollTop) picker.scrollTop = row.offsetTop;
+  if (row.offsetTop + row.offsetHeight > picker.scrollTop + picker.clientHeight)
+    picker.scrollTop = row.offsetTop + row.offsetHeight - picker.clientHeight;
+}
+function place() {
+  if (!picking) return;
+  const y = options.offsetTop + format.offsetTop - options.scrollTop;
+  const after = y + format.offsetHeight + 8,
+    before = y - 8;
+  const below = surfaceBox.clientHeight - after - 8;
+  const above = below < picker.scrollHeight && before > below;
+  picker.dataset.placement = above ? "above" : "below";
+  picker.style.left = options.offsetLeft + format.offsetLeft + "px";
+  picker.style.width = format.offsetWidth + "px";
+  picker.style.maxHeight = Math.max(44, above ? before - 8 : below) + "px";
+  picker.style.top = (above ? before - picker.offsetHeight : after) + "px";
+}
+function pick(open) {
+  picking = open;
+  format.setAttribute("aria-expanded", open);
+  if (open) {
+    picker.hidden = false;
+    place();
+    highlight(chosen);
+  }
+  showPicker(open);
+  (open ? picker : format).focus({ preventScroll: true });
+}
+function chooseFormat(i) {
+  chosen = i;
+  rows.forEach((row, n) => row.setAttribute("aria-selected", n === chosen));
+  $("#value").textContent = rows[i].textContent;
+  $("#quality").hidden = rows[i].id === "png";
+  pick(false);
+}
+format.onclick = () => pick(!picking);
+format.onkeydown = (e) => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    pick(true);
+  }
+};
+picker.onkeydown = (e) => {
+  const next = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: rows.length - 1 }[e.key];
+  if (next !== undefined) highlight(next);
+  else if (e.key === "Enter" || e.key === " ") chooseFormat(active);
+  else if (e.key === "Tab") {
+    pick(false);
+    return;
+  } else if (e.key.length === 1) {
+    const i = rows.findIndex((row) =>
+      row.textContent.toLowerCase().startsWith(e.key.toLowerCase()),
+    );
+    if (i >= 0) highlight(i);
+  } else return;
+  e.preventDefault();
+};
+rows.forEach((row, i) => (row.onclick = () => chooseFormat(i)));
+dialog.addEventListener(
+  "pointerdown",
+  (e) => {
+    if (picking && !picker.contains(e.target) && !format.contains(e.target)) pick(false);
+  },
+  true,
+);
+options.onscroll = () => {
+  if (picking) pick(false);
+};
+window.addEventListener("resize", place);
+
+// Download applies only to this local illustration. No files or network requests are accepted.
+$("#download").onclick = async (e) => {
+  const button = e.currentTarget;
+  const session = exportSession;
+  button.disabled = true;
+  const image = $(".art"),
+    type = rows[chosen].id;
+  const canvas = document.createElement("canvas");
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const ctx = canvas.getContext("2d");
+  try {
+    if (!("filter" in ctx)) throw new Error("Filter unavailable");
+    ctx.filter = image.style.filter;
+    ctx.drawImage(image, 0, 0);
+    const file = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/" + type, quality / 100),
+    );
+    if (!file || file.type !== "image/" + type) throw new Error("Unsupported format");
+    if (!modal || session !== exportSession) return;
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "Alpine lake." + type;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    show(false);
+  } catch {
+    if (session === exportSession)
+      $("#message").textContent =
+        "This browser cannot export that preview. Try another format or browser.";
+  } finally {
+    button.disabled = false;
+  }
+};
+layout();
+render();

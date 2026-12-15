@@ -1,6 +1,6 @@
 # Air Glass component coverage
 
-[Web direction](glass-web.md) · [Material study](glass-rendering.md) · [Air matrix](COMPONENTS.md)
+[Web direction](glass-web.md) · [Motion by component](glass-motion.md#component-review) · [Material study](glass-rendering.md) · [Air matrix](COMPONENTS.md)
 
 This is a design review against Air 1.11.4. The [shared treatments](glass-web.md#one-language-across-the-interface)
 apply to a control wherever it appears. Start by checking the control on a
@@ -16,7 +16,9 @@ and a way to expose an inconsistent variant. Repeated contract names cover
 controls that share a primitive. Run the [common state checks](glass-web.md#interaction-rules)
 and [device checks](glass-web.md#device-and-accessibility-checks) for each applicable
 case. The [text roles](glass-web.md#typography) identify the copy to inspect
-in that example. A button inside a dialog still uses Action. The checks below
+in that example. A button inside a dialog still uses Action. Repeat each
+[motion check](glass-motion.md#component-review) with a fast reversal and
+with motion reduced. The checks below
 describe what to verify after approval.
 
 | Family                           | Air contract                                             | Text roles                    | What to compare                                                                                                                                                                                                               |

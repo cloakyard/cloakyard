@@ -7,6 +7,7 @@ import { roles } from "../docs/air/evidence/air-glass/typography.mjs";
 const read = (name) => readFileSync(new URL("../design/air/" + name, import.meta.url), "utf8");
 const coverage = read("glass-coverage.md");
 const proposal = read("glass-web.md");
+const motion = read("glass-motion.md");
 
 // These tables use plain names in their first two columns, without inline pipes.
 function rows(doc, first, second) {
@@ -59,6 +60,23 @@ for (const [family, , names] of checks) {
 }
 assert.deepEqual(used, new Set(typeNames), "Missing text role in component checks");
 const foundations = read("air.css");
+assert.deepEqual(
+  names(rows(motion, "Component", "Motion to review")),
+  families,
+  "Review motion and stable elements for each Air family",
+);
+const timing = rows(motion, "Air token", "Duration");
+assert.deepEqual(names(timing), [
+  "motion-press",
+  "motion-hover",
+  "motion-popover",
+  "motion-dialog",
+  "motion-exit",
+]);
+for (const [token, duration] of timing) {
+  const value = foundations.match(new RegExp(`--air-${token}:\\s*([^;]+);`));
+  assert.equal(value?.[1], duration, "Align Air Glass timing with " + token);
+}
 for (const [name, token] of Object.entries({
   action: "body",
   label: "label",
@@ -103,7 +121,7 @@ for (const [, reference] of map) {
   }
 }
 console.log(
-  `Air Glass covers ${families.length} families, ${typeNames.length} text roles, ${contract.length} contracts and ${hooks.size} Air CSS classes.`,
+  `Air Glass covers ${families.length} families, ${timing.length} motion timings, ${typeNames.length} text roles, ${contract.length} contracts and ${hooks.size} Air CSS classes.`,
 );
 
 // Test the geometry used by the drawings, independently of the machine's GPU.

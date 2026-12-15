@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 6 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 7 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -13,7 +13,7 @@ blue mark as **Light** in the inspector. The numeric fields stay opaque so
 that a minus sign is as clear as the digit beside it.
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Measurements](#shared-measurements) ·
-[Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
+[Motion](#motion) · [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [Glassloom study](glass-rendering.md)
 
 This proposal covers the Cloakyard web family, including product sites, installed
@@ -242,6 +242,32 @@ If a label reaches the reflective edge, give it more room or use a solid face.
 | A setting from a popover into a sheet   | Switch geometry, help, value and error state        | Change the containing surface and scroll region. Leave the switch beside its label.                    |
 | Export from desktop to a compact editor | Action identity, enabled state and result           | Use Air's named quiet icon in the compact header. Keep the completion action inside the output dialog. |
 
+## Motion
+
+**Follow the hand. Let the glass settle.** Drag Exposure through zero and
+back. The value, image and centre of the thumb change together. Only the
+glass around that point takes a moment to widen. Let go and the thumb rounds
+off around the exact value. The label, rail and hit area stay still.
+
+[![Air Glass in motion. Light desktop and dark phone controls over the same lake. Select to watch the interaction study.](../../docs/air/evidence/air-glass/motion.webp)](../../docs/air/evidence/air-glass/motion.mp4)
+
+[Watch the 9.7-second study](../../docs/air/evidence/air-glass/motion.mp4) ·
+[Try the offline example](glass-motion.md#try-the-study) ·
+[Motion for every component](glass-motion.md#component-review)
+
+- **Contact.** A button changes tone in place. A slider widens under the
+  pointer and relaxes during a pause. A switch follows a drag directly and
+  settles into its chosen side. Each response uses the same 120ms interval.
+- **Choice.** Preview follows the pointer. The selected mark and accessible
+  state change together on commit. Keyboard focus, edits, validation and
+  undo appear immediately. Keep numbers, text and focus rings steady.
+- **Opening.** Bring in a picker from its trigger and a sheet from the bottom.
+  The title, controls and actions arrive together. A second tap reverses the
+  current movement. Keep the document in place and accept input immediately.
+- **Stillness.** At rest, stop. Under reduced motion or forced colours,
+  use the final shape immediately, including during an interrupted gesture.
+  Never make movement the only way to understand a change.
+
 ## Interaction rules
 
 | State                     | Shared response                                                                                                                                                                                                     |
@@ -329,13 +355,9 @@ surface fill. Preserve semantic danger, invalid and disabled colours.
   including any generated click. Retain native page scrolling across a slider
   and provide a non-drag path. Escape resolves the innermost active operation.
 
-Use [Air motion and presence](contract.md#7-motion-and-shader-discipline).
-Animate the thumb width over 120ms. Position follows input
-immediately. Retarget from the current width on reversal. Drop the highlight on release.
-No travelling selection pill or delayed commit. Preserve 180ms popup and notice
-entry, 240ms dialog and working-panel entry, 160ms exit and the current sheet
-easing. Move focus immediately. On reversal only the incoming surface accepts
-input. Keep the document mounted throughout.
+Use the [shared timing and interruption rules](glass-motion.md#timing).
+Keep the control usable throughout. Never queue a second entrance or delay
+the next edit until the first animation ends.
 
 ## Component map
 

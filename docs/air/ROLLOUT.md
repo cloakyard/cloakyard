@@ -2,8 +2,8 @@
 
 ## Air Glass web direction
 
-The [specification](../../design/air/glass-web.md), [typography review](../../design/air/glass-web.md#typography)
-and [optical study](../../design/air/glass-rendering.md)
+The [specification](../../design/air/glass-web.md), [typography review](../../design/air/glass-web.md#typography),
+[motion study](../../design/air/glass-motion.md) and [optical study](../../design/air/glass-rendering.md)
 are available for review on `spec/air-glass-web`. No control changes, product
 adoption or deployment are included. Record a product here only after its
 own implementation review and release checks.

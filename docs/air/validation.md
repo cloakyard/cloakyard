@@ -40,7 +40,19 @@ second line for dimensions. Both now fit. Another 32 samples covered German,
 Arabic, Japanese and French text on phone and tablet rows. The [sheet comparison](evidence/air-glass/typography.webp)
 shows both ends of the scrolling area with actions pinned.
 
-These are synthetic material and layout checks. The [component map](../../design/air/glass-web.md#component-map)
+The [seventh review](../../design/air/glass-motion.md) covers motion for all
+21 families. The [standalone example](../../design/air/glass-motion.md#try-the-study)
+uses the existing Air presence controller. In headless Chromium, phone and
+desktop tests interrupted the opening at 60ms. Both exits began at the
+sampled pose. A repeated close kept the same animation. Enabling reduced
+motion during exit returned focus to Export. Other cases covered touch
+cancellation, a switch reversal, keyboard selection, nested dismissal,
+320px enlarged text and forced colours. The layout pass checked the dock,
+panel, actions, modal and picker bounds at all 14 inspection sizes.
+The [9.7-second film](evidence/air-glass/motion.mp4) uses sampled animation
+times. Device frame delivery, battery use and product behaviour remain open.
+
+These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.
 

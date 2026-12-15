@@ -1,0 +1,158 @@
+# Air Glass in motion
+
+[Web direction](glass-web.md#motion) · [Watch the study](../../docs/air/evidence/air-glass/motion.mp4) · [Review the controls](#component-review)
+
+Move the slider, stop halfway, then turn back. The thumb should feel attached
+to the pointer even as the glass changes shape. Open Export and press Escape
+before the sheet arrives. It should turn back from where you saw it last.
+These two moments are the tests for the rest of the family.
+
+[![The same image adjustment on a desktop and phone, with the value and thumb aligned.](../../docs/air/evidence/air-glass/motion.webp)](../../docs/air/evidence/air-glass/motion.mp4)
+
+## Timing
+
+Use the existing [Air timings](air.css) and [presence controller](presence.mjs).
+The [contract](contract.md#7-motion-and-shader-discipline) supplies the curves.
+Read the computed values when starting an effect. Keep the same duration on
+a phone, tablet or desktop. Change the origin and distance with the layout.
+
+| Air token      | Duration | What moves                                                                    |
+| -------------- | -------: | ----------------------------------------------------------------------------- |
+| motion-press   |    120ms | Button tone, the shape of a thumb and a switch settling into its chosen side. |
+| motion-hover   |    160ms | A directional link arrow can move 2px with a fine hover pointer.              |
+| motion-popover |    180ms | Pickers, popovers, notices, disclosures and a newly revealed tool dock.       |
+| motion-dialog  |    240ms | Dialog, sheet or working panel entering. A real completion can settle once.   |
+| motion-exit    |    160ms | Departing surface, its scrim and any outgoing dock.                           |
+
+Use `ease-out` for contact, small surfaces, desktop dialogs and scrims.
+Use `ease-sheet` for an edge sheet or working panel. Reserve `ease-in-out`
+for the reversible artwork already defined by Air. Keep brand animations
+and document effects on their own timelines.
+
+**Immediate means this input event.** Commit state, announce a change, show
+focus and update the editable value without waiting for a timer or animation.
+Read the latest pointer position on release. At 60Hz the next display
+opportunity is about 16.7ms away, at 120Hz about 8.3ms. Keep the input path
+short enough for that frame. Measure on the intended hardware.
+
+### Contact and release
+
+1. **Down.** A neutral face starts its [tone change](glass-web.md#proposed-material-values)
+   on contact. Release or leave clears it immediately. No compression, moving
+   label or second activation on touch. Keyboard activation stays immediate.
+2. **Move.** An 18px thumb widens to 22px on contact, up to 24px in travel.
+   Its height stays 18px. Clip the local highlight to the lens. Move the
+   centre directly with the value, including on reversal. Leave the
+   hit target and mapping alone. A switch has only 16px of centre travel.
+3. **Pause.** After one press interval without movement, ease toward 20px.
+   A new sample takes over from the visible width. Keep a switch’s confirmed
+   state until release. A continuous range updates its draft throughout.
+4. **Up.** Clear the highlight immediately and settle the outline to 18px.
+   A switch tap or Space updates its state immediately. Its thumb can settle
+   over the press interval. A new drag takes control straight away. Escape,
+   cancellation or lost capture restores the starting draft exactly once.
+
+[Glassloom’s slider comparison][lift] separates width from position. Its
+[switch reversals][turn] compare early and late turns and its [sheet study][sheet]
+tracks focus separately from the surface. Use those tests on the web.
+The distances and timings above are the Air Glass proposal.
+
+### Opening and interruption
+
+- A popup starts at the trigger edge, up to 4px away at 0.98 scale. A
+  centred dialog uses the same small offset. Fade the surface as one unit.
+  At 640px and below the modal becomes a full-width sheet. Translate it
+  from its own height without scaling or fading the contents. Fade the
+  scrim separately. Keep the heading and footer outside the scrolling body.
+- A working panel travels 12px from its attached edge. A compact dock
+  leaves 4px down while the panel comes in. At 536–1023px wide and below
+  500px high, bring the panel in from the inline edge. Keep the safe-area
+  inset stable. In an open panel a section can fade from 70% opacity.
+  Keep the image mounted and the next field ready on the first frame.
+- Sample the current transform and opacity before reversing. For a dock
+  or working panel, multiply the return duration by the fraction left to
+  travel. Ignore a repeated close. Make outgoing controls inert and release
+  their layer on completion or cancellation. Keep native focus containment
+  and restore the opener when its layer closes. Escape takes one layer at a time.
+- On a layout change, settle into the new orientation with the same draft.
+  On a live switch to reduced motion or forced colours, cancel movement and
+  settle to the current target immediately. Keep selection, position, progress
+  and focus visible. Removing that preference never replays an entrance.
+
+## Component review
+
+Use each row with its [interaction and type checks](glass-coverage.md#component-checks).
+The table defines the intended behaviour. The small study below exercises a subset.
+
+| Component                        | Motion to review                                                                          | What stays stable                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Buttons / icon actions           | Press, leave, return and release. Darken a light face or brighten a dark one.             | Label, focus, size and action count.                |
+| Text / multiline fields          | Show input, composition, focus and correction immediately.                                | Caret, selection, suffix and scroll.                |
+| Select                           | Open from the trigger. Flip the origin with placement. Let the OS animate native pickers. | Checked value while focus moves.                    |
+| Checkbox / radio                 | Replace the check, mixed mark or dot on the same event.                                   | Boundary, label and row height.                     |
+| Segmented choices                | Preview the candidate under the pointer. Move the marker once on release.                 | Committed selection until release. No sliding pill. |
+| Switch                           | Follow a drag, reverse and settle once. Restore a failed change.                          | Track, label and confirmed state during preview.    |
+| Slider / numeric entry           | Widen locally and follow zero crossings immediately.                                      | Thumb centre, numeric baseline and undo boundary.   |
+| Navigation / tool rail           | Reveal the dock as a unit. Expand in-flow header disclosures to intrinsic height.         | Existing rail, document and selected tool.          |
+| Dialog / sheet                   | Reverse during entry, resize and close a nested layer.                                    | Draft, focus ownership, scroll and safe insets.     |
+| Popover / context menu / tooltip | Reveal from the anchor. Hover hints wait 400ms. Keyboard hints appear immediately.        | Trigger and command order.                          |
+| Notices / toast / progress       | Reveal a notice once. Fill only to a measured value.                                      | Real progress, recovery action and announcements.   |
+| Lists / layers / history         | Update order or selection directly. Move only the dragged item with the hand.             | Reading order, viewport and active row identity.    |
+| Upload / drop zone               | Show the drop target immediately. A confirmed completion may settle once.                 | File identity, cancellation and truthful progress.  |
+| Rich writing                     | Reveal the formatting popup at the selection.                                             | Text runs, caret, composition and line breaks.      |
+| Signature / drawing              | Follow the pen sample immediately. Use contact feedback on tools only.                    | Stroke geometry, pressure and output.               |
+| Colour / curves / levels         | Follow the pointer through reversals. Update values together.                             | Sample coordinates and colour accuracy.             |
+| Canvas / document chrome         | Reveal just the controls. Keep pan and zoom attached to input.                            | Document aspect ratio, anchor and pixels.           |
+| Search / template / icon library | Show the picker once. Replace results directly as input changes.                          | Focus, query and active result.                     |
+| AI / privacy / recovery          | Reveal a disclosure or notice. Update real phase changes immediately.                     | Consent, retry and local work.                      |
+| PWA / install / update           | Reveal the available action once. Keep system prompts native.                             | Deferred choice and unsaved work.                   |
+| Landing / reading / footer       | Use the Air reading disclosure and link arrow. Keep artwork motion in its own bounds.     | Text, link targets and scroll restoration.          |
+
+## Try the study
+
+From the repository root, build a local HTML file with Node 24. The file
+includes the sample illustration, Air styles and presence code. Open it in
+a browser. No server, app checkout or network connection is needed to use it.
+
+```sh
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
+```
+
+- **Desktop.** Drag Exposure past zero, reverse, then press Escape while
+  holding. Try Preview and Apply. Drag from Vivid to Warm and back. Release
+  outside to keep the old preset.
+- **Phone and tablet.** Tap Adjust. Try a narrow split view and short
+  landscape. Open Export, then Format. Move to WebP and dismiss without
+  choosing. The illustration stays local. Download saves a sample copy
+  when the browser supports the selected encoder and Canvas filters.
+- **Keyboard.** Tab to a group and use the arrows. Toggle Preview with
+  Space. Open the picker, move focus and press Escape twice. The first
+  press restores Format. The next returns to Export.
+
+The [source](../../docs/air/evidence/air-glass/motion/index.html) is a
+standalone design example. It uses the [CSS approximation](glass-rendering.md#web-rendering-choices)
+and a simplified export form. Use the pinned Glassloom plates for optical
+comparison. The [film](../../docs/air/evidence/air-glass/motion.mp4) samples
+scripted browser interactions at 60 frames per second. It shows timing and
+composition. Measure delivered frame times separately.
+
+### Verification
+
+With Playwright and Chromium available, run the browser check on the packed file.
+The same `CHROME_PATH` and `PLAYWRIGHT_MODULE` overrides as the plate renderer apply.
+
+```sh
+node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
+```
+
+Profile a sustained drag, rapid open and close, and the first interaction
+after idle on a phone and a tablet. Check for missed frames, expensive
+backdrop updates and repeated layout. Prefer local transform and opacity,
+cache rail geometry for the gesture and avoid component renders per frame.
+Stop work when idle or hidden. If the material is expensive, switch to
+the opaque face while keeping the same input response. Repeat in WebKit,
+with a screen reader, enlarged text, reduced motion and forced colours.
+
+[lift]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#slider-lift-recoil-and-release
+[turn]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#switch-reversals-and-reduce-motion
+[sheet]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#sheet-motion-and-focus

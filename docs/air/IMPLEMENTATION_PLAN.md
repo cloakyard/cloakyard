@@ -7,6 +7,8 @@ step before changes to the shared controls. The [material study](../../design/ai
 provides a repeatable visual target for detached tools and their opaque fallback.
 Use the [type checks](../../design/air/glass-coverage.md#typography-checks)
 to compare text fit, baseline alignment and reflow across font stacks.
+Use the [motion study](../../design/air/glass-motion.md) for interrupted
+drags, presence, nested dismissal and a live reduced-motion change.
 
 After approval, start in the existing gallery. Compare a reversible preset,
 a signed adjustment and a nested export dialog side by side with their current
