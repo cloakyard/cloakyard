@@ -9,6 +9,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Check [floating controls at 1× and 2×](design/air/glass-rendering.md#control-sizes-and-contrast). Illustrate preview, selection and keyboard focus in the editor, picker and sheet.
 - [x] Align the paired control examples and [map the shared styles](design/air/glass-coverage.md) to all 21 families. Check coverage in CI and keep custom product checks explicit.
 - [x] Compare the [phone and tablet export layout](design/air/glass-web.md#phone-and-tablet-layouts) at all 14 contract sizes in both themes. Check sheet geometry, cutouts, keyboard space and enlarged controls separately.
+- [x] Map [text roles](design/air/glass-web.md#typography) across all 21 families. Measure the current and proposed stacks at 100% and 200% text, including phone and tablet [reflow samples](design/air/glass-coverage.md#typography-checks).
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.
 - [ ] Verify adoption separately in each affected web product. Keep physical-device and assistive-technology checks open until observed.

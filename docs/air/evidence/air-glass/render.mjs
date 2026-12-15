@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
-import { exportLayout, inspectionSizes, sizes } from "./layout.mjs";
+import { exportLayout, inspectionSizes, reviewSizes, sizes } from "./layout.mjs";
+import { roles, measureType } from "./typography.mjs";
 
 const [source, output] = process.argv.slice(2);
 assert(source && output, "Pass the Glassloom source directory and a separate output directory.");
@@ -51,8 +52,16 @@ try {
     resolve(import.meta.dirname, "../../../../design/air/contract.md"),
     "utf8",
   );
+  const plans = reviewSizes(contract).flatMap(([w, h]) =>
+    [false, true].flatMap((coarse) =>
+      [false, true].map((large) => ({ plan: exportLayout(w, h, { coarse, large }), large })),
+    ),
+  );
+  const typography = await page.evaluate(measureType, { roles, plans, sizes });
+  assert.equal(typography.cases, plans.length * 2);
+  assert.equal(typography.reflow, 32, "Missing translated samples");
   const { data, ...plates } = await page.evaluate(
-    async ({ glass, copy, illustration, layouts, sizes }) => {
+    async ({ glass, copy, illustration, layouts, sizes, roles, typography }) => {
       const adapter =
         (await navigator.gpu?.requestAdapter({ forceFallbackAdapter: true })) ||
         (await navigator.gpu?.requestAdapter());
@@ -344,8 +353,36 @@ try {
         }
         ctx.putImageData(frame, 0, 0);
       }
-      const data = {},
+      const data = { typography },
         out = { data };
+      const { family } = typography;
+      // Canvas has no font-variant-numeric. Only accept fixtures that already
+      // have equal digit advances. Check again for a different host font.
+      const metrics = make(1, 1);
+      function face(role, factor = 1) {
+        const { size, weight, tracking } = roles[role];
+        const px = size * 16 * factor;
+        return { font: `${weight} ${px}px ${family}`, letterSpacing: tracking * px + "px" };
+      }
+      const baselines = {};
+      for (const [name, role] of Object.entries(roles)) {
+        baselines[name] = {};
+        for (const factor of [1, 2]) {
+          Object.assign(metrics, face(name, factor));
+          const sample = metrics.measureText("Hg");
+          baselines[name][factor] = Math.round(
+            (sample.fontBoundingBoxAscent - sample.fontBoundingBoxDescent) / 2,
+          );
+          const digits = [..."0123456789"].map((d) => metrics.measureText(d).width);
+          if (Math.max(...digits) - Math.min(...digits) > 0.01)
+            throw new Error("Need tabular digits for " + name);
+          if (
+            sample.actualBoundingBoxAscent + sample.actualBoundingBoxDescent >
+            role.size * 16 * factor * role.leading
+          )
+            throw new Error("Check leading for " + name);
+        }
+      }
       const sheet = make(1856, 728);
       sheet.scale(2, 2);
       sheet.fillStyle = "#fafbfc";
@@ -353,7 +390,7 @@ try {
       const type = (text, x, y, font, ink, align = "center") => {
         sheet.fillStyle = ink;
         sheet.textAlign = align;
-        sheet.font = font + 'px "Liberation Sans",sans-serif';
+        sheet.font = font + "px " + family;
         sheet.fillText(text, x, y);
       };
       const input = scene("silk");
@@ -364,7 +401,7 @@ try {
       study.fillRect(0, 0, 928, 364);
       for (const [i, title] of ["Glassloom Regular", "Air Glass", "Opaque"].entries()) {
         study.textAlign = "center";
-        study.font = '18px "Liberation Sans", sans-serif';
+        study.font = "18px " + family;
         study.fillStyle = "#202329";
         study.fillText(title, 224 + i * 272, 38);
       }
@@ -372,7 +409,7 @@ try {
         const { surface, ink, mix } = palette(dark);
         const y = 56 + 144 * dark;
         study.fillStyle = "#525b68";
-        study.font = '16px "Liberation Sans",sans-serif';
+        study.font = "16px " + family;
         study.textAlign = "left";
         study.fillText(dark ? "Dark" : "Light", 24, y + 69);
         const v = dark ? "dark" : "light";
@@ -395,9 +432,9 @@ try {
           for (let j = 0; j < b.length; j += 4) min = Math.min(min, ratio(b.slice(j, j + 3), ink));
           data[v][["raw", "air", "solid"][i]] = min;
           ctx.fillStyle = themes[dark].ink;
-          ctx.font = '500 28px "Liberation Sans",sans-serif';
+          Object.assign(ctx, face("action", 2));
           ctx.textAlign = "center";
-          ctx.fillText("Exposure", 256, 138);
+          ctx.fillText("Exposure", 256, 128 + baselines.action[2]);
           study.save();
           study.beginPath();
           study.roundRect(x, y, 256, 128, 14);
@@ -435,7 +472,7 @@ try {
         const x = [88, 128, 168][j],
           image = scene("split", x);
         test.fillStyle = "#525b68";
-        test.font = '16px "Liberation Sans"';
+        test.font = "16px " + family;
         test.textAlign = "center";
         test.fillText(["−40 px", "Centred", "+40 px"][j], 148 + 264 * j, 36);
         for (let dark = 0; dark <= 1; dark++) {
@@ -478,7 +515,7 @@ try {
       // Matched pairs must keep the content, state and drawing coordinates.
       // Exclude paint colours so a palette change alone always passes.
       const traces = new Map();
-      function drawingTools(ctx, colors, scale, pair) {
+      function drawingTools(ctx, colors, scale, pair, textScale = 1) {
         const commands = pair ? [] : null;
         function verifyPair() {
           const trace = JSON.stringify(commands);
@@ -508,13 +545,22 @@ try {
             ctx.stroke();
           }
         }
-        function label(value, x, y, size = 14, fill = colors.ink, align = "center") {
-          commands?.push(["label", value, x, y, size, align]);
-          ctx.font = `500 ${size}px "Liberation Sans",sans-serif`;
-          ctx.textBaseline = "middle";
+        function label(
+          value,
+          x,
+          y,
+          role = "action",
+          fill = colors.ink,
+          align = "center",
+          baseline = role,
+        ) {
+          const line = y + baselines[baseline][textScale];
+          commands?.push(["label", value, x, line, role, align]);
+          Object.assign(ctx, face(role, textScale));
+          ctx.textBaseline = "alphabetic";
           ctx.textAlign = align;
           ctx.fillStyle = fill;
-          ctx.fillText(value, x, y + 0.5);
+          ctx.fillText(value, x, line);
         }
         function rule(x, y, x2, y2, stroke = colors.ink, lineWidth = 1.6) {
           commands?.push(["rule", x, y, x2, y2, lineWidth]);
@@ -602,12 +648,13 @@ try {
           if (!primary)
             box(x + 0.5, y + 0.5, w - 1, h - 1, h / 2, null, dark ? "#eef6ff36" : "#24345030");
         }
-        async function actions(x, y, w, h, verb, held) {
-          const half = (w - 12) / 2;
+        async function actions(x, y, w, h, verb, held, stacked = false) {
+          const half = stacked ? w : (w - 12) / 2;
           await button(x, y, half, h, false, held === "secondary");
           label("Cancel", x + half / 2, y + h / 2);
-          await button(x + half + 12, y, half, h, true, held === "primary");
-          label(verb, x + w - half / 2, y + h / 2, 14, colors["on-action"]);
+          const lastY = stacked ? y + h + 12 : y;
+          await button(x + w - half, lastY, half, h, true, held === "primary");
+          label(verb, x + w - half / 2, lastY + h / 2, "action", colors["on-action"]);
         }
         async function raised(x, y, w, h, role) {
           // Contact and diffuse shadows from the Air elevation table.
@@ -724,10 +771,10 @@ try {
         }
         function metadata(x, y, state = true) {
           choice(x + sizes.choice / 2, y, "checkbox", state);
-          label("Keep metadata", x + sizes.choice + sizes.choiceGap, y, 14, colors.ink, "left");
+          label("Keep metadata", x + sizes.choice + sizes.choiceGap, y, "body", colors.ink, "left");
         }
         async function previewSwitch(x, y, w, on = true) {
-          label("Preview", x, y, 14, colors.ink, "left");
+          label("Preview", x, y, "body", colors.ink, "left");
           await toggle(x + w - sizes.switchWidth, y - sizes.switchHeight / 2, on);
         }
         async function range(x, y, w, fraction, origin = 0, moving = false) {
@@ -755,7 +802,17 @@ try {
           }
         }
         async function dialogTitle(name, x, cy, closeX) {
-          label(name, x, cy, 21, colors.ink, "left");
+          const lines = name.split("\n");
+          const lineHeight = roles.title.size * 16 * textScale * roles.title.leading;
+          for (const [i, line] of lines.entries())
+            label(
+              line,
+              x,
+              cy + (i - (lines.length - 1) / 2) * lineHeight,
+              "title",
+              colors.ink,
+              "left",
+            );
           await button(closeX - 16, cy - 16, 32, 32);
           for (const s of [-1, 1]) rule(closeX - 6, cy + s * 6, closeX + 6, cy - s * 6);
         }
@@ -799,26 +856,26 @@ try {
           ctx.lineCap = "round";
           const { box, rule, label, well, range, metadata, previewSwitch, button, verifyPair } =
             drawingTools(ctx, colors, 2, "details");
-          const left = (text, x, y) => label(text, x, y, 14, colors.ink, "left");
+          const left = (text, x, y, role = "label") => label(text, x, y, role, colors.ink, "left");
           box(0, 0, 960, 156, 0, colors.surface);
           for (const x of [320, 640]) rule(x + 0.5, 24, x + 0.5, 132, colors.line, 1);
           left("File name", 24, 33);
           well(24, 54, 272, 44, { focus: true });
-          label("Alpine/Lake", 38, 76, 16, colors.ink, "left");
-          label(".jpg", 282, 76, 14, colors["ink-secondary"], "right");
+          label("Alpine/Lake", 38, 76, "editable", colors.ink, "left");
+          label(".jpg", 282, 76, "note", colors["ink-secondary"], "right", "editable");
           box(24, 113, 14, 14, 7, null, colors.danger, 1.5);
           rule(31, 116.5, 31, 120.5, colors.danger);
           box(30, 122.4, 2, 2, 1, colors.danger);
-          label("Remove the slash from the name.", 46, 120, 13, colors.danger, "left");
+          label("Remove the slash from the name.", 46, 120, "note", colors.danger, "left");
           metadata(344, 33, "mixed");
           await previewSwitch(512, 33, 104, false);
           left("Quality", 344, 82);
           well(520, 60, 68, 44);
-          label("85", 576, 82, 16, colors.ink, "right");
-          label("%", 596, 82, 13, colors["ink-secondary"], "left");
+          label("85", 576, 82, "editable", colors.ink, "right");
+          label("%", 596, 82, "note", colors["ink-secondary"], "left", "editable");
           await range(356, 130, 248, 0.85, 0, true);
-          left("Preparing images", 664, 33);
-          label("3 of 5", 936, 33, 14, colors["ink-secondary"], "right");
+          left("Preparing images", 664, 33, "body");
+          label("3 of 5", 936, 33, "body", colors["ink-secondary"], "right");
           box(664, 57, 272, 6, 3, colors.line);
           box(664, 57, (272 * 3) / 5, 6, 3, colors.accent);
           label("Cancel", 754, 110);
@@ -856,22 +913,22 @@ try {
           box(0, 0, 480, 544, 0, colors.scrim);
           ctx.translate(48, 32);
           await raised(0, 0, 384, 480, "dialog");
-          const left = (text, x, y) => label(text, x, y, 14, colors.ink, "left");
+          const left = (text, x, y, role = "label") => label(text, x, y, role, colors.ink, "left");
           await dialogTitle("Export options", 24, 38, 338);
           left("File name", 24, 88);
           well(24, 106, 336, 40);
-          left("Alpine lake", 38, 126);
-          label(".jpg", 346, 126, 14, colors["ink-secondary"], "right");
+          left("Alpine lake", 38, 126, "body");
+          label(".jpg", 346, 126, "note", colors["ink-secondary"], "right", "body");
           await segments(24, 166, 336, ["JPEG", "WebP", "PNG"], 0);
           left("Quality", 24, 242);
           well(264, 226, 68, 32);
-          label("85", 320, 242, 14, colors.ink, "right");
-          label("%", 340, 242, 13, colors["ink-secondary"], "left");
+          label("85", 320, 242, "body", colors.ink, "right");
+          label("%", 340, 242, "note", colors["ink-secondary"], "left", "body");
           await range(36, 278, 312, 0.85);
           left("Size", 24, 314);
           for (const [i, name] of ["Original", "Half"].entries()) {
             choice(181 + 107 * i, 314, "radio", !i);
-            left(name, 202 + 107 * i, 314);
+            left(name, 202 + 107 * i, 314, "body");
           }
           metadata(24, 366);
           await previewSwitch(256, 366, 104);
@@ -897,7 +954,9 @@ try {
           cancel,
           download,
         } = plan;
-        if (viewport.h < plan.bodyHeight) throw new Error("A still image must expose all settings");
+        const enlarged = plan.textScale === 2;
+        if (!enlarged && viewport.h < plan.bodyHeight)
+          throw new Error("A still image must expose all settings");
         const colors = themes[dark];
         const ctx = make(width * scale, height * scale);
         const pair =
@@ -914,7 +973,7 @@ try {
           previewSwitch,
           dialogTitle,
           verifyPair,
-        } = drawingTools(ctx, colors, scale, pair);
+        } = drawingTools(ctx, colors, scale, pair, plan.textScale);
         ctx.scale(scale, scale);
         ctx.lineCap = "round";
         const artWidth = Math.max(width, height * 1.5);
@@ -928,7 +987,19 @@ try {
         box(0, 0, width, height, 0, colors.scrim);
         ctx.translate(frame.x, frame.y);
         await raised(0, 0, frame.w, frame.h + (plan.sheet ? sizes.dialog : 0), "dialog");
-        await dialogTitle("Export image", viewport.x, plan.titleY, plan.dismiss.x + 22);
+        await dialogTitle(
+          enlarged ? "Export\nimage" : "Export image",
+          viewport.x,
+          plan.titleY,
+          plan.dismiss.x + 22,
+        );
+        ctx.save();
+        if (enlarged) {
+          ctx.beginPath();
+          ctx.rect(0, viewport.y, width, viewport.h);
+          ctx.clip();
+          if (state === "end") ctx.translate(0, viewport.h - plan.bodyHeight);
+        }
         ctx.save();
         ctx.beginPath();
         ctx.roundRect(preview.x, preview.y, preview.w, preview.h, sizes.row);
@@ -936,25 +1007,49 @@ try {
         ctx.drawImage(art, preview.x, preview.y, preview.w, preview.h);
         ctx.restore();
         const nameX = plan.inline ? preview.x : preview.x + preview.w + 12;
-        const nameY = plan.inline ? preview.y + preview.h + 22 : preview.y + preview.h / 2 - 11;
-        label("Alpine lake", nameX, nameY, 14, colors.ink, "left");
-        label("1800 × 1200 px", nameX, nameY + 22, 13, colors["ink-secondary"], "left");
+        const nameY = enlarged
+          ? preview.y + 21
+          : plan.inline
+            ? preview.y + preview.h + 22
+            : preview.y + preview.h / 2 - 11;
+        label("Alpine lake", nameX, nameY, "body", colors.ink, "left");
+        if (enlarged) {
+          label("1800 ×", nameX, nameY + 44, "note", colors["ink-secondary"], "left");
+          label("1200 px", nameX, nameY + 83, "note", colors["ink-secondary"], "left");
+        } else label("1800 × 1200 px", nameX, nameY + 22, "note", colors["ink-secondary"], "left");
         const { x, y, w, h } = format;
-        label("Format", x, y - 18, 14, colors.ink, "left");
+        label("Format", x, y - (enlarged ? 30 : 18), "label", colors.ink, "left");
         well(x, y, w, h, { focus: state === "focus" });
         const cy = y + h / 2;
-        label("JPEG", x + 12, cy, plan.coarse ? 16 : 14, colors.ink, "left");
+        label("JPEG", x + 12, cy, plan.editable, colors.ink, "left");
         const rise = state === "open" ? -2 : 2;
         for (const s of [-1, 1]) rule(x + w - 20 + 4 * s, cy - rise, x + w - 20, cy + rise);
         const qy = quality.y + quality.h / 2;
-        label("Quality", x, qy, 14, colors.ink, "left");
-        well(quality.x, quality.y, quality.w - 28, quality.h);
-        label("85", x + w - 40, qy, plan.coarse ? 16 : 14, colors.ink, "right");
-        label("%", x + w - 20, qy, 13, colors["ink-secondary"], "left");
+        label("Quality", x, qy, "label", colors.ink, "left");
+        well(quality.x, quality.y, quality.w - plan.suffix, quality.h);
+        label("85", x + w - plan.suffix - 12, qy, plan.editable, colors.ink, "right");
+        label(
+          "%",
+          x + w - plan.suffix + 8,
+          qy,
+          "note",
+          colors["ink-secondary"],
+          "left",
+          plan.editable,
+        );
         await range(slider.x + 12, slider.y + slider.h / 2, slider.w - 24, 0.85);
         metadata(plan.metadata.x, plan.metadata.y + plan.metadata.h / 2);
         await previewSwitch(setting.x, setting.y + setting.h / 2, setting.w);
-        await actions(cancel.x, cancel.y, download.x + download.w - cancel.x, cancel.h, "Download");
+        ctx.restore();
+        await actions(
+          cancel.x,
+          cancel.y,
+          download.x + download.w - cancel.x,
+          cancel.h,
+          "Download",
+          undefined,
+          plan.stacked,
+        );
         if (state === "open") {
           const top = y + h + 8;
           await raised(x, top, w, 3 * h + 16, "menu");
@@ -965,13 +1060,31 @@ try {
           rule(tick - 2, ty + 4, tick + 6, ty - 4, colors.accent, 2);
           box(x + 9, top + 9 + h, w - 18, h - 2, sizes.row - 1, null, colors.accent, 2);
           for (const [i, name] of ["JPEG", "WebP", "PNG"].entries())
-            label(name, x + 20, ty + i * h, 14, colors.ink, "left");
+            label(name, x + 20, ty + i * h, "body", colors.ink, "left");
         }
         if (pair) verifyPair();
         return ctx.canvas;
       }
       async function exportStudies() {
         const { desktop, small, portrait, tablet, landscape } = layouts;
+        // Same narrow sheet, then both ends of its scrolling body at 200% text.
+        const { normal, enlarged } = layouts.reading;
+        const fold = enlarged.viewport.y + enlarged.viewport.h;
+        if (
+          fold < enlarged.format.y + enlarged.format.h ||
+          fold > enlarged.quality.y ||
+          enlarged.viewport.y + enlarged.bodyHeight - enlarged.viewport.h > enlarged.quality.y
+        )
+          throw new Error("The two text samples must show every field in full");
+        const reading = make((normal.width * 3 + 32) * 2, normal.height * 2);
+        reading.drawImage(await exportScene(normal, 0), 0, 0);
+        for (const [i, state] of ["start", "end"].entries())
+          reading.drawImage(
+            await exportScene(enlarged, 1, state),
+            (i + 1) * (normal.width + 16) * 2,
+            0,
+          );
+        out.typography = reading.canvas.toDataURL("image/webp", 0.98);
         const picker = make(992 * 2, 568 * 2);
         const open = await exportScene(desktop, 0, "open");
         picker.drawImage(open, 656 - desktop.width, 568 - desktop.height);
@@ -998,7 +1111,7 @@ try {
         grid.fillRect(0, 0, grid.canvas.width, grid.canvas.height);
         grid.imageSmoothingQuality = "high";
         grid.fillStyle = themes[0].ink;
-        grid.font = '500 18px "Liberation Sans",sans-serif';
+        grid.font = "500 18px " + family;
         grid.textAlign = "center";
         for (const [index, plan] of layouts.profiles.entries()) {
           const { width, height } = plan;
@@ -1095,24 +1208,23 @@ try {
             rule(72.5, 40, 72.5, 56, colors["line-control"], 1);
             for (const x of [96, 208]) rule(x - 6, 48, x + 6, 48);
             rule(208, 42, 208, 54);
-            label("100%", 152, 48);
+            label("100%", 152, 48, "body");
           }
 
           const options = ["Natural", "Vivid", "Warm", "Cool", "Mono"];
-          const cell = compact ? 52 : 76,
-            target = compact ? 44 : 40,
-            groupWidth = 4 + options.length * (cell + 4);
+          // Share the same 260px of compact target space by label length.
+          const widths = compact ? [64, 44, 54, 46, 52] : options.map(() => 76);
+          const target = compact ? sizes.touch : sizes.normal;
+          let groupWidth = sizes.inset;
+          const cells = widths.map((cell) => {
+            const centre = groupWidth + cell / 2;
+            groupWidth += cell + sizes.gap;
+            return [centre, compact ? cell - 12 : 52];
+          });
+          groupWidth += sizes.inset - sizes.gap;
           const left = compact ? (width - groupWidth) / 2 : 24;
           const top = height - (compact ? 16 : 24) - target - 8;
-          const step = cell + 4;
-          const span = compact ? 46 : 48;
-          await surface(
-            left,
-            top,
-            groupWidth,
-            target + 8,
-            options.map((_, i) => [4 + step * i + cell / 2, span]),
-          );
+          await surface(left, top, groupWidth, target + 8, cells);
           if (scale === 2 && !compact && !dark) {
             await presets("rest");
             await inspector();
@@ -1134,8 +1246,10 @@ try {
           async function presets(state) {
             const active = state === "focus" ? 2 : 1;
             for (const [i, option] of options.entries()) {
-              const x = left + 4 + step * i,
-                y = top + 4;
+              const cell = widths[i],
+                [centre, span] = cells[i];
+              const x = left + centre - cell / 2,
+                y = top + sizes.inset;
               if (state === "focus" && i === active) {
                 box(x - 6, y - 6, cell + 12, target + 12, target / 2 + 6, colors.surface);
                 box(x - 4, y - 4, cell + 8, target + 8, target / 2 + 4, null, colors.accent, 2);
@@ -1145,9 +1259,15 @@ try {
               } else if (state === "preview" && i === 2) {
                 box(x, y, cell, target, target / 2, colors["surface-hover"]);
               }
-              label(option, x + cell / 2, y + target / 2);
-              if (ctx.measureText(option).width > span)
-                throw new Error("Unmeasured label pixels for " + option);
+              label(option, left + centre, y + target / 2);
+              const m = ctx.measureText(option);
+              if (
+                Math.max(m.width, 2 * m.actualBoundingBoxLeft, 2 * m.actualBoundingBoxRight) >
+                  span ||
+                m.actualBoundingBoxAscent - baselines.action[1] > 10 ||
+                m.actualBoundingBoxDescent + baselines.action[1] > 10
+              )
+                throw new Error("Unmeasured label pixels for " + option + " in " + span);
             }
           }
 
@@ -1155,14 +1275,14 @@ try {
             ctx.save();
             ctx.translate(696, 72);
             await raised(0, 0, 304, 400, "panel");
-            label("Adjust", 24, 38, 21, colors.ink, "left");
-            label("Reset", 280, 38, 14, colors["ink-secondary"], "right");
+            label("Adjust", 24, 38, "title", colors.ink, "left");
+            label("Reset", 280, 38, "action", colors["ink-secondary"], "right");
             await segments(24, 66, 256, ["Light", "Color"], 0);
             const measure = async (title, y, value, unit, amount) => {
-              label(title, 24, y, 14, colors.ink, "left");
+              label(title, 24, y, "label", colors.ink, "left");
               well(172, y - 16, 80, 32);
-              label(value, 242, y, 14, colors.ink, "right");
-              label(unit, 260, y, 13, colors["ink-secondary"], "left");
+              label(value, 242, y, "body", colors.ink, "right");
+              label(unit, 260, y, "note", colors["ink-secondary"], "left", "body");
               await range(36, y + 36, 232, (amount + 1) / 2, 0.5);
             };
             await measure("Exposure", 146, "−0.6", "EV", -0.3);
@@ -1199,7 +1319,13 @@ try {
       copy,
       illustration: illustration.toString("base64"),
       sizes,
+      roles,
+      typography,
       layouts: {
+        reading: {
+          normal: exportLayout(320, 614),
+          enlarged: exportLayout(320, 614, { large: true }),
+        },
         profiles: inspectionSizes(contract).map(([w, h]) =>
           exportLayout(w, h, { coarse: w <= 1024 }),
         ),

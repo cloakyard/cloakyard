@@ -97,9 +97,10 @@ tinted backing before painting state, text or icons.
 | Compact presets · 284 × 52  |  10.27:1 |  10.25:1 |  8.65:1 |  8.65:1 |
 
 Sample a 20px-high band centred on each foreground item. Use 20px width for
-an icon, 44px for the zoom value, 46px for a compact preset and 48px for a wide
-preset. Require full tint coverage at every sampled pixel. Check the outer
-labels first when a translation, type size or corner changes.
+an icon, 44px for the zoom value and 52px for a wide preset. The compact
+bands measure 52, 32, 42, 34 and 40px across, following label width. Check
+both the advance and the ink bounds of each preset. Require full tint coverage
+at every sampled pixel. Repeat after a font, translation or corner change.
 
 Test the opaque states separately. In light and dark respectively, `ink` on
 the preview fill measures 13.40:1 and 11.42:1. The accent mark and focus ring
@@ -253,8 +254,14 @@ The calibration scenes use paths and colour stops. The editor uses the
 [alpine illustration](../../docs/air/evidence/air-glass/alpine.webp) generated
 for the original Air Glass study. The renderer reads light and dark colours
 from [Air CSS](air.css) and draws the controls as static annotations.
-These captures use Chromium 156.0.8078.79, SwiftShader, Playwright 1.62.1 and
-Liberation Sans.
+These captures use Chromium 156.0.8078.79, SwiftShader and Playwright 1.62.1.
+On the Linux host the proposed [type stack](glass-web.md#typography) resolves
+to Noto Sans. The current Air stack resolves to Liberation Sans. Both resolve
+400 and 500 to their regular face on this host. The renderer measures both
+stacks using browser text at 100% and 200% before drawing the proposed one.
+Canvas places each line from the font’s ascent and descent. A suffix shares
+the value’s baseline. The renderer requires equal digit advances for these
+fixtures because Canvas lacks the CSS tabular numeral switch.
 
 From the Cloakyard repository root, supply the local Glassloom checkout and a
 fresh output directory. Use Node 24 with Playwright and a WebGPU-capable
@@ -267,8 +274,8 @@ node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-glass-re
 
 The renderer prints the measurements as JSON and writes `material.png`,
 `labels.png`, `split.png`, `editor.webp`, `states.png`, `family.webp`,
-`press.png`, `details.png`, `export.webp`, `touch.webp`, `landscape.webp`
-and `viewports.webp`. The [responsive checks](glass-coverage.md#responsive-export-checks)
+`press.png`, `details.png`, `export.webp`, `touch.webp`, `landscape.webp`,
+`typography.webp` and `viewports.webp`. The [responsive checks](glass-coverage.md#responsive-export-checks)
 use the same export layout for all the device figures. The contact sheet
 uses 1× frames. The larger detail figures use 2× frames. For matched
 light and dark examples the renderer compares drawing operations, label

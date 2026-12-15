@@ -5,6 +5,8 @@
 The [web direction](../../design/air/glass-web.md) has a separate approval
 step before changes to the shared controls. The [material study](../../design/air/glass-rendering.md)
 provides a repeatable visual target for detached tools and their opaque fallback.
+Use the [type checks](../../design/air/glass-coverage.md#typography-checks)
+to compare text fit, baseline alignment and reflow across font stacks.
 
 After approval, start in the existing gallery. Compare a reversible preset,
 a signed adjustment and a nested export dialog side by side with their current

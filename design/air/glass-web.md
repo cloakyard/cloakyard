@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 5 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 6 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -12,7 +12,7 @@ trees and the right end catches the sunset. **Vivid** holds the same short
 blue mark as **Light** in the inspector. The numeric fields stay opaque so
 that a minus sign is as clear as the digit beside it.
 
-[Design changes](#what-would-change-in-air) · [Measurements](#shared-measurements) ·
+[Design changes](#what-would-change-in-air) · [Typography](#typography) · [Measurements](#shared-measurements) ·
 [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [Glassloom study](glass-rendering.md)
 
@@ -52,12 +52,13 @@ an inspector, tab strip or format choice.
 
 ### What would change in Air
 
-| Existing rule                                                   | Proposed exception                                                                                                         |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [Matte surfaces](contract.md#matte-surfaces-and-precise-edges)  | Allow a lit edge on pressable faces, a recessed value surface and a bounded tint on detached tools and panels over images. |
-| [Geometry](contract.md#geometry)                                | Use the role-specific curves below, including on solid backgrounds. Keep all hit areas fixed.                              |
-| [Press](contract.md#action-states-and-stability)                | Change face brightness in place. Remove the inherited 0.98 scale from these actions.                                       |
-| [Immediate selection](contract.md#choice-anatomy-and-semantics) | Allow reversible pointer preview before release. Commit and update the marker in the same event.                           |
+| Existing rule                                                   | Proposed exception                                                                                                                                                  |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Matte surfaces](contract.md#matte-surfaces-and-precise-edges)  | Allow a lit edge on pressable faces, a recessed value surface and a bounded tint on detached tools and panels over images.                                          |
+| [Geometry](contract.md#geometry)                                | Use the role-specific curves below, including on solid backgrounds. Keep all hit areas fixed.                                                                       |
+| [Press](contract.md#action-states-and-stability)                | Change face brightness in place. Remove the inherited 0.98 scale from these actions.                                                                                |
+| [Immediate selection](contract.md#choice-anatomy-and-semantics) | Allow reversible pointer preview before release. Commit and update the marker in the same event.                                                                    |
+| [Type](contract.md#type)                                        | Add `system-ui` before the generic sans fallback. Use the same action size for buttons and segments, and the same reading size for checkbox, radio and switch text. |
 
 All other Air rules continue to apply. A new control should reuse the closest
 role, state behaviour and input semantics below. Record any genuinely new
@@ -117,6 +118,73 @@ field and 48px actions. Keep touch targets when a hardware keyboard is attached 
 [Inspect all 14 sizes in both themes](../../docs/air/evidence/air-glass/viewports.webp)
 · [Layout checks and limitations](glass-coverage.md#responsive-export-checks)
 
+## Typography
+
+**Light belongs on the rim. Type stays still.** Watch the word **Warm**
+in the [preset sequence](#one-selection-three-states). Its position, weight
+and spacing hold through preview, selection and focus. The mark moves.
+Use that same behaviour for a tab, a menu command and a primary action.
+Keep the letters at full opacity, clear of the lens, with no shadow,
+outline or colour sampled from the image.
+
+Use Air’s native UI family with one proposed fallback change,
+`-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif`.
+It lets the system choose the face on Android and Linux without downloading
+fonts. Some systems map 400 and 500 to the same face. The title, label and
+value must still be distinct through size, position and space.
+
+| Text role | Size (rem) | Weight | Line height | Tracking (em) | Use                                                                                                                    |
+| --------- | ---------: | -----: | ----------: | ------------: | ---------------------------------------------------------------------------------------------------------------------- |
+| Title     |      1.375 |    500 |        1.25 |         -0.02 | 22px for the task heading in an inspector, dialog or sheet.                                                            |
+| Action    |      0.875 |    500 |         1.4 |             0 | 14px for buttons, tabs, segments, rail tools and named commands.                                                       |
+| Label     |     0.8125 |    500 |         1.4 |             0 | 13px for a field name, group heading or menu section.                                                                  |
+| Body      |      0.875 |    400 |         1.5 |             0 | 14px for values, menu options, settings, rows, notices and progress.                                                   |
+| Editable  |          1 |    400 |         1.5 |             0 | 16px minimum for fields and select triggers at ≤640px or with a coarse pointer, including tablets. Use Body otherwise. |
+| Note      |     0.8125 |    400 |         1.5 |             0 | 13px for suffixes, shortcuts, dimensions, hints and inline corrections.                                                |
+| Meta      |       0.75 |    400 |         1.5 |             0 | 12px floor for optional timestamps or provenance. Keep essential instructions at Note or larger.                       |
+
+Sizes in pixels assume a 16px root. Use Air’s relative `text-body`,
+`text-label`, `text-editable` and `text-meta` sizes. Line heights are
+unitless. Keep sentence case and native tracking on controls. Reserve the
+slightly tighter setting for titles where the script allows it. Keep
+`ink` for decisions and values, `ink-secondary` for context and `on-action`
+on the primary face. Check small text against the [actual backing](glass-rendering.md#the-label-sets-the-limit)
+in both themes, including the pressed state.
+
+### Reading the controls
+
+- **Labels and actions.** Leave 8px between a label and its field. Centre the
+  text line within the face. Let a second line grow the row. Allow space
+  for the marker, check or shortcut even before selection. Keep the same
+  baseline when a spinner replaces an icon.
+- **Numbers and units.** Align values to the inline end. Use
+  `font-variant-numeric: tabular-nums` for dimensions, percentages, zoom,
+  progress and aligned counts. Reserve the widest formatted value, including
+  sign and decimal separator. Align the unit to the value’s baseline in its
+  own slot. Keep localized punctuation, draft input and the caret intact.
+  Use monospace only for code and machine identifiers.
+- **Reading and writing.** Keep the [Air display scale](contract.md#type)
+  for landing and reading pages. Body prose stays at 1–1.125rem with 1.6
+  line height on an opaque surface. Apply the control roles to the toolbar.
+  Preserve the author’s fonts, line breaks, signatures and exported pixels.
+
+### At twice the text size
+
+![A 320px export sheet at normal text size, then the top and bottom of the same sheet at 200% text. The title wraps and both actions remain visible.](../../docs/air/evidence/air-glass/typography.webp)
+
+At 320px wide, **Export image** takes two lines beside Close. The image
+dimensions wrap between measurements. Cancel and Download stack in reading
+order. The last two views show the same 284px scrolling area at the start
+and end of the form. The filename, quality and choices stay intact.
+
+Size the row from the shaped text, including fallback glyphs. Follow
+[Glassloom’s field study][field-type] by checking selection, caret and
+composition against that same text. On the web, let native editing and
+wrapping do the work. Grow the surface before tightening its gutters.
+Keep words intact where possible, allow long filenames to break and move
+an overflowing tool group into a labelled picker. Test [text enlargement](glass-coverage.md#typography-checks)
+and browser zoom independently.
+
 ## Shared measurements
 
 Use the [Air foundations](contract.md#3-portable-foundations) on every surface.
@@ -125,7 +193,7 @@ are proposed additions. Product styles continue to consume the family values.
 
 | Property        | Rule                                                                                                                                                                                                                                                      |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Type            | `font`, sentence case, 400 body and 500 labels. Use `text-body` for actions, `text-label` for supporting labels, tabular values and 20–24px workspace headings. Preserve relative sizing.                                                                 |
+| Type            | Follow the [seven text roles](#typography) across themes and input methods. Let text reflow and preserve the minimum target.                                                                                                                              |
 | Icons and space | Lucide at 1.6 stroke, 16–18px action icons. Keep 8px within a control, 12px between related controls, 24px between tasks and 16px button side padding.                                                                                                    |
 | Corners         | A 5px checkbox, 10px row or chip, 14px field, 18px popup, 24px floating panel and 26px dialog. Round only the upper corners of a sheet. Leave edges attached to the viewport square.                                                                      |
 | Targets         | 40px normal. Reserve 32px for dense fine-pointer controls. Provide at least 44×44px on coarse input at every width, including secondary actions. Keep 48px compact editor Cancel and Apply targets. Centre a 32px circular dismiss face in a 44px target. |
@@ -200,8 +268,9 @@ Each crop is 320px wide. The picture is held still to isolate the feedback.
    tile. Tab away and only the outline disappears. Lifting a finger over
    Warm commits the same selection without adding a keyboard ring.
 
-The compact group fits five 52×44px targets, four 4px gaps and two 4px
-insets in 284px. Use these dimensions only while the labels fit. For longer
+In this 284px group the five 44px-high targets measure 64, 44, 54, 46 and
+52px across. Four 4px gaps and two 4px insets complete the row. The longer
+word **Natural** gets more room. Measure the actual labels first. For longer
 translations or larger text, wrap or open a labelled picker with the same
 choices, order and current value. Preserve the selected name in the trigger.
 
@@ -404,6 +473,7 @@ feature tests alongside visual comparisons.
 
 [press]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#opaque-button-presses
 [loom]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md
+[field-type]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#linux-field-typography
 [toolbar]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#shared-toolbar-capsule
 [picker]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#desktop-segmented-picker
 [slider]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#desktop-glass-slider

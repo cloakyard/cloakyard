@@ -7,6 +7,10 @@ export function inspectionSizes(contract) {
   return Array.from(table.matchAll(/(\d+)×(\d+)/g), ([, w, h]) => [Number(w), Number(h)]);
 }
 
+export function reviewSizes(contract) {
+  return [...inspectionSizes(contract), [639, 720], [640, 720], [641, 720]];
+}
+
 export const sizes = {
   field: 14,
   row: 10,
@@ -54,7 +58,8 @@ export function exportLayout(
   const unitHeight = large ? 64 : target;
   const valueHeight = large ? 64 : coarse ? sizes.touch : sizes.dense;
   const constrained = viewHeight < 240;
-  const header = large ? 88 : constrained ? 52 : short ? 60 : 76;
+  // Leave two title lines next to the dismiss target at double text size.
+  const header = large ? (span < 352 ? 134 : 88) : constrained ? 52 : short ? 60 : 76;
   const actionHeight = large ? 64 : coarse ? sizes.compactAction : sizes.normal;
   const stacked = large && span < 416;
   const footer =
@@ -64,16 +69,16 @@ export function exportLayout(
   const inline = columns && !short;
   const previewWidth = inline ? fieldWidth : short ? Math.min(96, fieldWidth - 124) : 84;
   const previewHeight = Math.round((previewWidth * 2) / 3);
-  const previewBlock = large ? 108 : previewHeight + (inline ? 52 : 0);
+  const previewBlock = large ? 128 : previewHeight + (inline ? 52 : 0);
   const formatY = (columns ? 0 : previewBlock + 20) + label + 8;
-  const valueY = formatY + unitHeight + (short ? 8 : 16);
+  const valueY = formatY + unitHeight + (large ? 24 : short ? 8 : 16);
   const trackY = valueY + valueHeight + 4;
   const beside = short && columns;
   const optionsX = beside ? start : fieldX;
   const optionsY = beside ? previewBlock + 12 : trackY + target + 8;
-  const split = beside || large || fieldWidth < 244;
+  const split = beside || large || fieldWidth < 252;
   const optionHeight = large ? 80 : 44;
-  const toggleWidth = split ? fieldWidth : 104;
+  const toggleWidth = split ? fieldWidth : 106;
   const toggleY = optionsY + (split ? optionHeight : 0);
   const bodyHeight = Math.max(previewBlock, trackY + target, toggleY + optionHeight);
   const viewportHeight = Math.min(
@@ -92,6 +97,8 @@ export function exportLayout(
     sheet,
     short,
     coarse,
+    textScale: large ? 2 : 1,
+    editable: coarse || sheet ? "editable" : "body",
     inline,
     stacked,
     target,
@@ -101,6 +108,8 @@ export function exportLayout(
     viewport: rect(start, header, span, viewportHeight),
     bodyHeight,
     preview: rect(start, header, previewWidth, previewHeight),
+    infoHeight: inline ? 52 : previewBlock,
+    suffix: large ? 36 : 28,
     format: rect(fieldX, header + formatY, fieldWidth, unitHeight),
     quality: rect(end - (large ? 140 : 96), header + valueY, large ? 140 : 96, valueHeight),
     slider: rect(fieldX, header + trackY, fieldWidth, target),

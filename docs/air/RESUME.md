@@ -10,12 +10,14 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
-and [coverage checklist](../../design/air/glass-coverage.md) together. Review 5
-compares one export draft across [phones, tablets and larger screens](../../design/air/glass-web.md#phone-and-tablet-layouts).
-Run `node scripts/check-air-glass.mjs` after changing shared controls or
-the export layout example. It checks coverage and 136 geometry cases.
-The renderer checks matched light and dark drawings. Check custom controls
-against their product inventory too.
+and [coverage checklist](../../design/air/glass-coverage.md) together. Review 6
+maps [seven text roles](../../design/air/glass-web.md#typography) across all
+21 families. Compare the [320px sheet at 200% text](../../design/air/glass-web.md#at-twice-the-text-size)
+with the [phone and tablet layouts](../../design/air/glass-web.md#phone-and-tablet-layouts).
+Run `node scripts/check-air-glass.mjs` after changing the examples. It checks
+coverage, type sizes and 136 geometry cases. The separate [offline renderer](../../design/air/glass-rendering.md#reproduce-the-plates)
+checks browser text fit, reflow and matched light and dark drawings. Check
+custom controls against their product inventory too.
 The seven product appendices identify first review cases. The gallery and
 product control refresh await approval. Continue to use Air 1.11.4 for
 implementation and preserve all outstanding device checks.

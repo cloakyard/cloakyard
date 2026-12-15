@@ -1,7 +1,8 @@
 // Documentation guard only. No product checkout or graphics adapter required.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { exportLayout, inspectionSizes } from "../docs/air/evidence/air-glass/layout.mjs";
+import { exportLayout, reviewSizes } from "../docs/air/evidence/air-glass/layout.mjs";
+import { roles } from "../docs/air/evidence/air-glass/typography.mjs";
 
 const read = (name) => readFileSync(new URL("../design/air/" + name, import.meta.url), "utf8");
 const coverage = read("glass-coverage.md");
@@ -40,6 +41,36 @@ const checks = rows(coverage, "Family", "Air contract");
 assert.deepEqual(names(map), families, "Align the Air Glass map with COMPONENTS.md");
 assert.deepEqual(names(checks), families, "Supply a variant check for each Air family");
 
+const typeTable = rows(proposal, "Text role", "Size (rem)");
+const typeNames = names(typeTable);
+assert.deepEqual(
+  typeTable.map((row) => row.slice(0, 5)),
+  Object.entries(roles).map(([name, { size, weight, leading, tracking }]) =>
+    [name[0].toUpperCase() + name.slice(1), size, weight, leading, tracking].map(String),
+  ),
+  "Align Air Glass type roles and the reference figures",
+);
+const used = new Set();
+for (const [family, , names] of checks) {
+  for (const name of names.split(/,\s*/)) {
+    assert(typeNames.includes(name), "Unknown text role " + name + " in " + family);
+    used.add(name);
+  }
+}
+assert.deepEqual(used, new Set(typeNames), "Missing text role in component checks");
+const foundations = read("air.css");
+for (const [name, token] of Object.entries({
+  action: "body",
+  label: "label",
+  body: "body",
+  editable: "editable",
+  note: "label",
+  meta: "meta",
+})) {
+  const size = foundations.match(new RegExp(`--air-text-${token}:\\s*([\\d.]+)rem;`));
+  assert.equal(Number(size?.[1]), roles[name].size, "Check Air's relative size for " + name);
+}
+
 const contract = names(
   rows(read("contract.md"), "Component", "Required shared behaviour and appearance"),
 );
@@ -72,13 +103,12 @@ for (const [, reference] of map) {
   }
 }
 console.log(
-  `Air Glass covers ${families.length} families, ${contract.length} contracts and ${hooks.size} Air CSS classes.`,
+  `Air Glass covers ${families.length} families, ${typeNames.length} text roles, ${contract.length} contracts and ${hooks.size} Air CSS classes.`,
 );
 
 // Test the geometry used by the drawings, independently of the machine's GPU.
-const profiles = inspectionSizes(read("contract.md"));
-assert(profiles.length >= 14, "Missing Air inspection sizes");
-profiles.push([639, 720], [640, 720], [641, 720]);
+const profiles = reviewSizes(read("contract.md"));
+assert(profiles.length >= 17, "Missing Air inspection sizes");
 let cases = 0;
 for (const [width, height] of profiles) {
   const safe =
@@ -96,6 +126,8 @@ for (const [width, height] of profiles) {
       const inset = extra.safe;
       const needsSheet = width <= 640;
       check(plan.sheet === needsSheet, "Incorrect presentation");
+      check(plan.editable === (needsSheet || coarse ? "editable" : "body"), "Wrong field type");
+      check(plan.textScale === (extra.large ? 2 : 1), "Wrong text scale");
       check(plan.sheet ? frame.w === width : frame.w <= 576, "Incorrect panel width");
       check(frame.y >= (inset?.top ?? 0) + 16, "Missing top clearance");
       check(viewport.h >= 44, "No complete scrolling row");

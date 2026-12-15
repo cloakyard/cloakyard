@@ -31,6 +31,15 @@ The 136 layout cases also check the sheet threshold, larger controls and
 safe-area clearance. The [plain examples](../../design/air/glass-web.md#feedback-on-a-plain-surface)
 separate mixed selection, field errors and progress from appearance changes.
 
+The [sixth review](../../design/air/glass-coverage.md#typography-checks)
+assigns [seven text roles](../../design/air/glass-web.md#typography) across
+21 families. Chromium measured 136 export cases at normal and double text
+size across the current and proposed font stacks. The wider system fallback
+exposed a tight first preset. At 320px, the enlarged file details needed a
+second line for dimensions. Both now fit. Another 32 samples covered German,
+Arabic, Japanese and French text on phone and tablet rows. The [sheet comparison](evidence/air-glass/typography.webp)
+shows both ends of the scrolling area with actions pinned.
+
 These are synthetic material and layout checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.
