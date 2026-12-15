@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 12 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 13 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -445,10 +445,12 @@ contract, shared classes and product-specific variations.
 
 ![An Export image dialog with JPEG checked and WebP focused. On a 320px sheet the picker has closed and focus has returned to JPEG.](../../docs/air/evidence/air-glass/export.webp)
 
-**One key closes one layer.** The check belongs to JPEG while the keyboard
+**One gesture closes one layer.** The check belongs to JPEG while the keyboard
 outline is on WebP. Escape closes the list, returns focus to Format and
 leaves JPEG selected. The compact view shows the same draft after dismissal.
-Another Escape follows the dialog's dismissal policy. If space changes while
+Another Escape follows the dialog's dismissal policy. A tap outside the
+list also dismisses just the list. Keep the controls underneath protected
+through the exit animation, especially Download. If space changes while
 the list is open, reposition it and keep the active option in view.
 
 - **Select and action menu.** Keep an 8px gap from the trigger and 16px
@@ -477,6 +479,22 @@ the list is open, reposition it and keep the active option in view.
   sheet with 16px clearance above and safe-area padding below. Keep the heading
   and actions outside the scrolling body. Verify a short screen, a software
   keyboard, a nested picker, long validation and a rapid dismiss and reopen.
+
+### Changing an export format
+
+![The same 360px sheet at 100% text. JPEG at 85%, PNG focused while JPEG remains checked, then PNG selected with lossless quality.](../../docs/air/evidence/air-glass/format.webp)
+
+Look across the three views at the title, Format field and action row.
+Each stays put while the available settings change. In the compact
+picker, let the three choices grow to 48px each when space permits.
+Keep 8px inside the rim and enough room for the check and focus outline.
+
+When PNG replaces JPEG, keep the Quality baseline and show **Lossless**
+as a value in plain text. Remove the slider and number field from navigation.
+Return focus to Format and include the new quality in its description.
+Switch back and restore the last editable value. Compare the
+[dark sheet](../../docs/air/evidence/air-glass/format-dark.webp) and
+[repeat the interaction](glass-coverage.md#changing-format-with-the-picker-open).
 
 ## Device and accessibility checks
 

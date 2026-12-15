@@ -65,6 +65,10 @@ The distances and timings above are the Air Glass proposal.
   At 640px and below the modal becomes a full-width sheet. Translate it
   from its own height without scaling or fading the contents. Fade the
   scrim separately. Keep the heading and footer outside the scrolling body.
+- While a picker is open, an outside click belongs to that picker through
+  release. Guard the underlying actions until the list has left. On a
+  [format change](glass-web.md#changing-an-export-format), keep the trigger
+  still as focus returns. Replace the setting in its existing space.
 - A working panel travels 12px from its attached edge. A compact dock
   leaves 4px down while the panel comes in. In a window at least 536px
   wide and below 500px high, bring the panel in from the inline edge. Keep the safe-area
@@ -161,6 +165,8 @@ It checks section opacity on the switch to Color and repeats the
 [reflow checks](glass-coverage.md#typography-checks) at each inspection size.
 It also checks [default layouts](glass-coverage.md#default-layouts-in-the-interactive-study),
 including focus and the active option as a tablet dialog becomes a sheet.
+The [picker checks](glass-coverage.md#changing-format-with-the-picker-open)
+use mouse and touch coordinates to catch accidental activation under the list.
 Resize with a draft and focused Apply or Cancel to check both directions.
 For the [extended viewport checks](glass-coverage.md#resizing-the-editor), run
 the same command with `--sweep` after the HTML path.

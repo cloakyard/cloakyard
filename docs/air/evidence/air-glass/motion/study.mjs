@@ -417,7 +417,7 @@ function place() {
   picker.style.width = width + "px";
   const above = below < picker.scrollHeight && aboveSpace > below;
   picker.dataset.placement = above ? "above" : "below";
-  picker.style.maxHeight = Math.max(44, above ? aboveSpace : below) + "px";
+  picker.style.setProperty("--menu-room", Math.max(44, above ? aboveSpace : below) + "px");
   picker.style.top = (above ? before - picker.offsetHeight : after) + "px";
   highlight(active);
 }
@@ -433,10 +433,15 @@ function pick(open) {
   (open ? picker : format).focus({ preventScroll: true });
 }
 function chooseFormat(i) {
+  if (i !== chosen) $("#message").textContent = "";
   chosen = i;
   rows.forEach((row, n) => row.setAttribute("aria-selected", n === chosen));
   $("#value").textContent = rows[i].textContent;
-  $("#quality").hidden = rows[i].id === "png";
+  const lossless = rows[i].id === "png";
+  controls.Quality.box.inert = lossless;
+  $("#lossless").hidden = !lossless;
+  if (lossless) format.setAttribute("aria-describedby", "lossless");
+  else format.removeAttribute("aria-describedby");
   pick(false);
 }
 format.onclick = () => pick(!picking);
@@ -462,10 +467,14 @@ picker.onkeydown = (e) => {
   e.preventDefault();
 };
 rows.forEach((row, i) => (row.onclick = () => chooseFormat(i)));
+// Dismiss on a complete click. Capture activations without a pointer as well.
 dialog.addEventListener(
-  "pointerdown",
+  "click",
   (e) => {
-    if (picking && !picker.contains(e.target) && !format.contains(e.target)) pick(false);
+    if (!picking || picker.contains(e.target) || format.contains(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    pick(false);
   },
   true,
 );

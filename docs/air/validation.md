@@ -105,6 +105,21 @@ now sits inside the panel. At 1280×720 the top moved from 181.5px to
 182px. The full touch panel fits at 588px high. The viewport sweep
 and text cases passed again, including the revised threshold.
 
+The [thirteenth review](../../design/air/glass-web.md#changing-an-export-format)
+found that switching to PNG moved Format by 96px on both 320×568 and
+390×844 sheets. Reopening the list put it on the opposite side of the
+trigger. In the updated [light](evidence/air-glass/format.webp) and
+[dark](evidence/air-glass/format-dark.webp) sheets, Lossless takes the
+place of the percentage. Format stayed in place across all 844 viewport,
+input and text-size cases. The 168 reflow cases also cover PNG.
+
+An outside press could also reach Download on a laptop or tablet. In
+headless Chromium, the [interaction checks](../../design/air/glass-coverage.md#changing-format-with-the-picker-open)
+verified dismissal, focus return, matching geometry and recovery of 73%
+quality at 1280×720, 820×1180, 390×844 and 568×320. A separate pass
+paused the 160ms exit halfway. A second press during that exit left
+the dialog open and triggered no download at all four sizes.
+
 These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.

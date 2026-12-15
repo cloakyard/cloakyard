@@ -98,6 +98,21 @@ Repeat in both themes.
   Export. Both take the same light as their full-size counterparts.
   The Close target remains at least 44px.
 
+### Changing format with the picker open
+
+Try [the export sequence](glass-web.md#changing-an-export-format) in a
+portrait sheet, a short landscape window, a tablet and a laptop dialog.
+
+1. Set WebP quality to 73%. Open Format and move to PNG. The check stays
+   on WebP. Tap outside on the scrim, Close or an exposed Download button.
+   Only the list closes. Focus returns to Format and the draft survives.
+2. Open the list again and choose PNG. Compare the title, preview, trigger,
+   Quality baseline and both actions with the first view. Tab from Format
+   should reach Cancel. The dormant slider has no place in the tab order.
+3. Reopen the list. Its position should match the first opening at the
+   same viewport. Choose WebP again and verify 73%. Repeat with enlarged
+   text and allow the settings to scroll.
+
 ### Resizing the editor
 
 In the [interactive study](glass-motion.md#verification), edit Exposure and
@@ -116,7 +131,8 @@ The optional [viewport sweep](../../docs/air/evidence/air-glass/motion/viewports
 checks 211 sizes from 320×320 through 3440×1440, including the 14 Air
 sizes. It runs with touch in dark mode and a fine pointer in light mode,
 each at 100% and 200% text. Check panel clearance, the Export action,
-internal scrolling, menu insets and horizontal overflow. Test real
+internal scrolling, menu insets, Format position after selecting PNG
+and horizontal overflow. Test real
 keyboards, cutouts and browser zoom separately.
 
 ## Typography checks

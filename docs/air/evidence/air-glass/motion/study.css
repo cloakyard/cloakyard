@@ -611,6 +611,25 @@ dialog .raised {
 #format[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
+/* Keep Format under the pointer and the sheet still when PNG replaces the slider. */
+#quality {
+  display: grid;
+  align-items: baseline;
+}
+#quality > * {
+  grid-area: 1 / 1;
+}
+#quality .control[inert] {
+  visibility: hidden;
+}
+/* The dialog catches outside taps until the list has finished leaving. */
+dialog:has(#picker:not([hidden])) > * {
+  pointer-events: none;
+}
+#format,
+#picker {
+  pointer-events: auto;
+}
 #picker {
   position: absolute;
   padding: 8px;
@@ -622,9 +641,18 @@ dialog .raised {
   overflow: auto;
   overscroll-behavior: contain;
   transform-origin: center top;
+  max-height: var(--menu-room);
 }
 #picker[data-placement="above"] {
   transform-origin: center bottom;
+}
+/* Over the compact footer, let the three choices fill up to 48px each. */
+@media (max-width: 640px), (max-height: 499px) {
+  #picker {
+    display: grid;
+    grid-auto-rows: minmax(max-content, 1fr);
+    min-height: min(calc(3 * 48px + 16px), var(--menu-room));
+  }
 }
 [role="option"] {
   padding: 6px 12px;

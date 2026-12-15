@@ -91,6 +91,13 @@ async function inspect() {
     $("#format").click();
     visible("#picker", 16);
     check(rect("#picker").height >= rect("#jpeg").height, "No complete option");
+    const before = rect("#format");
+    const selected = $("#picker [aria-selected=true]");
+    $("#png").click();
+    const after = rect("#format");
+    check(before.x === after.x && before.y === after.y, "Format moved on PNG selection");
+    $("#format").click();
+    selected.click();
     $("#close").click();
   }
   document.documentElement.style.removeProperty("font-size");

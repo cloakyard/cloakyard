@@ -103,7 +103,7 @@ async function checkType(p, surface) {
       const selectors = {
         title: "h1, h2",
         action: "#adjust, #open, #reset, [role=radio], .actions button",
-        body: ".row label, #preview, .file, #message, [role=option]",
+        body: ".row label, #preview, .file, #lossless, #message, [role=option]",
         label: "#format-label",
         note: ".unit, small",
         field: ".reading input, #value",
@@ -209,11 +209,69 @@ function checkReflow() {
     $("#format").scrollIntoView({ block: "nearest" });
     $("#format").click();
     inspect("#picker");
+    const selected = $("#picker [aria-selected=true]");
+    $("#png").click();
+    inspect("[data-air-surface]");
+    $("#format").click();
+    selected.click();
     $("#close").click();
   }
   sheet.remove();
   for (const [key, text] of originals) $(key).textContent = text;
   return { failures, count: cases.length };
+}
+
+// Use coordinates so an exposed parent action gets the same tap a user would give it.
+async function checkPicker(p, touch) {
+  const hit = (selector) => (touch ? p.tap(selector) : p.click(selector));
+  await hit("#open");
+  await p.fill("#quality input[type=number]", "73");
+  const geometry = () =>
+    p.evaluate(() =>
+      ["#title", "#thumb", "#format", "#back", "#download"].map((selector) =>
+        document.querySelector(selector).getBoundingClientRect().toJSON(),
+      ),
+    );
+  const original = await geometry();
+  const label = await p.locator("label[for=Quality]").boundingBox();
+  const selected = await p.locator("#picker [aria-selected=true]").getAttribute("id");
+  const unexpectedDownload = () => errors.push("Dismissal reached Download");
+  p.on("download", unexpectedDownload);
+  for (const target of ["#close", "backdrop", "#download"]) {
+    await hit("#format");
+    await p.keyboard.press("End");
+    const [x, y] = target === "backdrop" ? [3, 3] : await point(p, target);
+    // On compact sheets the picker may cover the entire Download button.
+    const covered = await p.evaluate(
+      ([x, y]) => document.querySelector("#picker").contains(document.elementFromPoint(x, y)),
+      [x, y],
+    );
+    if (covered) {
+      assert.equal(target, "#download");
+      await p.keyboard.press("Escape");
+    } else if (touch) await p.touchscreen.tap(x, y);
+    else await p.mouse.click(x, y);
+    assert(await p.isVisible("dialog"), target);
+    assert.equal(await p.evaluate(() => document.activeElement.id), "format", target);
+    assert.equal(await p.getAttribute("#" + selected, "aria-selected"), "true");
+  }
+  await hit("#format");
+  const menu = await p.locator("#picker").boundingBox();
+  await hit("#png");
+  assert.deepEqual(await geometry(), original);
+  assert.equal((await p.locator("#lossless").boundingBox()).y, label.y);
+  assert.equal(await p.getAttribute("#format", "aria-describedby"), "lossless");
+  assert(!(await p.isVisible("#Quality")));
+  await checkType(p, "dialog");
+  await p.keyboard.press("Tab");
+  assert.equal(await p.evaluate(() => document.activeElement.id), "back");
+  await hit("#format");
+  assert.deepEqual(await p.locator("#picker").boundingBox(), menu);
+  await hit("#" + selected);
+  assert.equal(await p.inputValue("#Quality"), "73");
+  assert.equal(await p.getAttribute("#format", "aria-describedby"), null);
+  await hit("#close");
+  p.off("download", unexpectedDownload);
 }
 
 // Exercise the same draft while the visible completion buttons change.
@@ -519,6 +577,16 @@ try {
     cases += result.count;
   }
   console.log("Verified", cases, "text reflow cases.");
+  for (const [p, width, height] of [
+    [desktop, 1280, 720],
+    [phone, 390, 844],
+    [phone, 820, 1180],
+    [phone, 568, 320],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await checkPicker(p, p === phone);
+  }
+  console.log("Verified picker dismissal, PNG geometry and quality restoration.");
   for (const p of [desktop, phone]) await checkResize(p);
   console.log("Verified focus, draft and action visibility during resizing.");
   if (process.argv.includes("--sweep")) await sweep([phone, desktop], contract);
