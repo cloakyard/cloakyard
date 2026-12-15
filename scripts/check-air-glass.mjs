@@ -66,9 +66,7 @@ const studyCSS = readFileSync(
   "utf8",
 );
 for (const [name, radius] of Object.entries(radii)) {
-  // The checkbox currently appears only on the rendered plates.
-  if (name !== "check")
-    assert(studyCSS.includes(`--glass-radius-${name}: ${radius}px;`), "Study corner for " + name);
+  assert(studyCSS.includes(`--glass-radius-${name}: ${radius}px;`), "Study corner for " + name);
 }
 const scales = [
   controlScale(360, 640, true),

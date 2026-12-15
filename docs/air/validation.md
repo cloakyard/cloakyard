@@ -420,6 +420,45 @@ horizontal arrows in RTL and enabling reduced motion during travel.
 The films sample scripted animation time. Physical devices, WebKit,
 assistive technology and live product screens still need acceptance.
 
+### Air Glass control feedback
+
+**Review 26 · Motion inside controls.** The [family review](../../design/air/glass-motion.md#component-review)
+keeps direct manipulation, editing and focus immediate. The
+[six-second comparison](evidence/air-glass/feedback.mp4) pairs the editor
+and a separate checklist at 390×566. It samples scripted Chromium frames
+at 60fps. The count measures actual checks. The example makes no export
+or upload request.
+
+- The switch tint was arriving ahead of the thumb. Matching their timing
+  exposed a pale thumb against a pale track on the first frame. Carrying
+  the previous rim into the 120ms transition keeps the edge visible.
+  The Format chevron folds in place. Reversing either partway preserves
+  its current position.
+- Reset returns signed fills and thumbs together over 180ms. In the first
+  pass a focused thumb could keep moving while its value was already zero.
+  Explicitly cancelling the transition on focus fixed this. A pointer
+  press during Reset also takes over at the contact point.
+- The new tick and radio dot settle in place over 120ms. The mixed dash
+  and count change immediately. An increase can fill over 180ms. Clearing
+  a check cuts off the previous fill. Short landscape layouts put both
+  groups side by side to keep the last radio in reach.
+
+The [feedback checks](evidence/air-glass/motion/feedback.mjs) passed in
+both themes at 320×568, 390×844, 740×360, 768×1024 and 1440×900.
+They sample intermediate frames and inspect checklist dimensions at
+100% and 200% text, 44px targets, native keyboard input, reduced motion
+and forced colours. A separate pass checked the bounds of labels, marks
+and groups in 88 combinations of layout, input and text size, including
+479, 480 and 481px wide at 320px high.
+
+The editor passed 168 reflow, 100 corner, 56 proportion,
+80 recovery, 868 viewport and 62 installed Chromium cases again.
+The installed check covers the editor. All 15 static figures regenerated
+from the pinned Glassloom sources matched the published files byte for
+byte. Physical devices, delivered frame times, WebKit and assistive
+technology still need separate verification.
+No reference control or product implementation changed.
+
 ## Air 1.11.4 · 2026-12-15
 
 The [phone and tablet motion review](evidence/2026-12-15-motion.md) includes the

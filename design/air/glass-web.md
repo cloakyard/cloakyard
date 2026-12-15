@@ -34,7 +34,7 @@ should still read as Air Glass on a plain background with blur turned off.
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Pressable face | A low capsule with a narrow reflection across the top, darker sides and a small contact shadow. Use a circle for a single square icon target. | Primary and secondary actions, separate icon actions and the selected segment. Quiet links and toolbar neighbours share their container.  |
 | Recess         | A shallow inner shade at the top fading over 5px into an opaque centre. One continuous boundary encloses the entire value.                    | Text, search, number and date fields, select triggers, switches and segmented tracks. A unit, clear action or chevron stays inside.       |
-| Moving part    | A small, lit thumb on an inset track. During travel the thumb opens into a short lens. Keep the value label in place as the number updates.   | Ranges, history scrubbers and switches. A check, dot or dash stays crisp and stationary.                                                  |
+| Moving part    | A small, lit thumb on an inset track. During travel the thumb opens into a short lens. Keep the value label in place as the number updates.   | Ranges, history scrubbers and switches. A tick or dot can settle at its centre. A mixed dash stays still.                                 |
 | Raised surface | One continuous rim around the whole surface. Let the surrounding colour reach the perimeter of a detached panel. Keep menu rows quiet.        | Floating inspector, dialog, sheet, menu, popover, tooltip and notice. Use the [panel recipe](glass-rendering.md#panels-and-button-faces). |
 | Floating tools | One shared capsule picks up the image. Only the current item rises above it.                                                                  | Detached tools over imagery. A menu opened from this group gets its own solid reading surface.                                            |
 | Foundation     | Keep connected edges flush. Use spacing and fine rules between rows. The controls inside keep the shapes and light described above.           | Pages, attached rails, lists, fixed inspectors, long text and the canvas surround.                                                        |
@@ -58,6 +58,7 @@ selection in a 44px group. Both accept a 44px tap across the full height.
 | [Geometry](contract.md#geometry)                                | Use the proposed curves and [control proportions](glass-proportions.md#the-scale) on every surface. Preserve target minima and keep hit areas still during interaction. |
 | [Press](contract.md#action-states-and-stability)                | Change face brightness in place. Remove the inherited 0.98 scale from these actions.                                                                                    |
 | [Immediate selection](contract.md#choice-anatomy-and-semantics) | Allow reversible pointer preview before release. Commit and update the marker in the same event.                                                                        |
+| [Working controls](contract.md#7-motion-and-shader-discipline)  | Allow [local feedback](glass-motion.md#feedback-inside-a-control) inside a fixed control. Keep state, direct input and focus immediate.                                 |
 | [Type](contract.md#type)                                        | Add `system-ui` before the generic sans fallback. Use the same action size for buttons and segments, and the same reading size for checkbox, radio and switch text.     |
 
 All other Air rules continue to apply. A new control should reuse the closest
@@ -337,6 +338,7 @@ off around the exact value. The label, rail and hit area stay still.
 [![Air Glass in motion. Light desktop and dark phone controls over the same lake. Select to watch the interaction study.](../../docs/air/evidence/air-glass/motion.webp)](../../docs/air/evidence/air-glass/motion.mp4)
 
 [Watch the 9.7-second study](../../docs/air/evidence/air-glass/motion.mp4) ·
+[See six more controls in motion](../../docs/air/evidence/air-glass/feedback.mp4) ·
 [Try the offline example](glass-motion.md#try-the-study) ·
 [Motion for every component](glass-motion.md#component-review)
 
@@ -349,6 +351,10 @@ off around the exact value. The label, rail and hit area stay still.
 - **Opening.** Bring in a picker from its trigger and a sheet from the bottom.
   The title, controls and actions arrive together. A second tap reverses the
   current movement. Keep the document in place and accept input immediately.
+- **Feedback.** Match a switch’s tint to its travel. Settle a new tick or
+  radio dot in place and fold a picker chevron over 120ms. Give a Reset
+  or confirmed progress increase 180ms along its rail. Follow the
+  [interruption rules](glass-motion.md#feedback-inside-a-control) on new input.
 - **Stillness.** At rest, stop. Under reduced motion or forced colours,
   use the final shape immediately, including during an interrupted gesture.
   Never make movement the only way to understand a change.

@@ -8,6 +8,7 @@
 :root {
   --gap: 24px;
   /* Outer painted corners. CSS clamps a full round to half the short side. */
+  --glass-radius-check: 5px;
   --glass-radius-row: 10px;
   --glass-radius-field: 14px;
   --glass-radius-popup: 18px;
@@ -29,6 +30,7 @@
   --number-inset: 0px;
   --field-inset: 0px;
   --rail-height: 6px;
+  --progress-height: 10px;
   --marker-width: 20px;
   --marker-height: 3px;
   --chevron: 20px;
@@ -531,6 +533,20 @@ input[type="range"]::-moz-range-thumb {
   height: calc(100% + 4px);
   background: var(--air-ink);
 }
+/* Explicitly drop an in-flight transition even when focus takes over
+   without changing the target value. */
+.rail .knob,
+.rail::before {
+  transition: none;
+}
+/* Only Reset heads to the fixed zero tick. Both edges of the signed
+   fill use the thumb's curve, even when returning from a negative value. */
+.rail[data-reset] .knob,
+.rail[data-reset]::before {
+  transition:
+    left var(--air-motion-popover) var(--air-ease-out),
+    width var(--air-motion-popover) var(--air-ease-out);
+}
 .knob {
   position: absolute;
   left: var(--p);
@@ -576,18 +592,31 @@ input:focus-visible + .rail .knob {
   touch-action: pan-y;
 }
 .track {
-  --track: var(--air-surface-soft);
   position: relative;
   flex: none;
   width: var(--switch-width);
   height: var(--switch-height);
+  border-radius: var(--glass-radius-full);
+  pointer-events: none;
+}
+.track,
+.track::after {
+  --track: var(--air-surface-soft);
   background: linear-gradient(
     color-mix(in srgb, var(--track) 72%, var(--boundary)),
     var(--track) 5px
   );
   box-shadow: inset 0 0 0 1px var(--track-line, var(--boundary));
-  border-radius: var(--glass-radius-full);
-  pointer-events: none;
+}
+.track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  --track: var(--air-accent);
+  --track-line: var(--track);
+  opacity: 0;
+  transition: opacity var(--response);
 }
 .track .knob {
   left: calc(var(--switch-height) / 2);
@@ -595,15 +624,18 @@ input:focus-visible + .rail .knob {
   transform: translateX(var(--x, 0px));
 }
 #preview[aria-checked="true"] .track {
-  --track: var(--air-accent);
-  --track-line: var(--track);
   --x: calc(var(--switch-width) - var(--switch-height));
+}
+#preview[aria-checked="true"] .track::after {
+  opacity: 1;
 }
 #preview[aria-checked="false"] .knob::before {
   --lens: var(--air-ink-secondary);
 }
 .track .knob::before {
   --stroke: var(--lens);
+  /* Keep a visible edge when a pale lens first appears on an unlit track. */
+  transition-property: transform, border-radius, border-color;
 }
 #preview:focus-visible,
 #close:focus-visible {
@@ -817,9 +849,10 @@ dialog[data-export="busy"] #format svg {
 #format svg {
   width: var(--chevron);
   height: var(--chevron);
+  transition: transform var(--response);
 }
 #format[aria-expanded="true"] svg {
-  transform: rotate(180deg);
+  transform: scaleY(-1);
 }
 /* Keep Format under the pointer and the sheet still when PNG replaces the slider. */
 #quality {
@@ -948,6 +981,7 @@ dialog:has(#picker:not([hidden])) > * {
     --switch-width: 44px;
     --switch-height: 26px;
     --rail-height: 5px;
+    --progress-height: 8px;
     --press-scale: calc(24 / 20);
     --move-scale: calc(26 / 20);
     --hold-scale: calc(22 / 20);
@@ -1257,6 +1291,130 @@ dialog:has(#picker:not([hidden])) > * {
     overflow-wrap: anywhere;
   }
 }
+/* The separate image review uses the same floating panel and Air's native
+   check/radio inputs. The document can scroll on short or enlarged views. */
+.review {
+  display: flex;
+  height: auto;
+  min-height: 100dvh;
+  padding: var(--top) var(--right) var(--bottom) var(--left);
+}
+.review .art {
+  inset: 0;
+}
+.review .raised {
+  position: relative;
+  width: min(100%, 360px);
+  min-width: 0;
+  margin-block: auto;
+  margin-inline-start: auto;
+  padding: var(--gap);
+  overflow-wrap: anywhere;
+}
+@media (width < 768px) {
+  .review .raised {
+    margin: auto auto 0;
+  }
+}
+.review .summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  margin: 12px 0 4px;
+}
+.review output {
+  font-size: var(--air-text-label);
+  color: var(--air-ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.review .air-choice-group + fieldset {
+  margin-top: 16px;
+}
+.review .air-choice-group > legend {
+  margin-bottom: 4px;
+}
+.review fieldset:first-of-type legend {
+  display: none;
+}
+@media (height < 500px) and (width >= 480px) {
+  .review .raised {
+    display: grid;
+    width: min(100%, 460px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    margin: auto 0 auto auto;
+  }
+  .review .raised > :not(fieldset) {
+    grid-column: 1 / -1;
+  }
+  .review fieldset:first-of-type legend {
+    display: block;
+  }
+  .review .air-choice-group + fieldset {
+    margin-top: 0;
+  }
+}
+.review .air-check {
+  width: var(--thumb);
+  height: var(--thumb);
+  flex-basis: var(--thumb);
+  margin-top: calc((1.5em - var(--thumb)) / 2);
+}
+.review .air-check[type="checkbox"] {
+  border-radius: var(--glass-radius-check);
+}
+@media (forced-colors: none) {
+  .review .air-check:not(:checked, :indeterminate) {
+    border-color: var(--boundary);
+  }
+  .review .air-check::after {
+    display: block;
+    visibility: hidden;
+    transform: scale(0.72);
+    transition: none;
+  }
+  .review .air-check:is(:checked, :indeterminate)::after {
+    visibility: visible;
+    transform: none;
+  }
+  .review [data-edited] .air-check:checked::after {
+    transition: transform var(--response);
+  }
+  .review .air-check[type="checkbox"]:checked::after {
+    width: 16px;
+    height: 16px;
+  }
+  .review .air-check[type="radio"]:checked::after {
+    width: 10px;
+    height: 10px;
+  }
+}
+.review .air-file-progress {
+  block-size: var(--progress-height);
+  background: var(--air-line);
+  border-radius: var(--glass-radius-full);
+  box-shadow: inset 0 0 0 1px var(--boundary);
+  margin-bottom: 8px;
+}
+.review .air-file-progress > span {
+  border-radius: inherit;
+  transition: none;
+}
+.review [data-increase] > span {
+  transition: width var(--air-motion-popover) var(--air-ease-out);
+}
+@media (forced-colors: active) {
+  .review .air-file-progress {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .review .air-file-progress > span {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   *,
   *::before,
@@ -1323,6 +1481,9 @@ dialog:has(#picker:not([hidden])) > * {
   }
   #preview:focus-visible .track {
     outline-color: Highlight;
+  }
+  .track::after {
+    content: none;
   }
   #preview[aria-checked="false"] .track::before {
     content: "";

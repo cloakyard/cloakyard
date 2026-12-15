@@ -117,6 +117,26 @@ that wraps switches to panel corners. Its last row keeps the same slot
 width. Check both ends of a sliding selection and interrupt it mid-press.
 The active panel, keyboard focus and selected value must change at once.
 
+### Control motion checks
+
+Use the [two examples](glass-motion.md#feedback-inside-a-control) in light
+and dark. Repeat with reduced motion, then forced colours. In both modes
+the new state should be readable immediately with no unfinished movement.
+
+- Toggle Preview twice in quick succession. Check the rim on the first
+  frame and compare the track tint with the position of the thumb
+  through the reversal. Open Format and press Escape
+  halfway through its turn. Check the focus outline and the previous value.
+- Set Exposure below zero and Contrast above it. Reset both. Grab one
+  slider before it reaches zero, then repeat with keyboard focus. That
+  slider should respond to the new input on the same frame.
+- In Image review, try one check, All checks, then clear one. The parent
+  shows a dash, tick, then dash. The count reads 1, 3, then 2. The fill
+  returns to two thirds immediately. A radio choice leaves the count alone.
+- Check the 44px labels at 100% and 200% text. In short landscape windows
+  from 480px wide, show the checks and decision alongside each other.
+  Allow vertical scrolling for enlarged text. Keep every mark in its row.
+
 ### Control edges and focus
 
 Start with [the tablet at 100% text](glass-web.md#press-drag-and-release).

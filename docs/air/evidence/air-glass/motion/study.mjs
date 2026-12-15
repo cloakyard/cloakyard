@@ -89,8 +89,9 @@ $("#adjust").onclick = () => adjust(!adjusting);
 $("#accept").onclick = $("#apply").onclick = () => adjust(false, true);
 $("#discard").onclick = $("#cancel").onclick = () => adjust(false);
 $("#reset").onclick = () => {
+  cancelGesture();
   draft = { ...defaults };
-  syncLevels();
+  syncLevels(true);
   render();
 };
 compact.addEventListener("change", layout);
@@ -433,7 +434,8 @@ function level(name, unit, min, max, step = 1) {
     if (error.lastElementChild.textContent !== hint) error.lastElementChild.textContent = hint;
     return false;
   }
-  function set(value, typing = false) {
+  function set(value, typing = false, reset = false) {
+    rail.toggleAttribute("data-reset", reset && !box.closest("[hidden]"));
     slider.value = value;
     const v = slider.valueAsNumber;
     // Align the decimal through zero while preserving a draft and its caret.
@@ -451,6 +453,7 @@ function level(name, unit, min, max, step = 1) {
     }
   }
   slider.oninput = () => set(slider.value);
+  box.addEventListener("focusin", () => rail.removeAttribute("data-reset"));
   number.oninput = () => {
     if (number.value && number.validity.valid) set(number.value, true);
   };
@@ -498,9 +501,12 @@ $("#light-panel").append(level("Exposure", "EV", -2, 2, 0.1), level("Contrast", 
 $("#color-panel").append(level("Saturation", "%", -100, 100), level("Hue", "°", -180, 180));
 $("#quality").append(level("Quality", "%", 0, 100));
 controls.Quality.set(quality);
-function syncLevels() {
-  for (const key of Object.keys(draft)) controls[key].set(draft[key]);
+function syncLevels(reset = false) {
+  for (const key of Object.keys(draft)) controls[key].set(draft[key], false, reset);
 }
+window.addEventListener("resize", () => {
+  for (const rail of panel.querySelectorAll("[data-reset]")) rail.removeAttribute("data-reset");
+});
 syncLevels();
 const selectSection = choices($(".segments"), 0, (i) => {
   $("#light-panel").hidden = i !== 0;

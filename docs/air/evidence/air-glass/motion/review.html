@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Air Glass · Image review</title>
+    <link rel="stylesheet" href="../../../../../design/air/air.css" />
+    <link rel="stylesheet" href="./study.css" />
+  </head>
+  <body>
+    <main class="review">
+      <img class="art" src="../alpine.webp" alt="A sailboat crossing an alpine lake at sunset" />
+      <section class="raised" aria-labelledby="title">
+        <h1 id="title">Image review</h1>
+        <div class="summary">
+          <label class="air-check-label"
+            ><input class="air-check" type="checkbox" id="all" />All checks</label
+          >
+          <output for="framing exposure colour"></output>
+        </div>
+        <div
+          class="air-file-progress"
+          role="progressbar"
+          aria-label="Checks completed"
+          aria-valuemin="0"
+        >
+          <span></span>
+        </div>
+        <fieldset class="air-choice-group" aria-label="Image checks">
+          <legend>Image checks</legend>
+          <label class="air-check-label"
+            ><input class="air-check" type="checkbox" id="framing" />Framing</label
+          >
+          <label class="air-check-label"
+            ><input class="air-check" type="checkbox" id="exposure" />Exposure</label
+          >
+          <label class="air-check-label"
+            ><input class="air-check" type="checkbox" id="colour" />Colour balance</label
+          >
+        </fieldset>
+        <fieldset class="air-choice-group">
+          <legend>Decision</legend>
+          <label class="air-check-label"
+            ><input class="air-check" type="radio" name="decision" checked />Keep editing</label
+          >
+          <label class="air-check-label"
+            ><input class="air-check" type="radio" name="decision" />Ready to export</label
+          >
+        </fieldset>
+      </section>
+    </main>
+    <script type="module" src="./review.mjs"></script>
+  </body>
+</html>

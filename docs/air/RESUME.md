@@ -11,6 +11,12 @@ resolve them against the latest checkpoint and source before repeating work.
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
+Review 26 adds [motion inside six controls](evidence/air-glass/feedback.mp4).
+Try the [editor and checklist](../../design/air/glass-motion.md#try-the-study).
+The [browser checks](validation.md#air-glass-control-feedback) interrupt a
+switch, Reset, picker, marks and progress. These examples are isolated
+from the shipping controls.
+
 Reviews 24–25 pair the [corner comparison](evidence/air-glass/corners.png)
 with [animated tabs and presets](evidence/air-glass/selection.mp4).
 Follow the [shape table](../../design/air/glass-proportions.md#corner-radii)

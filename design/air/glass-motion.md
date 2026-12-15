@@ -16,13 +16,13 @@ The [contract](contract.md#7-motion-and-shader-discipline) supplies the curves.
 Read the computed values when starting an effect. Keep the same duration on
 a phone, tablet or desktop. Change the origin and distance with the layout.
 
-| Air token      | Duration | What moves                                                                                  |
-| -------------- | -------: | ------------------------------------------------------------------------------------------- |
-| motion-press   |    120ms | Button tone, the shape of a thumb and a switch settling into its chosen side.               |
-| motion-hover   |    160ms | A directional link arrow can move 2px with a fine hover pointer.                            |
-| motion-popover |    180ms | Sliding selections, pickers, popovers, notices, disclosures and a newly revealed tool dock. |
-| motion-dialog  |    240ms | Dialog, sheet or working panel entering. A real completion can settle once.                 |
-| motion-exit    |    160ms | Departing surface, its scrim and any outgoing dock.                                         |
+| Air token      | Duration | What moves                                                                  |
+| -------------- | -------: | --------------------------------------------------------------------------- |
+| motion-press   |    120ms | Button tone, thumb shape, switch tint, chevron, check and dot.              |
+| motion-hover   |    160ms | A directional link arrow can move 2px with a fine hover pointer.            |
+| motion-popover |    180ms | Selection, Reset, measured fill, popover, notice, disclosure and tool dock. |
+| motion-dialog  |    240ms | Dialog, sheet or working panel entering. A real completion can settle once. |
+| motion-exit    |    160ms | Departing surface, its scrim and any outgoing dock.                         |
 
 Use `ease-out` for contact, small surfaces, desktop dialogs and scrims.
 Use `ease-sheet` for an edge sheet or working panel. Reserve `ease-in-out`
@@ -84,6 +84,33 @@ while moving and immediately after reversing.
    and the accessibility tree. For RTL, follow the physical positions
    of the rendered options and reverse horizontal arrow navigation.
 
+### Feedback inside a control
+
+[Watch the six-second comparison](../../docs/air/evidence/air-glass/feedback.mp4).
+On the left, turn Preview off, reset two adjustments, then open Format.
+On the right, watch the parent checkbox and count as each check lands.
+The radio choice is independent of the count.
+
+**Keep the change local.** Use the press interval (120ms) for a mark or
+tint and the popover interval (180ms) for a longer trip along a rail.
+Both use Air’s ease-out curve. Start on the input event. Keep the target,
+label, outline and neighbouring controls still. Never queue a second effect.
+
+| Control            | What to watch                                                                                                                                                                                  | What interrupts it                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Preview switch     | On a tap or Space, change the image and accessible state immediately. Ease the thumb, rim and track tint together over 120ms. Keep the rim visible on the first frame.                         | Reverse from the visible position. A drag takes the thumb directly and keeps the confirmed tint until release.                         |
+| Reset              | Each changed, visible slider returns to its own default in 180ms. On a signed range the fill and thumb meet at zero. Commit numbers, units, accessible values and image together at the start. | A new drag, focus or key press takes over immediately. Skip travel on resize, initial load and draft restoration.                      |
+| Format picker      | Fold the chevron vertically in its fixed box over 120ms as the popup opens or closes. Transfer focus at once.                                                                                  | Escape reverses the fold. Leave the chosen value and check in place while browsing. Keep native pickers native.                        |
+| Checkbox and radio | Show the selected fill and its mark together. A tick or dot can grow from 72% to full size in place over 120ms. Show the mixed dash at full size.                                              | Remove the old mark immediately, including when reversing with the keyboard. Keep one radio selected and leave its outer circle still. |
+| Measured progress  | Ease the leading edge up to each confirmed count over 180ms. Update text and the accessible value first. Keep a short fill proportional to the work.                                           | Retarget from the current edge on an increase. Snap to a smaller total on undo, cancellation or retry. Stop on failure.                |
+
+**When to stay still.** A text correction, search result, sampled colour,
+pen stroke or scrub position needs an exact response. Preserve that same
+precision for selection and keyboard focus. A button already changes tone
+on contact. Avoid adding a bounce or a moving label. For an export with
+no measurable fraction, keep the [phase and Stop action](glass-web.md#recovering-an-export)
+visible. A running timer cannot tell how much work has finished.
+
 ### Opening and interruption
 
 Follow the [layer order](glass-layers.md#when-layers-change) for the full
@@ -125,31 +152,31 @@ without animating through other values. In a batch queue move the dragged
 step independently of progress, errors and the running file count.
 
 Use each row with its [interaction and type checks](glass-coverage.md#component-checks).
-The table defines the intended behaviour. The small study below exercises a subset.
+The table defines the intended behaviour. The examples below exercise a subset.
 
-| Component                        | Motion to review                                                                          | What stays stable                                  |
-| -------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Buttons / icon actions           | Press, leave, return and release. Darken a light face or brighten a dark one.             | Label, focus, size and action count.               |
-| Text / multiline fields          | Show input, composition, focus and correction immediately.                                | Caret, selection, suffix and scroll.               |
-| Select                           | Open from the trigger. Flip the origin with placement. Let the OS animate native pickers. | Checked value while focus moves.                   |
-| Checkbox / radio                 | Replace the check, mixed mark or dot on the same event.                                   | Boundary, label and row height.                    |
-| Segmented choices                | Slide one fixed-width face and mark on commit. Retarget in place.                         | Labels, slot widths and hit areas.                 |
-| Switch                           | Follow a drag, reverse and settle once. Restore a failed change.                          | Track, label and confirmed state during preview.   |
-| Slider / numeric entry           | Widen locally and follow zero crossings immediately.                                      | Thumb centre, numeric baseline and undo boundary.  |
-| Navigation / tool rail           | Reveal the dock as a unit. Slide the equal-width highlight between peer tabs.             | Existing rail, document and selected tool.         |
-| Dialog / sheet                   | Reverse during entry, resize and close a nested layer.                                    | Draft, focus ownership, scroll and safe insets.    |
-| Popover / context menu / tooltip | Reveal from the anchor. Hover hints wait 400ms. Keyboard hints appear immediately.        | Trigger and command order.                         |
-| Notices / toast / progress       | Reveal a notice once. Fill only to a measured value.                                      | Real progress, recovery action and announcements.  |
-| Lists / layers / history         | Update order or selection directly. Move only the dragged item with the hand.             | Reading order, viewport and active row identity.   |
-| Upload / drop zone               | Show the drop target immediately. A confirmed completion may settle once.                 | File identity, cancellation and truthful progress. |
-| Rich writing                     | Reveal the formatting popup at the selection.                                             | Text runs, caret, composition and line breaks.     |
-| Signature / drawing              | Follow the pen sample immediately. Use contact feedback on tools only.                    | Stroke geometry, pressure and output.              |
-| Colour / curves / levels         | Follow the pointer through reversals. Update values together.                             | Sample coordinates and colour accuracy.            |
-| Canvas / document chrome         | Reveal just the controls. Keep pan and zoom attached to input.                            | Document aspect ratio, anchor and pixels.          |
-| Search / template / icon library | Show the picker once. Replace results directly as input changes.                          | Focus, query and active result.                    |
-| AI / privacy / recovery          | Reveal a disclosure or notice. Update real phase changes immediately.                     | Consent, retry and local work.                     |
-| PWA / install / update           | Reveal the available action once. Keep system prompts native.                             | Deferred choice and unsaved work.                  |
-| Landing / reading / footer       | Use the Air reading disclosure and link arrow. Keep artwork motion in its own bounds.     | Text, link targets and scroll restoration.         |
+| Component                        | Motion to review                                                                      | What stays stable                                  |
+| -------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Buttons / icon actions           | Press, leave, return and release. Darken a light face or brighten a dark one.         | Label, focus, size and action count.               |
+| Text / multiline fields          | Show input, composition, focus and correction immediately.                            | Caret, selection, suffix and scroll.               |
+| Select                           | Fold the chevron on open and close. Let the OS animate native pickers.                | Checked value while focus moves.                   |
+| Checkbox / radio                 | Settle the new tick or dot in place. Clear immediately. Keep the dash still.          | Boundary, label and row height.                    |
+| Segmented choices                | Slide one fixed-width face and mark on commit. Retarget in place.                     | Labels, slot widths and hit areas.                 |
+| Switch                           | Match the tint to the thumb on tap. Follow a drag. Restore a failed change.           | Track bounds, label and confirmed state on drag.   |
+| Slider / numeric entry           | Follow input directly. On Reset, return the fill and thumb together.                  | Zero tick, numeric baseline and undo boundary.     |
+| Navigation / tool rail           | Reveal the dock as a unit. Slide the equal-width highlight between peer tabs.         | Existing rail, document and selected tool.         |
+| Dialog / sheet                   | Reverse during entry, resize and close a nested layer.                                | Draft, focus ownership, scroll and safe insets.    |
+| Popover / context menu / tooltip | Reveal from the anchor. Hover hints wait 400ms. Keyboard hints appear immediately.    | Trigger and command order.                         |
+| Notices / toast / progress       | Reveal once. Ease confirmed increases. Correct a smaller count immediately.           | Real progress, recovery action and announcements.  |
+| Lists / layers / history         | Update order or selection directly. Move only the dragged item with the hand.         | Reading order, viewport and active row identity.   |
+| Upload / drop zone               | Show the drop target immediately. A confirmed completion may settle once.             | File identity, cancellation and truthful progress. |
+| Rich writing                     | Reveal the formatting popup at the selection.                                         | Text runs, caret, composition and line breaks.     |
+| Signature / drawing              | Follow the pen sample immediately. Use contact feedback on tools only.                | Stroke geometry, pressure and output.              |
+| Colour / curves / levels         | Follow the pointer through reversals. Update values together.                         | Sample coordinates and colour accuracy.            |
+| Canvas / document chrome         | Reveal just the controls. Keep pan and zoom attached to input.                        | Document aspect ratio, anchor and pixels.          |
+| Search / template / icon library | Show the picker once. Replace results directly as input changes.                      | Focus, query and active result.                    |
+| AI / privacy / recovery          | Reveal a disclosure or notice. Update real phase changes immediately.                 | Consent, retry and local work.                     |
+| PWA / install / update           | Reveal the available action once. Keep system prompts native.                         | Deferred choice and unsaved work.                  |
+| Landing / reading / footer       | Use the Air reading disclosure and link arrow. Keep artwork motion in its own bounds. | Text, link targets and scroll restoration.         |
 
 ## Try the study
 
@@ -160,12 +187,18 @@ a browser. No server, app checkout or network connection is needed to use it.
 ```sh
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-recovery.html --recovery
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-review.html --review
 ```
 
 The second file opens at a simulated [JPEG failure](glass-web.md#recovering-an-export).
 Back restores Format and Quality. Choose another format or press Retry
 to download the bundled image using the browser’s encoder. Nothing
 downloads on opening the file.
+
+The third file is a separate [image review](../../docs/air/evidence/air-glass/motion/review.html)
+example. Check Framing, then activate All checks. Clear one item to
+return to a mixed parent. Use arrow keys to change the decision. This
+example counts only the boxes you check and never starts an export.
 
 - **Desktop.** Drag Exposure past zero, reverse, then press Escape while
   holding. Watch the [decimal point and unit](glass-web.md#reading-the-controls)
@@ -199,9 +232,15 @@ The same `CHROME_PATH` and `PLAYWRIGHT_MODULE` overrides as the plate renderer a
 
 ```sh
 node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
+node docs/air/evidence/air-glass/motion/feedback.mjs /tmp/air-glass-motion.html /tmp/air-glass-review.html
 ```
 
-The check compares the inspector, sheet, dialog and picker to the
+The [second check](../../docs/air/evidence/air-glass/motion/feedback.mjs)
+pauses the switch, chevron, signed rails, marks and progress fill between
+frames. It tests interruption, keyboard focus, reduced motion, forced colours
+and [review layout](glass-coverage.md#control-motion-checks) at two text sizes.
+
+The first check compares the inspector, sheet, dialog and picker to the
 [type roles](glass-web.md#typography) and [control scale](glass-proportions.md#the-scale).
 The [corner checks](../../docs/air/evidence/air-glass/motion/corners.mjs)
 measure the painted radii and compare each tab and preset with its highlight.
