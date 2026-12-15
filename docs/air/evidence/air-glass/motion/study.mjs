@@ -72,6 +72,7 @@ function layout() {
 function adjust(open, apply = false) {
   if (open === adjusting) return;
   cancelGesture();
+  if (apply && !validateAdjustments()) return;
   if (apply) committed = { ...draft };
   draft = { ...committed };
   adjusting = open;
@@ -94,7 +95,13 @@ $("#reset").onclick = () => {
 };
 compact.addEventListener("change", layout);
 const theme = $("#theme");
-theme.setAttribute("aria-pressed", matchMedia("(prefers-color-scheme:dark)").matches);
+const darkScheme = matchMedia("(prefers-color-scheme: dark)");
+function syncTheme() {
+  if (!document.documentElement.dataset.airTheme)
+    theme.setAttribute("aria-pressed", darkScheme.matches);
+}
+syncTheme();
+darkScheme.addEventListener("change", syncTheme);
 theme.onclick = () => {
   const dark = theme.getAttribute("aria-pressed") !== "true";
   document.documentElement.dataset.airTheme = dark ? "dark" : "light";
@@ -230,6 +237,7 @@ function choices(group, initial, commit, tryLook) {
       },
     };
   });
+  return choose;
 }
 choices(
   dock,
@@ -278,15 +286,43 @@ contact(
   { lift: true },
 );
 
+// An error appearing or clearing on blur can move a button between down and
+// up. In that case transfer focus at click, before the action measures its
+// layout. Leave keyboard navigation and cancelled presses alone.
+function pendingCorrection() {
+  const field = document.activeElement;
+  return (
+    field.matches('input[type="number"]') &&
+    (!field.validity.valid || field.hasAttribute("aria-invalid"))
+  );
+}
+document.addEventListener("mousedown", (event) => {
+  if (event.button === 0 && pendingCorrection() && event.target.closest("button"))
+    event.preventDefault();
+});
+document.addEventListener(
+  "click",
+  (event) => {
+    if (pendingCorrection()) event.target.closest("button")?.focus({ preventScroll: true });
+  },
+  true,
+);
+
 const controls = {};
 function level(name, unit, min, max, step = 1) {
   const box = document.createElement("div");
   box.className = "control";
   box.innerHTML = `<div class="row"><label for="${name}">${name}</label>
-    <span class="reading"><input type="number" aria-label="${name} (${unit})"><span class="unit">${unit}</span></span></div>
+    <span class="reading"><input type="number" required aria-label="${name} (${unit})"><span class="unit" aria-hidden="true">${unit}</span></span></div>
+    <div class="correction" id="${name}-error" role="alert" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11.25v.1"/></svg>
+      <span></span>
+    </div>
     <div class="range"><input type="range" id="${name}"><span class="rail"><span class="knob"></span></span></div>`;
   const [number, slider] = box.querySelectorAll("input"),
-    rail = box.querySelector(".rail");
+    rail = box.querySelector(".rail"),
+    error = box.querySelector(".correction");
+  number.inputMode = step < 1 ? "decimal" : "numeric";
   for (const field of [number, slider]) Object.assign(field, { min, max, step });
   function percent(value) {
     return ((value - min) * 100) / (max - min) + "%";
@@ -294,12 +330,41 @@ function level(name, unit, min, max, step = 1) {
   rail.classList.toggle("signed", min < 0);
   rail.style.setProperty("--zero", percent(0));
   const precision = String(step).split(".")[1]?.length ?? 0;
+  function clearError() {
+    if (error.hidden) return;
+    error.hidden = true;
+    number.removeAttribute("aria-invalid");
+    number.removeAttribute("aria-describedby");
+  }
+  function validate() {
+    if (number.validity.valid) {
+      if (number.value !== slider.valueAsNumber.toFixed(precision) || !error.hidden)
+        set(number.value);
+      return true;
+    }
+    const state = number.validity;
+    const range =
+      state.valueMissing || state.badInput || state.rangeOverflow || state.rangeUnderflow;
+    const hint = range
+      ? `Enter ${String(min).replace("-", "−")} to ${max}${unit === "EV" ? " " : ""}${unit}.`
+      : step < 1
+        ? `Use steps of ${step} ${unit}.`
+        : "Enter a whole number.";
+    number.setAttribute("aria-invalid", "true");
+    number.setAttribute("aria-describedby", error.id);
+    error.hidden = false;
+    if (error.lastElementChild.textContent !== hint) error.lastElementChild.textContent = hint;
+    return false;
+  }
   function set(value, typing = false) {
     slider.value = value;
     const v = slider.valueAsNumber;
     // Align the decimal through zero while preserving a draft and its caret.
     const reading = v.toFixed(precision);
-    if (!typing) number.value = reading;
+    if (!typing) {
+      number.value = reading;
+      clearError();
+    }
     rail.style.setProperty("--p", percent(v));
     slider.setAttribute("aria-valuetext", reading + " " + unit);
     if (name === "Quality") quality = v;
@@ -312,7 +377,15 @@ function level(name, unit, min, max, step = 1) {
   number.oninput = () => {
     if (number.value && number.validity.valid) set(number.value, true);
   };
-  number.onchange = number.onblur = () => set(slider.value);
+  number.onblur = validate;
+  number.onkeydown = (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === "Enter") validate();
+    if (e.key === "Escape" && (!number.validity.valid || !error.hidden)) {
+      e.preventDefault();
+      set(slider.value);
+    }
+  };
   contact(
     box.querySelector(".range"),
     (event) => {
@@ -321,6 +394,7 @@ function level(name, unit, min, max, step = 1) {
       event.preventDefault();
       slider.focus({ preventScroll: true });
       const initial = slider.value;
+      const invalidDraft = number.validity.valid ? null : number.value;
       const { left, width } = rail.getBoundingClientRect();
       const move = (e) => set(min + clamp((e.clientX - left) / width, 0, 1) * (max - min));
       move(event);
@@ -328,13 +402,19 @@ function level(name, unit, min, max, step = 1) {
         move,
         end: (valid, e) => {
           if (valid) move(e);
-          else set(initial);
+          else {
+            set(initial);
+            if (invalidDraft !== null) {
+              number.value = invalidDraft;
+              validate();
+            }
+          }
         },
       };
     },
     { lift: true },
   );
-  controls[name] = { box, set };
+  controls[name] = { box, number, set, validate };
   return box;
 }
 $("#levels").append(
@@ -349,9 +429,22 @@ function syncLevels() {
   for (const key of Object.keys(draft)) controls[key].set(draft[key]);
 }
 syncLevels();
-choices($(".segments"), 0, (i) => {
+const selectSection = choices($(".segments"), 0, (i) => {
   Object.keys(draft).forEach((name, n) => (controls[name].box.hidden = Math.floor(n / 2) !== i));
 });
+function focusError(control) {
+  control.number.focus({ preventScroll: true });
+  reveal(control.number);
+}
+function validateAdjustments() {
+  const keys = Object.keys(draft);
+  const invalid = keys.filter((name) => !controls[name].validate());
+  if (!invalid.length) return true;
+  const first = invalid[0];
+  selectSection(Math.floor(keys.indexOf(first) / 2));
+  focusError(controls[first]);
+  return false;
+}
 
 // The native dialog owns modality. Keep a closing surface inert until it leaves.
 const surfaceBox = $("[data-air-surface]"),
@@ -359,6 +452,7 @@ const surfaceBox = $("[data-air-surface]"),
 function show(open) {
   if (modal === open) return;
   cancelGesture();
+  if (open && adjusting && !validateAdjustments()) return;
   if (picking) pick(false);
   modal = open;
   exportSession++;
@@ -378,7 +472,7 @@ dialog.oncancel = (e) => {
   else show(false);
 };
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
+  if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
   if (gesture) cancelGesture();
   else if (picking) pick(false);
   else if (modal) show(false);
@@ -478,11 +572,12 @@ dialog.addEventListener(
   },
   true,
 );
-function scrollDelta(element, region) {
+function scrollDelta(element, region, end = element) {
   const box = element.getBoundingClientRect();
   const frame = region.getBoundingClientRect();
   if (box.top < frame.top - 1) return box.top - frame.top;
-  if (box.bottom > frame.bottom + 1) return box.bottom - frame.bottom;
+  const bottom = end.getBoundingClientRect().bottom;
+  if (bottom > frame.bottom + 1) return bottom - frame.bottom;
   return 0;
 }
 options.onscroll = () => {
@@ -490,20 +585,31 @@ options.onscroll = () => {
   if (scrollDelta(format, options)) pick(false);
   else place();
 };
-window.addEventListener("resize", () => {
-  // Preserve the draft and scroll only the region that owns the current field.
-  const field = picking ? format : document.activeElement;
+function reveal(field) {
   const region = field.closest(".tools, .options");
   if (region) {
     const group = field.closest(".control");
     const target = group && group.offsetHeight <= region.clientHeight ? group : field;
-    region.scrollTop += scrollDelta(target, region);
+    const hint = group?.querySelector(".correction:not([hidden])");
+    const fitsHint =
+      hint &&
+      hint.getBoundingClientRect().bottom - field.getBoundingClientRect().top <=
+        region.clientHeight;
+    region.scrollTop += scrollDelta(target, region, target === field && fitsHint ? hint : target);
   }
+}
+window.addEventListener("resize", () => {
+  // Preserve the draft and scroll only the region that owns the current field.
+  reveal(picking ? format : document.activeElement);
   place();
 });
 
 // Download applies only to this local illustration. No files or network requests are accepted.
 $("#download").onclick = async (e) => {
+  if (!controls.Quality.box.inert && !controls.Quality.validate()) {
+    focusError(controls.Quality);
+    return;
+  }
   const button = e.currentTarget;
   const session = exportSession;
   button.disabled = true;

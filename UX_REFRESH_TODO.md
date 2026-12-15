@@ -17,6 +17,8 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] [Resize the study](design/air/glass-coverage.md#resizing-the-editor) through the layout changes. Keep Export visible, wrap the presets clear of the panel and preserve the focused action and draft.
 - [x] Compare the [interactive button faces and switch focus](design/air/glass-coverage.md#control-edges-and-focus) in both themes. Check the Glassloom samples at 1× and 2× and verify reduced transparency during touch input.
 - [x] Test [export format changes](design/air/glass-coverage.md#changing-format-with-the-picker-open) with touch, mouse and keyboard. Dismiss one layer per gesture, keep Format still and restore the last editable quality.
+- [x] Check [numeric corrections](design/air/glass-coverage.md#numeric-entry-and-recovery) across sections, the export picker and the first tap after editing. Keep invalid entries available for correction.
+- [x] Compare [system colours and switch focus](design/air/glass-coverage.md#system-colours-and-focus) on phones, tablet and laptop. Sample preset label contrast over black and white.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.
 - [ ] Verify adoption separately in each affected web product. Keep physical-device and assistive-technology checks open until observed.

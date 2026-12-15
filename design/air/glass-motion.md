@@ -137,6 +137,9 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
 - **Keyboard.** Tab to a group and use the arrows. Toggle Preview with
   Space. Open the picker, move focus and press Escape twice. The first
   press restores Format. The next returns to Export.
+- **Corrections.** Type `2.5` in Exposure and tap Apply without leaving
+  the field first. The hint should appear after release. Watch the
+  slider and image hold their last usable value. Use Escape to recover.
 
 The [source](../../docs/air/evidence/air-glass/motion/index.html) is a
 standalone design example. It uses the [CSS approximation](glass-rendering.md#web-rendering-choices)
@@ -159,8 +162,10 @@ The check compares the inspector, sheet, dialog and picker to the
 and pressed Cancel and Apply against the [Glassloom plate](glass-rendering.md#panels-and-button-faces)
 in each theme. It checks recovery on pointer leave, focus on both switch
 positions and thumb opacity during a reduced-transparency drag.
-It also verifies field bounds,
-precision, the slider’s accessible value and the draft before committing.
+The [numeric checks](glass-coverage.md#numeric-entry-and-recovery) cover
+field bounds, precision, accessible values, invalid drafts, composition keys
+and the first tap after editing. The [appearance checks](glass-coverage.md#system-colours-and-focus)
+compare control positions before and after a live change to forced colours.
 It checks section opacity on the switch to Color and repeats the
 [reflow checks](glass-coverage.md#typography-checks) at each inspection size.
 It also checks [default layouts](glass-coverage.md#default-layouts-in-the-interactive-study),

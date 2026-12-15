@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 13 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Reviews 14 and 15 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -363,6 +363,26 @@ image behind the controls.
   thumb-free. A 4px track with a thumb signals an adjustable value. When
   the total is unknown, show the current phase and omit the fill.
 
+### Correcting a number
+
+![At 100% text, the laptop and phone both keep 2.5 in Exposure and show the allowed range. The tablet retains 105 in Quality and shows its limit.](../../docs/air/evidence/air-glass/corrections.webp)
+
+**The number is a draft. The slider shows the last usable value.** On the
+laptop and phone, Exposure stays at −0.6 EV in the image while the person
+edits `2.5`. On the tablet, the JPEG slider stays at 85% while the field
+shows `105`.
+
+- Give the correction one line when it fits. Use the Note style, a small
+  symbol and the allowed range or step. Allow wrapping. Link the message
+  to the input and keep one focus contour.
+- Check on blur, Enter and submission. Preserve empty, out-of-range and
+  off-step entries. Leave composition keys to the input method. Escape
+  in an invalid field restores that field without dismissing its container.
+- Keep the action under the pointer through release. If Apply or Export
+  finds an error, show its section and focus the first invalid input.
+  Download checks the active format. PNG leaves Quality dormant.
+  [Try the correction sequence](glass-coverage.md#numeric-entry-and-recovery).
+
 ### Press, drag and release
 
 ![Cancel and Apply in both appearances at rest, with Cancel pressed, then with Apply pressed. Both silhouettes stay fixed.](../../docs/air/evidence/air-glass/press.png)
@@ -529,7 +549,9 @@ space. Target size follows input capability independently.
 - **Fallbacks.** Start opaque. Enable blur only where supported and responsive.
   Reduced transparency, increased contrast and constrained rendering keep the
   opaque version. Forced colours use system colours, native glyphs, explicit
-  outlines and visible selection. Reduced motion keeps immediate state changes
+  outlines and visible selection. [Draw boundaries inside the existing boxes](glass-coverage.md#system-colours-and-focus)
+  so changing appearance preserves line breaks, target sizes and scroll position.
+  Reduced motion keeps immediate state changes
   and removes lift, stretch and spatial transitions. Respond to live changes
   without resetting values, focus or scroll.
 - **Rendering.** Keep effects local to the background or thumb. Avoid reading

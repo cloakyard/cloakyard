@@ -10,9 +10,12 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
-and [coverage checklist](../../design/air/glass-coverage.md) together. Review 13
-covers [format changes and outside taps](../../design/air/glass-coverage.md#changing-format-with-the-picker-open)
-in the [offline study](../../design/air/glass-motion.md#try-the-study).
+and [coverage checklist](../../design/air/glass-coverage.md) together. Reviews
+14 and 15 cover [numeric corrections](../../design/air/glass-web.md#correcting-a-number)
+and [system colours](../../design/air/glass-coverage.md#system-colours-and-focus).
+In the [offline study](../../design/air/glass-motion.md#try-the-study), tap
+Apply or Format directly from an invalid field. Repeat the
+[format changes and outside taps](../../design/air/glass-coverage.md#changing-format-with-the-picker-open).
 Check [control edges and focus](../../design/air/glass-coverage.md#control-edges-and-focus)
 and [resize the editor](../../design/air/glass-coverage.md#resizing-the-editor)
 on either side of 588px high.

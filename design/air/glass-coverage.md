@@ -98,6 +98,38 @@ Repeat in both themes.
   Export. Both take the same light as their full-size counterparts.
   The Close target remains at least 44px.
 
+### Numeric entry and recovery
+
+Use [the correction examples](glass-web.md#correcting-a-number) at 100% text.
+The crops come from a 1280×720 laptop, a 360×760 phone and a 1024×768
+tablet at 2× density. Repeat at 200% text.
+
+1. Set Contrast to 24% and Exposure to −0.6 EV. Type `2.5` and press Apply
+   directly. The panel stays open. Focus returns to the entry and the image,
+   slider and spoken slider value keep −0.6 EV. Keep Contrast at 24%.
+2. Switch to Color and try Apply again. Light reopens at the correction.
+   Escape restores −0.6. Try `1.23`, then clear the field. Check that
+   the hint changes from the step to the range. Correct and apply.
+3. Type `105` in JPEG Quality and tap Download. Check for a focused field
+   and a range hint. Choose PNG and return to JPEG. The invalid entry
+   should still be editable. Press Escape to restore the percentage.
+   Type `50.5` and tap Format directly. The list should open on that tap.
+
+### System colours and focus
+
+![At 536×320 and 100% text, light and dark system colours keep Preview visible. Its focus ring surrounds the switch in the on and off positions.](../../docs/air/evidence/air-glass/contrast.webp)
+
+At 536×320 the panel is 288px wide and its side padding uses 32px.
+The remaining 256px fits a reading beside its slider exactly. An extra
+1px border on each side forces a new row. Draw the system outline inside
+the panel. Keep a distinct off track inside the switch focus ring.
+
+With Adjust open, enable forced colours and press Space on Preview.
+Compare the panel, settings, rails and switch bounds before and after.
+Repeat on a portrait phone, tablet and laptop. Change the system appearance
+while the study is open. Dark appearance should follow that setting until
+the person chooses an appearance in the toolbar.
+
 ### Changing format with the picker open
 
 Try [the export sequence](glass-web.md#changing-an-export-format) in a
@@ -131,8 +163,8 @@ The optional [viewport sweep](../../docs/air/evidence/air-glass/motion/viewports
 checks 211 sizes from 320×320 through 3440×1440, including the 14 Air
 sizes. It runs with touch in dark mode and a fine pointer in light mode,
 each at 100% and 200% text. Check panel clearance, the Export action,
-internal scrolling, menu insets, Format position after selecting PNG
-and horizontal overflow. Test real
+internal scrolling, invalid draft and focus recovery, menu insets, Format
+position after selecting PNG and horizontal overflow. Test real
 keyboards, cutouts and browser zoom separately.
 
 ## Typography checks

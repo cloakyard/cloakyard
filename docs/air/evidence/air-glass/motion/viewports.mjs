@@ -82,6 +82,12 @@ async function inspect() {
     scrollable(".tools");
     if (scale === 100 && (innerWidth >= 536 || innerHeight >= 480))
       check($(".tools").scrollHeight <= $(".tools").clientHeight + 1, "Preview below fold");
+    const field = $("#levels input[type=number]");
+    field.value = "2.5";
+    $(rect("#accept").width ? "#accept" : "#apply").click();
+    check(field === document.activeElement && field.value === "2.5", "Invalid draft");
+    check(!$("#Exposure-error").hidden, "Missing correction");
+    scrollable(".tools");
     $("#adjust").click();
     $("#open").click();
     visible("[data-air-surface]");

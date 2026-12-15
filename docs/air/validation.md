@@ -120,6 +120,32 @@ quality at 1280×720, 820×1180, 390×844 and 568×320. A separate pass
 paused the 160ms exit halfway. A second press during that exit left
 the dialog open and triggered no download at all four sizes.
 
+The [fourteenth review](../../design/air/glass-coverage.md#numeric-entry-and-recovery)
+found that leaving Exposure silently replaced `2.5` with the previous
+−0.6 EV and allowed Apply. The [correction examples](evidence/air-glass/corrections.webp)
+show the retained entries at 100% text. The browser checks cover blur,
+Enter, composition signals, Escape, hidden sections and PNG recovery.
+Showing a hint during a tap moved Apply or Format away from the pointer
+on a 360×760 phone. Waiting until click to move focus kept both actions
+working on the first tap. The 168 text cases and 844 viewport, input
+and text-size combinations now include invalid Exposure.
+
+The [fifteenth review](../../design/air/glass-coverage.md#system-colours-and-focus)
+found 48px of extra scrolling on a 536×320 touch screen in forced colours.
+An inset outline restored the full 256px row and removed the scroll.
+The [two switch positions](evidence/air-glass/contrast.webp) keep the focus
+ring on the track. Panel, field and track bounds stayed fixed at 536×320,
+320×568, 820×1180 and 1280×720 with touch and a fine pointer. A system
+appearance change now updates the toolbar’s pressed state.
+
+For the CSS study in Chromium at 1×, hide the illustration and put black
+behind the light preset bar and white behind the dark one. At 1280×720
+the light interior sampled `#a6a6a6`, giving 6.47:1 against `#202329`.
+At 1440×900 the dark interior sampled `#5a5c60`, giving 6.03:1 against
+`#f1f3f7`. These samples cover unselected labels inside the tint.
+The [Glassloom bounds](../../design/air/glass-web.md#proposed-material-values)
+use the proposed shader recipe.
+
 These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.

@@ -304,6 +304,21 @@ input[type="number"],
 .control {
   margin-top: 12px;
 }
+.correction {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+  grid-column: 1 / -1;
+  color: var(--air-danger);
+  font-size: var(--air-text-label);
+  line-height: 1.5;
+}
+.correction svg {
+  width: 1.1em;
+  height: 1.1em;
+  margin-block-start: 0.2em;
+}
 .row {
   align-items: baseline;
   flex-wrap: wrap;
@@ -358,6 +373,9 @@ input::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+input[type="number"][aria-invalid="true"]:not(:focus) {
+  border-color: var(--air-danger);
+}
 input[type="number"]:focus,
 #format:focus-visible {
   outline: 2px solid var(--air-accent);
@@ -400,7 +418,7 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 2px;
 }
 .rail::before,
-.rail::after {
+.rail.signed::after {
   content: "";
   position: absolute;
   background: var(--air-accent);
@@ -841,6 +859,9 @@ dialog:has(#picker:not([hidden])) > * {
       grid-row: 1 / span 2;
       align-self: end;
     }
+    #panel .range {
+      grid-row: 2;
+    }
   }
 }
 @media (max-width: 640px) {
@@ -989,28 +1010,46 @@ dialog:has(#picker:not([hidden])) > * {
   }
 }
 @media (forced-colors: active) {
-  .glass,
-  .raised,
-  .face,
-  .track,
-  .knob::before,
-  [aria-checked="true"],
+  /* Draw inside the existing bounds. A border takes the short inspector
+     below its 16rem layout threshold and moves the switch when toggled. */
+  :where(.glass, .raised, .face, .segments, [role="radio"][aria-checked="true"]),
   #picker {
-    border: 1px solid ButtonText;
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
   }
-  .rail,
+  #close svg {
+    forced-color-adjust: auto;
+    background: ButtonFace;
+    color: ButtonText;
+    box-shadow: none;
+  }
+  .rail {
+    forced-color-adjust: none;
+    background: linear-gradient(CanvasText, CanvasText) center / 100% 2px no-repeat;
+  }
+  .rail::before,
   [role="radio"][aria-checked="true"]::after,
   #preview[aria-checked="true"] .track {
     background: Highlight;
     forced-color-adjust: none;
   }
+  #preview:focus-visible .track {
+    outline-color: Highlight;
+  }
+  #preview[aria-checked="false"] .track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid ButtonText;
+  }
+  .rail.signed::after {
+    background: CanvasText;
+  }
   .knob::before {
     background: Canvas !important;
     border-color: CanvasText;
-    forced-color-adjust: none;
-  }
-  .rail::before {
-    background: CanvasText;
+    box-shadow: none;
     forced-color-adjust: none;
   }
 }

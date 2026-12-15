@@ -105,7 +105,7 @@ async function checkType(p, surface) {
         action: "#adjust, #open, #reset, [role=radio], .actions button",
         body: ".row label, #preview, .file, #lossless, #message, [role=option]",
         label: "#format-label",
-        note: ".unit, small",
+        note: ".unit, small, .correction",
         field: ".reading input, #value",
       };
       for (const [name, selector] of Object.entries(selectors)) {
@@ -184,7 +184,7 @@ function checkReflow() {
       )
         report("outside viewport");
       for (const el of $(surface).querySelectorAll(
-        "button, .row, .options, .tools, .actions, .file, dialog .heading, h1, h2, [role=option]",
+        "button, .row, .correction, .options, .tools, .actions, .file, dialog .heading, h1, h2, [role=option]",
       )) {
         if (!el.offsetWidth) continue;
         if (el.scrollWidth > el.clientWidth + 1) report(el.id || el.className || el.textContent);
@@ -203,6 +203,9 @@ function checkReflow() {
     $(".segments button:last-child").click();
     inspect("#panel");
     $(".segments button").click();
+    $("#levels input[type=number]").value = "2.5";
+    $("#apply").click();
+    inspect("#panel");
     $("#adjust").click();
     $("#open").click();
     inspect("[data-air-surface]");
@@ -272,6 +275,117 @@ async function checkPicker(p, touch) {
   assert.equal(await p.getAttribute("#format", "aria-describedby"), null);
   await hit("#close");
   p.off("download", unexpectedDownload);
+}
+
+async function checkCorrections(p, touch) {
+  const hit = (selector) => (touch ? p.tap(selector) : p.click(selector));
+  await p.setViewportSize(touch ? { width: 360, height: 760 } : { width: 1280, height: 720 });
+  await hit("#adjust");
+  const apply = touch ? "#accept" : "#apply";
+  const field = p.locator("#levels input[type=number]").first();
+  const focused = (locator) => locator.evaluate((el) => el === document.activeElement);
+  await field.fill("-0.6");
+  await field.blur();
+  const preview = () => p.locator(".art").evaluate((image) => image.style.filter);
+  const last = await preview();
+  // Tap without blurring first. The error must not move the button before release.
+  await field.fill("2.5");
+  await hit(apply);
+  assert(await focused(field));
+  assert.equal(await field.inputValue(), "2.5");
+  assert.equal(await field.getAttribute("aria-invalid"), "true");
+  assert.equal(await field.getAttribute("aria-describedby"), "Exposure-error");
+  assert(await p.isVisible("#Exposure-error"));
+  assert.equal(await p.getAttribute("#Exposure", "aria-valuetext"), "-0.6 EV");
+  assert.equal(await preview(), last);
+  await checkType(p, "#panel");
+  await hit(".segments button:last-child");
+  assert(!(await field.isVisible()));
+  await hit(apply);
+  assert(await focused(field));
+  await hit("#open");
+  assert(!(await p.isVisible("dialog")));
+  assert(await focused(field));
+  await field.press("Escape");
+  assert.equal(await field.inputValue(), "-0.6");
+  assert.equal(await field.getAttribute("aria-invalid"), null);
+  await field.fill("1.23");
+  for (const signal of [{ isComposing: true }, { keyCode: 229 }]) {
+    await field.dispatchEvent("keydown", { key: "Enter", ...signal });
+    await field.dispatchEvent("keydown", { key: "Escape", ...signal });
+    assert.equal(await field.inputValue(), "1.23");
+    assert(!(await p.isVisible("#Exposure-error")));
+  }
+  await field.press("Enter");
+  assert.match(await p.textContent("#Exposure-error"), /0\.1 EV/);
+  await field.fill("");
+  await field.press("Tab");
+  assert.equal(await field.inputValue(), "");
+  assert.match(await p.textContent("#Exposure-error"), /−2 to 2 EV/);
+  await field.fill("0");
+  await hit(apply);
+  assert(!(await p.isVisible("#panel")));
+  await hit("#open");
+  const quality = p.locator("#quality input[type=number]");
+  const original = await p.inputValue("#Quality");
+  await quality.fill("105");
+  await hit("#download");
+  assert(await focused(quality));
+  assert(await p.isVisible("#Quality-error"));
+  assert.equal(await p.inputValue("#Quality"), original);
+  await checkType(p, "dialog");
+  await hit("#format");
+  await hit("#png");
+  assert(!(await p.isVisible("#Quality-error")));
+  await hit("#format");
+  await hit("#webp");
+  assert.equal(await quality.inputValue(), "105");
+  await quality.press("Escape");
+  assert.equal(await quality.inputValue(), original);
+  assert(await p.isVisible("dialog"));
+  await quality.fill("50.5");
+  await hit("#format");
+  assert(await p.isVisible("#picker"));
+  assert.match(await p.textContent("#Quality-error"), /whole number/);
+  await p.keyboard.press("Escape");
+  await quality.press("Escape");
+  await p.keyboard.press("Escape");
+}
+
+async function checkAppearance(p, touch) {
+  const initial = touch ? "dark" : "light";
+  await p.emulateMedia({ colorScheme: touch ? "light" : "dark" });
+  await p.waitForSelector(`#theme[aria-pressed="${!touch}"]`);
+  await p.click("#theme");
+  assert.equal(await p.getAttribute("html", "data-air-theme"), initial);
+  await p.emulateMedia({ colorScheme: initial });
+  const geometry = () =>
+    p.evaluate(() =>
+      ["#panel", ".tools", ".segments", ".reading", ".rail", "#preview", ".track"].map(
+        (selector) => {
+          const el = document.querySelector(selector);
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return [x, y, width, height, el.scrollHeight];
+        },
+      ),
+    );
+  for (const [width, height] of [
+    [536, 320],
+    [320, 568],
+    [820, 1180],
+    [1280, 720],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await p.click("#adjust");
+    const before = await geometry();
+    await p.emulateMedia({ forcedColors: "active" });
+    assert.deepEqual(await geometry(), before);
+    await p.locator("#preview").press("Space");
+    assert.equal(await p.getAttribute("#preview", "aria-checked"), "false");
+    assert.deepEqual(await geometry(), before);
+    await p.keyboard.press("Escape");
+    await p.emulateMedia({ forcedColors: "none" });
+  }
 }
 
 // Exercise the same draft while the visible completion buttons change.
@@ -589,6 +703,11 @@ try {
   console.log("Verified picker dismissal, PNG geometry and quality restoration.");
   for (const p of [desktop, phone]) await checkResize(p);
   console.log("Verified focus, draft and action visibility during resizing.");
+  for (const p of [desktop, phone]) {
+    await checkCorrections(p, p === phone);
+    await checkAppearance(p, p === phone);
+  }
+  console.log("Verified correction, draft recovery, system appearance and forced-colour layout.");
   if (process.argv.includes("--sweep")) await sweep([phone, desktop], contract);
   // Move between a tablet dialog, split view and landscape while choosing a format.
   await phone.setViewportSize({ width: 1024, height: 768 });
