@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 10 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 11 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -87,12 +87,13 @@ or shared runtime is required.
 
 ### The editor at 100% text
 
-![A 536×320 landscape phone with default text. The presets sit along the bottom in light mode. In dark mode the inspector shows Exposure, Contrast and Preview together.](../../docs/air/evidence/air-glass/landscape-editor.webp)
+![The same landscape phone at 100% text. When Adjust opens, Export moves beneath the toolbar and the panel shows both readings and Preview.](../../docs/air/evidence/air-glass/landscape-editor.webp)
 
 At normal size the title is 22px, settings and actions are 14px, and
 touch fields are 16px. On the shortest phones, put each slider under its
 name and the number beside the slider. Both readings and Preview fit in
-the panel. Keep the 48px Cancel and Apply targets in the header.
+the panel. Keep the 48px Cancel and Apply targets in the header. Give
+Export a second line when it cannot sit beside Adjust.
 When text grows, [give the reading its own line](#at-twice-the-text-size).
 
 ### Export across layouts
@@ -480,10 +481,16 @@ space. Target size follows input capability independently.
   working area for the preview in normal editing. Keep the tool and completion
   actions reachable when the keyboard takes priority. Never shrink targets to
   fit a single row. Wrap shortcuts or use the shared tool picker.
-- **Tablet and short landscape.** Keep touch targets at desktop widths. At
-  536–1023px wide and under 500px high, reveal working panels from the inline
-  edge. Keep the bottom bar in place and reserve at least one 44px scrolling
-  row. Account for cutouts once using the safe frame and visible viewport.
+- **Tablet and short landscape.** Keep touch targets at desktop widths.
+  In a window at least 536px wide and under 500px high, bring the working
+  panel in from the inline edge. Leave Export reachable beside the panel
+  and reserve at least one 44px scrolling row. Account for cutouts once
+  using the safe frame and visible viewport.
+- **While resizing.** Leave at least 12px between the preset group and a
+  side inspector when both are present. Wrap presets in order. If Apply
+  or Cancel changes between text and an icon, transfer keyboard focus to
+  the same action and keep the draft. [Keep the focused control in view](glass-coverage.md#resizing-the-editor)
+  by scrolling its settings region.
 - **Laptop and desktop.** Restore full rail and inspector density at 1024px.
   Keep the editor header and its primary Export action. Desktop staged tools
   use labelled Cancel and Apply. Compact PDF and IMG use one named X and tick

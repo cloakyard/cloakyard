@@ -83,6 +83,27 @@ before scrolling. The export controls fit as well.
 | Tablet and split view | The 576px dialog has a 252×168 preview. From 641px to 640px it becomes a sheet. Keep the active option visible and the previous format selected until commit.         |
 | Laptop and desktop    | Keep the same preview and dialog width. Allow fine-pointer density in the inspector, and leave the remaining space to the image.                                      |
 
+### Resizing the editor
+
+In the [interactive study](glass-motion.md#verification), edit Exposure and
+focus Apply. Narrow the window from 768px to 767px. The tick should receive
+focus and the value should remain uncommitted. Widen again and repeat with
+Cancel. Test the same handoff when the height crosses 500px.
+
+| Space available   | What to check                                                                                                                                                                                                                                   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Short landscape   | From 536px wide, keep the side panel and Export visible together. Check both sides of 1024px. Below 366px high, the full-width tracks would need 342px plus two 12px insets. Place the readings beside their tracks when they fit.              |
+| Bottom panel      | Keep 40% of the editor for the image. Below 627px high, tighten gaps around the 376px panel. Below 567px, even the 340px arrangement needs shorter rows. At 320×480 the three rows fit in 288px. In shorter windows scroll within the settings. |
+| Tablet and laptop | Below 589px high, the 473px touch panel and 116px reserved for the header and insets cannot fit together. Tighten the gaps and pair each field with its track. At 200% text, wrap the presets before they reach the inspector.                  |
+| Enlarged fields   | Resize with Contrast, Preview or Quality focused. Reveal the group when it fits and the individual field otherwise. In the 320×320 sheet, short action labels can share a line while longer ones can stack.                                     |
+
+The optional [viewport sweep](../../docs/air/evidence/air-glass/motion/viewports.mjs)
+checks 211 sizes from 320×320 through 3440×1440, including the 14 Air
+sizes. It runs with touch in dark mode and a fine pointer in light mode,
+each at 100% and 200% text. Check panel clearance, the Export action,
+internal scrolling, menu insets and horizontal overflow. Test real
+keyboards, cutouts and browser zoom separately.
+
 ## Typography checks
 
 The [renderer](glass-rendering.md#reproduce-the-plates) measures the

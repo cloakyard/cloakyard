@@ -65,8 +65,8 @@ The distances and timings above are the Air Glass proposal.
   from its own height without scaling or fading the contents. Fade the
   scrim separately. Keep the heading and footer outside the scrolling body.
 - A working panel travels 12px from its attached edge. A compact dock
-  leaves 4px down while the panel comes in. At 536–1023px wide and below
-  500px high, bring the panel in from the inline edge. Keep the safe-area
+  leaves 4px down while the panel comes in. In a window at least 536px
+  wide and below 500px high, bring the panel in from the inline edge. Keep the safe-area
   inset stable. Inside an open panel, change sections immediately. Move the
   selection mark on commit and let the new face settle over 120ms. Keep
   the image mounted and the new field, label and unit at full opacity.
@@ -156,6 +156,9 @@ It checks section opacity on the switch to Color and repeats the
 [reflow checks](glass-coverage.md#typography-checks) at each inspection size.
 It also checks [default layouts](glass-coverage.md#default-layouts-in-the-interactive-study),
 including focus and the active option as a tablet dialog becomes a sheet.
+Resize with a draft and focused Apply or Cancel to check both directions.
+For the [extended viewport checks](glass-coverage.md#resizing-the-editor), run
+the same command with `--sweep` after the HTML path.
 
 Profile a sustained drag, rapid open and close, and the first interaction
 after idle on a phone and a tablet. Check for missed frames, expensive

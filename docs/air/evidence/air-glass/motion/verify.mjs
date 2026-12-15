@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { exportLayout, inspectionSizes, sizes } from "../layout.mjs";
 import { roles } from "../typography.mjs";
+import { sweep } from "./viewports.mjs";
 
 const html = await readFile(process.argv[2], "utf8");
 const contract = await readFile(
@@ -164,6 +165,88 @@ function checkReflow() {
   sheet.remove();
   for (const [key, text] of originals) $(key).textContent = text;
   return { failures, count: cases.length };
+}
+
+// Exercise the same draft while the visible completion buttons change.
+async function checkResize(p) {
+  async function resize(width, height) {
+    await p.setViewportSize({ width, height });
+    await p.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    );
+  }
+  await resize(1024, 768);
+  await p.click("#adjust");
+  await p.locator("#Exposure").press("ArrowRight");
+  const draft = await p.inputValue("#Exposure");
+  for (const [button, width, height, next] of [
+    ["apply", 767, 720, "accept"],
+    ["discard", 768, 720, "cancel"],
+    ["cancel", 768, 499, "discard"],
+    ["accept", 768, 500, "apply"],
+  ]) {
+    await p.focus("#" + button);
+    await resize(width, height);
+    assert.equal(await p.evaluate(() => document.activeElement.id), next);
+    assert.equal(await p.inputValue("#Exposure"), draft);
+  }
+  for (const [width, height] of [
+    [320, 480],
+    [536, 320],
+    [568, 365],
+    [568, 366],
+    [600, 499],
+    [600, 500],
+    [600, 566],
+    [600, 567],
+    [600, 626],
+    [600, 627],
+    [768, 588],
+    [768, 589],
+    [1023, 375],
+    [1024, 375],
+    [1280, 500],
+  ]) {
+    await resize(width, height);
+    const fits = await p.evaluate(() => {
+      const tools = document.querySelector(".tools");
+      const button = document.querySelector("#open");
+      const box = button.getBoundingClientRect();
+      return (
+        tools.scrollHeight <= tools.clientHeight + 1 &&
+        document
+          .elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+          ?.closest("button") === button
+      );
+    });
+    assert(fits, "Preview and Export at " + width + "×" + height);
+  }
+  await p.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  await resize(1024, 950);
+  await p.focus("#Contrast");
+  await resize(900, 520);
+  const dock = await p.locator(".dock").boundingBox();
+  const panel = await p.locator("#panel").boundingBox();
+  assert(dock.x + dock.width + 12 <= panel.x);
+  async function focusedInside(field, region) {
+    const target = await p.locator(field).boundingBox();
+    const frame = await p.locator(region).boundingBox();
+    assert(await p.locator(field).evaluate((el) => el === document.activeElement));
+    assert(
+      target.y >= frame.y - 1 && target.y + target.height <= frame.y + frame.height + 1,
+      field,
+    );
+  }
+  await focusedInside("#Contrast", ".tools");
+  await p.click("#open");
+  await p.focus("#Quality");
+  await resize(536, 320);
+  await focusedInside("#Quality", ".options");
+  await resize(320, 320);
+  await focusedInside("#Quality", ".options");
+  await p.keyboard.press("Escape");
+  await p.keyboard.press("Escape");
+  await p.evaluate(() => document.documentElement.style.removeProperty("font-size"));
 }
 try {
   const desktop = await specimen(false),
@@ -378,6 +461,9 @@ try {
     cases += result.count;
   }
   console.log("Verified", cases, "text reflow cases.");
+  for (const p of [desktop, phone]) await checkResize(p);
+  console.log("Verified focus, draft and action visibility during resizing.");
+  if (process.argv.includes("--sweep")) await sweep([phone, desktop], contract);
   // Move between a tablet dialog, split view and landscape while choosing a format.
   await phone.setViewportSize({ width: 1024, height: 768 });
   await phone.tap("#open");

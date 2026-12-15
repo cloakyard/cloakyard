@@ -9,7 +9,7 @@ const panel = $("#panel"),
 const dialog = $("dialog"),
   picker = $("#picker"),
   format = $("#format");
-const compact = matchMedia("(max-width:767px), (max-height:499px)");
+const compact = matchMedia("(width < 768px), (height < 500px)");
 const pressTime = () =>
   motionMilliseconds(
     getComputedStyle(document.documentElement).getPropertyValue("--air-motion-press"),
@@ -55,9 +55,19 @@ const showPanel = surface(panel, "panel");
 const showPicker = surface(picker, "popover");
 const showDialog = createPresenceMotion(dialog, "dialog", () => dialog.close());
 function layout() {
+  const focused = document.activeElement;
+  const small = compact.matches;
+  // Change the visible controls and transfer focus in the same layout pass.
+  panel.toggleAttribute("data-compact", small);
   $("#adjust").setAttribute("aria-expanded", adjusting);
   showPanel(adjusting);
-  showDock(!compact.matches || !adjusting);
+  showDock(!small || !adjusting);
+  if (!adjusting) return;
+  if (focused.matches("#apply, #accept"))
+    $(small ? "#accept" : "#apply").focus({ preventScroll: true });
+  else if (focused.matches("#cancel, #discard"))
+    $(small ? "#discard" : "#cancel").focus({ preventScroll: true });
+  else if (small && dock.contains(focused)) $("#adjust").focus({ preventScroll: true });
 }
 function adjust(open, apply = false) {
   if (open === adjusting) return;
@@ -457,10 +467,29 @@ dialog.addEventListener(
   },
   true,
 );
+function scrollDelta(element, region) {
+  const box = element.getBoundingClientRect();
+  const frame = region.getBoundingClientRect();
+  if (box.top < frame.top - 1) return box.top - frame.top;
+  if (box.bottom > frame.bottom + 1) return box.bottom - frame.bottom;
+  return 0;
+}
 options.onscroll = () => {
-  if (picking) pick(false);
+  if (!picking) return;
+  if (scrollDelta(format, options)) pick(false);
+  else place();
 };
-window.addEventListener("resize", place);
+window.addEventListener("resize", () => {
+  // Preserve the draft and scroll only the region that owns the current field.
+  const field = picking ? format : document.activeElement;
+  const region = field.closest(".tools, .options");
+  if (region) {
+    const group = field.closest(".control");
+    const target = group && group.offsetHeight <= region.clientHeight ? group : field;
+    region.scrollTop += scrollDelta(target, region);
+  }
+  place();
+});
 
 // Download applies only to this local illustration. No files or network requests are accepted.
 $("#download").onclick = async (e) => {

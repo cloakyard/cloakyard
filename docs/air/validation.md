@@ -79,6 +79,17 @@ The picker kept focus and PNG active while WebP stayed selected through
 1024, 641, 640, 536 and 768px widths. The [film](evidence/air-glass/motion.mp4)
 and [inspector comparison](evidence/air-glass/inspector.webp) show the new layout.
 
+The [eleventh review](../../design/air/glass-coverage.md#resizing-the-editor)
+passed 844 combinations in headless Chromium across 211 viewport sizes,
+two input modes and two text sizes. The [landscape editor](evidence/air-glass/landscape-editor.webp)
+keeps Export reachable with Adjust open. At 900×520 with enlarged text,
+the presets previously extended under the panel. They now wrap with a 12px
+gap. At 320×320 with 200% text, the export settings gained space from 36px
+to 117px by allowing short actions to share a row. Separate resize checks
+verified focus transfer, the uncommitted Exposure value and scroll position
+for focused fields. The [browser check](../../design/air/glass-motion.md#verification)
+includes these cases and an optional sweep.
+
 These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.
