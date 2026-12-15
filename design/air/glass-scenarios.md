@@ -285,6 +285,10 @@ conversation entries without reading the entire log again.
 
 ## Review evidence
 
+Review 18 revisited every view below for [layer order and focus](glass-layer-audit.md).
+Use the [per-view counts](../../docs/air/evidence/air-glass/layer-checks.csv)
+alongside the separate tests for changes of state.
+
 Review 16 used the seven [pinned revisions](glass-coverage.md#product-variants).
 The [view list](../../docs/air/evidence/air-glass/views.json) records each entry
 once, including the secondary actions that reuse another tool. Each row below

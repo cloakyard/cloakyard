@@ -11,6 +11,12 @@ resolve them against the latest checkpoint and source before repeating work.
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
+Review 18 [audited layers in all seven web products](../../design/air/glass-layer-audit.md).
+Start with the covered focus in CloakIMG, Escape in CloakResume and
+outside taps on Export in CloakPDF and CloakResume. The
+[diagnostic](validation.md#air-glass-product-layer-audit) reproduces the
+current differences. The product fixes remain open.
+
 Review 17 defines the [layer order](../../design/air/glass-layers.md) and
 maps all 21 families to their owning surfaces. Try holding Escape in Format,
 then reopen Export and check initial focus. Review the [product exceptions](../../design/air/glass-layers.md#product-checks)

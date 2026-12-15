@@ -69,8 +69,9 @@ surface cannot receive initial focus.
   At 640px and below the modal becomes a full-width sheet. Translate it
   from its own height without scaling or fading the contents. Fade the
   scrim separately. Keep the heading and footer outside the scrolling body.
-- While a picker is open, an outside click belongs to that picker through
-  release. Guard the underlying actions until the list has left. On a
+- While a picker is open, an outside gesture belongs to that picker through
+  the final click. Keep that guard even when reduced motion removes the
+  list on pointer down. Check the [Export examples](glass-layer-audit.md#where-the-order-breaks). On a
   [format change](glass-web.md#changing-an-export-format), keep the trigger
   still as focus returns. Replace the setting in its existing space.
 - A working panel travels 12px from its attached edge. A compact dock

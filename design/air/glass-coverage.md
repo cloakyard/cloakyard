@@ -20,7 +20,8 @@ in that example. A button inside a dialog still uses Action. Repeat each
 [motion check](glass-motion.md#component-review) with a fast reversal and
 with motion reduced. Use the [layer map](glass-layers.md#component-ownership)
 to check what can overlap each family and which surface receives input.
-The checks below describe what to verify after approval.
+The [layer audit](glass-layer-audit.md#component-evidence) pairs observations
+with open checks. The checks below describe what to verify after approval.
 
 | Family                           | Air contract                                             | Text roles                    | What to compare                                                                                                                                                                                                               |
 | -------------------------------- | -------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

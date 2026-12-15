@@ -209,9 +209,75 @@ focus on Export. Visual inspection covered both themes at 390×844, 536×320,
 are source findings. This pass did not exercise live product portals,
 native OS prompts, physical devices or other browser engines.
 
-These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
-covers the review scope. Interaction, browser, device and product evidence
-must come from the eventual implementations.
+### Air Glass product layer audit
+
+Review 18 compared the [proposed order](../../design/air/glass-layers.md)
+with local builds of the [seven pinned sources](../../design/air/glass-coverage.md#product-variants).
+See the [findings and outstanding checks](../../design/air/glass-layer-audit.md)
+for all 21 families. No product or reference control changed.
+
+**Settled views.** Open each [registered view](evidence/air-glass/views.json)
+with local fixtures in Chromium at 100% text with reduced motion. Use touch
+emulation at 390×844 and 768×1024, fine input at 1280×720 and 1440×900,
+each in light and dark. Wait for the view, fonts and two animation frames.
+Run `page.evaluate(inspectLayers)` with the [probe](evidence/air-glass/inspect-layers.mjs).
+It checks the centre of visible enabled controls in the scrollport with
+`elementFromPoint`, accepting descendants and associated labels. It skips
+boxes under 4px on either axis. For the last visible `:modal` or
+`[aria-modal=true]` in document order it also checks active focus and
+probes the covered controls. Inspect other blocking panels separately.
+
+The [ledger](evidence/air-glass/layer-checks.csv) lists active centres per
+profile followed by totals per view across profiles. It records 16,857
+active and 6,152 background probes in 1,128 combinations. No sampled
+centre was blocked in the active surface, no background target received
+its hit and focus stayed inside all 296 detected modal cases. This samples
+one point per eligible box and one moment in the focus sequence.
+The checker verifies ledger coverage against the registry. It does not
+replay the browser visits.
+
+**Changes of state.** The separate 206 snapshots of open menus, pickers,
+queued work, commands and return states exposed eight covered zoom centres
+in the laptop colour picker. Disposable service workers exercised four
+notice states per editor and profile. Of 96 snapshots, four cache notices
+covered a landing action. All 48 checks with Export open kept the notice
+under the dialog and focus inside it.
+
+**Repeat the keyboard and pointer checks.** Serve the three pinned editor
+builds on loopback. Use Node 24 with Playwright and Chromium. The
+[diagnostic](../../scripts/test-air-layer-handoffs.mjs) uses a local image,
+a four-page PDF and a temporary résumé. Generate the PDF in a disposable
+checkout using Python with Pillow and ReportLab, or skip generation and
+set `AIR_PDF_FIXTURE` to an existing sample.
+
+```sh
+export AIR_FAMILY_ROOT=/path/to/checkouts
+python3 "$AIR_FAMILY_ROOT/cloakpdf/scripts/generate-demo-fixtures.py"
+export AIR_EDITOR_URLS=http://127.0.0.1:8511,http://127.0.0.1:8512,http://127.0.0.1:8513
+node scripts/test-air-layer-handoffs.mjs
+```
+
+URLs are PDF, IMG and Resume in that order. Set `CHROME_PATH` or
+`PLAYWRIGHT_MODULE` for external installations. Inspect `handoffs.jsonl`
+and screenshots in `AIR_EVIDENCE_DIR` (default `/tmp/air-layer-handoffs`).
+The command reports observations, including departures from the proposal,
+separately from execution errors. Nine scenarios each differed in all
+eight profiles. The four touch checks of Adjustment group matched the
+proposal. The loading test pauses image decoding and the composition
+test dispatches a synthetic key event.
+
+**Layout and motion.** The [dialog suite](../../scripts/test-air-dialogs.mjs)
+passed 168 cases across 14 sizes, two themes and 16px and 32px root text,
+including simulated display cutouts. The [compact action suite](../../scripts/test-air-compact-actions.mjs)
+passed 148 layouts, 74 animated round trips and 12 static round trips.
+One [menu motion](../../scripts/test-air-menu-motion.mjs) run missed an
+intermediate frame in CloakPDF. The unchanged suite passed all 34 layouts
+on two separate reruns. The cause remains unconfirmed.
+
+This review covers the current web builds in Chromium. Physical devices,
+other engines, assistive technology, actual input methods, pen gestures,
+live upgrades, model execution and generated output still need separate
+verification. Test the proposed controls again after adoption.
 
 ## Air 1.11.4 · 2026-12-15
 

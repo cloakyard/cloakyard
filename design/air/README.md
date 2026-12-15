@@ -38,6 +38,7 @@ They may add domain rules; they may not maintain alternate component designs.
 | [COMPONENTS.md](COMPONENTS.md)                                                       | Component refinement coverage and remaining review gates                                                           |
 | [glass-web.md](glass-web.md)                                                         | Proposed web surfaces, interaction and component rules                                                             |
 | [glass-layers.md](glass-layers.md)                                                   | Back-to-front order, modal boundaries, keyboard and pointer ownership across layouts                                |
+| [glass-layer-audit.md](glass-layer-audit.md)                                         | Product observations, reproduction steps and outstanding checks for all 21 families                               |
 | [glass-coverage.md](glass-coverage.md)                                               | Component checks, product variations and the review location for each Air class                                    |
 | [glass-rendering.md](glass-rendering.md)                                             | Pinned Glassloom inputs, Air contrast measurements, rendering options and reproduction steps                       |
 | [../../docs/air/validation.md](../../docs/air/validation.md)                         | Actual checks, visual evidence and limitations                                                                     |

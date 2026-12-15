@@ -80,6 +80,53 @@ function checkSources(dir, product) {
     assert.deepEqual(sourceEntries(dir, family), entries, "Reconcile " + family + " in " + dir);
 }
 
+// The compact ledger contains only registry identifiers and integer counts.
+// Keep the historical measurement separate from the current adoption checks.
+function checkLayerLedger(expected) {
+  const file = new URL("../docs/air/evidence/air-glass/layer-checks.csv", import.meta.url);
+  const [header, ...lines] = readFileSync(file, "utf8").trim().split(/\r?\n/);
+  const profiles = views.viewports.flatMap(([width]) => views.themes.map((t) => width + " " + t));
+  const columns = [
+    "Product",
+    "View",
+    ...profiles,
+    "Modal profiles",
+    "Background probes",
+    "Background hits",
+    "Covered centres",
+    "Focus outside",
+  ];
+  assert.deepEqual(
+    header.split(","),
+    columns,
+    "Align the layer measurements with the review profiles",
+  );
+  assert.equal(lines.length, expected.length, "Record a layer check for every view");
+  let active = 0,
+    background = 0;
+  for (const [i, line] of lines.entries()) {
+    const [repo, key, ...values] = line.split(",");
+    assert.deepEqual([repo, key], expected[i], "Check the layer ledger order");
+    assert.equal(values.length, columns.length - 2, line);
+    assert(
+      values.every((x) => /^\d+$/.test(x)),
+      line,
+    );
+    const counts = values.map(Number);
+    const targets = counts.slice(0, profiles.length);
+    assert(
+      targets.every((x) => x > 0),
+      "No target measured in " + line,
+    );
+    const sum = targets.reduce((a, b) => a + b, 0);
+    const [modals, probes, hits, covered, focus] = counts.slice(profiles.length);
+    assert(modals <= profiles.length && focus <= modals && hits <= probes && covered <= sum, line);
+    active += sum;
+    background += probes;
+  }
+  console.log("Recorded layer probes:", active, "active and", background, "behind modals.");
+}
+
 export function checkViews({ coverage, scenarios, rows, products, root }) {
   const productNames = products.toSorted();
   assert.deepEqual(Object.keys(views.products).sort(), productNames, "Cover every web product");
@@ -92,6 +139,7 @@ export function checkViews({ coverage, scenarios, rows, products, root }) {
     "Align the review evidence with the product list",
   );
   const groups = [];
+  const layerViews = [];
   let count = 0;
   for (const [repo, product] of Object.entries(views.products)) {
     assert(
@@ -115,10 +163,12 @@ export function checkViews({ coverage, scenarios, rows, products, root }) {
     }
     assert.equal(new Set(ids).size, ids.length, "Duplicate view in " + repo);
     assert.equal(ids.length, totals.get(repo), "Check the view count for " + repo);
+    for (const id of ids) layerViews.push([repo, id]);
     count += ids.length;
     if (root) checkSources(join(root, repo), product);
   }
   assert.deepEqual(groups.sort(), Object.keys(registries).sort(), "Check all product registries");
+  checkLayerLedger(layerViews);
   const observations = count * views.viewports.length * views.themes.length;
   assert(
     scenarios.includes(observations.toLocaleString("en-US") + " view and profile combinations"),

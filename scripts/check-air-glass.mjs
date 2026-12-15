@@ -49,6 +49,11 @@ assert.deepEqual(
   families,
   "Identify a layer owner and collision to check for each Air family",
 );
+assert.deepEqual(
+  names(rows(read("glass-layer-audit.md"), "Component", "Evidence from the apps")),
+  families,
+  "Record layer evidence and outstanding checks for every Air family",
+);
 
 const family = process.argv.indexOf("--family");
 const root = family === -1 ? undefined : process.argv[family + 1];

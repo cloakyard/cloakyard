@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 17 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 18 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -299,6 +299,12 @@ dialog. Host the dialog’s picker above its scrolling body. Keep a nested
 confirmation above the entire parent. This order survives a change from a
 desktop dialog to a phone sheet. Follow the [seven shared levels](glass-layers.md#back-to-front)
 and check [each component’s owner](glass-layers.md#component-ownership).
+
+**One gesture belongs to one surface.** When a tap over Export dismisses
+a picker, wait for a fresh tap to open Export. Holding Escape after
+cancelling a confirmation leaves its parent open. See the [seven-product
+audit](glass-layer-audit.md) for examples where the visible and interactive
+layers disagree.
 
 ## Motion
 

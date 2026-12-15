@@ -1,6 +1,6 @@
 # Air Glass layers
 
-[Web direction](glass-web.md) · [Component checks](glass-coverage.md) · [App scenarios](glass-scenarios.md) · [Motion](glass-motion.md#opening-and-interruption)
+[Web direction](glass-web.md) · [Product audit](glass-layer-audit.md) · [Component checks](glass-coverage.md) · [App scenarios](glass-scenarios.md) · [Motion](glass-motion.md#opening-and-interruption)
 
 **Start with the document.** The image stays behind its tools.
 Opening Export leaves the adjustment visible but inactive. Opening Format
@@ -96,12 +96,18 @@ An anchored picker or submenu adds no scrim.
 
 - **Opening.** Close unrelated hints, menus and drag previews first. Make
   the modal visible before autofocus. Give its safe starting control focus,
-  contain Tab and scroll, and make underlying tasks inert. A non-modal
+  contain Tab, Shift+Tab and scroll, and make underlying tasks inert. A non-modal
   popup uses its own keyboard pattern without trapping the page.
-- **Dismissing.** Give composition, an active gesture or a field correction
-  first use of Escape. If none handles it, dismiss the deepest eligible surface. A held
-  Escape counts once. Consume an outside tap through release. A protected
-  modal may refuse dismissal. Its backdrop still blocks the page.
+- **Escape.** Give composition, an active gesture or a field correction
+  first use of the key. Ignore handled events, composition events
+  (`isComposing` or legacy key code 229) and repeats at every enclosing
+  layer. One press dismisses at most the deepest eligible surface, even
+  if focus moves to the parent before keyup.
+- **Outside taps.** When a tap dismisses a picker, consume the whole
+  gesture through release and click, even if the picker has already
+  unmounted. Tapping over Export closes the list. A second tap opens
+  Export. An explicit command **in** the list may open its destination
+  directly. A protected modal may refuse dismissal and still blocks input.
 - **Leaving.** Make outgoing controls inert immediately. Keep the barrier
   until exit finishes or settles. Ignore repeated closes. Restore focus to
   the trigger or a persistent equivalent. For a replacement, release the
@@ -111,9 +117,13 @@ An anchored picker or submenu adds no scrim.
   the invoking control, scroll position and draft. Explicit discard closes
   both surfaces and returns to the original trigger. Replace a step inside
   the active task if a third blocking decision would be needed.
-- **Reporting.** Keep field errors and task progress inside the active
-  surface. Queue unrelated updates. A blocking failure uses an accessible
-  modal or takes over the failed view with a named recovery action.
+- **Blocking work.** During a blocking load or failure, replace the affected
+  view or open an accessible modal. Give the status or recovery action
+  focus. Disable access to covered controls by pointer, keyboard and
+  shortcut until the view returns. An alert alone only announces the error.
+- **Reporting.** Keep field errors and non-blocking progress inside the
+  active surface. Check the footprint of a notice when it arrives. Move it
+  clear of actions or defer it. Recheck when the keyboard or a dock moves.
 
 ## Across layouts
 
@@ -130,6 +140,9 @@ a popup before scrolling its contents. Allow 8px from its anchor and 16px
 from viewport edges. Reposition on scroll, rotation, zoom and resize. If
 the anchor leaves view, dismiss safely or transfer to a sheet that preserves
 the choice. Keep a focused field and its correction clear of pinned actions.
+For a non-modal chooser beside a live preview, reserve space for zoom and
+completion controls when choosing the side to open. Restore the entire
+hit area as soon as the chooser closes.
 
 ## Component ownership
 
@@ -162,9 +175,9 @@ A control follows its container when it moves from a page to a dialog.
 
 ## Product checks
 
-Use the [pinned web sources](glass-coverage.md#product-variants) to review
-these cases before adoption. Their current implementations use different
-ways to position overlays.
+Start with the [observed gaps and reproduction steps](glass-layer-audit.md#where-the-order-breaks)
+for the [pinned web sources](glass-coverage.md#product-variants).
+Also exercise these cases before adoption.
 
 - **CloakIMG.** Open a select inside the [Base UI frame][img]. Check that
   its portal follows the dialog through a sheet transition. Cancel without
