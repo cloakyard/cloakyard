@@ -19,7 +19,7 @@ async function pinned(path, hash) {
 }
 const glass = await pinned(
   "shaders/glass.wgsl",
-  "00ee5f4a13f77986157ffdfa34b7d1aa6165187c769822fbfc92f51c0e2d65dc",
+  "1fe0b87783e752aafb95424567e44716637570735e3f4b80f24b6f9bdfb4225c",
 );
 const copy = await pinned(
   "ports/linux/renderer/copy.wgsl",
@@ -201,6 +201,7 @@ try {
           radius = Math.min(w, h) / 2,
           button = false,
           bend = 45,
+          finish = false,
           includeMask = false,
         } = {},
       ) {
@@ -243,8 +244,9 @@ try {
         const level = (m) => src.createView({ baseMipLevel: m, mipLevelCount: 1 });
         for (let m = 1; m < 5; m++) pass(down, level(m - 1), level(m));
         const frost = [0.45, 8, 30][strength * 2];
-        // Mirror the 24-float uniform in ports/linux/renderer/liquid_glass.rs. Negative spacing selects continuous corners.
-        const params = d.createBuffer({ size: 96, usage: buff.UNIFORM | buff.COPY_DST });
+        // Glassloom 100ba76, ports/web/glass.mjs lensParameters. Negative
+        // spacing selects continuous corners. Layout bit 1 selects a button.
+        // Keep untuned calibration passes at Glassloom's unit defaults.
         const material = new Float32Array([
           x * scale,
           y * scale,
@@ -265,12 +267,21 @@ try {
           0,
           0,
           0,
+          Number(button) * 2,
           0,
-          Number(button),
+          finish ? 1.06 : 1,
+          finish ? 1.04 : 1,
+          finish ? 0.72 : 1,
+          finish ? 1.08 : 1,
           0,
           0,
           0,
         ]);
+        if (material.length !== 28) throw new Error("Glassloom uniform layout drift");
+        const params = d.createBuffer({
+          size: material.byteLength,
+          usage: buff.UNIFORM | buff.COPY_DST,
+        });
         d.queue.writeBuffer(params, 0, material);
         pass(main, src.createView(), dest.createView(), params);
         const byteLength = W * H * 4;
@@ -342,16 +353,41 @@ try {
         ink: rgb(themes[dark].ink),
         mix: dark ? 0.68 : 0.6,
       });
+      // Only an offline, fully known image can qualify for a lighter veil.
+      // Use a single mix for the whole group, including its unused slots.
       function applyFace(ctx, mask, dark, opaque = false) {
-        const { mix, surface } = palette(dark);
+        const { mix: ceiling, surface, ink } = palette(dark);
         const frame = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
+        let percent = dark ? 50 : 40;
+        const limit = Math.round(100 * ceiling);
+        const blend = (value, target, alpha) => Math.round(value + (target - value) * alpha);
+        const sample = [0, 0, 0];
+        for (let j = 0; !opaque && j < mask.length && percent < limit; j += 4) {
+          if (mask[j] !== 255) continue;
+          while (percent < limit) {
+            for (let k = 0; k < 3; k++) {
+              sample[k] = blend(frame.data[j + k], surface[k], percent / 100);
+            }
+            if (ratio(sample, ink) >= 7) break;
+            percent += 2;
+          }
+        }
+        const mix = percent / 100;
+        let interior = Infinity;
         for (let j = 0; j < mask.length; j += 4) {
-          const alpha = opaque ? mask[j + 1] / 255 : (mix * mask[j]) / 255;
+          const alpha = opaque ? mask[j + 1] / 255 : mix * (mask[j] / 255);
           if (!alpha) continue;
           for (let k = 0; k < 3; k++)
-            frame.data[j + k] = Math.round(frame.data[j + k] * (1 - alpha) + surface[k] * alpha);
+            frame.data[j + k] = blend(frame.data[j + k], surface[k], alpha);
+          if (!opaque && mask[j] === 255) {
+            interior = Math.min(interior, ratio(frame.data.subarray(j, j + 3), ink));
+          }
         }
         ctx.putImageData(frame, 0, 0);
+        if (opaque) return;
+        if (!Number.isFinite(interior) || interior < (percent === limit ? 4.5 : 7))
+          throw new Error("Tint did not protect the full interior");
+        return { tint: percent, interior };
       }
       const data = { typography },
         out = { data };
@@ -405,7 +441,7 @@ try {
         study.fillStyle = "#202329";
         study.fillText(title, 224 + i * 272, 38);
       }
-      const overlay = (dark, reg) => {
+      const overlay = (dark, reg, air) => {
         const { surface, ink, mix } = palette(dark);
         const y = 56 + 144 * dark;
         study.fillStyle = "#525b68";
@@ -426,8 +462,9 @@ try {
         for (let i = 0; i < 3; i++) {
           const x = 96 + i * 272,
             ctx = make(W, H);
-          ctx.drawImage(i === 2 ? source.canvas : reg.canvas, 0, 0);
-          if (i) applyFace(ctx, reg.mask, dark, i === 2);
+          ctx.drawImage([reg.canvas, air.canvas, source.canvas][i], 0, 0);
+          if (i === 1) Object.assign(data[v], applyFace(ctx, air.mask, dark));
+          if (i === 2) applyFace(ctx, air.mask, dark, true);
           const b = ctx.getImageData(136, 108, 240, 40).data;
           let min = Infinity;
           for (let j = 0; j < b.length; j += 4) min = Math.min(min, ratio(b.slice(j, j + 3), ink));
@@ -459,7 +496,7 @@ try {
           sheet.restore();
           if (i === 1) {
             data[dark ? "dark" : "light"] = { center: ref.pixel(256, 128) };
-            overlay(dark, ref);
+            overlay(dark, ref, await render(input, { dark, finish: true, includeMask: true }));
           }
         }
       }
@@ -490,8 +527,12 @@ try {
       out.split = test.canvas.toDataURL();
       const grey = scene("grey");
       for (const dark of [0, 1]) {
-        const g = await render(grey, { dark });
-        data["grey-" + dark] = [75, 76, 77, 78, 80, 84, 128].map((y) => g.pixel(256, y));
+        for (const finish of [false, true]) {
+          const g = await render(grey, { dark, finish });
+          data[(finish ? "finish-" : "grey-") + dark] = [75, 76, 77, 78, 80, 84, 128].map((y) =>
+            g.pixel(256, y),
+          );
+        }
       }
       // The reference drawings use one contour and one light direction.
       const blend = (a, b, t) => a.map((n, i) => Math.round(n + (b[i] - n) * t));
@@ -612,6 +653,7 @@ try {
             radius: r,
             button,
             scale,
+            finish: !lens,
             includeMask: true,
             bend: lens ? -3 : 45,
             strength: lens ? 0 : 0.5,
@@ -1318,6 +1360,7 @@ try {
           const pixels = ctx.getImageData(0, 0, width * scale, height * scale).data;
           async function surface(left, top, w, h, regions) {
             const glass = await render(pixels, {
+              finish: true,
               width,
               height,
               scale,
@@ -1329,7 +1372,7 @@ try {
               includeMask: true,
             });
             const layer = glass.canvas.getContext("2d");
-            applyFace(layer, glass.mask, dark);
+            const finish = applyFace(layer, glass.mask, dark);
             // Preserve the outer antialiased edge without overwriting the other group.
             const x = (left - 2) * scale,
               y = (top - 2) * scale;
@@ -1351,7 +1394,7 @@ try {
                 minimum = Math.min(minimum, ratio(region.subarray(j, j + 3), ink));
               }
             }
-            data.controls.push({ scale, dark, w, h, minimum });
+            data.controls.push({ scale, dark, w, h, minimum, ...finish });
           }
           if (!compact) {
             await surface(24, 24, 208, 48, [
@@ -1511,6 +1554,9 @@ try {
     assert(left > mid && mid > right, "The face must follow the moving colour boundary");
     const samples = data["grey-" + index];
     assert(samples[1][0] > samples[2][0] && samples[2][0] > samples.at(-1)[0], "Missing crest");
+    const finish = data["finish-" + index];
+    assert(finish[1][0] > finish[2][0] && finish[2][0] > finish.at(-1)[0], "Missing Air crest");
+    assert.deepEqual(finish.at(-1), samples.at(-1), "The finish must preserve neutral grey");
     assert(
       data[mode].marker >= 3 && data[mode].check >= 3 && data[mode].progress >= 3,
       "Insufficient indicator contrast in " + mode,

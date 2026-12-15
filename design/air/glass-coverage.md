@@ -8,6 +8,24 @@ plain background with transparency off. If the button loses its curved face,
 a field looks raised or every item in a rail has its own outline, revise it
 before adding the image.
 
+## Glass over artwork
+
+Compare the [same controls in both finishes](glass-rendering.md#a-clearer-edge).
+Observe the whole strip as the selection moves. Only the selected face and
+its marker travel. Keep the background aligned and the group's tint constant.
+On a detached panel, trace the light around each shoulder. On a phone sheet,
+check that it stops before the side and bottom edges. Open the format menu
+and look for a second image or colour behind its options.
+
+The [browser checks](../../docs/air/evidence/air-glass/motion/verify.mjs)
+replace the scene with black and white at 375 × 812, 820 × 1180, 1280 × 800
+and 1600 × 960. Hide the text and measure a 32 × 16px band beneath the last
+unselected preset and a 20 × 16px band beneath Export while held.
+In both appearances the backing must respond to the
+scene and maintain 4.5:1 for the original ink. With reduced transparency,
+increased contrast or forced colours, check that the toolbar and dialog
+lose both their backdrop filters and the feathered inner layer.
+
 ## Component checks
 
 Each row pairs a family in the [component map](glass-web.md#component-map)

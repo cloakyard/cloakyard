@@ -94,6 +94,113 @@ async function checkSelection(p, selector) {
   });
 }
 
+// Exercise both layers of the live tint against the extremes of an unknown scene.
+async function checkMaterial(width, height, touch, colorScheme) {
+  const p = await specimen(touch, touch ? 2 : 1);
+  await p.emulateMedia({ reducedMotion: "reduce", colorScheme });
+  await p.setViewportSize({ width, height });
+  const session = await p.context().newCDPSession(p);
+  const preset = p.locator('.dock [aria-checked="false"]').last();
+  await p.addStyleTag({ content: ".art { visibility: hidden }" });
+  const hideLabel = (el) => {
+    el.style.webkitTextFillColor = "transparent";
+    return getComputedStyle(el).color.match(/\d+/g).map(Number);
+  };
+  const ink = await preset.evaluate(hideLabel);
+  const box = await preset.boundingBox();
+  const clip = {
+    x: Math.round(box.x + box.width / 2) - 16,
+    y: Math.round(box.y + box.height / 2) - 8,
+    width: 32,
+    height: 16,
+  };
+  async function sample(background, clip) {
+    await p.locator("main").evaluate((el, value) => (el.style.background = value), background);
+    return (await p.screenshot({ clip })).toString("base64");
+  }
+  const measure = async (clip) => {
+    const black = await sample("black", clip);
+    const white = await sample("white", clip);
+    assert.notEqual(black, white, "Floating tools must transmit scene colour");
+    return p.evaluate(
+      async ({ ink, black, white }) => {
+        const luminance = (rgb) => {
+          const [r, g, b] = Array.from(rgb, (v) => v / 255).map((v) =>
+            v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
+          );
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const text = luminance(ink) + 0.05;
+        let min = Infinity;
+        for (const data of [black, white]) {
+          const img = new Image();
+          img.src = "data:image/png;base64," + data;
+          await img.decode();
+          const ctx = document.createElement("canvas").getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
+          for (let i = 0; i < pixels.length; i += 4) {
+            const surface = luminance(pixels.subarray(i, i + 3)) + 0.05;
+            min = Math.min(min, Math.max(text / surface, surface / text));
+          }
+        }
+        return min;
+      },
+      { ink, black, white },
+    );
+  };
+  const minimum = await measure(clip);
+  assert(minimum >= 4.5, "Preset label contrast");
+  const open = p.locator("#open");
+  assert.deepEqual(await open.evaluate(hideLabel), ink);
+  const [x, y] = await point(p, "#open", 0.65);
+  await p.mouse.move(x, y);
+  await p.mouse.down();
+  assert(await open.evaluate((el) => el.hasAttribute("data-down")));
+  const held = await measure({
+    x: Math.round(x) - 10,
+    y: Math.round(y) - 8,
+    width: 20,
+    height: 16,
+  });
+  assert(held >= 4.5, "Pressed Export label contrast");
+  await p.mouse.up();
+  await p.waitForSelector("dialog[open]");
+  const read = () =>
+    p.evaluate(() => {
+      const panel = document.querySelector("dialog .raised");
+      const toolbar = document.querySelector(".toolbar");
+      return [
+        getComputedStyle(toolbar, "::before").backdropFilter !== "none",
+        getComputedStyle(toolbar, "::after").content !== "none",
+        getComputedStyle(panel).backdropFilter !== "none",
+        getComputedStyle(panel, "::before").content !== "none",
+      ];
+    });
+  assert.deepEqual(
+    await read(),
+    [true, true, true, width > 640],
+    "Only detached panels have a wraparound rim",
+  );
+  for (const [name, value] of [
+    ["prefers-reduced-transparency", "reduce"],
+    ["prefers-contrast", "more"],
+    ["forced-colors", "active"],
+  ]) {
+    await session.send("Emulation.setEmulatedMedia", { features: [{ name, value }] });
+    assert.deepEqual(await read(), [false, false, false, false], name);
+  }
+  await p.close();
+  console.log(
+    width,
+    colorScheme,
+    "preset minimum on black and white",
+    minimum.toFixed(2),
+    "pressed Export",
+    held.toFixed(2),
+  );
+}
+
 // Sample the painted face, including any accidental overlay, away from rim and text.
 async function checkPress(scale) {
   const p = await specimen(false, scale);
@@ -700,6 +807,13 @@ async function checkResize(p) {
   await p.evaluate(() => document.documentElement.style.removeProperty("font-size"));
 }
 try {
+  for (const [width, height, touch] of [
+    [375, 812, true],
+    [820, 1180, true],
+    [1280, 800, false],
+    [1600, 960, false],
+  ])
+    for (const mode of ["light", "dark"]) await checkMaterial(width, height, touch, mode);
   for (const scale of [1, 2]) await checkPress(scale);
   console.log("Verified resting and pressed face samples against press.png at 1× and 2×.");
   const desktop = await specimen(false),

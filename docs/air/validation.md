@@ -2,18 +2,36 @@
 
 ## Air Glass for web · material review
 
+Review 28 compares [the earlier and refined glass](evidence/air-glass/finish.png).
 The [reference plates and measurements](../../design/air/glass-rendering.md)
-use Glassloom `7add2b3` in Chromium with SwiftShader. In the fixed test band,
-the minimum dark-theme ink contrast improved from 2.25:1 to 8.27:1. In light
-appearance it improved from 5.33:1 to 10.64:1. The study also checks a moving
-colour boundary at three positions and a neutral edge.
+use the Glassloom development revision `100ba76` in Chromium with SwiftShader.
+The raw material and moving split match the previous `7add2b3` plates byte for
+byte. The new rim lifts the first interior row on grey by three levels in
+each theme and preserves the centre. In the Exposure band, the minimum ink
+contrast goes from 2.25:1 on raw Regular to 7.25:1 on Air Glass in dark
+appearance and from 5.33:1 to 8.59:1 in light.
 
 The [control study](../../design/air/glass-rendering.md#control-sizes-and-contrast)
 uses Glassloom's continuous contour for both refraction and tint. Across three
 group sizes, two appearances and two scales, all sampled foreground regions
-had full tint coverage. The lowest ink contrast was 8.06:1 under the dark
-zoom group at 2×. The lowest tested accent contrast was 5.30:1 for the
-light picker check.
+had full tint coverage. The lowest ink contrast was 7.17:1 in the label
+bands and 7.01:1 across all fully covered pixels. The lowest tested accent
+contrast in the picker was 5.30:1 for the light check.
+
+The [live CSS checks](../../design/air/glass-coverage.md#glass-over-artwork)
+measured at least 5.73:1 in light and 5.36:1 in dark for the preset over
+black and white in all four layouts. Applying the full opaque button shift
+to both coats of Export gave only 4.40:1 on white while held in dark mode.
+Mixing 4% black or white into each coat gave minima of 5.26:1 in light
+and 4.86:1 in dark. The additional tint and backdrop blur disappeared
+for reduced transparency, increased contrast and forced colours. On the
+phone sheet the reflection now follows only the exposed top edge. The
+remaining physical-device and browser checks still apply.
+
+Inspected Adjust and Export in both themes at 375 × 812, 820 × 1180,
+1280 × 800 and 1600 × 960. Chromium also passed 868 viewport, input and
+text-size combinations, 62 installed-window cases and 160 layer layouts.
+The separate control feedback checks covered five sizes in both themes.
 
 The [fourth review](../../design/air/glass-coverage.md) maps 21 families
 to all 20 contract groups. The documentation check accounts for 150 Air

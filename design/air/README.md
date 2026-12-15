@@ -8,6 +8,7 @@ See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
 **[Air Glass for web](glass-web.md)** is the family direction under review.
 Start with the [paired controls](glass-web.md#one-language-across-the-interface),
+[Glassloom edge comparison](glass-rendering.md#a-clearer-edge),
 [adaptive control sizes](glass-proportions.md), [corner radii](glass-proportions.md#corner-radii),
 [animated tabs and presets](glass-motion.md#switching-tabs-and-presets),
 [motion inside controls](glass-motion.md#feedback-inside-a-control),

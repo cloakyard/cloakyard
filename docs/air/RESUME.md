@@ -11,6 +11,13 @@ resolve them against the latest checkpoint and source before repeating work.
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
+
+Review 28 compares [the previous and refined glass](evidence/air-glass/finish.png).
+Use Glassloom `100ba76` for the offline plates. The [composition rules](../../design/air/glass-rendering.md#compose-the-face)
+reserve lighter tints for measured illustrations. The [live examples](../../design/air/glass-motion.md#try-the-study)
+share a fixed CSS treatment. Earlier films show interaction timing with the
+previous finish. See the [material checks](validation.md#air-glass-for-web--material-review).
+
 Review 27 follows [one layer through a move, removal and Undo](evidence/air-glass/stack.mp4).
 Open the [Layers example](../../design/air/glass-motion.md#try-the-study)
 and check the [results](validation.md#air-glass-layer-moves).

@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 27 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 28 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -10,7 +10,8 @@ to read a value at a glance. Give the work itself the most space and colour.
 Look at the water behind the presets. The left end picks up the blue of the
 trees and the right end catches the sunset. **Vivid** holds the same short
 blue mark as **Light** in the inspector. The numeric fields stay opaque so
-that a minus sign is as clear as the digit beside it.
+that a minus sign is as clear as the digit beside it. Compare the
+[refined edge in both themes](glass-rendering.md#a-clearer-edge).
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
 [Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
@@ -266,14 +267,14 @@ are proposed additions. Product styles continue to consume the family values.
 
 | Name           | Starting value                                                         | Use                                                                                                                                                                                                                                       |
 | -------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `glass-tint`   | 60% `surface` in light, 68% in dark                                    | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content.                                                                                                                                     |
-| `glass-blur`   | 12px for the CSS approximation                                         | Soften the backing layer once. Skip this filter when the material renderer already samples the backdrop.                                                                                                                                  |
-| `glass-rim`    | A narrow reflection in the colour of the face                          | Keep the crest strongest along horizontal edges and let it fade at the shoulders. Preserve the dark side edge.                                                                                                                            |
+| `glass-tint`   | 60% `surface` in light, 68% in dark for live scenes                    | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content. Only [measured stills](glass-rendering.md#compose-the-face) can use less.                                                           |
+| `glass-blur`   | 8px for tools, 18px for panels in CSS                                  | Soften the backdrop once. Skip this filter when the material renderer already samples the backdrop. See [web rendering choices](glass-rendering.md#web-rendering-choices).                                                                |
+| `glass-rim`    | A narrow reflection in the colour of the face                          | Give the top edge a little more light than the bottom. Fade at the shoulders, keep a fine dark side edge and leave attached sheet edges flush.                                                                                            |
 | `glass-inset`  | 3px compact, 4px regular                                               | Use the same inset at the ends as above and below the selected face. Leave room for focus.                                                                                                                                                |
 | `glass-radius` | Half the shorter side                                                  | Standalone actions, selected segments, single-row or single-column groups and switches. A wrapping group uses the floating panel curve. Multiline actions can expand vertically, with their radius capped at half the single-line height. |
 | `glass-face`   | Equal parts `surface` and `surface-soft`                               | Base for raised surfaces. A detached dialog or panel over artwork may borrow up to 8% diffuse scene colour. Keep other reading surfaces opaque.                                                                                           |
 | `glass-line`   | 82% `line-control` and 18% `ink` in sRGB                               | Essential boundaries, empty checks and slider tracks. A focus contour replaces the field boundary.                                                                                                                                        |
-| `glass-press`  | −20 in light, +20 in dark per 8-bit sRGB channel                       | On neutral button faces clamp at 0 or 255. Leave text, icons and focus unchanged.                                                                                                                                                         |
+| `glass-press`  | −20 in light, +20 in dark per 8-bit sRGB channel                       | Clamp opaque faces at 0 or 255. On [floating Export](glass-rendering.md#panels-and-button-faces), mix each coat with 4% black in light or white in dark. Keep ink and focus fixed.                                                        |
 | `glass-thumb`  | 20px or 22px at rest. Add 4px on press, 6px in travel and 2px on hold. | Expand the painted thumb around the current value. Return to rest on release. Keep the track, input bounds and value mapping fixed.                                                                                                       |
 
 For a fine-pointer zoom pair, two 40px targets, an 8px gap and two 4px insets
@@ -287,8 +288,8 @@ may reveal the track locally while its outline and exact value remain legible.
 Never bend a label, the focus indicator, nearby controls or the underlying work.
 Avoid stacked blur, glow, animated shine and permanent reflections on every key.
 
-Keep every glyph inside the fully tinted region. At 8-bit sRGB precision the
-worst-case interior contrast with `ink` is 5.53:1 in light mode and 5.26:1 in
+Keep every glyph inside the fully tinted region. At the fixed 60% and 68%
+tints in 8-bit sRGB, worst-case contrast with `ink` is 5.53:1 in light mode and 5.26:1 in
 dark mode. Give the accent marker and focus ring their own opaque backing.
 Follow the [composition recipe](glass-rendering.md#compose-the-face), then
 check the actual [control sizes](glass-rendering.md#control-sizes-and-contrast).

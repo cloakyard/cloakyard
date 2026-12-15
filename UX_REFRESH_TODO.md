@@ -30,6 +30,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Give [tabs and presets](design/air/glass-motion.md#switching-tabs-and-presets) equal highlights. Test movement, interruption, wrapping and reduced motion.
 - [x] Review [local motion](design/air/glass-motion.md#feedback-inside-a-control) across all 21 families. Test the switch, Reset, picker, native checks, radios and measured progress in the isolated examples.
 - [x] Follow a [layer through reordering, visibility, removal and Undo](design/air/glass-motion.md#following-an-item-through-an-edit). Verify a reversal, recovery focus, history boundaries and moving targets in short windows.
+- [x] Refine the [Glassloom rim and tint](design/air/glass-rendering.md#a-clearer-edge). Check all interior pixels of the fixed tool groups and test the [live material](design/air/glass-coverage.md#glass-over-artwork) on phones, tablets, laptops and desktops in both themes.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.
