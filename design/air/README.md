@@ -7,10 +7,10 @@ evidence remain separate.
 See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
 **[Air Glass for web](glass-web.md)** is the family direction under review.
-Start with the editor, [compact presets](glass-web.md#one-selection-three-states)
-and [export picker](glass-web.md#popups-menus-and-modals). The
-[component map](glass-web.md#component-map) covers all 21 families. See the
-[rendering study](glass-rendering.md) for the measured surfaces. The control
+Start with the [paired controls](glass-web.md#one-language-across-the-interface),
+[compact presets](glass-web.md#one-selection-three-states) and [export picker](glass-web.md#popups-menus-and-modals).
+The [coverage checklist](glass-coverage.md) connects all 21 families to their
+shared styles. See the [rendering study](glass-rendering.md) for measurements. The control
 refresh awaits approval. Air 1.11.4 remains the implementation baseline.
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
@@ -34,6 +34,7 @@ They may add domain rules; they may not maintain alternate component designs.
 | [products/](products/)                                                               | Product-specific routes, feature invariants and output exceptions                                                  |
 | [COMPONENTS.md](COMPONENTS.md)                                                       | Component refinement coverage and remaining review gates                                                           |
 | [glass-web.md](glass-web.md)                                                         | Proposed web surfaces, interaction and component rules                                                             |
+| [glass-coverage.md](glass-coverage.md)                                               | Component checks, product variations and the review location for each Air class                                    |
 | [glass-rendering.md](glass-rendering.md)                                             | Pinned Glassloom inputs, Air contrast measurements, rendering options and reproduction steps                       |
 | [../../docs/air/validation.md](../../docs/air/validation.md)                         | Actual checks, visual evidence and limitations                                                                     |
 

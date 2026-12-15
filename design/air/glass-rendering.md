@@ -108,6 +108,52 @@ on `surface-soft` measures 5.30:1 and 7.82:1. These colour pairs meet the
 4.5:1 text and 3:1 indicator thresholds. Verify placement, clipping and
 visibility again in the actual control.
 
+## Panels and button faces
+
+Follow the [paired examples](glass-web.md#one-language-across-the-interface)
+from the outside in. The same light catches the edge of the dialog, the close
+action and the selected format. The file name sits in a shallow recess.
+
+- **Panel.** Mix equal parts `surface` and `surface-soft`. The pictured
+  detached panels take 8% colour from a 4 × 4 reduction of the illustration
+  behind them. This soft variation carries across the panel. Use a local
+  neutral colour for menu interiors, sensitive material or unavailable imagery.
+  Never capture the screen or read back user documents to obtain the tint.
+- **Rim.** For the outer panel edge mix Regular into the face with weight
+  `0.74 × (1 − smoothstep(1, 4, d)) + 0.26 × (1 − smoothstep(1, 16, d))`.
+  The first term makes the crest. The second softens the transition.
+  Keep the foreground beyond this fade. Use a neutral backing under the
+  smaller rim of a popup. Keep the sides of an attached panel flush.
+- **Button.** Use the standalone button path on a constant backing in the
+  button colour. Its weight is `0.55 × (1 − smoothstep(1, 4, d))`. At rest
+  use a contact shadow with 2px vertical offset and 6px blur. On press use
+  1px and 2px. The [press study](glass-web.md#press-drag-and-release)
+  shifts each face channel by 20 levels before rendering the rim.
+- **Thumb.** The travelling slider example uses Clear with −3px bend on
+  the track and blends 80% of the lens with the solid thumb. Keep the
+  outline. Resting thumbs use a small local highlight on an opaque fill.
+  Use the resting treatment throughout for reduced transparency.
+
+These are proposed web values. Glassloom supplies the optical passes.
+Air supplies the colour limits, geometry, shadows and foreground. For
+ordinary CSS retain the same curves, upper reflection, field recess and
+press response on an opaque face. Forced colours use the system palette.
+
+| Contrast bounds outside the decorative rim  |   Light |    Dark |
+| ------------------------------------------- | ------: | ------: |
+| Required control boundary on a tinted panel |  3.40:1 |  4.18:1 |
+| Secondary label on a tinted panel           |  5.45:1 |  6.59:1 |
+| Accent on a tinted panel                    |  4.71:1 |  6.51:1 |
+| Pressed primary label                       | 18.48:1 | 16.15:1 |
+| Pressed secondary label                     | 13.21:1 | 11.74:1 |
+
+The panel check uses the darkest possible 8% contribution in light mode
+and the brightest in dark mode. Required boundaries use `glass-line` from
+the [material values](glass-web.md#proposed-material-values). The press
+check compares the flat interior to the unchanged foreground. The bounds
+assume the stated 8-bit sRGB mixes. Check the final rendered control again
+for focus, actual text bounds and other backgrounds.
+
 ## Shape and refraction
 
 The [Rust surface][rust] clamps the radius to half the shorter side. At
@@ -200,7 +246,7 @@ The [offline renderer](../../docs/air/evidence/air-glass/render.mjs) reads
 the [glass shader][shader] and [copy pass][copy] from Glassloom commit
 `7add2b325de13af44c75ad0f9402b591985ef9b3`. It checks both SHA-256 digests
 before compiling. A separate shader pass calls Glassloom's `continuous_member`
-to record the smooth tint ramp and solid coverage in two 8-bit channels.
+to record the tint ramp, contour coverage and panel falloff in three 8-bit channels.
 This leaves the raw material pass unchanged.
 
 The calibration scenes use paths and colour stops. The editor uses the
@@ -220,16 +266,17 @@ node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-glass-re
 ```
 
 The renderer prints the measurements as JSON and writes `material.png`,
-`labels.png`, `split.png`, `editor.webp`, `states.png` and `export.webp`.
+`labels.png`, `split.png`, `editor.webp`, `states.png`, `family.webp`,
+`press.png` and `export.webp`.
 All readings precede image encoding. It checks foreground coverage and
 contrast, the direction of the moving split and the falloff of the neutral
 crest. Compare the images before accepting a revision.
 
 Each 256 × 128 calibration fixture uses a 512 × 256 `rgba8unorm` texture,
 five mip levels, linear sampling, one centred member, continuous corners,
-26px radius and 45px input bend. Editor groups use their actual positions
-and half their height for the radius. Both use normal contrast and no button
-or inactive-window override.
+26px radius and 45px input bend. Floating groups use their actual positions
+and half their height for the radius. Both use normal contrast in an active
+window. Only the separate button and selected tile passes set the button flag.
 
 This is a browser replay of pinned Glassloom shading on synthetic content.
 Native views, live editor performance, browser parity, touch and physical

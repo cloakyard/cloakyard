@@ -7,6 +7,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Map the [21 Air families](design/air/glass-web.md#component-map) to shared surfaces, states and behaviour.
 - [x] Replay the [pinned Glassloom material](design/air/glass-rendering.md) against coloured and neutral backdrops. Measure the Air label treatment in both themes.
 - [x] Check [floating controls at 1× and 2×](design/air/glass-rendering.md#control-sizes-and-contrast). Illustrate preview, selection and keyboard focus in the editor, picker and sheet.
+- [x] Align the paired control examples and [map the shared styles](design/air/glass-coverage.md) to all 21 families. Check coverage in CI and keep custom product checks explicit.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.
 - [ ] Verify adoption separately in each affected web product. Keep physical-device and assistive-technology checks open until observed.

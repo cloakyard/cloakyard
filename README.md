@@ -96,9 +96,9 @@ The production site is a small client-rendered React app. There is no router, ba
 ## Design and assets
 
 [Air Glass for web](design/air/glass-web.md) is the next design direction for the family.
-The [material study](design/air/glass-rendering.md) shows how a tool can pick up the
-colour of an image while keeping the label legible. Air 1.11.4 continues to govern
-the shipped controls during review.
+The [component checklist](design/air/glass-coverage.md) covers shared and custom
+controls. The [material study](design/air/glass-rendering.md) explains the edges,
+pressed states and contrast limits. Air 1.11.4 governs the shipped controls during review.
 
 This repository owns the [portable Air contract](design/air/contract.md), [reference and tokens](design/air/README.md), and [component matrix](design/air/COMPONENTS.md). Product copies are generated with `node scripts/sync-air-design.mjs --bundle`; verify them with `--bundle --check`.
 

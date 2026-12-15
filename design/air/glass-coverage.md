@@ -1,0 +1,115 @@
+# Air Glass component coverage
+
+[Web direction](glass-web.md) · [Material study](glass-rendering.md) · [Air matrix](COMPONENTS.md)
+
+This is a design review against Air 1.11.4. The [shared treatments](glass-web.md#one-language-across-the-interface)
+apply to a control wherever it appears. Start by checking the control on a
+plain background with transparency off. If the button loses its curved face,
+a field looks raised or every item in a rail has its own outline, revise it
+before adding the image.
+
+## Component checks
+
+Each row pairs a family in the [component map](glass-web.md#component-map)
+with its [Air contract](contract.md#4-component-contracts--custom-controls-included)
+and a way to expose an inconsistent variant. Repeated contract names cover
+controls that share a primitive. Run the [common state checks](glass-web.md#interaction-rules)
+and [device checks](glass-web.md#device-and-accessibility-checks) for each applicable
+case. The checks below describe what to verify after approval.
+
+| Family                           | Air contract                                             | What to compare                                                                                                                                                                                                               |
+| -------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Buttons / icon actions           | Buttons, Icon buttons                                    | Compare Apply, a circular dismiss action and a quiet Reset. Hold, leave and return. Only the held face changes. Busy copy, destructive confirmation and retry keep their labels and bounds.                                   |
+| Text / multiline fields          | Text/number/date fields                                  | Type through composition, reveal a password, clear search and enter an incomplete date. One recessed contour contains the value, clear, steppers and unit. Focus replaces the edge. Error copy stays outside.                 |
+| Select                           | Select/listbox                                           | Move from a native picker to a custom listbox. Keep the recessed trigger and field label. In a custom popup, scroll a long option into view and separate the trailing check, focus and hover. Respect system picker geometry. |
+| Checkbox / radio                 | Check/radio/switch                                       | Compare a mixed parent, one disabled child and a radio group. A dash, tick and dot remain distinct with colour removed. The whole label activates the native input.                                                           |
+| Segmented choices                | Segments/tabs                                            | Swap a preset group for tabs or a formatting toggle. Keep the lit selection and mark. Preserve radio, tab-panel and independent pressed semantics. Only a reversible preset previews on drag.                                 |
+| Switch                           | Check/radio/switch                                       | Compare on, off and a drag back across the midpoint. Only the thumb stretches. Label, track and accessible value stay steady until commit. A failed save restores the confirmed side.                                         |
+| Slider / numeric entry           | Slider/scrubber, Text/number/date fields                 | Drag through zero, type a partial number, reset and undo. The lit thumb stays centred on the value. A signed range fills from zero. Keep the exact field, units and tick marks clear.                                         |
+| Navigation / tool rail           | Tool/section rail, Inspector/entry group                 | Move a tool from the vertical rail to the bottom dock, overflow and an advanced disclosure. Rotate the mark with the rail. Keep attached panels flush and restore focus to the current tool.                                  |
+| Dialog / sheet                   | Dialog/sheet                                             | Change a dialog into a sheet with an open picker, then cancel a nested discard. There is one scrim per active stack, one focus owner and a visible route back to the draft.                                                   |
+| Popover / context menu / tooltip | Popover/menu/tooltip                                     | Open More with keyboard and touch, enter a submenu and reverse. Reuse the popup rim and inset focus. A help tip never owns the action. Escape unwinds one layer.                                                              |
+| Notices / toast / progress       | Toast/notice/error, Progress/AI model state              | Compare an inline error, an Undo toast, an unknown phase and a measured bar. Use a rim only on a floating notice. A progress bar has no draggable thumb. Keep recovery reachable.                                             |
+| Lists / layers / history         | Lists/layers/history                                     | Filter a long list, reorder without dragging, toggle visibility and undo a removal. Keep selected, current and focused rows distinct. Thumbnails, badges and history dots stay unlit.                                         |
+| Upload / drop zone               | Drop zone/import                                         | Browse, drop, paste and reject a replacement in a queue. Light the drop boundary, keep the file name readable and show measured bytes. The last valid file survives cancel.                                                   |
+| Rich writing                     | Rich text/signature/drawing, Inspector/entry group       | Select text across runs, open the link editor, add an entry and undo. Keep the active format visible while focus moves. The paper, caret and pagination never take on the control tint.                                       |
+| Signature / drawing              | Rich text/signature/drawing                              | Alternate Draw, Choose, clear and undo. Show the mode on the control and keep ink, transparency, pen pressure, crop and final placement exact.                                                                                |
+| Colour / curves / levels         | Colour picker/curves                                     | Compare swatch, wheel, eyedropper, alpha, curve points and levels. Light the movable handle only. Keep sample pixels and channel plots exact. Provide numeric or keyboard alternatives.                                       |
+| Canvas / document chrome         | Tool/section rail, Inspector/entry group                 | Zoom, compare and pan around a crop, page grid or redaction. Only detached tools sample an allowed backdrop. Keep guides, handles, masks, text and the exported result unobscured.                                            |
+| Search / template / icon library | Text/number/date fields, Select/listbox                  | Open a command palette, filter to no results, clear and choose. Keep one search recess, quiet result rows and a separate focus outline. A command executes once. A chosen template retains its mark.                          |
+| AI / privacy / recovery          | Progress/AI model state, Privacy/help/404/error boundary | Inspect consent, model size, interrupted download, a missing page and a recoverable draft. Keep warnings, data use and retry on opaque surfaces. Announce real state and preserve local work.                                 |
+| PWA / install / update           | PWA/install/update                                       | Compare offline, available, deferred, applying and failed updates. Use the notice face and ordinary action hierarchy. No automatic reload over unsaved work. Leave OS install UI to the platform.                             |
+| Landing / reading / footer       | Brand/header/footer, Privacy/help/404/error boundary     | Follow skip, disclosure, anchor, replay and return links with enlarged text. Keep links recognisable, copy selectable and navigation usable with effects off. Artwork never supplies control contrast.                        |
+
+## Product variants
+
+The linked snapshots contain **404 inventory entries**. Three are native
+installer backgrounds, one each in Drop, Roll and Tools. The other **401**
+include web components, styles, artwork and supporting files. Counts describe
+the source inventory. They do not count distinct widgets or passing tests.
+
+| Product inventory          | Entries | Additional cases to carry through review                                                                                                              |
+| -------------------------- | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Cloakyard][cloakyard]     |      23 | Directory links, principle selector, compact header, artwork replay and skip navigation.                                                              |
+| [CloakIMG][cloakimg]       |     106 | Batch queues, masks and scope, model consent, history scrubber, curve handles, layer filters and privacy audit.                                       |
+| [CloakPDF][cloakpdf]       |     111 | Standalone utilities, password and signature, command palette, page reorder, editable table cells, OCR review, redaction and final preview.           |
+| [CloakResume][cloakresume] |     103 | Repeatable entries, month and year, formatting scope, ATS score and corrections, draft library, page fit and export report. Close preserves autosave. |
+| [CloakDrop][cloakdrop]     |      22 | Download, checksum, provenance, installation and privacy.                                                                                             |
+| [CloakRoll][cloakroll]     |      16 | Release links, filmstrip replay, navigation and recovery.                                                                                             |
+| [CloakTools][cloaktools]   |      23 | Contents disclosure, installation commands, Support, Source, License and recovery.                                                                    |
+
+### Custom controls to compare
+
+- [Time of day](https://github.com/cloakyard/cloakimg/blob/090bd9795bec8a105dace86c1f040c7478296512/src/editor/tools/TimeOfDayPanel.tsx) exposes a slider over a colour scale. Keep its graduated sky intact, use the same travelling thumb and speak the time. A standard percentage would lose information.
+- [ATS review](https://github.com/cloakyard/cloakresume/blob/94b77089510c80b85313a46fa8c1a40c2ac8bcac/src/components/AtsReviewContent.tsx) uses tabs. Keep the active segment raised and let keyword counts expand without moving the mark onto a neighbouring tab.
+- The [command palette](https://github.com/cloakyard/cloakpdf/blob/cc0fbca6b1346ef9d134461e4029c37670f44165/src/editor/CommandPalette.tsx) keeps focus in the search field. The active result needs its own highlight. The [conversation log](https://github.com/cloakyard/cloakpdf/blob/cc0fbca6b1346ef9d134461e4029c37670f44165/src/standalone/AskPdf.tsx) stays readable and scrollable as answers arrive. Reserve the pressable treatment for commands.
+
+Use the [product appendices](products/) for feature constraints. Preserve native
+dialogs, browser chrome, documents, template typography, file previews, charts,
+signatures and artwork. Only the web controls around them inherit Air Glass.
+
+## Shared stylesheet
+
+The list covers all 150 Air classes in [air.css](air.css), the range in
+[the gallery](components.html#workspace) and the decorative veil in
+[landing styles](landing-reveal.css).
+Names omit the `air-` prefix. Modifiers inherit the host treatment. Layout,
+animation and study helpers have no independent face. A class can appear in
+many products while its review location stays the same.
+
+<details>
+<summary>Review shared classes by role</summary>
+
+| Role                                 | Class suffixes                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Action faces and quiet variants      | action-labels button button--danger button--primary button--quiet icon-button press dismiss artwork-replay                                                                                                                                                                                                                           |
+| Recessed fields and validation       | field field-actions field-clear field-group field-unit label help help--error precision-value select-icon select-trigger                                                                                                                                                                                                             |
+| Choices and moving parts             | check check-label choice-group segment segments switch switch-row                                                                                                                                                                                                                                                                    |
+| Native range and travelling thumb    | range                                                                                                                                                                                                                                                                                                                                |
+| Decorative transition, no hit target | reveal-veil                                                                                                                                                                                                                                                                                                                          |
+| Colour and precise placement         | colour-brightness colour-wheel colour-wheel__point                                                                                                                                                                                                                                                                                   |
+| Inspector, rail and attached actions | editor-actions editor-actions--compact editor-dock editor-header--compact editor-panel-heading editor-shortcuts editor-switch                                                                                                                                                                                                        |
+| Menu, picker and hints               | editor-menu editor-menu-heading editor-menu__context editor-menu__item editor-menu__label editor-menu__zoom floating-actions floating-positioner floating-title menu menu-check menu-item menu-item--danger menu-label menu-separator popover select-popup tooltip                                                                   |
+| Dialog and sheet                     | dialog modal modal-backdrop modal-form modal-viewport motion-backdrop motion-dialog presence-backdrop presence-viewport                                                                                                                                                                                                              |
+| Feedback and update                  | notice notice--error notice--success notice--warning update update-actions update-copy update-panel                                                                                                                                                                                                                                  |
+| Collections and history              | collection-actions collection-choice collection-count collection-empty collection-filters collection-heading collection-history collection-layout collection-list collection-name collection-row collection-row-actions collection-scenarios collection-selection collection-status history-dot history-list history-step layer-mark |
+| File intake, queue and progress      | file-drop file-invitation file-notes file-output file-progress file-progress-region file-scenarios file-selection file-status file-workspace                                                                                                                                                                                         |
+| Reading and recovery                 | contents policy policy-back policy-intro prose reading-facts reading-index reading-layout reading-note recovery-case recovery-examples recovery-form recovery-preview recovery-simulation recovery-status                                                                                                                            |
+| Page, navigation and artwork         | artwork composer composer-frames hero hero-actions hero-lead page page-actions page-brand page-eyebrow page-footer page-header page-identity page-intro page-lede page-mark page-meta page-nav page-skip page-studybar page-theme page-width                                                                                         |
+| Geometry and study helpers           | panel radius-chip radius-control radius-panel safe-frame scroll study-empty study-file study-file-copy study-filename study-overlays study-toolbar                                                                                                                                                                                   |
+
+</details>
+
+Run `node scripts/check-air-glass.mjs` from the repository root. It compares
+the proposal with the component matrix, contract rows and shared CSS. A new
+custom control can reuse a class or use no shared class at all. Check the
+product inventory separately when a new variant appears. Record the role,
+states, input methods, screen sizes and output checks before adoption.
+
+[cloakyard]: https://github.com/cloakyard/cloakyard/blob/5e11b15243e332696faa7cc5f0e900ab2bea05da/docs/air/surfaces.json
+[cloakimg]: https://github.com/cloakyard/cloakimg/blob/090bd9795bec8a105dace86c1f040c7478296512/docs/air/surfaces.json
+[cloakpdf]: https://github.com/cloakyard/cloakpdf/blob/cc0fbca6b1346ef9d134461e4029c37670f44165/docs/air/surfaces.json
+[cloakresume]: https://github.com/cloakyard/cloakresume/blob/94b77089510c80b85313a46fa8c1a40c2ac8bcac/docs/air/surfaces.json
+[cloakdrop]: https://github.com/cloakyard/cloakdrop/blob/dbd2c4cd99c15149d3c9c6d84415de55738367c0/docs/air/surfaces.json
+[cloakroll]: https://github.com/cloakyard/cloakroll/blob/c2c2448d86ac02f8852d2c0bdf56b47691896cad/docs/air/surfaces.json
+[cloaktools]: https://github.com/cloakyard/cloaktools/blob/7dd9d7bc6d650bf1bee9878b784aa8aa7709ce1c/docs/air/surfaces.json

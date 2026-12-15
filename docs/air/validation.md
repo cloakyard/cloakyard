@@ -15,6 +15,14 @@ had full tint coverage. The lowest ink contrast was 8.06:1 under the dark
 zoom group at 2×. The lowest tested accent contrast was 5.30:1 for the
 light picker check.
 
+The [fourth review](../../design/air/glass-coverage.md) maps 21 families
+to all 20 contract groups. The documentation check accounts for 150 Air
+classes in the main stylesheet, the gallery range and the landing veil.
+The linked product snapshots include 401 web inventory entries and three
+native installer backgrounds outside scope. The [panel and button study](../../design/air/glass-rendering.md#panels-and-button-faces)
+checks essential boundaries, labels and indicators against an 8% colour
+contribution, plus the two pressed label colours in each theme.
+
 These are synthetic material checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.

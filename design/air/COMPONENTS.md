@@ -6,7 +6,8 @@ pass does not mean product adoption, cross-engine approval or user visual sign-o
 Component coverage must include custom implementations inside every editor.
 
 The [Air Glass component map](glass-web.md#component-map) follows the rows
-below in order. For each component, review the resting surface, active part
+below in order. Use the [variant checks](glass-coverage.md#component-checks)
+for each family. Review the resting surface, active part
 and persistent state separately. A switch can have a moving thumb while its
 label stays on an opaque surface. A [preset](glass-web.md#one-selection-three-states)
 keeps its mark during preview. A [picker](glass-web.md#popups-menus-and-modals)

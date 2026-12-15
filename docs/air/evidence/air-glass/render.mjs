@@ -78,7 +78,8 @@ try {
           let circle = glass_member(local, halfSize, radius);
           let depth = -continuous_member(local, halfSize, radius, circle).z;
           let tint = smoothstep(1.0, 4.0, depth / material.scale);
-          return vec4f(tint, saturate(0.5 + depth), 0.0, 1.0);
+          let shoulder = smoothstep(1.0, 16.0, depth / material.scale);
+          return vec4f(tint, saturate(0.5 + depth), shoulder, 1.0);
         }
       `,
         "airMasks",
@@ -183,6 +184,9 @@ try {
           y = height / 2,
           w = 180,
           h = 52,
+          radius = Math.min(w, h) / 2,
+          button = false,
+          bend = 45,
           includeMask = false,
         } = {},
       ) {
@@ -232,9 +236,9 @@ try {
           y * scale,
           (w * scale) / 2,
           (h * scale) / 2,
-          (Math.min(w, h) * scale) / 2,
+          radius * scale,
           scale,
-          45 * scale,
+          bend * scale,
           frost * scale,
           strength,
           dark,
@@ -248,7 +252,7 @@ try {
           0,
           0,
           0,
-          0,
+          Number(button),
           0,
           0,
           0,
@@ -445,9 +449,32 @@ try {
         const g = await render(grey, { dark });
         data["grey-" + dark] = [75, 76, 77, 78, 80, 84, 128].map((y) => g.pixel(256, y));
       }
-      // Static specification drawings. Only the backing pixels pass through the lens.
-      // Static annotations for the reference images. Only the backdrop goes through Glassloom.
+      // The reference drawings use one contour and one light direction.
+      const blend = (a, b, t) => a.map((n, i) => Math.round(n + (b[i] - n) * t));
+      const mix = (a, b, t) => blend(rgb(a), rgb(b), t);
+      const wash = 0.08;
+      const press = (base, dark) =>
+        base.map((v) => Math.max(0, Math.min(255, v + (dark ? 20 : -20))));
+      const finishes = themes.map((colors, dark) => {
+        const panel = mix(colors.surface, colors["surface-soft"], 0.5);
+        const line = mix(colors["line-control"], colors.ink, 0.18);
+        // A full black or white wash bounds every sample outside the decorative edge.
+        const worst = blend(panel, Array(3).fill(dark ? 255 : 0), wash);
+        data[dark ? "dark" : "light"].panel = {
+          line: ratio(worst, line),
+          label: ratio(worst, rgb(colors["ink-secondary"])),
+          accent: ratio(worst, rgb(colors.accent)),
+          pressedPrimary: ratio(press(rgb(colors.action), dark), rgb(colors["on-action"])),
+          pressedSecondary: ratio(press(rgb(colors.surface), dark), rgb(colors.ink)),
+        };
+        return { panel, line };
+      });
       function drawingTools(ctx, colors, scale) {
+        const dark = Number(colors === themes[1]);
+        const css = (channels) => "rgb(" + channels.join(",") + ")";
+        const { panel, line } = finishes[dark];
+        const boundary = css(line);
+        const shadow = dark ? "#00000040" : "#14213724";
         function box(x, y, w, h, r, fill, stroke, lineWidth = 1) {
           ctx.beginPath();
           ctx.roundRect(x, y, w, h, r);
@@ -476,16 +503,90 @@ try {
           ctx.lineWidth = lineWidth;
           ctx.stroke();
         }
-        function actions(x, y, w, h, verb) {
+        // Generate the perimeter from a fresh texture. Buttons use a constant
+        // local backing, so a control in a popup cannot refract its neighbours.
+        async function edge(x, y, w, h, r, face, role) {
+          const button = role === "button";
+          const lens = role === "thumb";
+          const width = Math.ceil((w + 16) / 32) * 32,
+            height = h + 16;
+          const layer = make(width * scale, height * scale);
+          layer.fillStyle = css(face);
+          layer.fillRect(0, 0, width * scale, height * scale);
+          if (!button && role !== "menu") {
+            const { e, f } = ctx.getTransform();
+            layer.drawImage(ctx.canvas, (8 - x) * scale - e, (8 - y) * scale - f);
+          }
+          const frame = layer.getImageData(0, 0, width * scale, height * scale);
+          // A single coarse colour sample, taken from the clean scene, gives
+          // the panel a cast without repeating the picture beneath the text.
+          let ambient = null;
+          if (role === "dialog" || role === "panel") {
+            const swatches = make(4, 4);
+            swatches.imageSmoothingQuality = "high";
+            swatches.drawImage(layer.canvas, 0, 0, 4, 4);
+            layer.drawImage(swatches.canvas, 0, 0, width * scale, height * scale);
+            ambient = layer.getImageData(0, 0, width * scale, height * scale).data;
+          }
+          const ref = await render(frame.data, {
+            dark,
+            width,
+            height,
+            w,
+            h,
+            x: 8 + w / 2,
+            y: 8 + h / 2,
+            radius: r,
+            button,
+            scale,
+            includeMask: true,
+            bend: lens ? -3 : 45,
+            strength: lens ? 0 : 0.5,
+          });
+          const image = ref.canvas
+            .getContext("2d")
+            .getImageData(0, 0, width * scale, height * scale);
+          const pixels = image.data;
+          for (let i = 0; i < pixels.length; i += 4) {
+            const coverage = ref.mask[i + 1];
+            pixels[i + 3] = coverage;
+            if (!coverage) continue;
+            const crest = 1 - ref.mask[i] / 255,
+              shoulder = 1 - ref.mask[i + 2] / 255;
+            const amount = lens ? 0.8 : button ? 0.55 * crest : 0.74 * crest + 0.26 * shoulder;
+            for (let k = 0; k < 3; k++) {
+              const v = ambient
+                ? Math.round(face[k] * (1 - wash) + wash * ambient[i + k])
+                : face[k];
+              pixels[i + k] = Math.round(v + amount * (pixels[i + k] - v));
+            }
+          }
+          layer.putImageData(image, 0, 0);
+          return () => ctx.drawImage(layer.canvas, x - 8, y - 8, width, height);
+        }
+        async function button(x, y, w, h, primary = false, pressed = false) {
+          const base = primary ? rgb(colors.action) : rgb(colors.surface);
+          const face = pressed ? press(base, dark) : base;
+          const draw = await edge(x, y, w, h, h / 2, face, "button");
+          ctx.save();
+          ctx.shadowColor = shadow;
+          ctx.shadowBlur = scale * (pressed ? 2 : 6);
+          ctx.shadowOffsetY = scale * (pressed ? 1 : 2);
+          draw();
+          ctx.restore();
+          if (!primary)
+            box(x + 0.5, y + 0.5, w - 1, h - 1, h / 2, null, dark ? "#eef6ff36" : "#24345030");
+        }
+        async function actions(x, y, w, h, verb, held) {
           const half = (w - 12) / 2;
-          box(x + 0.5, y + 0.5, half - 1, h - 1, 10, colors.surface, colors["line-control"]);
+          await button(x, y, half, h, false, held === "secondary");
           label("Cancel", x + half / 2, y + h / 2);
-          box(x + half + 12, y, half, h, 10, colors.action);
+          await button(x + half + 12, y, half, h, true, held === "primary");
           label(verb, x + w - half / 2, y + h / 2, 14, colors["on-action"]);
         }
-        function raised(x, y, w, h, r, role) {
+        async function raised(x, y, w, h, r, role) {
           // Contact and diffuse shadows from the Air elevation table.
-          const dark = colors === themes[1];
+          const draw = await edge(x, y, w, h, r, panel, role);
           const shadows = {
             panel: [
               [2, 6, "#18223404", "#00000012"],
@@ -505,21 +606,185 @@ try {
             ctx.shadowColor = dark ? darkInk : lightInk;
             ctx.shadowBlur = scale * blur;
             ctx.shadowOffsetY = scale * offset;
-            box(x, y, w, h, r, colors.surface);
+            draw();
           }
           ctx.restore();
-          box(x + 0.5, y + 0.5, w - 1, h - 1, r - 0.5, null, colors.line);
         }
-        return { box, label, rule, actions, raised };
+        // A recessed face has the opposite falloff. Keep the centre and the
+        // required contour opaque. Focus replaces that contour in place.
+        function well(x, y, w, h, { focus = false, group = false } = {}) {
+          const radius = group ? h / 2 : Math.min(14, h / 2);
+          const fill = ctx.createLinearGradient(0, y, 0, y + h);
+          fill.addColorStop(0, colors.line);
+          fill.addColorStop(Math.min(0.5, 5 / h), group ? colors["surface-soft"] : colors.surface);
+          fill.addColorStop(1, group ? colors["surface-soft"] : colors.surface);
+          const b = focus ? 2 : 1;
+          box(
+            x + b / 2,
+            y + b / 2,
+            w - b,
+            h - b,
+            radius - b / 2,
+            fill,
+            focus ? colors.accent : group ? colors.line : boundary,
+            b,
+          );
+        }
+        async function thumb(
+          cx,
+          cy,
+          { width = 18, fill = colors.surface, outline = colors.accent } = {},
+        ) {
+          if (width > 18) {
+            const draw = await edge(cx - width / 2, cy - 9, width, 18, 9, rgb(fill), "thumb");
+            draw();
+            box(cx - width / 2 + 0.75, cy - 8.25, width - 1.5, 16.5, 8.25, null, outline, 1.5);
+            return;
+          }
+          const face = ctx.createLinearGradient(0, cy - 9, 0, cy + 9);
+          face.addColorStop(0, css(mix(fill, "rgb(255,255,255)", 0.42)));
+          face.addColorStop(0.2, fill);
+          face.addColorStop(0.68, fill);
+          face.addColorStop(1, css(mix(fill, outline, 0.24)));
+          ctx.save();
+          ctx.shadowColor = shadow;
+          ctx.shadowBlur = 4 * scale;
+          ctx.shadowOffsetY = 1.5 * scale;
+          box(cx - width / 2 + 0.75, cy - 8.25, width - 1.5, 16.5, 8.25, face, outline, 1.5);
+          ctx.restore();
+        }
+        async function toggle(x, y, on) {
+          const track = on ? colors.accent : colors["surface-soft"];
+          box(x + 0.5, y + 0.5, 39, 23, 11.5, track, on ? track : boundary);
+          await thumb(x + (on ? 28 : 12), y + 12, {
+            fill: on ? colors.surface : colors["ink-secondary"],
+            outline: on ? colors.surface : colors["ink-secondary"],
+          });
+        }
+        function marker(x, y) {
+          box(x - 8, y - 6, 16, 2, 1, colors.accent);
+        }
+        function choice(cx, cy, kind, selected) {
+          const radio = kind === "radio",
+            accent = colors.accent;
+          box(
+            cx - 8.25,
+            cy - 8.25,
+            16.5,
+            16.5,
+            radio ? 8.25 : 5,
+            selected && !radio ? accent : colors.surface,
+            selected ? accent : boundary,
+            1.5,
+          );
+          if (!selected) return;
+          if (radio) box(cx - 4.5, cy - 4.5, 9, 9, 4.5, accent);
+          else if (selected === "mixed") rule(cx - 4, cy, cx + 4, cy, colors.surface, 2);
+          else {
+            rule(cx - 4.5, cy, cx - 1.5, cy + 3, colors.surface, 2);
+            rule(cx - 1.5, cy + 3, cx + 4.5, cy - 3, colors.surface, 2);
+          }
+        }
+        function track(x, y, w) {
+          box(x, y - 2, w, 4, 2, boundary);
+        }
+        return {
+          box,
+          label,
+          rule,
+          actions,
+          raised,
+          button,
+          well,
+          thumb,
+          toggle,
+          marker,
+          choice,
+          track,
+        };
+      }
+      async function pressStudy() {
+        const plate = make(936 * 2, 152 * 2);
+        plate.scale(2, 2);
+        for (const [index, colors] of themes.entries()) {
+          const top = index * 76;
+          const { box, actions } = drawingTools(plate, colors, 2);
+          box(0, top, 936, 76, 0, colors["surface-soft"]);
+          for (const [i, held] of ["rest", "secondary", "primary"].entries())
+            await actions(24 + i * 312, top + 18, 264, 40, "Apply", held);
+        }
+        return plate.canvas.toDataURL();
+      }
+      // Matched layouts show which parts can change during interaction.
+      async function familyStudy() {
+        const plate = make(976 * 2, 544 * 2);
+        for (const dark of [0, 1]) {
+          const ctx = make(480 * 2, 544 * 2);
+          const colors = themes[dark];
+          const {
+            label,
+            rule,
+            box,
+            raised,
+            actions,
+            well,
+            button,
+            thumb,
+            toggle,
+            marker,
+            choice,
+            track,
+          } = drawingTools(ctx, colors, 2);
+          ctx.scale(2, 2);
+          ctx.lineCap = "round";
+          ctx.drawImage(art, -168, 0, 816, 544);
+          box(0, 0, 480, 544, 0, colors.scrim);
+          ctx.translate(48, 32);
+          await raised(0, 0, 384, 480, 26, "dialog");
+          const left = (text, x, y) => label(text, x, y, 14, colors.ink, "left");
+          label("Export options", 24, 40, 21, colors.ink, "left");
+          await button(328, 24, 32, 32);
+          for (const s of [-1, 1]) rule(338, 40 + s * 6, 350, 40 - s * 6);
+          left("File name", 24, 88);
+          well(24, 106, 336, 40);
+          left("Alpine lake", 38, 126);
+          label(".jpg", 346, 126, 14, colors["ink-secondary"], "right");
+          well(24, 166, 336, 44, { group: true });
+          await button(28, 170, 108, 36);
+          marker(82, 206);
+          ["JPEG", "WebP", "PNG"].forEach((name, i) => label(name, 82 + i * 110, 188));
+          left("Quality", 24, 242);
+          label("85%", 360, 242, 14, colors.ink, "right");
+          track(36, 272, 312);
+          box(36, 270, 265, 4, 2, colors.accent);
+          await thumb(301, 272, { width: dark ? 24 : 18 });
+          left("Size", 24, 314);
+          for (const [i, name] of ["Original", "Half"].entries()) {
+            choice(181 + 107 * i, 314, "radio", !i);
+            left(name, 202 + 107 * i, 314);
+          }
+          choice(33, 366, "checkbox", dark ? "mixed" : true);
+          left("Keep metadata", 54, 366);
+          left("Preview", 248, 366);
+          await toggle(320, 354, !dark);
+          rule(24, 402.5, 360, 402.5, colors.line, 1);
+          await actions(24, 416, 336, 40, "Download");
+          plate.drawImage(ctx.canvas, dark * 992, 0);
+        }
+        return plate.canvas.toDataURL("image/webp", 0.97);
       }
       // Both crops use the same export draft. Only the open list has the active outline.
-      function exportStudy() {
+      async function exportStudy() {
         const plate = make(992 * 2, 444 * 2);
         for (const compact of [false, true]) {
           const colors = themes[Number(compact)];
           const width = compact ? 320 : 656;
           const ctx = make(width * 2, 444 * 2);
-          const { box, rule, label, actions, raised } = drawingTools(ctx, colors, 2);
+          const { box, rule, label, actions, raised, button, thumb, well, track } = drawingTools(
+            ctx,
+            colors,
+            2,
+          );
           ctx.scale(2, 2);
           ctx.lineCap = "round";
           ctx.drawImage(art, (width - 666) / 2, 0, 666, 444);
@@ -527,8 +792,9 @@ try {
           ctx.translate(compact ? 0 : 40, compact ? 60 : 28);
           // Extend the sheet past the crop so that only its top corners round.
           const w = compact ? 320 : 576;
-          raised(0, 0, w, compact ? 404 : 388, 20, "dialog");
+          await raised(0, 0, w, compact ? 410 : 388, 26, "dialog");
           label("Export image", 24, 38, 21, colors.ink, "left");
+          await button(w - 54, 22, 32, 32);
           for (const sign of [-1, 1]) rule(w - 44, 38 - sign * 6, w - 32, 38 + sign * 6);
           const size = compact ? 84 : 252;
           ctx.save();
@@ -546,18 +812,8 @@ try {
             y = compact ? 180 : 108,
             field = w - x - 24;
           label("Format", x, y - 18, 14, colors.ink, "left");
-          const border = compact ? 2 : 1;
           const height = compact ? 44 : 40;
-          box(
-            x + border / 2,
-            y + border / 2,
-            field - border,
-            height - border,
-            10,
-            colors.surface,
-            compact ? colors.accent : colors["line-control"],
-            border,
-          );
+          well(x, y, field, height, { focus: compact });
           const cy = y + height / 2;
           label("JPEG", x + 12, cy, compact ? 16 : 14, colors.ink, "left");
           const rise = compact ? 2 : -2;
@@ -566,19 +822,19 @@ try {
             label("Quality", 24, 256, 14, colors.ink, "left");
             label("85%", w - 24, 256, 14, colors.ink, "right");
             const value = (w - 72) * 0.85;
-            box(36, 282, w - 72, 4, 2, colors["line-control"]);
+            track(36, 284, w - 72);
             box(36, 282, value, 4, 2, colors.accent);
-            box(36 + value - 8, 276, 16, 16, 8, colors.surface, colors.accent, 2);
-            actions(24, 312, 272, 48, "Download");
+            await thumb(36 + value, 284);
+            await actions(24, 312, 272, 48, "Download");
           } else {
-            actions(300, 324, 252, 40, "Download");
+            await actions(300, 324, 252, 40, "Download");
             const top = y + height + 8;
-            raised(x, top, field, 136, 12, "menu");
-            box(x + 8, top + 8, field - 16, 40, 8, colors["surface-soft"]);
+            await raised(x, top, field, 136, 18, "menu");
+            box(x + 8, top + 8, field - 16, 40, 10, colors["surface-soft"]);
             const tick = x + field - 28;
             rule(tick - 6, top + 28, tick - 2, top + 32, colors.accent, 2);
             rule(tick - 2, top + 32, tick + 6, top + 24, colors.accent, 2);
-            box(x + 9, top + 49, field - 18, 38, 8, null, colors.accent, 2);
+            box(x + 9, top + 49, field - 18, 38, 9, null, colors.accent, 2);
             for (const [i, format] of ["JPEG", "WebP", "PNG"].entries()) {
               label(format, x + 20, top + 28 + i * 40, 14, colors.ink, "left");
             }
@@ -593,7 +849,8 @@ try {
           const [width, height] = compact ? [320, 160] : [1024, 544];
           const ctx = make(width * scale, height * scale);
           const colors = themes[dark];
-          const { box, label, rule, actions, raised } = drawingTools(ctx, colors, scale);
+          const { box, label, rule, actions, raised, button, thumb, toggle, well, marker, track } =
+            drawingTools(ctx, colors, scale);
           ctx.scale(scale, scale);
           ctx.drawImage(art, 0, compact ? -46 : -60, width, (width * 2) / 3);
           const pixels = ctx.getImageData(0, 0, width * scale, height * scale).data;
@@ -666,8 +923,8 @@ try {
             options.map((_, i) => [4 + step * i + cell / 2, span]),
           );
           if (scale === 2 && !compact && !dark) {
-            presets("rest");
-            inspector();
+            await presets("rest");
+            await inspector();
             out.editor = ctx.canvas.toDataURL("image/webp", 0.95);
           }
           if (scale === 2 && compact && dark) {
@@ -677,13 +934,13 @@ try {
             const states = make(3 * ctx.canvas.width + 2 * gap, ctx.canvas.height);
             for (const [i, state] of ["rest", "preview", "focus"].entries()) {
               ctx.putImageData(backing, 0, 0);
-              presets(state);
+              await presets(state);
               states.drawImage(ctx.canvas, i * (ctx.canvas.width + gap), 0);
             }
             out.states = states.canvas.toDataURL();
           }
 
-          function presets(state) {
+          async function presets(state) {
             const active = state === "focus" ? 2 : 1;
             for (const [i, option] of options.entries()) {
               const x = left + 4 + step * i,
@@ -693,8 +950,8 @@ try {
                 box(x - 4, y - 4, cell + 8, target + 8, target / 2 + 4, null, colors.accent, 2);
               }
               if (i === active) {
-                box(x, y, cell, target, target / 2, colors.surface);
-                box(x + cell / 2 - 8, y + target - 6, 16, 2, 1, colors.accent);
+                await button(x, y, cell, target);
+                marker(x + cell / 2, y + target);
               } else if (state === "preview" && i === 2) {
                 box(x, y, cell, target, target / 2, colors["surface-hover"]);
               }
@@ -704,35 +961,34 @@ try {
             }
           }
 
-          function inspector() {
+          async function inspector() {
             ctx.save();
             ctx.translate(696, 72);
-            raised(0, 0, 304, 400, 18, "panel");
+            await raised(0, 0, 304, 400, 24, "panel");
             label("Adjust", 24, 38, 21, colors.ink, "left");
             label("Reset", 280, 38, 14, colors["ink-secondary"], "right");
-            box(24, 72, 256, 40, 10, colors["surface-soft"]);
-            box(28, 76, 122, 32, 8, colors.surface, colors.line);
+            well(24, 72, 256, 40, { group: true });
+            await button(28, 76, 122, 32);
             label("Light", 89, 92, 13);
-            box(81, 102, 16, 2, 1, colors.accent);
+            marker(89, 108);
             label("Color", 215, 92, 13, colors["ink-secondary"]);
-            const measure = (title, y, value, unit, amount) => {
+            const measure = async (title, y, value, unit, amount) => {
               label(title, 24, y, 14, colors.ink, "left");
-              box(172.5, y - 15.5, 79, 31, 10, colors.surface, colors["line-control"]);
+              well(172, y - 16, 80, 32);
               label(value, 242, y, 14, colors.ink, "right");
               label(unit, 260, y, 13, colors["ink-secondary"], "left");
               const cy = y + 36,
                 cx = 152 + amount * 116;
-              box(36, cy - 2, 232, 4, 2, colors["line-control"]);
+              track(36, cy, 232);
               box(Math.min(cx, 152), cy - 2, Math.abs(cx - 152), 4, 2, colors.accent);
               rule(152, cy - 4, 152, cy + 4, colors.ink, 1);
-              box(cx - 8, cy - 8, 16, 16, 8, colors.surface, colors.accent, 2);
+              await thumb(cx, cy);
             };
-            measure("Exposure", 146, "−0.6", "EV", -0.3);
-            measure("Contrast", 226, "24", "%", 0.24);
+            await measure("Exposure", 146, "−0.6", "EV", -0.3);
+            await measure("Contrast", 226, "24", "%", 0.24);
             label("Preview", 24, 306, 14, colors.ink, "left");
-            box(240, 294, 40, 24, 12, colors.accent);
-            box(259, 297, 18, 18, 9, colors.surface);
-            actions(24, 340, 256, 40, "Apply");
+            await toggle(240, 294, true);
+            await actions(24, 340, 256, 40, "Apply");
             ctx.restore();
           }
         }
@@ -746,7 +1002,9 @@ try {
       const art = new Image();
       art.src = "data:image/webp;base64," + illustration;
       await art.decode();
-      out.export = exportStudy();
+      out.press = await pressStudy();
+      out.family = await familyStudy();
+      out.export = await exportStudy();
       await composeScenes();
       const error = await d.popErrorScope();
       if (error) throw new Error(error.message);
@@ -757,6 +1015,15 @@ try {
     { glass, copy, illustration: illustration.toString("base64") },
   );
   for (const [index, mode] of ["light", "dark"].entries()) {
+    const panel = data[mode].panel;
+    assert(
+      Math.min(panel.line, panel.accent) >= 3,
+      "Panel boundary or indicator contrast in " + mode,
+    );
+    assert(
+      Math.min(panel.label, panel.pressedPrimary, panel.pressedSecondary) >= 4.5,
+      "Panel text contrast in " + mode,
+    );
     const [left, mid, right] = [88, 128, 168].map((x) => data[index + "-" + x][0]);
     assert(left > mid && mid > right, "The face must follow the moving colour boundary");
     const samples = data["grey-" + index];
