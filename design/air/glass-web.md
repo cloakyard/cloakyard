@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 16 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 17 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -13,7 +13,7 @@ blue mark as **Light** in the inspector. The numeric fields stay opaque so
 that a minus sign is as clear as the digit beside it.
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Measurements](#shared-measurements) ·
-[Motion](#motion) · [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
+[Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [App scenarios](glass-scenarios.md) · [Glassloom study](glass-rendering.md)
 
 This proposal covers the Cloakyard web family, including product sites, installed
@@ -285,6 +285,21 @@ If a label reaches the reflective edge, give it more room or use a solid face.
 | A setting from a popover into a sheet   | Switch geometry, help, value and error state        | Change the containing surface and scroll region. Leave the switch beside its label.                    |
 | Export from desktop to a compact editor | Action identity, enabled state and result           | Use Air's named quiet icon in the compact header. Keep the completion action inside the output dialog. |
 
+## Layer order
+
+Keep the work behind selection guides and handles. Place the tool groups
+above them. A notice clears the tools and waits below any modal. Opening
+Export suspends the editor. Opening Format puts the list in front of
+Export, with the checked choice and keyboard focus still distinct.
+
+![The editor separated into the document, tool group, Export dialog and Format list, labelled from back to front.](../../docs/air/evidence/air-glass/layers.webp)
+
+**A popup belongs to its trigger.** Close a page menu before opening a
+dialog. Host the dialog’s picker above its scrolling body. Keep a nested
+confirmation above the entire parent. This order survives a change from a
+desktop dialog to a phone sheet. Follow the [seven shared levels](glass-layers.md#back-to-front)
+and check [each component’s owner](glass-layers.md#component-ownership).
+
 ## Motion
 
 **Follow the hand. Let the glass settle.** Drag Exposure through zero and
@@ -486,7 +501,8 @@ contract, shared classes and product-specific variations.
 
 ![An Export image dialog with JPEG checked and WebP focused. On a 320px sheet the picker has closed and focus has returned to JPEG.](../../docs/air/evidence/air-glass/export.webp)
 
-**One gesture closes one layer.** The check belongs to JPEG while the keyboard
+**One gesture closes one layer.** Holding Escape closes the list and
+leaves Export open. The check belongs to JPEG while the keyboard
 outline is on WebP. Escape closes the list, returns focus to Format and
 leaves JPEG selected. The compact view shows the same draft after dismissal.
 Another Escape follows the dialog's dismissal policy. A tap outside the

@@ -49,6 +49,9 @@ Evaluate unrounded values on the actual control.
 
 ### Compose the face
 
+Use the [workspace order](glass-layers.md#inside-a-workspace) to separate
+the work from its tools. The following sequence applies inside one control.
+
 1. Paint the image or illustration in its own coordinate space. Sample that
    layer once for the group, before any label, icon, menu, selection or focus
    outline. A control must never pick up an earlier frame of itself.

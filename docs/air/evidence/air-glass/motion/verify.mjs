@@ -277,6 +277,85 @@ async function checkPicker(p, touch) {
   p.off("download", unexpectedDownload);
 }
 
+// Exercise the shared CSS independently of the study's native top layer.
+async function checkLayers(p) {
+  const order = await p.evaluate(() => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    function plane(name, className, parent = host) {
+      const el = document.createElement("div");
+      el.className = className;
+      el.dataset.plane = name;
+      if (name.startsWith("nested")) el.dataset.airLayer = "nested";
+      if (className === "air-floating-positioner") el.style.cssText = "position:fixed;inset:0";
+      parent.append(el);
+      return el;
+    }
+    // Reverse DOM order so a missing level cannot pass by coincidence.
+    plane("nested", "air-modal-viewport");
+    plane("nested scrim", "air-modal-backdrop");
+    const parent = plane("parent", "air-modal-viewport");
+    plane("picker", "air-floating-positioner", parent);
+    plane("scrim", "air-modal-backdrop");
+    const notice = plane("notice", "air-update");
+    notice.style.inset = "0";
+    const hits = document
+      .elementsFromPoint(40, 40)
+      .map((el) => el.dataset.plane)
+      .filter(Boolean);
+    host.remove();
+    return hits;
+  });
+  assert.deepEqual(order, ["nested", "nested scrim", "picker", "parent", "scrim", "notice"]);
+
+  await p.click("#adjust");
+  await p.locator("#levels input[type=number]").first().fill("1.5");
+  await p.locator("#open").press("Enter");
+  assert.deepEqual(
+    await p.evaluate(() => {
+      const probe = document.createElement("button");
+      probe.style.cssText = "position:fixed;inset:0;z-index:var(--air-z-recovery)";
+      document.body.append(probe);
+      probe.focus();
+      const result = {
+        modal: document.querySelector("dialog").matches(":modal"),
+        focus: document.activeElement.id,
+        hit: document.elementFromPoint(4, 4).matches("[data-air-backdrop]"),
+      };
+      probe.remove();
+      return result;
+    }),
+    { modal: true, focus: "close", hit: true },
+    "Document content reached through the native modal",
+  );
+  await p.click("#format");
+  await p.keyboard.press("End");
+  for (let i = 0; i < 3; i++) await p.keyboard.down("Escape");
+  await p.keyboard.up("Escape");
+  assert.equal(await p.evaluate(() => document.activeElement.id), "format");
+  assert(await p.isVisible("dialog"));
+  assert(!(await p.isVisible("#picker")));
+  await p.keyboard.press("Escape");
+  assert.equal(await p.evaluate(() => document.activeElement.id), "open");
+  assert(await p.isVisible("#panel"));
+  assert.equal(await p.inputValue("#Exposure"), "1.5");
+  // A second keypress during a closing modal must not cancel the draft below.
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await p.locator("#open").press("Enter");
+  await settle(p);
+  assert(
+    await p.evaluate(() => {
+      document.querySelector("#close").click();
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", cancelable: true }));
+      return document.querySelector("dialog").open && !document.querySelector("#panel").inert;
+    }),
+  );
+  await settle(p);
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  assert(await p.isVisible("#panel"));
+  await p.keyboard.press("Escape");
+}
+
 async function checkCorrections(p, touch) {
   const hit = (selector) => (touch ? p.tap(selector) : p.click(selector));
   await p.setViewportSize(touch ? { width: 360, height: 760 } : { width: 1280, height: 720 });
@@ -708,6 +787,13 @@ try {
     await checkAppearance(p, p === phone);
   }
   console.log("Verified correction, draft recovery, system appearance and forced-colour layout.");
+  for (const p of [desktop, phone]) {
+    await p.setViewportSize(
+      p === phone ? { width: 390, height: 844 } : { width: 1280, height: 720 },
+    );
+    await checkLayers(p);
+  }
+  console.log("Verified custom layer order, native modality and held Escape.");
   if (process.argv.includes("--sweep")) await sweep([phone, desktop], contract);
   // Move between a tablet dialog, split view and landscape while choosing a format.
   await phone.setViewportSize({ width: 1024, height: 768 });

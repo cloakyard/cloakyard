@@ -177,6 +177,38 @@ each choice measured 103×44px at 100% text, with no clipped labels. The
 328px panel leaves the image visible. This is a static design example,
 separate from the current product and interactive study.
 
+### Air Glass layer review
+
+Review 17 compared the [back-to-front order](../../design/air/glass-layers.md)
+with the shared CSS and the seven pinned source inventories. The
+[diagram](evidence/air-glass/layers.webp) separates the document, tools,
+modal and picker from the same 996×620 study. The spacing illustrates
+ownership. The [component table](../../design/air/glass-layers.md#component-ownership)
+covers all 21 families. The source check verifies its rows, the seven
+stacking tokens and the two modal pairs.
+
+In the Chromium study, repeated keydown events from one held Escape could
+dismiss the picker, dialog and unfinished Adjust panel. A second Export
+opening could leave focus on the document body because the previous exit
+still hid the dialog during native autofocus. The study now consumes
+repeats, keeps the modal barrier through exit and clears the previous
+hidden state before opening.
+
+At 390×844 and 1280×720 the [browser checks](evidence/air-glass/motion/verify.mjs)
+verified both fixes, draft preservation and a second Escape during exit.
+A document button at recovery level could neither take focus nor intercept
+a hit through the native modal. A separate CSS fixture stacked a notice,
+two modal pairs and a parent picker in reverse DOM order. The nested
+backdrop covered the picker and the nested viewport received the hit.
+
+The [sweep](evidence/air-glass/motion/viewports.mjs) checked 211 window sizes
+with dark touch and light fine-pointer input at 100% and 200% text. All
+844 combinations passed hit testing, initial focus on Close and return
+focus on Export. Visual inspection covered both themes at 390×844, 536×320,
+768×1024, 1280×720 and 1440×900. The [product cases](../../design/air/glass-layers.md#product-checks)
+are source findings. This pass did not exercise live product portals,
+native OS prompts, physical devices or other browser engines.
+
 These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.

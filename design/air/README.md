@@ -8,7 +8,7 @@ See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
 **[Air Glass for web](glass-web.md)** is the family direction under review.
 Start with the [paired controls](glass-web.md#one-language-across-the-interface),
-[motion study](glass-motion.md),
+[layer order](glass-layers.md), [motion study](glass-motion.md),
 [type roles and enlargement](glass-web.md#typography),
 [phone and tablet layouts](glass-web.md#phone-and-tablet-layouts) and [export picker](glass-web.md#popups-menus-and-modals).
 The [coverage checklist](glass-coverage.md) connects all 21 families to their
@@ -37,6 +37,7 @@ They may add domain rules; they may not maintain alternate component designs.
 | [products/](products/)                                                               | Product-specific routes, feature invariants and output exceptions                                                  |
 | [COMPONENTS.md](COMPONENTS.md)                                                       | Component refinement coverage and remaining review gates                                                           |
 | [glass-web.md](glass-web.md)                                                         | Proposed web surfaces, interaction and component rules                                                             |
+| [glass-layers.md](glass-layers.md)                                                   | Back-to-front order, modal boundaries, keyboard and pointer ownership across layouts                                |
 | [glass-coverage.md](glass-coverage.md)                                               | Component checks, product variations and the review location for each Air class                                    |
 | [glass-rendering.md](glass-rendering.md)                                             | Pinned Glassloom inputs, Air contrast measurements, rendering options and reproduction steps                       |
 | [../../docs/air/validation.md](../../docs/air/validation.md)                         | Actual checks, visual evidence and limitations                                                                     |

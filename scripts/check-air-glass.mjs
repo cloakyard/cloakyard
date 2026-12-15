@@ -10,6 +10,7 @@ const read = (name) => readFileSync(new URL("../design/air/" + name, import.meta
 const coverage = read("glass-coverage.md");
 const proposal = read("glass-web.md");
 const motion = read("glass-motion.md");
+const layers = read("glass-layers.md");
 
 // These tables use plain names in their first two columns, without inline pipes.
 function rows(doc, first, second) {
@@ -43,6 +44,11 @@ const map = rows(proposal, "Component", "Current Air reference");
 const checks = rows(coverage, "Family", "Air contract");
 assert.deepEqual(names(map), families, "Align the Air Glass map with COMPONENTS.md");
 assert.deepEqual(names(checks), families, "Supply a variant check for each Air family");
+assert.deepEqual(
+  names(rows(layers, "Component", "Usual owner")),
+  families,
+  "Identify a layer owner and collision to check for each Air family",
+);
 
 const family = process.argv.indexOf("--family");
 const root = family === -1 ? undefined : process.argv[family + 1];
@@ -75,6 +81,23 @@ for (const [family, , names] of checks) {
 }
 assert.deepEqual(used, new Set(typeNames), "Missing text role in component checks");
 const foundations = read("air.css");
+const levels = rows(layers, "CSS token", "Level");
+const tokens = [...foundations.matchAll(/(--air-z-[\w-]+):\s*(\d+);/g)].map(([, token, level]) => [
+  token,
+  Number(level),
+]);
+assert.deepEqual(
+  levels.map(([token, level]) => [token, Number(level)]),
+  tokens.sort((a, b) => a[1] - b[1]).map(([name, value]) => ["`" + name + "`", value]),
+  "List the shared stacking levels back to front",
+);
+const dialog = new Map(tokens).get("--air-z-dialog");
+const modalOrder = ["Parent backdrop", "Parent viewport", "Nested backdrop", "Nested viewport"];
+assert.deepEqual(
+  rows(layers, "Shared CSS surface", "Level").map(([role, level]) => [role, Number(level)]),
+  modalOrder.map((role, i) => [role, dialog + i]),
+  "Keep the modal pairs in consecutive layers",
+);
 assert.deepEqual(
   names(rows(motion, "Component", "Motion to review")),
   families,
@@ -136,7 +159,7 @@ for (const [, reference] of map) {
   }
 }
 console.log(
-  `Air Glass covers ${families.length} families, ${timing.length} motion timings, ${typeNames.length} text roles, ${contract.length} contracts and ${hooks.size} Air CSS classes.`,
+  `Air Glass covers ${families.length} families, ${levels.length} stacking levels, ${timing.length} motion timings, ${typeNames.length} text roles, ${contract.length} contracts and ${hooks.size} Air CSS classes.`,
 );
 
 // Test the geometry used by the drawings, independently of the machine's GPU.

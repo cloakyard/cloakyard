@@ -1,0 +1,193 @@
+# Air Glass layers
+
+[Web direction](glass-web.md) · [Component checks](glass-coverage.md) · [App scenarios](glass-scenarios.md) · [Motion](glass-motion.md#opening-and-interruption)
+
+**Start with the document.** The image stays behind its tools.
+Opening Export leaves the adjustment visible but inactive. Opening Format
+gives the list first use of the keyboard and the next outside tap. A phone
+sheet follows exactly the same order.
+
+![Exploded view of the study, from the lake image through Adjust, the scrim and Export dialog to the open Format picker.](../../docs/air/evidence/air-glass/layers.webp)
+
+Try the [working example](glass-motion.md#try-the-study). Press Escape once
+to return to Format, again to return to Export. The adjustment draft is
+still there.
+
+## Back to front
+
+Start in normal document flow. Paint the page colour, decorative artwork,
+then reading content, forms and the work itself. Most controls stay in that
+flow. Use the [Air levels](contract.md#overlays) below for overlapping
+surfaces. Each number compares siblings **within one stacking context**.
+A surface owns the controls and temporary layers that belong to its task.
+Use the existing tokens. A new control inherits its owner's position.
+
+| CSS token            | Level | Role and limits                                                                                                                                                         |
+| -------------------- | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--air-z-sticky`     |    30 | Local headings, pinned table cells and action rows over their own scrolling content. Reserve space for the first and last focusable items.                              |
+| `--air-z-navigation` |    50 | Site header, navigation and its compact disclosure above the page. An expanded menu follows the popup rules below.                                                      |
+| `--air-z-editor`     |   100 | A workspace covering the site. The editor header, rails, preview, inspector and dock compose inside it.                                                                 |
+| `--air-z-toast`      |   150 | Non-modal Undo, update and offline notices above the workspace. Keep clear of completion controls. Defer an obstructing notice and pause its timeout while unreachable. |
+| `--air-z-dialog`     |   200 | Modal boundary for a dialog, sheet, blocking review or full-screen task. The scrim covers the previous task. The active surface sits above it.                          |
+| `--air-z-popover`    |   900 | Menus, submenus, pickers, settings and hints belonging to the active surface. Close or suspend them when their owner becomes inactive.                                  |
+| `--air-z-recovery`   |  1000 | Exceptional recovery and the focused page skip link. A blocked task must yield before recovery takes focus. Keep ordinary progress and drag previews with their task.   |
+
+**For example, a page menu at 900 could cover a custom dialog at 200.**
+Dismiss it before opening the dialog. Put the dialog’s own picker in the
+dialog viewport, outside its scrolling body. A picker at 900 inside that
+viewport stays below a nested confirmation in the next viewport.
+
+### Modal order
+
+| Shared CSS surface | Level | What it covers                                                     |
+| ------------------ | ----: | ------------------------------------------------------------------ |
+| Parent backdrop    |   200 | Page, navigation, editor and notices                               |
+| Parent viewport    |   201 | Parent backdrop. Contains the dialog and its own floating controls |
+| Nested backdrop    |   202 | Inactive parent, including any remaining child surfaces            |
+| Nested viewport    |   203 | Nested backdrop. Contains the one confirmation and its controls    |
+
+Use the [shared backdrop and viewport](air.css) with `data-air-layer="nested"`
+for the second pair. Each modal boundary has a backdrop that blocks input.
+Only the top backdrop draws the visible scrim. Restore the parent scrim as
+the confirmation leaves, keeping the page at one level of dimming. When a
+native backdrop and an explicit scrim coexist, make one transparent.
+An anchored picker or submenu adds no scrim.
+
+- **Custom portals.** Mount sibling modal pairs in the same overlay host
+  clear of clipping, transforms, isolation and backdrop filters on the app.
+  A portal renders in its DOM host’s stacking context. If an adapter portals
+  a popup to the body, register it with the active focus scope and suspend
+  it with that scope. Hide suspended popups. An inert node can still paint
+  over another surface.
+- **Browser top layer.** A modal opened with `showModal()` sits above all
+  document levels, including 1000. Mount its controls inside that dialog.
+  Native popovers, modal dialogs and fullscreen elements follow top-layer
+  entry order. Close stale popovers and open any child from the active
+  owner. A document portal cannot climb above a native modal. For a new
+  blocking error, display it inside the modal or hand off to recovery.
+- **System surfaces.** Let the browser or OS own file and colour pickers,
+  permission prompts, composition candidates and the software keyboard.
+  Preserve the triggering gesture when opening a picker. On return, reveal
+  the invoking field or its replacement. Keep focus, scroll and the draft
+  together through the handoff.
+
+## Inside a workspace
+
+1. **Work.** Paint the page, photo, PDF or résumé in its own coordinates.
+   The product’s document order determines the output. Keep decorative
+   backgrounds outside the reading and pointer order. Exclude all editing
+   aids, tools and feedback from print and export.
+2. **Editing aids.** Draw selection washes, guides, outlines and handles
+   over the work, in that order. A handle wins over the object below.
+   Clip aids to their stage and reserve room to reach edge handles.
+   A loupe, snap line or drag copy ignores pointer input. Expose its
+   meaningful value or position through the original control.
+3. **Tools.** Place compare, zoom and floating actions clear of the active
+   selection. Give attached rails, the header, dock and inspector their own
+   space. Where a panel slides over the stage, protect its full footprint.
+   Release pointer capture and clear drag feedback before opening a modal.
+4. **Inside each control.** Paint the [sampled background](glass-rendering.md#compose-the-face),
+   tint, rim, state, label or icon, then focus. Clip the material separately.
+   A reflection cannot take a hit or become a tab stop. Scroll the complete
+   focus outline into view within its owning surface. A thumb,
+   tick, badge or pressed face never needs a global level.
+
+## When layers change
+
+- **Opening.** Close unrelated hints, menus and drag previews first. Make
+  the modal visible before autofocus. Give its safe starting control focus,
+  contain Tab and scroll, and make underlying tasks inert. A non-modal
+  popup uses its own keyboard pattern without trapping the page.
+- **Dismissing.** Give composition, an active gesture or a field correction
+  first use of Escape. If none handles it, dismiss the deepest eligible surface. A held
+  Escape counts once. Consume an outside tap through release. A protected
+  modal may refuse dismissal. Its backdrop still blocks the page.
+- **Leaving.** Make outgoing controls inert immediately. Keep the barrier
+  until exit finishes or settles. Ignore repeated closes. Restore focus to
+  the trigger or a persistent equivalent. For a replacement, release the
+  old focus trap and transfer directly to the new surface. Use the same
+  sequence with [motion reduced](glass-motion.md#opening-and-interruption).
+- **Confirming.** Keep the parent mounted and inactive. Cancel restores
+  the invoking control, scroll position and draft. Explicit discard closes
+  both surfaces and returns to the original trigger. Replace a step inside
+  the active task if a third blocking decision would be needed.
+- **Reporting.** Keep field errors and task progress inside the active
+  surface. Queue unrelated updates. A blocking failure uses an accessible
+  modal or takes over the failed view with a named recovery action.
+
+## Across layouts
+
+| Available space             | Composition to review                                                                                                                                                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phone and narrow split view | Below 768px use a compact working panel. Keep the tool selector and completion actions outside its scroller. At 640px and below use a bottom sheet for a modal. A working panel that leaves the preview live gets no scrim. |
+| Short landscape             | At least 536px wide and under 500px high, slide the working panel in from the side. Keep Export reachable and reserve a full 44px scrolling row. Sheet placement still follows width.                                       |
+| Tablet and split view       | At 768px restore side controls as space permits. Test an open picker through 641→640px and back. Retain its active option, selected value and draft. Keep the writing preview’s own scroll position.                        |
+| Laptop and desktop          | At 1024px restore full rails. At 1280px expand page composition. Keep anchored menus clear of the inspector and dialog footer when the window gets shorter. Check touch on wide screens too.                                |
+
+Measure the [visible viewport](contract.md#6-responsive-and-accessibility-contract)
+with keyboard and safe areas. Account for each inset once. Flip or shift
+a popup before scrolling its contents. Allow 8px from its anchor and 16px
+from viewport edges. Reposition on scroll, rotation, zoom and resize. If
+the anchor leaves view, dismiss safely or transfer to a sheet that preserves
+the choice. Keep a focused field and its correction clear of pinned actions.
+
+## Component ownership
+
+Use these defaults with the [component map](glass-web.md#component-map).
+A control follows its container when it moves from a page to a dialog.
+
+| Component                        | Usual owner           | Overlap to check                                                                                            |
+| -------------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Buttons / icon actions           | Current surface       | A busy indicator stays inside the face. An action below a closing surface cannot receive its dismissal tap. |
+| Text / multiline fields          | Form or inspector     | Keep help and errors in flow. Reveal the caret above the keyboard.                                          |
+| Select                           | Field                 | Anchor the list in the field’s active surface. A tap over an exposed footer dismisses only the list.        |
+| Checkbox / radio                 | Form or list row      | Keep the check or dot inside its mark. Preserve a separate link target.                                     |
+| Segmented choices                | Group                 | Paint the selection under its label. The focused option can differ from the selected one.                   |
+| Switch                           | Setting               | Keep the moving thumb inside the track and the focus ring outside it.                                       |
+| Slider / numeric entry           | Setting               | Keep the thumb above the fill. Release capture on interruption.                                             |
+| Navigation / tool rail           | Site or editor        | Keep the active mark in the rail. Transfer focus when the rail becomes a dock.                              |
+| Dialog / sheet                   | Modal viewport        | Keep the header and footer outside the scroller. Only the active modal accepts input.                       |
+| Popover / context menu / tooltip | Active trigger        | Show a submenu above its menu. A hint takes no focus and yields to an action.                               |
+| Notices / toast / progress       | Task or notice region | A global notice waits below a modal. Show a task failure next to its recovery action.                       |
+| Lists / layers / history         | Collection            | Keep selection under text, row actions above it and drag copies clear of drop targets.                      |
+| Upload / drop zone               | Receiving surface     | Show feedback inside the active drop target. Suppress page drops during a modal.                            |
+| Rich writing                     | Editor                | Keep formatting near the selection. Preserve the range when a chooser opens.                                |
+| Signature / drawing              | Drawing stage         | Keep the stroke under the cursor. Cancel a live gesture before showing a prompt.                            |
+| Colour / curves / levels         | Plot or picker        | Handles win over the plot. A sampling loupe ignores pointer input.                                          |
+| Canvas / document chrome         | Workspace             | Guides follow document zoom. Tool targets retain their screen size.                                         |
+| Search / template / icon library | Search surface        | Keep results beneath the search command. Mount a detail review above the library it suspends.               |
+| AI / privacy / recovery          | Task or recovery view | Bring consent above the requesting task. Keep download progress local.                                      |
+| PWA / install / update           | Notice region         | Keep Defer reachable. Hand off to a confirmation before any destructive reload.                             |
+| Landing / reading / footer       | Page                  | Keep artwork behind links. Let the focused skip link clear sticky navigation.                               |
+
+## Product checks
+
+Use the [pinned web sources](glass-coverage.md#product-variants) to review
+these cases before adoption. Their current implementations use different
+ways to position overlays.
+
+- **CloakIMG.** Open a select inside the [Base UI frame][img]. Check that
+  its portal follows the dialog through a sheet transition. Cancel without
+  affecting the image preview.
+- **CloakPDF.** Its [focus stack][pdf] suspends body popups and orders
+  complete modal roots. The [touch drag copy][drag] currently uses the
+  recovery level. Interrupt page reorder with a blocking state and verify
+  the copy disappears. Keep the preview local in the refresh.
+- **CloakResume.** The [colour chooser][colour] can be a non-modal popup
+  or a modal reached from the compact toolbar. Its [compact scrim][style]
+  uses the popover level minus one. Treat the blocking version as a modal
+  pair and the anchored version as a popup in the refresh.
+- **Cloakyard, Drop, Roll and Tools.** Tab from Skip to content through
+  navigation and the compact disclosure. Confirm that artwork and replay
+  controls never cover links. Opening a menu must leave the page usable
+  again on dismissal.
+
+[Run the study checks](glass-motion.md#verification) and see the
+[recorded scope](../../docs/air/validation.md#air-glass-layer-review).
+Product interaction and physical device checks remain separate.
+
+[img]: https://github.com/cloakyard/cloakimg/blob/090bd9795bec8a105dace86c1f040c7478296512/src/components/ModalFrame.tsx
+[pdf]: https://github.com/cloakyard/cloakpdf/blob/cc0fbca6b1346ef9d134461e4029c37670f44165/src/utils/useFocusTrap.ts
+[drag]: https://github.com/cloakyard/cloakpdf/blob/cc0fbca6b1346ef9d134461e4029c37670f44165/src/styles/air-entry.css#L1086-L1088
+[colour]: https://github.com/cloakyard/cloakresume/blob/94b77089510c80b85313a46fa8c1a40c2ac8bcac/src/components/ColorPickerPopover.tsx
+[style]: https://github.com/cloakyard/cloakresume/blob/94b77089510c80b85313a46fa8c1a40c2ac8bcac/src/styles/air-editor.css#L762-L767

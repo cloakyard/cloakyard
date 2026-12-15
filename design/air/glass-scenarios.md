@@ -38,7 +38,8 @@ its workflow. The current Air implementation still governs how work is saved.
   while the controls still occupy a side panel. Choose each from the space
   it has. Leave one reachable completion action per operation. Use the
   [target sizes](glass-web.md#shared-measurements) for the input device.
-- **A layer above another layer.** Keep one keyboard owner. If a command
+- **A layer above another layer.** Check the [product examples](glass-layers.md#product-checks)
+  against the [shared order](glass-layers.md#back-to-front). Keep one keyboard owner. If a command
   opens a replacement surface, finish the handoff before restoring focus.
   On dismissal return to the invoking control, or its persistent equivalent
   when a layout change removed it.

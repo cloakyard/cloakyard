@@ -459,6 +459,9 @@ function show(open) {
   surfaceBox.inert = !open;
   if (open) {
     $("#message").textContent = "";
+    // showModal runs autofocus synchronously. Clear the last exit's hidden
+    // state before the browser chooses a focus target on a subsequent open.
+    dialog.removeAttribute("data-air-presence");
     dialog.showModal();
     options.scrollTop = 0;
   }
@@ -473,12 +476,15 @@ dialog.oncancel = (e) => {
 };
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+  if (!gesture && !dialog.open && !adjusting) return;
+  // Suppress native cancellation too. A held key must never reach the next
+  // owner, and the modal still shields Adjust during its exit animation.
+  e.preventDefault();
+  if (e.repeat) return;
   if (gesture) cancelGesture();
   else if (picking) pick(false);
-  else if (modal) show(false);
-  else if (adjusting) adjust(false);
-  else return;
-  e.preventDefault();
+  else if (dialog.open) show(false);
+  else adjust(false);
 });
 const rows = [...picker.children];
 let active = 0,

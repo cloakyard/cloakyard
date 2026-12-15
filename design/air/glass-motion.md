@@ -60,6 +60,10 @@ The distances and timings above are the Air Glass proposal.
 
 ### Opening and interruption
 
+Follow the [layer order](glass-layers.md#when-layers-change) for the full
+transition. A moving or transparent surface can still block a tap. A hidden
+surface cannot receive initial focus.
+
 - A popup starts at the trigger edge, up to 4px away at 0.98 scale. A
   centred dialog uses the same small offset. Fade the surface as one unit.
   At 640px and below the modal becomes a full-width sheet. Translate it
@@ -141,8 +145,9 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
   choosing. The illustration stays local. Download saves a sample copy
   when the browser supports the selected encoder and Canvas filters.
 - **Keyboard.** Tab to a group and use the arrows. Toggle Preview with
-  Space. Open the picker, move focus and press Escape twice. The first
-  press restores Format. The next returns to Export.
+  Space. Open the picker, move focus and hold Escape. Focus returns to
+  Format. Release and press again to return to Export. Reopen the dialog
+  and check that Close receives focus again.
 - **Corrections.** Type `2.5` in Exposure and tap Apply without leaving
   the field first. The hint should appear after release. Watch the
   slider and image hold their last usable value. Use Escape to recover.
@@ -178,9 +183,14 @@ It also checks [default layouts](glass-coverage.md#default-layouts-in-the-intera
 including focus and the active option as a tablet dialog becomes a sheet.
 The [picker checks](glass-coverage.md#changing-format-with-the-picker-open)
 use mouse and touch coordinates to catch accidental activation under the list.
+The [layer checks](glass-layers.md#modal-order) compare the shared CSS
+backdrops and viewports with a picker inside the parent. They also check
+native focus containment, held Escape and keypresses during modal exit.
 Resize with a draft and focused Apply or Cancel to check both directions.
 For the [extended viewport checks](glass-coverage.md#resizing-the-editor), run
-the same command with `--sweep` after the HTML path.
+the same command with `--sweep` after the HTML path. It checks which element
+receives a hit at the centre of each tested target, plus initial and return
+focus on every opening.
 
 Profile a sustained drag, rapid open and close, and the first interaction
 after idle on a phone and a tablet. Check for missed frames, expensive

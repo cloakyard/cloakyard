@@ -7,7 +7,8 @@ Component coverage must include custom implementations inside every editor.
 
 The [Air Glass component map](glass-web.md#component-map) follows the rows
 below in order. Use the [variant checks](glass-coverage.md#component-checks)
-alongside [text roles](glass-web.md#typography) and [motion](glass-motion.md#component-review)
+alongside [layer ownership](glass-layers.md#component-ownership),
+[text roles](glass-web.md#typography) and [motion](glass-motion.md#component-review)
 for each family. Pair them with the [app scenarios](glass-scenarios.md)
 for product-specific behaviour. Review the resting surface, active part
 and persistent state separately. A switch can have a moving thumb while its

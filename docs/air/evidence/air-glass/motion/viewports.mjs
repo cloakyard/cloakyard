@@ -73,6 +73,11 @@ async function inspect() {
       const el = $(selector);
       check(el.clientHeight >= 44 && el.scrollWidth <= el.clientWidth + 1, selector);
     }
+    function hit(selector, owner = selector) {
+      const r = rect(selector);
+      const target = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      check($(owner).contains(target), selector + " centre should hit " + owner);
+    }
     visible(".dock");
     separate("header", ".dock");
     $("#adjust").click();
@@ -89,22 +94,36 @@ async function inspect() {
     check(!$("#Exposure-error").hidden, "Missing correction");
     scrollable(".tools");
     $("#adjust").click();
+    hit("#open");
+    $("#open").focus();
     $("#open").click();
+    check($("dialog").matches(":modal"), "Export is outside the top layer");
+    check(document.activeElement === $("#close"), "Export lost initial focus");
+    hit("#open", "dialog");
     visible("[data-air-surface]");
     visible("#download");
+    hit("#download");
     scrollable(".options");
     $("#format").scrollIntoView({ block: "nearest" });
+    hit("#format");
     $("#format").click();
     visible("#picker", 16);
     check(rect("#picker").height >= rect("#jpeg").height, "No complete option");
     const before = rect("#format");
     const selected = $("#picker [aria-selected=true]");
+    hit("#" + selected.id);
+    $("#picker").dispatchEvent(new KeyboardEvent("keydown", { key: "End", cancelable: true }));
+    hit("#png");
     $("#png").click();
     const after = rect("#format");
     check(before.x === after.x && before.y === after.y, "Format moved on PNG selection");
+    hit("#format");
     $("#format").click();
+    hit("#png");
     selected.click();
     $("#close").click();
+    check(document.activeElement === $("#open"), "Export lost return focus");
+    hit("#open");
   }
   document.documentElement.style.removeProperty("font-size");
   return errors;

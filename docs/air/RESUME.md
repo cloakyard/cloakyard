@@ -10,7 +10,11 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
-and [coverage checklist](../../design/air/glass-coverage.md) together. Review 16
+and [coverage checklist](../../design/air/glass-coverage.md) together.
+Review 17 defines the [layer order](../../design/air/glass-layers.md) and
+maps all 21 families to their owning surfaces. Try holding Escape in Format,
+then reopen Export and check initial focus. Review the [product exceptions](../../design/air/glass-layers.md#product-checks)
+before changing a portal or moving a control into a sheet. Review 16
 maps [the seven web products](../../design/air/glass-scenarios.md) and
 proposes a [compact group for six image adjustments](../../design/air/glass-web.md#six-choices-on-a-phone).
 Use the [view ledger and source check](../../design/air/glass-scenarios.md#review-evidence)
@@ -29,10 +33,10 @@ Check the seven text roles alongside [motion for each family](../../design/air/g
 Compare the [320px sheet at 200% text](../../design/air/glass-web.md#at-twice-the-text-size)
 with the [phone and tablet layouts](../../design/air/glass-web.md#phone-and-tablet-layouts).
 Run `node scripts/check-air-glass.mjs` after changing the examples. It checks
-coverage, timing, type sizes and 136 geometry cases.
+coverage, stacking levels, timing, type sizes and 136 geometry cases.
 Run the [browser check](../../design/air/glass-motion.md#verification) against
 the packed motion study, including its 168 text cases. Append `--sweep`
-to cover the intermediate viewport sizes. The separate [offline renderer](../../design/air/glass-rendering.md#reproduce-the-plates)
+to check hit targets and focus through intermediate viewport sizes. The separate [offline renderer](../../design/air/glass-rendering.md#reproduce-the-plates)
 checks browser text fit, reflow and matched light and dark drawings. Check
 custom controls against their product inventory too.
 The seven product appendices identify first review cases. The gallery and

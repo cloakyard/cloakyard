@@ -18,8 +18,9 @@ and [device checks](glass-web.md#device-and-accessibility-checks) for each appli
 case. The [text roles](glass-web.md#typography) identify the copy to inspect
 in that example. A button inside a dialog still uses Action. Repeat each
 [motion check](glass-motion.md#component-review) with a fast reversal and
-with motion reduced. The checks below
-describe what to verify after approval.
+with motion reduced. Use the [layer map](glass-layers.md#component-ownership)
+to check what can overlap each family and which surface receives input.
+The checks below describe what to verify after approval.
 
 | Family                           | Air contract                                             | Text roles                    | What to compare                                                                                                                                                                                                               |
 | -------------------------------- | -------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,7 +32,7 @@ describe what to verify after approval.
 | Switch                           | Check/radio/switch                                       | Body, Note                    | Compare on, off and a drag back across the midpoint. Only the thumb stretches. Label, track and accessible value stay steady until commit. A failed save restores the confirmed side.                                         |
 | Slider / numeric entry           | Slider/scrubber, Text/number/date fields                 | Label, Body, Editable, Note   | Drag through zero, type a partial number, reset and undo. The lit thumb stays centred on the value. A signed range fills from zero. Keep the exact field, units and tick marks clear.                                         |
 | Navigation / tool rail           | Tool/section rail, Inspector/entry group                 | Action, Note                  | Move a tool from the vertical rail to the bottom dock, overflow and an advanced disclosure. Rotate the mark with the rail. Keep attached panels flush and restore focus to the current tool.                                  |
-| Dialog / sheet                   | Dialog/sheet                                             | Title, Body, Action           | Change a dialog into a sheet with an open picker, then cancel a nested discard. There is one scrim per active stack, one focus owner and a visible route back to the draft.                                                   |
+| Dialog / sheet                   | Dialog/sheet                                             | Title, Body, Action           | Change a dialog into a sheet with an open picker, then cancel a nested discard. Keep one visible scrim across both modal backdrops. Only the active surface takes focus. Preserve a route back to the draft.                  |
 | Popover / context menu / tooltip | Popover/menu/tooltip                                     | Label, Action, Body, Note     | Open More with keyboard and touch, enter a submenu and reverse. Reuse the popup rim and inset focus. A help tip never owns the action. Escape unwinds one layer.                                                              |
 | Notices / toast / progress       | Toast/notice/error, Progress/AI model state              | Body, Action, Note            | Compare an inline error, an Undo toast, an unknown phase and a measured bar. Use a rim only on a floating notice. A progress bar has no draggable thumb. Keep recovery reachable.                                             |
 | Lists / layers / history         | Lists/layers/history                                     | Body, Action, Note, Meta      | Filter a long list, reorder without dragging, toggle visibility and undo a removal. Keep selected, current and focused rows distinct. Thumbnails, badges and history dots stay unlit.                                         |
@@ -164,8 +165,11 @@ checks 211 sizes from 320×320 through 3440×1440, including the 14 Air
 sizes. It runs with touch in dark mode and a fine pointer in light mode,
 each at 100% and 200% text. Check panel clearance, the Export action,
 internal scrolling, invalid draft and focus recovery, menu insets, Format
-position after selecting PNG and horizontal overflow. Test real
-keyboards, cutouts and browser zoom separately.
+position after selecting PNG and horizontal overflow. Check [hit targets](glass-layers.md#when-layers-change)
+at Export before, during and after a modal, on Download, Format, the checked
+option and the last option. Reopening should focus Close. Dismissing the
+dialog should focus Export. Test real keyboards, cutouts and browser zoom
+separately.
 
 ## Typography checks
 

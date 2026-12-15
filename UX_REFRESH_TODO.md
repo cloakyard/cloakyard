@@ -20,6 +20,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Check [numeric corrections](design/air/glass-coverage.md#numeric-entry-and-recovery) across sections, the export picker and the first tap after editing. Keep invalid entries available for correction.
 - [x] Compare [system colours and switch focus](design/air/glass-coverage.md#system-colours-and-focus) on phones, tablet and laptop. Sample preset label contrast over black and white.
 - [x] Reconcile the [app scenarios](design/air/glass-scenarios.md) against all seven web inventories and eight registries. Review tool and section layouts, utilities, secondary flows and public pages across four device sizes in both themes.
+- [x] Define [layer order](design/air/glass-layers.md) for all 21 families. Check the shared modal pairs, native focus containment, held Escape and hit targets through the viewport sweep.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.
 - [ ] Verify adoption separately in each affected web product. Keep physical-device and assistive-technology checks open until observed.
