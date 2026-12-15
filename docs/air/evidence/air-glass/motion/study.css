@@ -539,11 +539,11 @@ input:focus-visible + .rail .knob {
   min-width: min-content;
 }
 /* Tone and shadow settle on contact. Release immediately, including on leave. */
-.face:is([data-down], :active:focus-visible),
+.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible),
 #close:is([data-down], :active:focus-visible) .face {
   --elevation: var(--rim), 0 1px 2px var(--shadow);
 }
-.face:is([data-down], :active:focus-visible),
+.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible),
 #close:is([data-down], :active:focus-visible) .face,
 #open:is([data-down], :active:focus-visible) {
   background-color: color-mix(in srgb, var(--fill) 92%, light-dark(black, white));
@@ -620,6 +620,66 @@ dialog .raised {
 }
 .file small {
   display: block;
+}
+/* The setting and recovery copy share one slot. Keep the preview and
+   footer still when either of them needs less space. */
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#quality,
+#message {
+  grid-area: 1 / 1;
+}
+#message {
+  /* Let longer copy scroll with the form without resizing the sheet. */
+  contain: size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: safe center;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+#message > div {
+  padding-block-end: 6px;
+}
+@container controls (width < 12rem) {
+  #message {
+    gap: 6px;
+  }
+}
+#message svg {
+  color: var(--air-danger);
+  margin-top: 0.1em;
+  width: 1.3em;
+  height: 1.3em;
+}
+#message strong {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+#message span {
+  color: var(--air-ink-secondary);
+}
+dialog[data-export="failed"] #quality {
+  visibility: hidden;
+}
+dialog:not([data-export="failed"]) #message {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+dialog[data-export="busy"] #format svg {
+  visibility: hidden;
+}
+#download[aria-busy="true"],
+#format:disabled {
+  cursor: progress;
 }
 #format {
   width: 100%;
@@ -886,19 +946,26 @@ dialog:has(#picker:not([hidden])) > * {
     margin-top: 8px;
   }
 }
+/* In a very short split view with enlarged text, use the same concise
+   name as the opener and leave the second line for the actual message. */
+@media (height < 366px) {
+  @container controls (width < 11rem) {
+    #title span:last-child {
+      display: none;
+    }
+  }
+}
 /* Keep the preview beside the form when both columns fit at the user's text size. */
 @media (min-width: 641px), (max-height: 499px) {
   @container controls (width >= 25rem) {
     .options {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: max-content max-content max-content 1fr;
       column-gap: 24px;
       align-items: start;
     }
     .file {
       grid-column: 1;
-      grid-row: 1 / 5;
       flex-direction: column;
       align-items: start;
       gap: 8px;

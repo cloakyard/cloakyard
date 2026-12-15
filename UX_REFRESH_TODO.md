@@ -22,6 +22,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Reconcile the [app scenarios](design/air/glass-scenarios.md) against all seven web inventories and eight registries. Review tool and section layouts, utilities, secondary flows and public pages across four device sizes in both themes.
 - [x] Define [layer order](design/air/glass-layers.md) for all 21 families. Check the shared modal pairs, native focus containment, held Escape and hit targets through the viewport sweep.
 - [x] Audit [layer behaviour](design/air/glass-layer-audit.md) across all seven web products, 141 views and 21 families. Record settled hits separately from keyboard, pointer and notice transitions.
+- [x] Refine [in-dialog recovery](design/air/glass-web.md#recovering-an-export) in the offline study. Check focus, held inputs, cancellation, late results and retry across responsive layouts.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.
 - [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.

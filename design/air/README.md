@@ -10,7 +10,8 @@ See [the review record](../../docs/air/DESIGN_FREEZE.md).
 Start with the [paired controls](glass-web.md#one-language-across-the-interface),
 [layer order](glass-layers.md), [motion study](glass-motion.md),
 [type roles and enlargement](glass-web.md#typography),
-[phone and tablet layouts](glass-web.md#phone-and-tablet-layouts) and [export picker](glass-web.md#popups-menus-and-modals).
+[phone and tablet layouts](glass-web.md#phone-and-tablet-layouts),
+[export picker](glass-web.md#popups-menus-and-modals) and [recovery example](glass-web.md#recovering-an-export).
 The [coverage checklist](glass-coverage.md) connects all 21 families to their
 shared styles. The [app scenarios](glass-scenarios.md) trace individual tools,
 utilities, writing sections and site interactions. See the [rendering study](glass-rendering.md) for measurements. The control

@@ -279,6 +279,46 @@ other engines, assistive technology, actual input methods, pen gestures,
 live upgrades, model execution and generated output still need separate
 verification. Test the proposed controls again after adoption.
 
+### Air Glass export recovery
+
+Review 19 refined the [offline Export example](../../design/air/glass-web.md#recovering-an-export).
+Holding the canvas callback originally moved focus from Download to the
+document body, left Format editable and kept a reopened dialog waiting
+for an earlier request. The revised example keeps focus on the busy action,
+locks the affected settings and gives each request its own lifetime.
+
+Run the [packed study checks](../../design/air/glass-motion.md#verification)
+with `--sweep` on the default file. The [recovery checks](evidence/air-glass/motion/recovery.mjs)
+hold the encoder callback in separate browser pages. They compare Close
+and both footer targets in ready, busy and failed states. All 80 cases
+passed across 20 sizes at 100% and 200% text with light mouse and dark
+touch profiles. The checks include the 640px sheet boundary and a 320px
+square split view. At 375×812 with enlarged text, the first version of
+the error moved the footer. The message now scrolls inside the body.
+
+Stopping or closing the task invalidated its pending callback. An earlier
+success could not download and an earlier failure could not interrupt a
+new attempt. The 72% quality setting survived cancellation, Retry and a
+round trip through PNG. A failure between press and release initially
+started a second request. Repeated Enter and held Space, mouse and touch
+now require a fresh activation. Synthetic composition events left the
+open list and its active option intact.
+
+The [light](evidence/air-glass/recovery-light.webp) and [dark](evidence/air-glass/recovery-dark.webp)
+strips use the same 360×760 Chromium sheet at 2× density. The second
+frame holds the encoder and the third supplies a failure. The default
+example runs without delays or simulated errors.
+
+The separate `--recovery` file starts at a simulated JPEG failure.
+In Chromium, Retry produced a single 1800×1200 JPEG of the sample and
+returned focus to Export at 390×844, 768×1024, 1280×720 and 1440×900
+in both themes. Checked Back at 200% text at 320×320, 320×568 and
+536×320 in both themes. The browser harness loaded the packed HTML
+directly. Local file navigation was unavailable in the review environment.
+The full study also passed 168 text checks and 844 viewport combinations.
+Product adapters, other engines, hardware input and screen reader
+announcements still need separate verification.
+
 ## Air 1.11.4 · 2026-12-15
 
 The [phone and tablet motion review](evidence/2026-12-15-motion.md) includes the

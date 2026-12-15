@@ -133,7 +133,13 @@ a browser. No server, app checkout or network connection is needed to use it.
 
 ```sh
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-recovery.html --recovery
 ```
+
+The second file opens at a simulated [JPEG failure](glass-web.md#recovering-an-export).
+Back restores Format and Quality. Choose another format or press Retry
+to download the bundled image using the browser’s encoder. Nothing
+downloads on opening the file.
 
 - **Desktop.** Drag Exposure past zero, reverse, then press Escape while
   holding. Watch the [decimal point and unit](glass-web.md#reading-the-controls)
@@ -187,6 +193,9 @@ use mouse and touch coordinates to catch accidental activation under the list.
 The [layer checks](glass-layers.md#modal-order) compare the shared CSS
 backdrops and viewports with a picker inside the parent. They also check
 native focus containment, held Escape and keypresses during modal exit.
+The [recovery checks](glass-coverage.md#stopping-and-retrying-an-export)
+pause the local encoder and deliver results out of order. This makes
+short-lived phases inspectable without slowing down the example.
 Resize with a draft and focused Apply or Cancel to check both directions.
 For the [extended viewport checks](glass-coverage.md#resizing-the-editor), run
 the same command with `--sweep` after the HTML path. It checks which element

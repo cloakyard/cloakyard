@@ -125,6 +125,23 @@ An anchored picker or submenu adds no scrim.
   active surface. Check the footprint of a notice when it arrives. Move it
   clear of actions or defer it. Recheck when the keyboard or a dock moves.
 
+### While a task is running
+
+Use the smallest surface that owns the work. A failed image load can
+block the whole editor. A failed export still has a usable dialog. Keep
+the [recovery action](glass-web.md#recovering-an-export) there.
+
+- **Input.** Suspend only controls that would invalidate the result.
+  Leave the busy action focusable, block repeat activations and announce
+  the phase outside the busy subtree. If the command changes between
+  press and release, discard that activation.
+- **Cancellation.** Stop returns to the current settings. An explicit Close
+  leaves the task. Both invalidate the request immediately. Reopening the
+  same dialog creates a new owner even when all values are identical.
+- **Completion.** Accept a result only from the current request. An older
+  result cannot download a file, show an error, move focus, unlock a newer
+  request or dismiss its dialog.
+
 ## Across layouts
 
 | Available space             | Composition to review                                                                                                                                                                                                       |

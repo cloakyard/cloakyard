@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 18 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 19 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -306,6 +306,10 @@ cancelling a confirmation leaves its parent open. See the [seven-product
 audit](glass-layer-audit.md) for examples where the visible and interactive
 layers disagree.
 
+When an operation takes time, keep its progress and recovery
+[with the action that started it](#recovering-an-export). A change of
+label must never turn an unfinished press into a second command.
+
 ## Motion
 
 **Follow the hand. Let the glass settle.** Drag Exposure through zero and
@@ -558,6 +562,28 @@ Return focus to Format and include the new quality in its description.
 Switch back and restore the last editable value. Compare the
 [dark sheet](../../docs/air/evidence/air-glass/format-dark.webp) and
 [repeat the interaction](glass-coverage.md#changing-format-with-the-picker-open).
+
+### Recovering an export
+
+![Three 360px phone sheets with the same preview and footer. Download becomes Preparing, then Retry. A JPEG error replaces Quality while Format remains available.](../../docs/air/evidence/air-glass/recovery-light.webp)
+
+Follow the focus outline from **Preparing…** to **Retry**. The same
+button keeps its place and the sheet keeps one backdrop. A failure belongs
+beside the setting that can resolve it. Compare the
+[dark appearance](../../docs/air/evidence/air-glass/recovery-dark.webp).
+
+| Moment    | Settings                                                                           | Actions and focus                                                                                        |
+| --------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Download  | Validate first. Keep a bad entry editable.                                         | Return focus to the correction or start one request.                                                     |
+| Preparing | Keep the chosen values visible and lock edits for this request.                    | Keep focus on the action if it started there. Stop or Escape returns to settings. Ignore a backdrop tap. |
+| Failed    | Put the problem and next step in the space used by Quality. Keep Format available. | Back restores the controls and focuses Format. Retry uses the same values. Require a fresh press.        |
+| Finished  | Hand the file to the browser once.                                                 | Close the sheet and return to Export. The browser owns the save prompt.                                  |
+
+Reserve the largest translated action label in each position. At enlarged
+sizes, keep the recovery text in the scrolling body. Reveal Format with
+the message when both fit. On a very short screen show the problem first
+and leave both actions in reach. A change of format restores the appropriate
+quality control. [Try the recovery example](glass-motion.md#try-the-study).
 
 ## Device and accessibility checks
 

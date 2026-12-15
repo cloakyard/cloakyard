@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { exportLayout, inspectionSizes, sizes } from "../layout.mjs";
 import { roles } from "../typography.mjs";
+import { checkRecovery } from "./recovery.mjs";
 import { sweep } from "./viewports.mjs";
 
 const html = await readFile(process.argv[2], "utf8");
@@ -146,9 +147,10 @@ function checkReflow() {
   const samples = new Map([
     ["#heading", "Anpassen"],
     ["#reset", "Zurücksetzen"],
-    ["#title", "Bild exportieren"],
-    ["#back", "Abbrechen"],
-    ["#download", "Herunterladen"],
+    ["#title span:first-child", "Bild exportieren"],
+    ["#title span:last-child", ""],
+    ["#back [data-active]", "Abbrechen"],
+    ["#download [data-active]", "Herunterladen"],
     ["label[for=Exposure]", "Belichtung"],
   ]);
   const originals = new Map([...samples.keys()].map((key) => [key, $(key).textContent]));
@@ -794,6 +796,7 @@ try {
     await checkLayers(p);
   }
   console.log("Verified custom layer order, native modality and held Escape.");
+  for (const touch of [false, true]) await checkRecovery(await specimen(touch), touch, contract);
   if (process.argv.includes("--sweep")) await sweep([phone, desktop], contract);
   // Move between a tablet dialog, split view and landscape while choosing a format.
   await phone.setViewportSize({ width: 1024, height: 768 });

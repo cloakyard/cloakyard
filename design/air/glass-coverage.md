@@ -147,6 +147,22 @@ portrait sheet, a short landscape window, a tablet and a laptop dialog.
    same viewport. Choose WebP again and verify 73%. Repeat with enlarged
    text and allow the settings to scroll.
 
+### Stopping and retrying an export
+
+Compare the [three states](glass-web.md#recovering-an-export) in both
+themes. Use the [controlled encoder checks](../../docs/air/evidence/air-glass/motion/recovery.mjs)
+to hold a request long enough to interrupt it.
+
+1. Set JPEG to 72%. Start Download. Tab and Shift+Tab stay with the
+   available actions. Press again with touch, mouse, Enter and Space.
+   Exactly one request should exist.
+2. Hold Escape. The dialog stays open at 72%. Start again, then deliver
+   the earlier success. Close, reopen and start a third time. Deliver
+   the late failure. Neither result may affect the current request.
+3. Fail the current request. Check the title, field and footer. Release
+   a held press over Retry. It must take a new press to try again.
+   Choose PNG, then WebP. Check Lossless first and then the saved 72%.
+
 ### Resizing the editor
 
 In the [interactive study](glass-motion.md#verification), edit Exposure and

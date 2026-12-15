@@ -28,7 +28,7 @@ let committed = { ...defaults },
   preset = 1,
   quality = 85,
   live = true;
-let exportSession = 0;
+const composing = (event) => event.isComposing || event.keyCode === 229;
 let adjusting = !compact.matches,
   modal = false,
   picking = false;
@@ -172,6 +172,7 @@ for (const button of document.querySelectorAll(
   contact(
     button,
     () => {
+      if (button.getAttribute("aria-disabled") === "true") return;
       button.dataset.down = "";
       return {
         move: (e) =>
@@ -379,7 +380,7 @@ function level(name, unit, min, max, step = 1) {
   };
   number.onblur = validate;
   number.onkeydown = (e) => {
-    if (e.isComposing || e.keyCode === 229) return;
+    if (composing(e)) return;
     if (e.key === "Enter") validate();
     if (e.key === "Escape" && (!number.validity.valid || !error.hidden)) {
       e.preventDefault();
@@ -455,10 +456,10 @@ function show(open) {
   if (open && adjusting && !validateAdjustments()) return;
   if (picking) pick(false);
   modal = open;
-  exportSession++;
+  pending = null;
   surfaceBox.inert = !open;
   if (open) {
-    $("#message").textContent = "";
+    exportState("ready");
     // showModal runs autofocus synchronously. Clear the last exit's hidden
     // state before the browser chooses a focus target on a subsequent open.
     dialog.removeAttribute("data-air-presence");
@@ -468,22 +469,28 @@ function show(open) {
   showDialog.update(open);
 }
 $("#open").onclick = () => show(true);
-$("#back").onclick = $("#close").onclick = $("[data-air-backdrop]").onclick = () => show(false);
+$("#close").onclick = () => show(false);
+$("[data-air-backdrop]").onclick = () => {
+  if (!pending) show(false);
+};
+function dismiss() {
+  if (picking) pick(false);
+  else if (pending) stopExport();
+  else show(false);
+}
 dialog.oncancel = (e) => {
   e.preventDefault();
-  if (picking) pick(false);
-  else show(false);
+  dismiss();
 };
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+  if (e.key !== "Escape" || e.defaultPrevented || composing(e)) return;
   if (!gesture && !dialog.open && !adjusting) return;
   // Suppress native cancellation too. A held key must never reach the next
   // owner, and the modal still shields Adjust during its exit animation.
   e.preventDefault();
   if (e.repeat) return;
   if (gesture) cancelGesture();
-  else if (picking) pick(false);
-  else if (dialog.open) show(false);
+  else if (dialog.open) dismiss();
   else adjust(false);
 });
 const rows = [...picker.children];
@@ -522,6 +529,7 @@ function place() {
   highlight(active);
 }
 function pick(open) {
+  if (open && (!modal || pending)) return;
   picking = open;
   format.setAttribute("aria-expanded", open);
   if (open) {
@@ -533,7 +541,8 @@ function pick(open) {
   (open ? picker : format).focus({ preventScroll: true });
 }
 function chooseFormat(i) {
-  if (i !== chosen) $("#message").textContent = "";
+  if (!picking) return;
+  if (i !== chosen && dialog.dataset.export === "failed") exportState("ready");
   chosen = i;
   rows.forEach((row, n) => row.setAttribute("aria-selected", n === chosen));
   $("#value").textContent = rows[i].textContent;
@@ -546,12 +555,14 @@ function chooseFormat(i) {
 }
 format.onclick = () => pick(!picking);
 format.onkeydown = (e) => {
+  if (composing(e)) return;
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     e.preventDefault();
     pick(true);
   }
 };
 picker.onkeydown = (e) => {
+  if (composing(e)) return;
   const next = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: rows.length - 1 }[e.key];
   if (next !== undefined) highlight(next);
   else if (e.key === "Enter" || e.key === " ") chooseFormat(active);
@@ -606,34 +617,127 @@ function reveal(field) {
 }
 window.addEventListener("resize", () => {
   // Preserve the draft and scroll only the region that owns the current field.
+  if (
+    modal &&
+    !picking &&
+    dialog.dataset.export === "failed" &&
+    document.activeElement !== format
+  ) {
+    revealMessage();
+    return;
+  }
   reveal(picking ? format : document.activeElement);
   place();
 });
 
+// One export belongs to one opening of this dialog. Canvas encoding cannot
+// be interrupted, so discard ownership before allowing a new attempt.
+const download = $("#download"),
+  message = $("#message");
+let pending = null;
+// A failed attempt can turn Preparing into Retry while a contact or key
+// is still down. Only a fresh activation may run the replacement action.
+for (const button of [$("#back"), download, $("#open")]) {
+  const label = () => button.querySelector("[data-active]");
+  let pointerLabel, spaceLabel;
+  button.addEventListener("pointerdown", (e) => {
+    if (e.isPrimary && e.button === 0) pointerLabel = label();
+  });
+  button.addEventListener(
+    "click",
+    (e) => {
+      if (e.detail && pointerLabel !== label()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    },
+    true,
+  );
+  button.addEventListener("keydown", (e) => {
+    if (composing(e)) return;
+    if (e.key === "Enter" && e.repeat) e.preventDefault();
+    if (e.key === " " && !e.repeat) spaceLabel = label();
+  });
+  button.addEventListener("keyup", (e) => {
+    if (e.key === " " && !composing(e) && spaceLabel !== label()) e.preventDefault();
+  });
+}
+function revealMessage() {
+  const copy = message.lastElementChild;
+  copy.style.minHeight = "";
+  const bounds = copy.getBoundingClientRect();
+  const viewport = options.getBoundingClientRect();
+  // Prefer the label and field together, then just the field. On a very
+  // short screen show the beginning of the explanation first.
+  const start =
+    [$("#format-label"), format, copy]
+      .map((node) => node.getBoundingClientRect().top)
+      .find((top) => bounds.bottom - top <= viewport.height - 8) ?? bounds.top;
+  if (bounds.bottom > viewport.bottom || start < viewport.top) {
+    // Leave enough scroll range to clear the previous row completely.
+    copy.style.minHeight = Math.max(0, viewport.height - (bounds.top - start) - 8) + "px";
+    options.scrollTop += start - viewport.top - 8;
+  }
+}
+function exportState(state, title = "", detail = "") {
+  const busy = state === "busy";
+  dialog.dataset.export = state;
+  format.disabled = busy;
+  $("#quality").inert = state !== "ready";
+  for (const label of dialog.querySelectorAll(".air-action-labels [data-state]"))
+    label.toggleAttribute("data-active", label.dataset.state === state);
+  download.setAttribute("aria-busy", busy);
+  download.setAttribute("aria-disabled", busy);
+  message.querySelector("strong").textContent = title;
+  message.querySelector("span").textContent = detail;
+  if (state === "failed") revealMessage();
+  else message.lastElementChild.style.minHeight = "";
+}
+function stopExport() {
+  pending = null;
+  exportState("ready", "Export stopped.");
+  if (!surfaceBox.contains(document.activeElement)) download.focus({ preventScroll: true });
+}
+function exportFailed(name, hint = "Change format or retry.") {
+  pending = null;
+  exportState("failed", `${name} export failed`, hint);
+}
+$("#back").onclick = () => {
+  if (pending) stopExport();
+  else if (dialog.dataset.export === "failed") {
+    exportState("ready");
+    format.focus({ preventScroll: true });
+    reveal(format);
+  } else show(false);
+};
+
 // Download applies only to this local illustration. No files or network requests are accepted.
-$("#download").onclick = async (e) => {
+download.onclick = async () => {
+  if (!modal || pending || picking) return;
   if (!controls.Quality.box.inert && !controls.Quality.validate()) {
     focusError(controls.Quality);
     return;
   }
-  const button = e.currentTarget;
-  const session = exportSession;
-  button.disabled = true;
   const image = $(".art"),
-    type = rows[chosen].id;
-  const canvas = document.createElement("canvas");
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
-  const ctx = canvas.getContext("2d");
+    type = rows[chosen].id,
+    name = rows[chosen].textContent;
+  const attempt = {};
+  pending = attempt;
+  exportState("busy", `Preparing ${name}.`);
   try {
-    if (!("filter" in ctx)) throw new Error("Filter unavailable");
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx || !("filter" in ctx))
+      return exportFailed(name, "Try a browser that can apply image filters.");
     ctx.filter = image.style.filter;
     ctx.drawImage(image, 0, 0);
     const file = await new Promise((resolve) =>
       canvas.toBlob(resolve, "image/" + type, quality / 100),
     );
+    if (pending !== attempt) return;
     if (!file || file.type !== "image/" + type) throw new Error("Unsupported format");
-    if (!modal || session !== exportSession) return;
     const link = document.createElement("a");
     link.href = URL.createObjectURL(file);
     link.download = "Alpine lake." + type;
@@ -641,12 +745,16 @@ $("#download").onclick = async (e) => {
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
     show(false);
   } catch {
-    if (session === exportSession)
-      $("#message").textContent =
-        "This browser cannot export that preview. Try another format or browser.";
-  } finally {
-    button.disabled = false;
+    if (pending !== attempt) return;
+    exportFailed(name);
   }
 };
 layout();
 render();
+// This optional entry point starts at a sample failure. Retry uses the
+// same real encoder as Download. No operation starts on page load.
+if (document.body.dataset.example === "recovery") {
+  $("#open").focus({ preventScroll: true });
+  show(true);
+  exportFailed(rows[chosen].textContent);
+}

@@ -12,7 +12,13 @@ const script = (await read("study.mjs"))
   .replace(air + "presence.mjs", presence);
 const tokens = await read(air + "air.css"),
   css = await read("study.css");
+const recovery = process.argv.includes("--recovery");
 const html = (await read("index.html"))
+  .replace("<body>", recovery ? '<body data-example="recovery">' : "<body>")
+  .replace(
+    "Air Glass · Motion study",
+    recovery ? "Air Glass · Recovery example" : "Air Glass · Motion study",
+  )
   .replaceAll(
     "../alpine.webp",
     "data:image/webp;base64," + (await read("../alpine.webp", "base64")),

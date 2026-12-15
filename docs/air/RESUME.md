@@ -11,6 +11,12 @@ resolve them against the latest checkpoint and source before repeating work.
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
+Review 19 adds [export recovery](../../design/air/glass-web.md#recovering-an-export)
+to the isolated example. Pack it [with `--recovery`](../../design/air/glass-motion.md#try-the-study)
+to start at a failed JPEG. Compare Back, Retry and a change of format.
+The [verification notes](validation.md#air-glass-export-recovery) separate
+controlled failures from real downloads of the sample.
+
 Review 18 [audited layers in all seven web products](../../design/air/glass-layer-audit.md).
 Start with the covered focus in CloakIMG, Escape in CloakResume and
 outside taps on Export in CloakPDF and CloakResume. The
