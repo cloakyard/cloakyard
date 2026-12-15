@@ -41,6 +41,32 @@ case. The checks below describe what to verify after approval.
 | PWA / install / update           | PWA/install/update                                       | Compare offline, available, deferred, applying and failed updates. Use the notice face and ordinary action hierarchy. No automatic reload over unsaved work. Leave OS install UI to the platform.                             |
 | Landing / reading / footer       | Brand/header/footer, Privacy/help/404/error boundary     | Follow skip, disclosure, anchor, replay and return links with enlarged text. Keep links recognisable, copy selectable and navigation usable with effects off. Artwork never supplies control contrast.                        |
 
+## Responsive export checks
+
+Compare the [phone and tablet examples](glass-web.md#phone-and-tablet-layouts)
+with [all 14 inspection sizes in both appearances](../../docs/air/evidence/air-glass/viewports.webp).
+The contact sheet uses touch dimensions on phones and tablets and a fine
+pointer on laptops and desktops. Each pair has the same draft. The renderer
+checks the labels and drawing coordinates before scaling the images to fit.
+
+The [layout model](../../docs/air/evidence/air-glass/layout.mjs) also feeds
+the [automatic checks](../../scripts/check-air-glass.mjs). They cover each
+contract size plus 639, 640 and 641px at 720px high. Test both input sizes
+at every width. The four cases below give **136 geometry checks** in total.
+
+| Case              | What to inspect                                                                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default           | The sheet meets both edges through 640px. The dialog stays within 576px. Targets remain separate.                                                    |
+| Safe insets       | Reserve 47px above and 34px below in portrait. In landscape reserve 44px left, 22px right and 21px below. Keep the footer and dismiss action clear.  |
+| Software keyboard | Reserve 45% of the height. At 536×320 the resulting 176px accommodate 16px clearance, a 52px header, a 48px scrolling window and a 60px action area. |
+| Enlarged controls | Reserve 64px fields and actions, 80px option rows and extra label space. Stack the two actions below 416px of available footer width.                |
+
+These are independent stress cases for this example. The checks compare
+rectangles, target sizes and scrollable extents. After approval verify actual
+text at 200%, translated labels, zoom, combined insets, keyboard behaviour,
+focus return and screen readers in the product. Repeat with touch input on
+physical phones and tablets.
+
 ## Product variants
 
 The linked snapshots contain **404 inventory entries**. Three are native

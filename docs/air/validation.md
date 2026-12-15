@@ -23,7 +23,15 @@ native installer backgrounds outside scope. The [panel and button study](../../d
 checks essential boundaries, labels and indicators against an 8% colour
 contribution, plus the two pressed label colours in each theme.
 
-These are synthetic material checks. The [component map](../../design/air/glass-web.md#component-map)
+The [fifth review](../../design/air/glass-coverage.md#responsive-export-checks)
+compares the same export draft at all 14 required sizes in both themes.
+The 536×320 keyboard case initially left 28px for the body. Reducing
+header and footer padding raised this to 48px with touch targets intact.
+The 136 layout cases also check the sheet threshold, larger controls and
+safe-area clearance. The [plain examples](../../design/air/glass-web.md#feedback-on-a-plain-surface)
+separate mixed selection, field errors and progress from appearance changes.
+
+These are synthetic material and layout checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.
 

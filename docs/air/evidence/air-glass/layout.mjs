@@ -1,0 +1,122 @@
+// CSS pixels for the offline figures. The product layout remains in Air.
+export function inspectionSizes(contract) {
+  const table = contract.match(
+    /^\| Class +\| Required inspection sizes \(CSS pixels\) *\|\r?\n(?:\|[^\n]+\n)+/m,
+  )?.[0];
+  if (!table) throw new Error("Missing responsive Air size table");
+  return Array.from(table.matchAll(/(\d+)×(\d+)/g), ([, w, h]) => [Number(w), Number(h)]);
+}
+
+export const sizes = {
+  field: 14,
+  row: 10,
+  popup: 18,
+  panel: 24,
+  dialog: 26,
+  normal: 40,
+  touch: 44,
+  compactAction: 48,
+  dense: 32,
+  inset: 4,
+  gap: 4,
+  marker: 16,
+  choice: 18,
+  choiceGap: 12,
+  track: 4,
+  thumb: 18,
+  travelling: 24,
+  switchWidth: 40,
+  switchHeight: 24,
+};
+
+// Single source for a sheet, a short landscape view and a centred dialog.
+// Coordinates inside the frame are local. Only the body scrolls.
+export function exportLayout(
+  width,
+  height,
+  { coarse = true, safe = {}, keyboard = 0, large = false } = {},
+) {
+  const { left = 0, right = 0, top = 0, bottom = 0 } = safe;
+  const sheet = width <= 640;
+  const viewHeight = height - top - Math.max(bottom, keyboard);
+  const short = viewHeight < 500;
+  const available = width - left - right;
+  const w = sheet ? width : Math.min(576, available - 48);
+  const pad = short ? 16 : 24;
+  const start = pad + (sheet ? left : 0);
+  const end = w - pad - (sheet ? right : 0);
+  const span = end - start;
+  const columns = !large && (!sheet || (short && span >= 400));
+  const gap = short ? 16 : 24;
+  const fieldWidth = columns ? Math.floor((span - gap) / 2) : span;
+  const fieldX = end - fieldWidth;
+  const target = coarse ? sizes.touch : sizes.normal;
+  const unitHeight = large ? 64 : target;
+  const valueHeight = large ? 64 : coarse ? sizes.touch : sizes.dense;
+  const constrained = viewHeight < 240;
+  const header = large ? 88 : constrained ? 52 : short ? 60 : 76;
+  const actionHeight = large ? 64 : coarse ? sizes.compactAction : sizes.normal;
+  const stacked = large && span < 416;
+  const footer =
+    actionHeight * (stacked ? 2 : 1) + (stacked ? 12 : 0) + (constrained ? 12 : short ? 24 : 40);
+  const actionWidth = stacked || !columns ? span : Math.max(224, fieldWidth);
+  const label = large ? 44 : 20;
+  const inline = columns && !short;
+  const previewWidth = inline ? fieldWidth : short ? Math.min(96, fieldWidth - 124) : 84;
+  const previewHeight = Math.round((previewWidth * 2) / 3);
+  const previewBlock = large ? 108 : previewHeight + (inline ? 52 : 0);
+  const formatY = (columns ? 0 : previewBlock + 20) + label + 8;
+  const valueY = formatY + unitHeight + (short ? 8 : 16);
+  const trackY = valueY + valueHeight + 4;
+  const beside = short && columns;
+  const optionsX = beside ? start : fieldX;
+  const optionsY = beside ? previewBlock + 12 : trackY + target + 8;
+  const split = beside || large || fieldWidth < 244;
+  const optionHeight = large ? 80 : 44;
+  const toggleWidth = split ? fieldWidth : 104;
+  const toggleY = optionsY + (split ? optionHeight : 0);
+  const bodyHeight = Math.max(previewBlock, trackY + target, toggleY + optionHeight);
+  const viewportHeight = Math.min(
+    bodyHeight,
+    Math.max(0, viewHeight - (sheet ? 16 : 32) - header - footer),
+  );
+  const h = header + viewportHeight + footer;
+  const x = sheet ? 0 : left + Math.floor((available - w) / 2);
+  const y = top + (sheet ? viewHeight - h : Math.floor((viewHeight - h) / 2));
+  const actionY = header + viewportHeight + (constrained ? 6 : short ? 8 : 16);
+  const buttonWidth = stacked ? span : (actionWidth - 12) / 2;
+  const rect = (x, y, w, h) => ({ x, y, w, h });
+  return {
+    width,
+    height,
+    sheet,
+    short,
+    coarse,
+    inline,
+    stacked,
+    target,
+    frame: rect(x, y, w, h + (sheet && !keyboard ? bottom : 0)),
+    titleY: header / 2,
+    dismiss: rect(end - 44, header / 2 - 22, 44, 44),
+    viewport: rect(start, header, span, viewportHeight),
+    bodyHeight,
+    preview: rect(start, header, previewWidth, previewHeight),
+    format: rect(fieldX, header + formatY, fieldWidth, unitHeight),
+    quality: rect(end - (large ? 140 : 96), header + valueY, large ? 140 : 96, valueHeight),
+    slider: rect(fieldX, header + trackY, fieldWidth, target),
+    metadata: rect(
+      optionsX,
+      header + optionsY,
+      split ? fieldWidth : fieldWidth - toggleWidth - 12,
+      optionHeight,
+    ),
+    toggle: rect(optionsX + fieldWidth - toggleWidth, header + toggleY, toggleWidth, optionHeight),
+    cancel: rect(end - actionWidth, actionY, buttonWidth, actionHeight),
+    download: rect(
+      end - buttonWidth,
+      actionY + (stacked ? actionHeight + 12 : 0),
+      buttonWidth,
+      actionHeight,
+    ),
+  };
+}

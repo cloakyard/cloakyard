@@ -1,6 +1,7 @@
 // Documentation guard only. No product checkout or graphics adapter required.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { exportLayout, inspectionSizes } from "../docs/air/evidence/air-glass/layout.mjs";
 
 const read = (name) => readFileSync(new URL("../design/air/" + name, import.meta.url), "utf8");
 const coverage = read("glass-coverage.md");
@@ -72,4 +73,73 @@ for (const [, reference] of map) {
 }
 console.log(
   `Air Glass covers ${families.length} families, ${contract.length} contracts and ${hooks.size} Air CSS classes.`,
+);
+
+// Test the geometry used by the drawings, independently of the machine's GPU.
+const profiles = inspectionSizes(read("contract.md"));
+assert(profiles.length >= 14, "Missing Air inspection sizes");
+profiles.push([639, 720], [640, 720], [641, 720]);
+let cases = 0;
+for (const [width, height] of profiles) {
+  const safe =
+    width > height
+      ? { left: 44, right: 22, top: 0, bottom: 21 }
+      : { left: 0, right: 0, top: 47, bottom: 34 };
+  for (const coarse of [false, true]) {
+    for (const extra of [{}, { safe }, { keyboard: Math.round(height * 0.45) }, { large: true }]) {
+      const plan = exportLayout(width, height, { coarse, ...extra });
+      const { frame, viewport, bodyHeight, dismiss, cancel, download } = plan;
+      const context = JSON.stringify({ width, height, coarse, ...extra });
+      const check = (valid, reason) => assert(valid, reason + " at " + context);
+      const right = (r) => r.x + r.w,
+        bottom = (r) => r.y + r.h;
+      const inset = extra.safe;
+      const needsSheet = width <= 640;
+      check(plan.sheet === needsSheet, "Incorrect presentation");
+      check(plan.sheet ? frame.w === width : frame.w <= 576, "Incorrect panel width");
+      check(frame.y >= (inset?.top ?? 0) + 16, "Missing top clearance");
+      check(viewport.h >= 44, "No complete scrolling row");
+      check(
+        bottom(dismiss) <= viewport.y && bottom(viewport) <= cancel.y,
+        "Body overlaps a fixed action",
+      );
+      check(
+        bottom(download) + frame.y <= height - (extra.keyboard ?? inset?.bottom ?? 0),
+        "Footer occluded",
+      );
+      check(dismiss.w >= 44 && dismiss.h >= 44, "Dismiss target too small");
+      const body = [plan.format, plan.quality, plan.slider, plan.metadata, plan.toggle];
+      const fixed = [dismiss, cancel, download];
+      for (const r of [...fixed, ...body]) {
+        check(
+          frame.x + r.x >= (inset?.left ?? 0) && frame.x + right(r) <= width - (inset?.right ?? 0),
+          "Outside safe width",
+        );
+        const target = coarse ? 44 : r === plan.quality ? 32 : 40;
+        check(r.w >= target && r.h >= target, "Target too small");
+      }
+      for (const r of body) {
+        check(
+          r.y >= viewport.y && bottom(r) <= viewport.y + bodyHeight,
+          "Control outside scrollable content",
+        );
+        check(r.h <= viewport.h, "Control cannot scroll fully into view");
+      }
+      for (const group of [fixed, body]) {
+        for (const [i, a] of group.entries())
+          for (const b of group.slice(i + 1))
+            check(
+              right(a) <= b.x || right(b) <= a.x || bottom(a) <= b.y || bottom(b) <= a.y,
+              "Targets overlap",
+            );
+      }
+      check(cancel.w === download.w && cancel.h === download.h, "Mismatched footer actions");
+      check(cancel.w >= (extra.large ? 160 : 100), "Insufficient label space");
+      if (coarse) check(cancel.h >= 48, "Touch completion too small");
+      cases++;
+    }
+  }
+}
+console.log(
+  `Checked ${cases} export layouts across ${profiles.length} sizes. These are geometry checks only.`,
 );

@@ -8,7 +8,7 @@ See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
 **[Air Glass for web](glass-web.md)** is the family direction under review.
 Start with the [paired controls](glass-web.md#one-language-across-the-interface),
-[compact presets](glass-web.md#one-selection-three-states) and [export picker](glass-web.md#popups-menus-and-modals).
+[phone and tablet layouts](glass-web.md#phone-and-tablet-layouts) and [export picker](glass-web.md#popups-menus-and-modals).
 The [coverage checklist](glass-coverage.md) connects all 21 families to their
 shared styles. See the [rendering study](glass-rendering.md) for measurements. The control
 refresh awaits approval. Air 1.11.4 remains the implementation baseline.

@@ -267,7 +267,13 @@ node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-glass-re
 
 The renderer prints the measurements as JSON and writes `material.png`,
 `labels.png`, `split.png`, `editor.webp`, `states.png`, `family.webp`,
-`press.png` and `export.webp`.
+`press.png`, `details.png`, `export.webp`, `touch.webp`, `landscape.webp`
+and `viewports.webp`. The [responsive checks](glass-coverage.md#responsive-export-checks)
+use the same export layout for all the device figures. The contact sheet
+uses 1× frames. The larger detail figures use 2× frames. For matched
+light and dark examples the renderer compares drawing operations, label
+content and placement independently of the palette.
+
 All readings precede image encoding. It checks foreground coverage and
 contrast, the direction of the moving split and the falloff of the neutral
 crest. Compare the images before accepting a revision.

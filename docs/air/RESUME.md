@@ -10,10 +10,11 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
-and [coverage checklist](../../design/air/glass-coverage.md) together. Review 4
-extends the same light and geometry to actions, fields, selected segments,
-thumbs and raised surfaces. Run `node scripts/check-air-glass.mjs` when the
-Air component matrix, contract or class list changes. Check custom controls
+and [coverage checklist](../../design/air/glass-coverage.md) together. Review 5
+compares one export draft across [phones, tablets and larger screens](../../design/air/glass-web.md#phone-and-tablet-layouts).
+Run `node scripts/check-air-glass.mjs` after changing shared controls or
+the export layout example. It checks coverage and 136 geometry cases.
+The renderer checks matched light and dark drawings. Check custom controls
 against their product inventory too.
 The seven product appendices identify first review cases. The gallery and
 product control refresh await approval. Continue to use Air 1.11.4 for
