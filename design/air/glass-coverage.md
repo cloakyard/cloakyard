@@ -92,6 +92,22 @@ text size. Compare [the two inspectors and the export dialog](../../docs/air/evi
 The numeric field keeps its bounds when the sign changes. At 320×568
 with normal text the entire Preview row fits before scrolling.
 
+The [browser check](../../docs/air/evidence/air-glass/motion/verify.mjs)
+also runs **168 reflow cases**. Each of the 14 sizes gets 12 passes through
+the dock, both adjustment sections, the export form and the format picker.
+It checks horizontal overflow, visible surface bounds, space for a scrolling
+row and clearance between the presets and inspector.
+
+| Variation         | Text sizes                   | What to inspect                                                                                                                                     |
+| ----------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| System UI         | 100%, 125%, 150%, 175%, 200% | In [short landscape](glass-web.md#at-twice-the-text-size), the preset bar stays in view. Enlarge the inspector on a tablet when the image has room. |
+| User spacing      | 100%, 200%                   | With 1.5 line height, 0.12em letter spacing and 0.16em word spacing, check the heading, actions and units.                                          |
+| Font substitution | 100%, 200%                   | Use Liberation Sans at normal size and DejaVu Sans at double size on Linux. Verify the actual fallback on other platforms.                          |
+| German labels     | 100%, 150%, 200%             | At 320px, **Zurücksetzen** needed 88px inside a 60px button. Reset and Apply now wrap together. Check **Bild exportieren** beside Close too.        |
+
+These cases vary the root size and selected labels in the isolated study.
+They do not exercise browser zoom or a complete translated product.
+
 After approval, check product controls in Chromium and WebKit.
 Test 200% text and 200% zoom separately.
 Check accents and joining scripts, right-to-left control order, selection,

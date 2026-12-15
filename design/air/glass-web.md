@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 8 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 9 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -133,7 +133,9 @@ in the [preset sequence](#one-selection-three-states). Its position, weight
 and spacing hold through preview, selection and focus. The mark moves.
 Use that same behaviour for a tab, a menu command and a primary action.
 Keep the letters at full opacity, clear of the lens, with no shadow,
-outline or colour sampled from the image.
+outline or colour sampled from the image. Switch from Light to Color.
+Only the selected face changes tone. The new values and units appear at
+[full contrast](glass-rendering.md#panels-and-button-faces) on the first frame.
 
 Use Air’s native UI family with one proposed fallback change,
 `-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif`.
@@ -163,9 +165,11 @@ in both themes, including the pressed state.
 ### Reading the controls
 
 - **Labels and actions.** Leave 8px below a field caption. Centre the
-  text line within the face. Let a second line grow the row. Allow space
-  for the marker, check or shortcut even before selection. Keep the same
-  baseline when a spinner replaces an icon.
+  text line within the face. Measure the full label with its padding before
+  placing adjacent actions. If they no longer fit, move the action group
+  to a new line, keeping the reading order. Reserve room for the marker,
+  check or shortcut even before selection. Keep the same baseline when a
+  spinner replaces an icon.
 - **Numbers and units.** Set the row name, value and unit on one baseline.
   Align values to the inline end and give the unit its own slot. Reserve
   the widest formatted value, including the sign and decimal separator.
@@ -190,6 +194,14 @@ At 320px wide, **Export image** takes two lines beside Close. The image
 dimensions wrap between measurements. Cancel and Download stack in reading
 order. The last two views show the same 284px scrolling area at the start
 and end of the form. The filename, quality and choices stay intact.
+
+![Two 536×320 landscape views at 200% text. All five presets fit along the bottom. With Adjust open, the title gets its own line and the value stays with EV.](../../docs/air/evidence/air-glass/reflow.webp)
+
+In short landscape, keep the editor within the visible viewport as text
+grows. The presets stay in reach. When Adjust opens, its title can take a
+line of its own. If a reading needs another line, keep the number and unit
+together. Scroll only the settings between the fixed controls. On a tablet
+with room beside the image, widen the inspector before stacking rows.
 
 Size the row from the shaped text, including fallback glyphs. Follow
 [Glassloom’s field study][field-type] by checking selection, caret and

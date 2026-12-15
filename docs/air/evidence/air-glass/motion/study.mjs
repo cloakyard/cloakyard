@@ -10,7 +10,6 @@ const dialog = $("dialog"),
   picker = $("#picker"),
   format = $("#format");
 const compact = matchMedia("(max-width:767px), (max-height:499px)");
-const reduced = matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)");
 const pressTime = () =>
   motionMilliseconds(
     getComputedStyle(document.documentElement).getPropertyValue("--air-motion-press"),
@@ -338,22 +337,8 @@ function syncLevels() {
   for (const key of Object.keys(draft)) controls[key].set(draft[key]);
 }
 syncLevels();
-const levels = $("#levels");
-let fade;
 choices($(".segments"), 0, (i) => {
   Object.keys(draft).forEach((name, n) => (controls[name].box.hidden = Math.floor(n / 2) !== i));
-  if (!reduced.matches && !panel.hidden) {
-    const cs = getComputedStyle(levels);
-    const from = fade?.playState === "running" ? cs.opacity : 0.7;
-    fade?.cancel();
-    fade = levels.animate([{ opacity: from }, { opacity: 1 }], {
-      duration: motionMilliseconds(cs.getPropertyValue("--air-motion-popover")),
-      easing: cs.getPropertyValue("--air-ease-out").trim(),
-    });
-  }
-});
-reduced.addEventListener("change", () => {
-  if (reduced.matches) fade?.cancel();
 });
 
 // The native dialog owns modality. Keep a closing surface inert until it leaves.

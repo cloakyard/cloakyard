@@ -60,6 +60,15 @@ on that phone. During desktop and phone drags, Exposure kept the same field
 bounds and one decimal place through zero. Its accessible value included
 the unit. Typing `1` kept the draft intact until blur, then displayed `1.0`.
 
+The [ninth review](../../design/air/glass-coverage.md#typography-checks)
+passed 168 reflow cases in headless Chromium. A minimum editor height of
+`17rem` grew to 544px on a 320px-high screen with double text. Removing it
+kept the [preset bar and panel](evidence/air-glass/reflow.webp) in view.
+Longer German labels exposed a narrow Reset button. The commands now wrap
+together. Switching from Light to Color also faded the units. The study
+now keeps them at full opacity, preserving the [calculated contrast bounds](../../design/air/glass-rendering.md#panels-and-button-faces)
+of 5.45:1 in light mode and 6.59:1 in dark mode.
+
 These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.

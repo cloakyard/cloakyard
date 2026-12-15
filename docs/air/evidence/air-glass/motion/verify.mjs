@@ -52,8 +52,8 @@ async function checkType(p, surface) {
       const errors = [];
       const selectors = {
         title: "h1, h2",
-        action: "#reset, [role=radio], .actions button",
-        body: ".row label, #preview, .file, [role=option]",
+        action: "#adjust, #open, #reset, [role=radio], .actions button",
+        body: ".row label, #preview, .file, #message, [role=option]",
         label: "#format-label",
         note: ".unit, small",
         field: ".reading input, #value",
@@ -88,6 +88,83 @@ async function checkType(p, surface) {
   );
   assert.deepEqual(differences, []);
 }
+
+// Run with motion reduced so each layout can be measured on the same event.
+function checkReflow() {
+  const $ = (selector) => document.querySelector(selector);
+  const sheet = document.head.appendChild(document.createElement("style"));
+  const samples = new Map([
+    ["#heading", "Anpassen"],
+    ["#reset", "Zurücksetzen"],
+    ["#title", "Bild exportieren"],
+    ["#back", "Abbrechen"],
+    ["#download", "Herunterladen"],
+    ["label[for=Exposure]", "Belichtung"],
+  ]);
+  const originals = new Map([...samples.keys()].map((key) => [key, $(key).textContent]));
+  const failures = [];
+  const cases = [
+    ...[100, 125, 150, 175, 200].map((size) => [size, "native"]),
+    [100, "spacing"],
+    [200, "spacing"],
+    [100, "Liberation Sans"],
+    [200, "DejaVu Sans"],
+    [100, "de"],
+    [150, "de"],
+    [200, "de"],
+  ];
+  for (const [size, mode] of cases) {
+    let override = "";
+    if (mode === "spacing")
+      override =
+        "* { line-height:1.5 !important; letter-spacing:.12em !important; word-spacing:.16em !important }";
+    if (mode.endsWith("Sans")) override = `body { font-family:"${mode}", sans-serif }`;
+    if (mode === "de") for (const [key, text] of samples) $(key).textContent = text;
+    sheet.textContent = `:root { font-size:${size}% } ${override}`;
+    function inspect(surface) {
+      const box = $(surface).getBoundingClientRect();
+      const report = (reason) =>
+        failures.push([innerWidth, innerHeight, size, mode, surface, reason]);
+      if (
+        !box.width ||
+        box.x < -1 ||
+        box.y < -1 ||
+        box.right > innerWidth + 1 ||
+        box.bottom > innerHeight + 1
+      )
+        report("outside viewport");
+      for (const el of $(surface).querySelectorAll(
+        "button, .row, .options, .tools, .actions, .file, dialog .heading, h1, h2, [role=option]",
+      )) {
+        if (!el.offsetWidth) continue;
+        if (el.scrollWidth > el.clientWidth + 1) report(el.id || el.className || el.textContent);
+        if (el.matches(".options,.tools") && el.clientHeight < 44) report("no complete row");
+      }
+      if ($(surface).scrollWidth > $(surface).clientWidth + 1) report("horizontal overflow");
+    }
+    inspect("header");
+    inspect(".dock");
+    $("#adjust").click();
+    inspect("#panel");
+    const dock = $(".dock").getBoundingClientRect();
+    const panel = $("#panel").getBoundingClientRect();
+    if (dock.width && dock.right > panel.left && dock.top < panel.bottom)
+      failures.push([innerWidth, innerHeight, size, mode, "presets overlap settings"]);
+    $(".segments button:last-child").click();
+    inspect("#panel");
+    $(".segments button").click();
+    $("#adjust").click();
+    $("#open").click();
+    inspect("[data-air-surface]");
+    $("#format").scrollIntoView({ block: "nearest" });
+    $("#format").click();
+    inspect("#picker");
+    $("#close").click();
+  }
+  sheet.remove();
+  for (const [key, text] of originals) $(key).textContent = text;
+  return { failures, count: cases.length };
+}
 try {
   const desktop = await specimen(false),
     phone = await specimen(true);
@@ -96,6 +173,15 @@ try {
     await settle(p);
     if (small) await p.tap("#adjust");
     await settle(p);
+    // Switching sections must never fade the field names or their units.
+    const opacity = await p.evaluate(() => {
+      const levels = document.querySelector("#levels");
+      document.querySelector(".segments button:last-child").click();
+      const value = getComputedStyle(levels).opacity;
+      document.querySelector(".segments button").click();
+      return value;
+    });
+    assert.equal(opacity, "1");
     const range = "#Exposure + .rail";
     const slider = p.locator("#Exposure");
     const original = await slider.inputValue();
@@ -235,6 +321,7 @@ try {
       "passed input, reversal, focus and live motion preference checks",
     );
   }
+  let cases = 0;
   for (const [width, height] of inspectionSizes(contract)) {
     const p = width <= 1024 ? phone : desktop;
     await p.setViewportSize({ width, height });
@@ -268,18 +355,16 @@ try {
     await p.keyboard.press("Escape");
     await p.keyboard.press("Escape");
     assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
+    const result = await p.evaluate(checkReflow);
+    assert.deepEqual(result.failures, []);
+    cases += result.count;
   }
-  // A compact enlarged heading and inputs must reflow without horizontal clipping.
+  console.log("Verified", cases, "text reflow cases.");
+  // Check computed roles and actual taps on the compact enlarged sheet as well.
   await phone.setViewportSize({ width: 320, height: 568 });
   await phone.evaluate(() => (document.documentElement.style.fontSize = "200%"));
   await phone.tap("#adjust");
   await checkType(phone, "main");
-  const overflow = await phone.evaluate(() =>
-    [...document.querySelectorAll("header, #panel .heading, #panel .tools, #panel .row")]
-      .filter((node) => node.offsetWidth && node.scrollWidth > node.clientWidth + 1)
-      .map((node) => node.className),
-  );
-  assert.deepEqual(overflow, []);
   await phone.tap("#discard");
   await phone.tap("#open");
   await phone.tap("#format");

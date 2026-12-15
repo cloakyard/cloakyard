@@ -155,6 +155,11 @@ check compares the flat interior to the unchanged foreground. The bounds
 assume the stated 8-bit sRGB mixes. Check the final rendered control again
 for focus, actual text bounds and other backgrounds.
 
+Keep this contrast through a [section change](glass-motion.md#opening-and-interruption).
+At 70% opacity, compositing the secondary text over those same limiting
+backgrounds gives only 2.99:1 in light mode and 4.09:1 in dark mode.
+The study now changes the selected face and leaves the unit at full opacity.
+
 ## Shape and refraction
 
 The [Rust surface][rust] clamps the radius to half the shorter side. At

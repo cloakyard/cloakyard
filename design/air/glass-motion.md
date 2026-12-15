@@ -67,8 +67,9 @@ The distances and timings above are the Air Glass proposal.
 - A working panel travels 12px from its attached edge. A compact dock
   leaves 4px down while the panel comes in. At 536–1023px wide and below
   500px high, bring the panel in from the inline edge. Keep the safe-area
-  inset stable. In an open panel a section can fade from 70% opacity.
-  Keep the image mounted and the next field ready on the first frame.
+  inset stable. Inside an open panel, change sections immediately. Move the
+  selection mark on commit and let the new face settle over 120ms. Keep
+  the image mounted and the new field, label and unit at full opacity.
 - Sample the current transform and opacity before reversing. For a dock
   or working panel, multiply the return duration by the fraction left to
   travel. Ignore a repeated close. Make outgoing controls inert and release
@@ -150,6 +151,8 @@ node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
 The check compares the inspector, sheet, dialog and picker to the
 [type roles](glass-web.md#typography). It also verifies field bounds,
 precision, the slider’s accessible value and the draft before committing.
+It checks section opacity on the switch to Color and repeats the
+[reflow checks](glass-coverage.md#typography-checks) at each inspection size.
 
 Profile a sustained drag, rapid open and close, and the first interaction
 after idle on a phone and a tablet. Check for missed frames, expensive

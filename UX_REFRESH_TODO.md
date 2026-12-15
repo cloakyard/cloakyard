@@ -12,6 +12,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Map [text roles](design/air/glass-web.md#typography) across all 21 families. Measure the current and proposed stacks at 100% and 200% text, including phone and tablet [reflow samples](design/air/glass-coverage.md#typography-checks).
 - [x] Review [motion by component](design/air/glass-motion.md#component-review) and try the isolated example with drag reversals, phone sheets, keyboard, nested dismissal and reduced motion.
 - [x] Compare [inline settings, captions and numbers](design/air/glass-web.md#reading-the-controls) in the drawings and interactive study. Check type at all 14 sizes and drag a signed value through zero.
+- [x] Check [reflow](design/air/glass-coverage.md#typography-checks) at intermediate and doubled text sizes with longer labels, substitute fonts and spacing overrides. Keep units at full contrast during section changes.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.
 - [ ] Verify adoption separately in each affected web product. Keep physical-device and assistive-technology checks open until observed.
