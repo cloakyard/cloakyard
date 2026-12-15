@@ -253,6 +253,23 @@ Keep notices and navigation readable with artwork paused or missing.
 | [CloakTools](products/cloaktools.md)   | Work tray, examples and sample rule        | Expand Inspect the sample rule. Keep the host and destination selectable and clearly illustrative. The folded samples and three action drawings remain artwork.                                        |
 | CloakTools                             | Install, Support, Source and License       | Open the contents disclosure and follow a long section link. Retain the anchor and focus through reflow. Preserve the exact installation command, source links, support destination and licence text.  |
 
+## Moving items
+
+The [Layers example](glass-motion.md#following-an-item-through-an-edit)
+shows how to follow an item through a move, removal and Undo. Check the
+same interaction with the original app’s controls and data before adoption.
+
+- **CloakIMG.** In Move, hide a layer and reorder two overlapping objects.
+  Preserve object identity through the change. An eye stroke belongs to
+  the list. It must never fade pixels into the exported image.
+- **CloakPDF.** In Organize, move adjacent pages with a command. Keep a
+  dragged group attached to the pointer. Settle immediately across rows.
+  Preserve staged order, page selection, rotation and last-page protection.
+  Apply remains the commit point for the document.
+- **CloakResume.** Move two similar entries using the named controls.
+  Follow the same entry and keep its fields, errors and draft together.
+  Avoid moving an active caret. Keep existing removal safeguards intact.
+
 ## Shared interruptions
 
 Use this table across every applicable row. Run the [interaction](glass-web.md#interaction-rules),

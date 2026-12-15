@@ -1356,37 +1356,37 @@ dialog:has(#picker:not([hidden])) > * {
     margin-top: 0;
   }
 }
-.review .air-check {
+.air-check {
   width: var(--thumb);
   height: var(--thumb);
   flex-basis: var(--thumb);
   margin-top: calc((1.5em - var(--thumb)) / 2);
 }
-.review .air-check[type="checkbox"] {
+.air-check[type="checkbox"] {
   border-radius: var(--glass-radius-check);
 }
 @media (forced-colors: none) {
-  .review .air-check:not(:checked, :indeterminate) {
+  .air-check:not(:checked, :indeterminate) {
     border-color: var(--boundary);
   }
-  .review .air-check::after {
+  .air-check::after {
     display: block;
     visibility: hidden;
     transform: scale(0.72);
     transition: none;
   }
-  .review .air-check:is(:checked, :indeterminate)::after {
+  .air-check:is(:checked, :indeterminate)::after {
     visibility: visible;
     transform: none;
   }
-  .review [data-edited] .air-check:checked::after {
+  [data-edited] .air-check:checked::after {
     transition: transform var(--response);
   }
-  .review .air-check[type="checkbox"]:checked::after {
+  .air-check[type="checkbox"]:checked::after {
     width: 16px;
     height: 16px;
   }
-  .review .air-check[type="radio"]:checked::after {
+  .air-check[type="radio"]:checked::after {
     width: 10px;
     height: 10px;
   }

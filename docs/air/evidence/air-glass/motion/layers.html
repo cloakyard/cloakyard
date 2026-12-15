@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Air Glass · Layers</title>
+    <link rel="stylesheet" href="../../../../../design/air/air.css" />
+    <link rel="stylesheet" href="./study.css" />
+    <link rel="stylesheet" href="./layers.css" />
+  </head>
+  <body>
+    <main class="layers">
+      <img class="art" src="../alpine.webp" alt="An alpine lake at sunset" />
+      <div class="canvas">
+        <svg class="cover" viewBox="0 0 480 225" role="img" aria-label="Alpine postcard">
+          <g id="paper" transform="rotate(-5 240 112)">
+            <path
+              fill="#fff5dc"
+              d="M34 60l30 2 55-2 97 2 43-2 76 1 94-3-2 29 3 37-3 38-55-1-92 2-106-2-97 1-42-1 2-33-2-32 2-22Z"
+            />
+          </g>
+          <g id="emblem" transform="translate(383 60) rotate(12)">
+            <circle r="58" fill="#d6542d" />
+            <circle r="51" stroke="#fff5dc" stroke-width="1.6" stroke-dasharray="1 5" fill="none" />
+            <circle cx="9" cy="-15" r="8" fill="#fff5dc" />
+            <g
+              fill="none"
+              stroke="#fff5dc"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M-35 13 -12-19 4 4 16-10 35 13Z M-22-5 -14-4 -11-8 -3-5 M-18 22h36" />
+            </g>
+          </g>
+          <g id="lettering" transform="rotate(-5 240 112)">
+            <text
+              x="224"
+              y="145"
+              text-anchor="middle"
+              fill="#152e42"
+              font-family="Georgia, 'Times New Roman', serif"
+              font-size="126"
+              font-weight="bold"
+              letter-spacing="-7"
+            >
+              Alpine
+            </text>
+          </g>
+        </svg>
+      </div>
+      <section class="raised" aria-labelledby="heading">
+        <div class="heading">
+          <h1 id="heading">Layers</h1>
+          <button id="undo" aria-label="Undo" title="Undo" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3" />
+            </svg>
+          </button>
+          <button id="redo" aria-label="Redo" title="Redo" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 4 6 6-6 6m6-6H10a6 6 0 0 0-6 6v3" />
+            </svg>
+          </button>
+        </div>
+        <div class="stack">
+          <ol aria-label="Layer order, front to back"></ol>
+          <div class="recovery" hidden></div>
+        </div>
+        <div class="order" role="group" aria-label="Selected layer">
+          <button id="up">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" /></svg
+            ><span>Up</span>
+          </button>
+          <button id="down">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7" /></svg
+            ><span>Down</span>
+          </button>
+          <button id="remove">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" /></svg
+            ><span>Remove</span>
+          </button>
+        </div>
+        <div class="announcement" role="status" aria-atomic="true"></div>
+      </section>
+    </main>
+    <template id="item">
+      <li>
+        <label class="air-check-label"
+          ><input class="air-check" type="radio" name="layer" /><span></span
+        ></label>
+        <button class="eye">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+            <path class="slash" d="M3 3l18 18" pathLength="1" />
+          </svg>
+        </button>
+      </li>
+    </template>
+    <script type="module" src="./layers.mjs"></script>
+  </body>
+</html>

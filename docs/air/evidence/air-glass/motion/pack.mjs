@@ -7,15 +7,17 @@ const moduleURL = (source) =>
   "data:text/javascript;base64," + Buffer.from(source).toString("base64");
 const timing = moduleURL(await read(air + "motion.mjs"));
 const presence = moduleURL((await read(air + "presence.mjs")).replace("./motion.mjs", timing));
-const review = process.argv.includes("--review");
-const script = (await read(review ? "review.mjs" : "study.mjs"))
+const modes = ["--review", "--recovery", "--layers"].filter((flag) => process.argv.includes(flag));
+if (modes.length > 1) throw new Error("Choose one study at a time");
+const recovery = modes[0] === "--recovery";
+const example = modes.length && !recovery ? modes[0].slice(2) : "study";
+const script = (await read(example + ".mjs"))
   .replace(air + "motion.mjs", timing)
   .replace(air + "presence.mjs", presence);
 const tokens = await read(air + "air.css"),
   css = await read("study.css");
-const recovery = process.argv.includes("--recovery");
-if (review && recovery) throw new Error("Choose either --review or --recovery");
-const html = (await read(review ? "review.html" : "index.html"))
+const extra = example === "layers" ? await read("layers.css") : "";
+const html = (await read(example === "study" ? "index.html" : example + ".html"))
   .replace("<body>", recovery ? '<body data-example="recovery">' : "<body>")
   .replace(
     "Air Glass · Motion study",
@@ -27,13 +29,14 @@ const html = (await read(review ? "review.html" : "index.html"))
   )
   .replace(/<link[^>]*air.css"[^>]*>/, () => "<style>" + tokens + "</style>")
   .replace(/<link[^>]*study.css"[^>]*>/, () => "<style>" + css + "</style>")
+  .replace(/<link[^>]*layers.css"[^>]*>/, () => "<style>" + extra + "</style>")
   .replace(
-    /<script type="module" src="\.\/(?:study|review).mjs"><\/script>/,
+    /<script type="module" src="\.\/(?:study|review|layers).mjs"><\/script>/,
     () => '<script type="module">' + script + "</script>",
   );
 if (
   !process.argv[2]?.endsWith(".html") ||
-  ["index.html", "review.html"].some(
+  ["index.html", "review.html", "layers.html"].some(
     (file) => resolve(process.argv[2]) === resolve(import.meta.dirname, file),
   )
 )

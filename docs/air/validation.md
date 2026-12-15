@@ -459,6 +459,36 @@ byte. Physical devices, delivered frame times, WebKit and assistive
 technology still need separate verification.
 No reference control or product implementation changed.
 
+### Air Glass layer moves
+
+**Review 27 · Keeping track of the selected item.** The
+[postcard study](evidence/air-glass/stack.mp4) moves the orange emblem
+above the lettering and behind the paper. It then hides, shows, removes
+and restores it. The 6.5-second recording samples scripted Chromium frames
+at 60fps. The list moves independently of the artwork. Selection and
+visibility change without waiting for a frame or blocking another command.
+
+In the first pass, a neighbouring row crossed the removal message and
+Undo announced the original removal. The revised example reveals the
+message as the row clears its space and announces the restored item and
+position. A short split window also left too little space for the preview.
+Only the list now scrolls there, keeping the selected layer in view and
+the history and move controls stationary.
+
+The [browser check](evidence/air-glass/motion/verify-layers.mjs) passed
+160 layouts across the 14 inspection sizes and six extra windows at
+320×320, 535×320, 536×499, 536×500, 767×640 and 768×640. Each ran with
+mouse and touch in both themes at 100% and 200% text. The checks cover
+44px targets, interrupted movement and eye strokes, document order,
+keyboard selection, hidden layer restoration, empty state, Redo after
+selection, reduced motion, forced colours and offline loading.
+
+The editor’s 868 viewport combinations and the separate image review
+checks also passed. The [product scenarios](../../design/air/glass-scenarios.md#moving-items)
+are proposals. This test covers a small command-driven list. Real drag
+gestures, long or virtual lists, screen readers, WebKit, physical devices
+and production document history remain unverified here.
+
 ## Air 1.11.4 · 2026-12-15
 
 The [phone and tablet motion review](evidence/2026-12-15-motion.md) includes the

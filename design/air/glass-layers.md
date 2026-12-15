@@ -94,6 +94,12 @@ An anchored picker or submenu adds no scrim.
    focus outline into view within its owning surface. A thumb,
    tick, badge or pressed face never needs a global level.
 
+**Moving a list row.** Keep the [selected row](glass-motion.md#following-an-item-through-an-edit)
+above its neighbour inside the scrolling list. Keep the row’s controls
+with their label. Clip the travel at the list boundary so the moving
+surface cannot cover the stationary commands. An inline removal message
+uses the space the item left. The editor’s document order changes separately.
+
 ## When layers change
 
 - **Opening.** Close unrelated hints, menus and drag previews first. Make

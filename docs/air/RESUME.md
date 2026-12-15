@@ -11,6 +11,12 @@ resolve them against the latest checkpoint and source before repeating work.
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
+Review 27 follows [one layer through a move, removal and Undo](evidence/air-glass/stack.mp4).
+Open the [Layers example](../../design/air/glass-motion.md#try-the-study)
+and check the [results](validation.md#air-glass-layer-moves).
+The [app scenarios](../../design/air/glass-scenarios.md#moving-items)
+carry this interaction into IMG, PDF and Resume for later product checks.
+
 Review 26 adds [motion inside six controls](evidence/air-glass/feedback.mp4).
 Try the [editor and checklist](../../design/air/glass-motion.md#try-the-study).
 The [browser checks](validation.md#air-glass-control-feedback) interrupt a

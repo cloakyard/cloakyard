@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Reviews 24–25 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 27 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -339,6 +339,7 @@ off around the exact value. The label, rail and hit area stay still.
 
 [Watch the 9.7-second study](../../docs/air/evidence/air-glass/motion.mp4) ·
 [See six more controls in motion](../../docs/air/evidence/air-glass/feedback.mp4) ·
+[Watch a layer move and return](../../docs/air/evidence/air-glass/stack.mp4) ·
 [Try the offline example](glass-motion.md#try-the-study) ·
 [Motion for every component](glass-motion.md#component-review)
 
@@ -355,6 +356,9 @@ off around the exact value. The label, rail and hit area stay still.
   radio dot in place and fold a picker chevron over 120ms. Give a Reset
   or confirmed progress increase 180ms along its rail. Follow the
   [interruption rules](glass-motion.md#feedback-inside-a-control) on new input.
+- **Reordering.** After Up or Down, [follow the selected row](glass-motion.md#following-an-item-through-an-edit)
+  into place over 180ms. Keep the commands within reach. Undo can reverse
+  a move at any point. Change the document and reading order immediately.
 - **Stillness.** At rest, stop. Under reduced motion or forced colours,
   use the final shape immediately, including during an interrupted gesture.
   Never make movement the only way to understand a change.

@@ -137,6 +137,24 @@ the new state should be readable immediately with no unfinished movement.
   from 480px wide, show the checks and decision alongside each other.
   Allow vertical scrolling for enlarged text. Keep every mark in its row.
 
+### Reordering and recovery
+
+Try the [Layers example](glass-motion.md#following-an-item-through-an-edit)
+with a pointer, touch and keyboard. Check both directions.
+
+- Move Emblem to the front. The selected radio travels with the label,
+  the eye remains independently operable and the document updates once.
+  Undo during the move. The row must turn from its current position.
+- Hide Emblem, remove it and undo. Confirm its previous order and hidden
+  state. The announcement names the restored layer and position. Keep
+  recovery available after the last layer disappears.
+- Change the selected radio after Undo. Redo should remain available until
+  the next document edit. Verify focus and positioning at both boundaries.
+- At 320×320 and 535×320 with enlarged text, keep the artwork visible
+  above the scrolling list. At 536×320 place it alongside the inspector.
+  Keep history and move actions outside the scroll region. Give each row
+  label and eye a separate target at least 44px high.
+
 ### Control edges and focus
 
 Start with [the tablet at 100% text](glass-web.md#press-drag-and-release).

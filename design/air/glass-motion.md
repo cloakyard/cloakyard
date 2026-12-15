@@ -111,6 +111,39 @@ on contact. Avoid adding a bounce or a moving label. For an export with
 no measurable fraction, keep the [phase and Stop action](glass-web.md#recovering-an-export)
 visible. A running timer cannot tell how much work has finished.
 
+### Following an item through an edit
+
+[Watch the 6.5-second Layers study](../../docs/air/evidence/air-glass/stack.mp4).
+Follow the orange emblem as it passes in front of the lettering and behind
+the paper. The postcard changes on the command. In the inspector the same
+selected row travels to its new position. The person tapping Down twice
+can keep their thumb in one place.
+
+1. **Move a neighbour.** Commit the new order, keep the selected item’s
+   identity and announce its new position immediately. Measure the visible
+   rows before and after the change. Translate only the displaced rows to
+   their destinations over 180ms with ease-out. Paint the selected row
+   above its neighbour. Keep Up, Down, Remove, Undo and Redo fixed.
+2. **Reverse.** A second command starts from the visible positions. Undo
+   can reverse the move while it is happening. Never visit an intermediate
+   selection or enter it into history. While dragging, keep the dragged
+   item attached to the pointer. Apply the row transition only on commit.
+3. **Hide and show.** Change the artwork and accessible state at once.
+   Draw or retract the slash through the eye in 120ms. Keep the eye’s
+   position fixed. Hiding a layer preserves its place and selection.
+4. **Remove and restore.** Retire the removed row and its targets immediately.
+   Put focus on persistent Undo. Let the neighbours close the gap before
+   the removal message becomes visible in the freed space. Announce the
+   result on commit. Undo restores the original position, visibility and
+   selection. Redo follows the same path. A new edit clears Redo.
+
+**Keep the destination in view.** If moving the item requires scrolling,
+reveal it directly. Settle on resize, keyboard focus entering a moving
+row, reduced motion or forced colours. Use an immediate update for search,
+long jumps or a move across a wrapped grid. Avoid sweeping across unrelated
+items. The [app examples](glass-scenarios.md#moving-items) retain their
+own rules for Apply, history and deletion.
+
 ### Opening and interruption
 
 Follow the [layer order](glass-layers.md#when-layers-change) for the full
@@ -167,7 +200,7 @@ The table defines the intended behaviour. The examples below exercise a subset.
 | Dialog / sheet                   | Reverse during entry, resize and close a nested layer.                                | Draft, focus ownership, scroll and safe insets.    |
 | Popover / context menu / tooltip | Reveal from the anchor. Hover hints wait 400ms. Keyboard hints appear immediately.    | Trigger and command order.                         |
 | Notices / toast / progress       | Reveal once. Ease confirmed increases. Correct a smaller count immediately.           | Real progress, recovery action and announcements.  |
-| Lists / layers / history         | Update order or selection directly. Move only the dragged item with the hand.         | Reading order, viewport and active row identity.   |
+| Lists / layers / history         | Follow the hand on drag. Slide displaced rows on commit. Reverse on Undo.             | Item identity, command positions and focus.        |
 | Upload / drop zone               | Show the drop target immediately. A confirmed completion may settle once.             | File identity, cancellation and truthful progress. |
 | Rich writing                     | Reveal the formatting popup at the selection.                                         | Text runs, caret, composition and line breaks.     |
 | Signature / drawing              | Follow the pen sample immediately. Use contact feedback on tools only.                | Stroke geometry, pressure and output.              |
@@ -188,6 +221,7 @@ a browser. No server, app checkout or network connection is needed to use it.
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-recovery.html --recovery
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-review.html --review
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-layers.html --layers
 ```
 
 The second file opens at a simulated [JPEG failure](glass-web.md#recovering-an-export).
@@ -199,6 +233,12 @@ The third file is a separate [image review](../../docs/air/evidence/air-glass/mo
 example. Check Framing, then activate All checks. Clear one item to
 return to a mixed parent. Use arrow keys to change the decision. This
 example counts only the boxes you check and never starts an export.
+
+The [Layers example](../../docs/air/evidence/air-glass/motion/layers.html)
+uses a local postcard. Press Down, then Undo while Emblem moves. Toggle
+its eye, remove it and undo the removal. It should return hidden in the
+same slot. This study uses buttons and native radios. Its three layers,
+history and artwork exist only in the example. It has no drag or export.
 
 - **Desktop.** Drag Exposure past zero, reverse, then press Escape while
   holding. Watch the [decimal point and unit](glass-web.md#reading-the-controls)
@@ -233,12 +273,18 @@ The same `CHROME_PATH` and `PLAYWRIGHT_MODULE` overrides as the plate renderer a
 ```sh
 node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/feedback.mjs /tmp/air-glass-motion.html /tmp/air-glass-review.html
+node docs/air/evidence/air-glass/motion/verify-layers.mjs /tmp/air-glass-layers.html
 ```
 
 The [second check](../../docs/air/evidence/air-glass/motion/feedback.mjs)
 pauses the switch, chevron, signed rails, marks and progress fill between
 frames. It tests interruption, keyboard focus, reduced motion, forced colours
 and [review layout](glass-coverage.md#control-motion-checks) at two text sizes.
+
+The [Layers check](../../docs/air/evidence/air-glass/motion/verify-layers.mjs)
+compares document and list order during a move, reverses a moving row and
+eye stroke, removes and restores hidden artwork, and checks [history and
+target placement](glass-coverage.md#reordering-and-recovery).
 
 The first check compares the inspector, sheet, dialog and picker to the
 [type roles](glass-web.md#typography) and [control scale](glass-proportions.md#the-scale).
