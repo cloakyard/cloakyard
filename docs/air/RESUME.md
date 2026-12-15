@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 29 compares [touch on phone and tablet](evidence/air-glass/touch.mp4)
+with [Glassloom's simulator and Rust evidence](../../design/air/glass-motion.md#touch-compared-with-glassloom)
+at `51a415b`. Try dragging Vivid, touching the edge of Exposure and moving
+slightly on the Preview label. Review the [touch checks](validation.md#air-glass-touch-interactions)
+before physical-device testing. The study remains separate from production.
+
 Review 28 compares [the previous and refined glass](evidence/air-glass/finish.png).
 Use Glassloom `100ba76` for the offline plates. The [composition rules](../../design/air/glass-rendering.md#compose-the-face)
 reserve lighter tints for measured illustrations. The [live examples](../../design/air/glass-motion.md#try-the-study)

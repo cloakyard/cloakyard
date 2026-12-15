@@ -184,6 +184,13 @@ action and the selected format. The file name sits in a shallow recess.
   outline. Resting thumbs use a small local highlight on an opaque fill.
   Use the resting treatment throughout for reduced transparency.
 
+In the [touch example](glass-motion.md#touch-compared-with-glassloom),
+the selected face takes 32% `surface` over the protected strip during a
+finger drag. The filled thumb takes 38% of its ordinary colour over the
+track. Both retain their rims. These percentages apply only to the
+moving parts. Leave the strip's backing and the foreground at full
+strength. The optical plates keep their separate shader revision.
+
 The [earlier size comparison](../../docs/air/evidence/air-glass/proportions.png)
 holds a 44px field, type and row centres fixed to isolate individual parts.
 For the current phone, tablet and desktop drawings, use the

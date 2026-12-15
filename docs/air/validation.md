@@ -1,5 +1,36 @@
 # Air refresh — validation evidence
 
+## Air Glass touch interactions
+
+Review 29 pairs [an 11.5-second replay](evidence/air-glass/touch.mp4)
+with the [Glassloom comparison](../../design/air/glass-motion.md#touch-compared-with-glassloom).
+The reference for touch is development revision `51a415b`. The optical
+plates below still use `100ba76`. The film uses the same Chromium touch
+paths on review 28 and the refined example. Rings show contact. Frames
+are sampled and assembled at 24 fps, with pauses for inspection.
+
+| Gesture in the packed editor | Review 28 | Review 29 |
+| --- | --- | --- |
+| Move Vivid 45px towards Warm | The face stays put and the other slot shades in | The face follows 45px. The marker stays with Vivid until release. |
+| Touch Exposure 9px right of centre | 0.2 EV on contact | 0.0 EV on contact and after returning to the grab point |
+| Tap Preview initially off with 5px of movement on the label | Remains off | Turns on once |
+| Flick horizontally, then immediately tap Adjust | Zero of eight clicks | Eight of eight clicks |
+
+The last probe used a 320 × 568 dark window, four immediate taps and
+four 80ms taps. Both builds received all eight down and up pairs. The
+old build recovered when the finger paused for 130ms before release.
+The revision cancels the browser's default move only after a one-finger
+horizontal edit takes over. It never synthesises a button click.
+
+The [repeatable touch checks](evidence/air-glass/motion/touch.mjs) passed
+at 320 × 568, 390 × 844, 768 × 1024 and 1024 × 768 in both appearances.
+They include interruption by reduced motion, mouse use on the same
+screen, switching tabs, drag reversal, cancellation, keyboard handoff and
+a 200% text scroll on the small phone. We also inspected the held controls
+at 390 × 844, 820 × 1100, 1280 × 800 and 1600 × 960. Chromium emulation
+does not establish physical latency, finger comfort, browser gesture
+arbitration on iOS or Android, or assistive technology behaviour.
+
 ## Air Glass for web · material review
 
 Review 28 compares [the earlier and refined glass](evidence/air-glass/finish.png).

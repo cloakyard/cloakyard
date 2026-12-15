@@ -242,9 +242,9 @@ button.face::before {
   min-width: var(--target);
   overflow-wrap: anywhere;
   padding: 0;
-  touch-action: pan-y;
 }
 :is([role="tab"], [role="radio"]) {
+  touch-action: pan-y pinch-zoom;
   position: relative;
   /* Keep the descenders above the mark when users enlarge the type. */
   min-height: max(var(--target), 1.4em + 20px);
@@ -296,7 +296,8 @@ button.face.primary {
     var(--elevation),
     0 0 0 6px var(--air-surface);
 }
-.selection::after {
+.selection::after,
+[data-gliding] > :is([aria-checked="true"], [aria-selected="true"])::after {
   content: "";
   position: absolute;
   left: calc(50% - var(--marker-width) / 2);
@@ -305,6 +306,27 @@ button.face.primary {
   height: var(--marker-height);
   background: var(--air-accent);
   border-radius: var(--glass-radius-full);
+}
+/* During a touch drag the single mark stays below the committed label.
+   The face keeps its slot width and cannot intercept the next hit. */
+[data-gliding] .selection::after {
+  display: none;
+}
+[data-gliding] > :is([aria-checked="true"], [aria-selected="true"])::after {
+  pointer-events: none;
+  box-shadow: 0 0 0 1px var(--air-surface);
+}
+.selection::before {
+  transition:
+    background-color var(--response),
+    box-shadow var(--response);
+}
+[data-lifted] .selection::before {
+  --fill: color-mix(in srgb, var(--air-surface) 32%, transparent);
+  --elevation: var(--glow), 0 2px 8px var(--shadow);
+}
+[data-lifted] .selection::after {
+  box-shadow: 0 0 0 1px var(--air-surface);
 }
 :is([role="radio"][aria-checked="false"], [role="tab"][aria-selected="false"]).candidate::before {
   background: var(--air-surface-hover);
@@ -507,6 +529,8 @@ input[type="number"]:focus,
   display: flex;
   align-items: center;
   padding: 0 calc(var(--travel-width) / 2);
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
 }
 input[type="range"] {
   position: absolute;
@@ -515,8 +539,9 @@ input[type="range"] {
   height: 100%;
   appearance: none;
   margin: 0;
-  cursor: pointer;
-  touch-action: pan-y;
+  /* The whole row tracks the finger. The native input still owns focus,
+     keys and assistive input, without a competing native touch drag. */
+  pointer-events: none;
   opacity: 0;
 }
 input[type="range"]::-webkit-slider-thumb {
@@ -600,7 +625,7 @@ input[type="range"]::-moz-range-thumb {
     transform var(--response),
     border-radius var(--response);
 }
-input:focus-visible + .rail .knob {
+.range:not([data-finger]) input:focus-visible + .rail .knob {
   outline: 2px solid var(--air-accent);
   outline-offset: 3px;
   border-radius: 50%;
@@ -611,7 +636,7 @@ input:focus-visible + .rail .knob {
   font: inherit;
   margin: 4px 0;
   border-radius: var(--glass-radius-row);
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 .track {
   position: relative;
@@ -679,6 +704,18 @@ input:focus-visible + .rail .knob {
 [data-contact="hold"] .knob::before {
   --stretch: var(--hold-scale);
 }
+[data-finger] .knob::before {
+  background: color-mix(in srgb, var(--lens) 38%, transparent);
+  box-shadow:
+    var(--glow),
+    0 2px 5px var(--shadow);
+}
+:where([data-finger])[data-contact="hold"] .knob::before {
+  --stretch: var(--press-scale);
+}
+:where([data-finger])[data-contact="move"] .knob::before {
+  --stretch: calc(var(--press-scale) + (var(--move-scale) - var(--press-scale)) * var(--pull, 0));
+}
 [data-drag] .knob {
   transition: none;
 }
@@ -743,6 +780,13 @@ button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::
   [role="option"]:hover {
     background: var(--air-surface-hover);
   }
+}
+[data-gliding]
+  > :is([role="radio"][aria-checked="false"], [role="tab"][aria-selected="false"]):is(
+    .candidate,
+    :hover
+  )::before {
+  background: transparent;
 }
 #discard:is([data-down], :active:focus-visible),
 #reset:is([data-down], :active:focus-visible),
@@ -1472,6 +1516,12 @@ dialog:has(#picker:not([hidden])) > * {
     --stretch: 1;
     transform: none;
     background: var(--lens);
+    box-shadow: 0 1.5px 4px var(--shadow);
+  }
+  [data-lifted] .selection::before {
+    --fill: var(--air-surface);
+    --elevation: var(--rim), 0 2px 6px var(--shadow);
+    transition: none;
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {

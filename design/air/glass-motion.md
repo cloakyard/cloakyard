@@ -45,7 +45,8 @@ short enough for that frame. Measure on the intended hardware.
    Add 4px of width on contact and up to 6px during travel. Keep its height. Clip the local highlight to the lens. Move the
    centre directly with the value, including on reversal. Leave the
    hit target and mapping alone. A switch travels 18px on compact layouts and 20px elsewhere.
-3. **Pause.** After one press interval without movement, ease to 2px wider than rest.
+3. **Pause.** After one press interval without horizontal movement, settle
+   at 4px wider than rest under a finger or 2px wider with a mouse.
    A new sample takes over from the visible width. Keep a switch’s confirmed
    state until release. A continuous range updates its draft throughout.
 4. **Up.** Clear the highlight immediately and settle to the resting diameter.
@@ -57,6 +58,57 @@ short enough for that frame. Measure on the intended hardware.
 [switch reversals][turn] compare early and late turns and its [sheet study][sheet]
 tracks focus separately from the surface. Use those tests on the web.
 The distances and timings above are the Air Glass proposal.
+
+### Touch compared with Glassloom
+
+[Watch the 11.5-second comparison](../../docs/air/evidence/air-glass/touch.mp4).
+The circles show the same contact points in review 28 and review 29. Watch
+the blue mark under Vivid, the number beside Exposure and the last tap on
+the Preview label. These are sampled browser frames with edited timing.
+
+[![Previous and refined Air Glass. The selection follows a finger, the touched slider stays at zero and a slightly drifting tap enables Preview.](../../docs/air/evidence/air-glass/contact.png)](../../docs/air/evidence/air-glass/touch.mp4)
+
+Glassloom's [touch study][touch] records Apple's standard SwiftUI controls
+on an iPhone 17 Pro simulator with iOS 26.2 at 3×. We reviewed the
+[five-frame comparison][strip], [width measurements][scores] and
+[Rust slider][strain] at development revision `51a415b`.
+The simulator widths below are optical cross-sections in points. Air uses
+CSS pixels for the painted geometry. Compare how each control changes
+through the gesture. Keep the [web sizes](glass-proportions.md#the-scale)
+and targets for the current layout.
+
+| Control | Glassloom simulator observation                                                                                                 | Air Glass decision                                                                                                                        |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Button  | The 118pt face reaches 134pt on touch. It stays at 118pt with Reduce Motion.                                                    | Keep the face still so adjacent actions never collide. Change its tone and shadow. Activate on one valid click.                           |
+| Picker  | The 75.3pt selection becomes a clear lens about 103pt wide in travel.                                                           | Let the glass clear and travel under the finger. Keep its width equal to one slot. The blue mark identifies the committed choice.         |
+| Slider  | Width goes from 35 to 55.7pt on contact, 58.7pt moving, then 55.7pt held.                                                       | A compact 20px thumb lifts to 24px, reaches 26px in travel and holds at 24px. Keep the rail visible through the lens.                     |
+| Switch  | The [switch study][turn] measures a 37pt resting core and a 58pt lifted rim. [Rust][switch-release] distinguishes tap and drag. | A tap anywhere on the row toggles once. Only a drag starting on the track previews a side. Use the release position for the final choice. |
+
+Use the **actual pointer type** on hybrid devices. A mouse on a touch
+laptop keeps the pointer behaviour. A finger can start a horizontal edit
+after moving at least 6px and farther sideways than vertically. Keep a
+vertical scroll and a two-finger pinch available. Only a recognised
+one-finger edit may consume horizontal movement. After a flick the next
+tap must reach its own target.
+
+**Keep the grab point.** Touching the edge of a thumb preserves the
+starting value. Map horizontal distance from that contact onto the rail,
+then apply the native step and bounds. A tap elsewhere on the rail seeks
+on release. Scrolling across it leaves the draft intact. Keep keyboard
+focus and assistive input on the native range.
+
+**Stretch the rim only.** The Rust thumb remembers signed travel with a
+95ms decay. In the web example, decay the previous horizontal travel by
+`exp(−elapsedMs / 95)` and add the latest signed displacement. Clamp to
+±45px. Its absolute fraction of 45 controls the last 2px of width. Reversal
+unwinds the stretch. Ignore vertical jitter. Stop sampling when still.
+The value, label, thumb centre and fill never inherit this easing.
+
+Reduced motion keeps the resting diameter and removes the travelling
+selection. Keep direct editing and immediate state changes. Reduced
+transparency and increased contrast use opaque faces. Forced colours
+also preserve the system indicator. Check physical touch separately from
+the [browser replays](glass-coverage.md#touch-gesture-checks).
 
 ### Switching tabs and presets
 
@@ -71,8 +123,12 @@ while moving and immediately after reversing.
    Keep labels and hit rectangles stationary. Preserve the selection on resize.
 2. **Commit on input.** Update the panel, selected value, accessible state
    and keyboard focus in the same event. A tab controls its labelled panel.
-   An exclusive preset group retains radio semantics. When previewing a
-   reversible preset, leave the current highlight in place until release.
+   An exclusive preset group retains radio semantics. During preview leave
+   the accessible choice, blue mark and active tab panel in place.
+   Dragging the selected face with a finger on a single row moves the
+   glass directly between the two end slots. Starting elsewhere gives
+   ordinary candidate feedback. On release settle from the visible
+   position. On cancellation return to the original slot.
 3. **Slide the glass.** Move the face and mark together behind the labels
    over 180ms using Air’s ease-out curve. Keep width, height and corner
    radius fixed. Crossing a slot never activates it. If the user reverses
@@ -274,6 +330,7 @@ The same `CHROME_PATH` and `PLAYWRIGHT_MODULE` overrides as the plate renderer a
 node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/feedback.mjs /tmp/air-glass-motion.html /tmp/air-glass-review.html
 node docs/air/evidence/air-glass/motion/verify-layers.mjs /tmp/air-glass-layers.html
+node docs/air/evidence/air-glass/motion/touch.mjs /tmp/air-glass-motion.html
 ```
 
 The [second check](../../docs/air/evidence/air-glass/motion/feedback.mjs)
@@ -340,6 +397,11 @@ Stop work when idle or hidden. If the material is expensive, switch to
 the opaque face while keeping the same input response. Repeat in WebKit,
 with a screen reader, enlarged text, reduced motion and forced colours.
 
+[touch]: https://github.com/cloakyard/glassloom/blob/51a415bac1aae997d4c859c40ce15944e11f718b/docs/research.md#press-drag-and-release
+[strip]: https://github.com/cloakyard/glassloom/blob/51a415bac1aae997d4c859c40ce15944e11f718b/evidence/interaction/ios/comparison.png
+[scores]: https://github.com/cloakyard/glassloom/blob/51a415bac1aae997d4c859c40ce15944e11f718b/evidence/interaction/ios/results.json
+[strain]: https://github.com/cloakyard/glassloom/blob/51a415bac1aae997d4c859c40ce15944e11f718b/crates/glassloom/src/slider.rs#L87-L130
+[switch-release]: https://github.com/cloakyard/glassloom/blob/51a415bac1aae997d4c859c40ce15944e11f718b/crates/glassloom/src/switch.rs#L175-L204
 [lift]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#slider-lift-recoil-and-release
 [turn]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#switch-reversals-and-reduce-motion
 [sheet]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#sheet-motion-and-focus

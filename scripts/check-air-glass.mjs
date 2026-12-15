@@ -88,7 +88,8 @@ const dimensions = {
   "Checkbox or radio": (s) => s.choice,
   "Switch track": (s) => [s.switchWidth, s.switchHeight].join("×"),
   "Resting thumb": (s) => s.thumb,
-  "Press / travel / hold widths": (s) => [s.pressed, s.travelling, s.held].join(" / "),
+  "Thumb press / max travel": (s) => [s.pressed, s.travelling].join(" / "),
+  "Held with finger / mouse": (s) => [s.pressed, s.held].join(" / "),
   "Slider rail": (s) => s.track,
   "Measured progress": (s) => s.progress,
 };

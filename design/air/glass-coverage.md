@@ -155,6 +155,28 @@ the new state should be readable immediately with no unfinished movement.
   from 480px wide, show the checks and decision alongside each other.
   Allow vertical scrolling for enlarged text. Keep every mark in its row.
 
+### Touch gesture checks
+
+Run the [finger replay](../../docs/air/evidence/air-glass/motion/touch.mjs)
+on the [packed editor](glass-motion.md#verification). Compare the
+[recording](../../docs/air/evidence/air-glass/touch.mp4) at 320 × 568,
+390 × 844, 768 × 1024 and 1024 × 768 in both appearances.
+
+- Drag Vivid 45px, return to 20px, then move to 45px. Keep its width
+  constant and its mark on Vivid. Cancel and check the original image.
+  Repeat with a mouse on the same screen. Only touch lifts the selection.
+- Change to reduced motion during the drag. Release over another choice.
+  Keep the original choice. A new drag can commit without travelling glass.
+  Flick a preset and tap Adjust immediately. Check that the first tap opens it.
+- Grab Exposure 9px off centre. Move a quarter of the rail either side
+  of the grab point, then cancel. Expect 0, +1, −1 and 0 EV. Check the
+  number, thumb centre and accessible value. At 200% text on the small
+  phone, start a vertical scroll on the bare rail. Keep the draft intact.
+- Move 5px while tapping the Preview label. Expect one toggle. Drag the
+  switch across the midpoint and back, release on each side and cancel.
+  Keep the last confirmed value on interruption. Slide off Export before
+  releasing. Check that the dialog stays closed.
+
 ### Reordering and recovery
 
 Try the [Layers example](glass-motion.md#following-an-item-through-an-edit)

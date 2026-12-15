@@ -115,12 +115,32 @@ function cancelGesture() {
   gesture?.end(false);
 }
 function contact(element, start, { capture = true, lift = false } = {}) {
-  let timer, holdAfter;
+  let timer, holdAfter, lifting;
+  // A fast horizontal edit can start browser momentum and consume the
+  // next tap. Intercept only that single-finger move on its owning control.
+  // Leave vertical pans, pinch zoom, taps and native clicks to the browser.
+  if (capture) {
+    element.addEventListener(
+      "touchmove",
+      (event) => {
+        if (
+          event.cancelable &&
+          event.touches.length === 1 &&
+          gesture?.element === element &&
+          gesture.horizontal
+        )
+          event.preventDefault();
+      },
+      { passive: false },
+    );
+  }
   function phase(state) {
     clearTimeout(timer);
-    if (!lift) return;
+    if (!lifting) return;
     if (!state) {
       delete element.dataset.contact;
+      delete element.dataset.finger;
+      element.style.removeProperty("--pull");
       return;
     }
     element.dataset.contact = state;
@@ -132,7 +152,12 @@ function contact(element, start, { capture = true, lift = false } = {}) {
     if (!interaction) return;
     const id = event.pointerId;
     if (capture) element.setPointerCapture(id);
-    if (lift) holdAfter = pressTime();
+    const touch = event.pointerType === "touch";
+    lifting = lift && interaction.lift !== false;
+    if (lifting) {
+      holdAfter = pressTime();
+      element.toggleAttribute("data-finger", touch);
+    }
     phase("press");
     const controller = new AbortController();
     function on(name, fn) {
@@ -149,10 +174,33 @@ function contact(element, start, { capture = true, lift = false } = {}) {
       gesture = undefined;
       phase();
       if (element.hasPointerCapture(id)) element.releasePointerCapture(id);
-      interaction.end(valid, release);
+      interaction.end(valid, release, owner.horizontal);
     }
-    gesture = { end };
+    const owner = { end, element, horizontal: false };
+    gesture = owner;
+    let previous = event,
+      travel = 0;
     on("pointermove", (e) => {
+      // Let a vertical pan become a scroll. A few pixels of fingertip
+      // drift must not turn a tap into a drag or keep a resting lens moving.
+      if (touch && capture && !owner.horizontal) {
+        const dx = Math.abs(e.clientX - event.clientX);
+        if (dx < 6 || dx <= Math.abs(e.clientY - event.clientY)) return;
+      }
+      owner.horizontal = true;
+      if (lifting && touch) {
+        const delta = e.clientX - previous.clientX;
+        if (!delta) return;
+        // As in GlassSliderThumb::move_at, reversing unwinds signed
+        // travel. Only the last 2px of width depend on this sample.
+        travel = clamp(
+          travel * Math.exp(-Math.max(0, e.timeStamp - previous.timeStamp) / 95) + delta,
+          -45,
+          45,
+        );
+        previous = e;
+        element.style.setProperty("--pull", Math.abs(travel) / 45);
+      }
       phase("move");
       interaction.move?.(e);
     });
@@ -194,8 +242,9 @@ for (const button of document.querySelectorAll(
             "data-down",
             button.contains(document.elementFromPoint(e.clientX, e.clientY)),
           ),
-        end: (valid) => {
-          cancelled = !valid;
+        end: (valid, release) => {
+          cancelled =
+            !valid || !button.contains(document.elementFromPoint(release.clientX, release.clientY));
           delete button.dataset.down;
         },
       };
@@ -222,6 +271,8 @@ function choices(group, initial, commit, tryLook) {
     const target = items[selected].getBoundingClientRect();
     const from = highlight.getBoundingClientRect();
     flight?.cancel();
+    delete group.dataset.gliding;
+    highlight.style.removeProperty("transform");
     if (!target.width) return;
     const x = target.left - origin.left,
       y = target.top - origin.top;
@@ -251,6 +302,7 @@ function choices(group, initial, commit, tryLook) {
       });
   }
   const observer = new ResizeObserver(() => {
+    if (gesture?.element === group) cancelGesture();
     const first = items[0];
     group.toggleAttribute(
       "data-wrapped",
@@ -260,7 +312,10 @@ function choices(group, initial, commit, tryLook) {
   });
   observer.observe(group);
   observer.observe(items[0]);
-  instantSelection.addEventListener("change", () => flight?.cancel());
+  instantSelection.addEventListener("change", () => {
+    if (gesture?.element === group) cancelGesture();
+    flight?.cancel();
+  });
   function choose(index) {
     if (index === selected) return;
     const animate = selected !== undefined;
@@ -285,6 +340,7 @@ function choices(group, initial, commit, tryLook) {
     }[e.key];
     if (to === undefined) return;
     e.preventDefault();
+    if (gesture?.element === group) cancelGesture();
     choose((to + items.length) % items.length);
     items[selected].focus();
   });
@@ -293,9 +349,39 @@ function choices(group, initial, commit, tryLook) {
       if (e.detail === 0) choose(i);
     };
   }
-  const indexAt = (e) => items.indexOf(document.elementFromPoint(e.clientX, e.clientY));
+  const indexAt = (e) => {
+    const item = document.elementFromPoint(e.clientX, e.clientY)?.closest("button");
+    return item && !item.matches(':disabled,[aria-disabled="true"]') ? items.indexOf(item) : -1;
+  };
   contact(group, (e) => {
-    if (!items.includes(e.target)) return;
+    const first = indexAt(e);
+    if (first < 0) return;
+    // A finger can lift the selected face. Keep the mark on the confirmed
+    // choice and the text in its slot until release, including on reversal.
+    const follow =
+      e.pointerType === "touch" &&
+      first === selected &&
+      !instantSelection.matches &&
+      !group.hasAttribute("data-wrapped");
+    if (follow) group.dataset.lifted = "";
+    let glide;
+    function followFinger(event) {
+      if (!glide) {
+        const left = items[selected].getBoundingClientRect().left;
+        const ends = [items[0], items.at(-1)].map(
+          (item) => item.getBoundingClientRect().left - left,
+        );
+        glide = {
+          min: Math.min(...ends),
+          max: Math.max(...ends),
+          offset: highlight.getBoundingClientRect().left - left,
+        };
+        flight?.cancel();
+        group.dataset.gliding = "";
+      }
+      const x = clamp(glide.offset + event.clientX - e.clientX, glide.min, glide.max);
+      highlight.style.transform = "translateX(" + x + "px)";
+    }
     let last = -1;
     function visit(index) {
       if (last === index) return;
@@ -303,13 +389,18 @@ function choices(group, initial, commit, tryLook) {
       items.forEach((item, i) => item.classList.toggle("candidate", index === i));
       tryLook?.(index === -1 ? selected : index);
     }
-    visit(indexAt(e));
+    visit(first);
     return {
-      move: (e) => visit(indexAt(e)),
+      move: (event) => {
+        if (follow) followFinger(event);
+        visit(indexAt(event));
+      },
       end: (valid, release) => {
         const i = valid ? indexAt(release) : -1;
+        delete group.dataset.lifted;
         visit(-1);
         if (i >= 0 && i !== selected) choose(i);
+        else if (glide) place(true);
         if (group.contains(document.activeElement)) items[selected].focus({ preventScroll: true });
       },
     };
@@ -341,20 +432,23 @@ contact(
     const track = preview.querySelector(".track");
     const { left, width, height } = track.getBoundingClientRect();
     const travel = width - height;
+    const onTrack = e.clientX >= left && e.clientX <= left + width;
     function pos(x) {
       return clamp(x - left - height / 2, 0, travel);
     }
     return {
+      lift: onTrack,
       move: (event) => {
         if (!dragged && Math.abs(event.clientX - e.clientX) < 3) return;
         dragged = true;
+        if (!onTrack) return;
         preview.dataset.drag = "";
         track.style.setProperty("--x", pos(event.clientX) + "px");
       },
       end: (valid, event) => {
         const inside =
           valid && preview.contains(document.elementFromPoint(event.clientX, event.clientY));
-        if (inside && dragged) setPreview(pos(event.clientX) >= travel / 2);
+        if (inside && dragged && onTrack) setPreview(pos(event.clientX) >= travel / 2);
         if (!inside) dragged = true;
         track.style.removeProperty("--x");
         delete preview.dataset.drag;
@@ -476,13 +570,25 @@ function level(name, unit, min, max, step = 1) {
       const initial = slider.value;
       const invalidDraft = number.validity.valid ? null : number.value;
       const { left, width } = rail.getBoundingClientRect();
-      const move = (e) => set(min + clamp((e.clientX - left) / width, 0, 1) * (max - min));
-      move(event);
+      const touch = event.pointerType === "touch";
+      const thumb = rail.querySelector(".knob").getBoundingClientRect();
+      const grabbed = touch && event.clientX >= thumb.left && event.clientX <= thumb.right;
+      const move = (e) => {
+        const value = grabbed
+          ? Number(initial) + ((e.clientX - event.clientX) / width) * (max - min)
+          : min + clamp((e.clientX - left) / width, 0, 1) * (max - min);
+        set(value);
+      };
+      // Wait for horizontal intent or a complete tap before jumping to a
+      // rail position. Starting a scroll must never flash another exposure.
+      if (!touch) move(event);
       return {
         move,
-        end: (valid, e) => {
-          if (valid) move(e);
-          else {
+        end: (valid, e, tracking) => {
+          if (valid) {
+            if (!grabbed || tracking) move(e);
+          } else {
+            if (touch && !tracking) return;
             set(initial);
             if (invalidDraft !== null) {
               number.value = invalidDraft;
@@ -505,6 +611,8 @@ function syncLevels(reset = false) {
   for (const key of Object.keys(draft)) controls[key].set(draft[key], false, reset);
 }
 window.addEventListener("resize", () => {
+  // Old pointer coordinates cannot describe a rotated rail or a reflowed row.
+  if (gesture?.element.matches(".range, #preview")) cancelGesture();
   for (const rail of panel.querySelectorAll("[data-reset]")) rail.removeAttribute("data-reset");
 });
 syncLevels();

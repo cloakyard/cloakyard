@@ -31,24 +31,29 @@ These are **visible** dimensions at default text size. Heights are in CSS
 pixels. Measure the title in rem, using 1.125, 1.25 and 1.375 at a 16px
 root. Allow surfaces and rows to grow with enlarged or translated text.
 
-| Visible part                 | Small or short |      Compact |        Touch |      Pointer |
-| ---------------------------- | -------------: | -----------: | -----------: | -----------: |
-| Tool group                   |             36 |           40 |           44 |           48 |
-| Selected face                |             30 |           34 |           36 |           40 |
-| Preset slot width            |             52 |           60 |           64 |           76 |
-| Field or select              |             36 |           38 |           40 |           40 |
-| Precision input              |             32 |           34 |           36 |           32 |
-| Footer action                |             38 |           40 |           44 |           40 |
-| Header Apply                 |             32 |           36 |            — |            — |
-| Title                        |             18 |           18 |           20 |           22 |
-| Select chevron box           |             18 |           18 |           20 |           20 |
-| Selection marker             |           18×2 |         18×2 |         20×3 |         20×3 |
-| Checkbox or radio            |             20 |           20 |           22 |           22 |
-| Switch track                 |          44×26 |        44×26 |        48×28 |        48×28 |
-| Resting thumb                |             20 |           20 |           22 |           22 |
-| Press / travel / hold widths |   24 / 26 / 22 | 24 / 26 / 22 | 26 / 28 / 24 | 26 / 28 / 24 |
-| Slider rail                  |              5 |            5 |            6 |            6 |
-| Measured progress            |              8 |            8 |           10 |           10 |
+| Visible part             | Small or short | Compact |   Touch | Pointer |
+| ------------------------ | -------------: | ------: | ------: | ------: |
+| Tool group               |             36 |      40 |      44 |      48 |
+| Selected face            |             30 |      34 |      36 |      40 |
+| Preset slot width        |             52 |      60 |      64 |      76 |
+| Field or select          |             36 |      38 |      40 |      40 |
+| Precision input          |             32 |      34 |      36 |      32 |
+| Footer action            |             38 |      40 |      44 |      40 |
+| Header Apply             |             32 |      36 |       — |       — |
+| Title                    |             18 |      18 |      20 |      22 |
+| Select chevron box       |             18 |      18 |      20 |      20 |
+| Selection marker         |           18×2 |    18×2 |    20×3 |    20×3 |
+| Checkbox or radio        |             20 |      20 |      22 |      22 |
+| Switch track             |          44×26 |   44×26 |   48×28 |   48×28 |
+| Resting thumb            |             20 |      20 |      22 |      22 |
+| Thumb press / max travel |        24 / 26 | 24 / 26 | 26 / 28 | 26 / 28 |
+| Held with finger / mouse |        24 / 22 | 24 / 22 | 26 / 24 | 26 / 24 |
+| Slider rail              |              5 |       5 |       6 |       6 |
+| Measured progress        |              8 |       8 |      10 |      10 |
+
+**Held width follows the input.** On the same tablet, a finger keeps a
+26px-wide face during a pause and a mouse settles to 24px. The resting
+diameter stays 22px. See [touch compared with Glassloom](glass-motion.md#touch-compared-with-glassloom).
 
 **Touch and pointer targets.** Give the first three profiles a 44×44px
 minimum. Use 48px for compact editor Cancel and Apply and for the touch

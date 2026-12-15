@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 28 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 29 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -265,17 +265,17 @@ are proposed additions. Product styles continue to consume the family values.
 
 ### Proposed material values
 
-| Name           | Starting value                                                         | Use                                                                                                                                                                                                                                       |
-| -------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `glass-tint`   | 60% `surface` in light, 68% in dark for live scenes                    | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content. Only [measured stills](glass-rendering.md#compose-the-face) can use less.                                                           |
-| `glass-blur`   | 8px for tools, 18px for panels in CSS                                  | Soften the backdrop once. Skip this filter when the material renderer already samples the backdrop. See [web rendering choices](glass-rendering.md#web-rendering-choices).                                                                |
-| `glass-rim`    | A narrow reflection in the colour of the face                          | Give the top edge a little more light than the bottom. Fade at the shoulders, keep a fine dark side edge and leave attached sheet edges flush.                                                                                            |
-| `glass-inset`  | 3px compact, 4px regular                                               | Use the same inset at the ends as above and below the selected face. Leave room for focus.                                                                                                                                                |
-| `glass-radius` | Half the shorter side                                                  | Standalone actions, selected segments, single-row or single-column groups and switches. A wrapping group uses the floating panel curve. Multiline actions can expand vertically, with their radius capped at half the single-line height. |
-| `glass-face`   | Equal parts `surface` and `surface-soft`                               | Base for raised surfaces. A detached dialog or panel over artwork may borrow up to 8% diffuse scene colour. Keep other reading surfaces opaque.                                                                                           |
-| `glass-line`   | 82% `line-control` and 18% `ink` in sRGB                               | Essential boundaries, empty checks and slider tracks. A focus contour replaces the field boundary.                                                                                                                                        |
-| `glass-press`  | −20 in light, +20 in dark per 8-bit sRGB channel                       | Clamp opaque faces at 0 or 255. On [floating Export](glass-rendering.md#panels-and-button-faces), mix each coat with 4% black in light or white in dark. Keep ink and focus fixed.                                                        |
-| `glass-thumb`  | 20px or 22px at rest. Add 4px on press, 6px in travel and 2px on hold. | Expand the painted thumb around the current value. Return to rest on release. Keep the track, input bounds and value mapping fixed.                                                                                                       |
+| Name           | Starting value                                                  | Use                                                                                                                                                                                                                                       |
+| -------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `glass-tint`   | 60% `surface` in light, 68% in dark for live scenes             | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content. Only [measured stills](glass-rendering.md#compose-the-face) can use less.                                                           |
+| `glass-blur`   | 8px for tools, 18px for panels in CSS                           | Soften the backdrop once. Skip this filter when the material renderer already samples the backdrop. See [web rendering choices](glass-rendering.md#web-rendering-choices).                                                                |
+| `glass-rim`    | A narrow reflection in the colour of the face                   | Give the top edge a little more light than the bottom. Fade at the shoulders, keep a fine dark side edge and leave attached sheet edges flush.                                                                                            |
+| `glass-inset`  | 3px compact, 4px regular                                        | Use the same inset at the ends as above and below the selected face. Leave room for focus.                                                                                                                                                |
+| `glass-radius` | Half the shorter side                                           | Standalone actions, selected segments, single-row or single-column groups and switches. A wrapping group uses the floating panel curve. Multiline actions can expand vertically, with their radius capped at half the single-line height. |
+| `glass-face`   | Equal parts `surface` and `surface-soft`                        | Base for raised surfaces. A detached dialog or panel over artwork may borrow up to 8% diffuse scene colour. Keep other reading surfaces opaque.                                                                                           |
+| `glass-line`   | 82% `line-control` and 18% `ink` in sRGB                        | Essential boundaries, empty checks and slider tracks. A focus contour replaces the field boundary.                                                                                                                                        |
+| `glass-press`  | −20 in light, +20 in dark per 8-bit sRGB channel                | Clamp opaque faces at 0 or 255. On [floating Export](glass-rendering.md#panels-and-button-faces), mix each coat with 4% black in light or white in dark. Keep ink and focus fixed.                                                        |
+| `glass-thumb`  | 20px or 22px at rest. Add 4px on press and up to 6px in travel. | Hold 4px wider under a finger and 2px wider with a mouse. Keep the value and hit area steady. Restore the resting shape on release.                                                                                                       |
 
 For a fine-pointer zoom pair, two 40px targets, an 8px gap and two 4px insets
 give a 96×48px group. The equivalent touch pair occupies 104×44px on tablets and 102×44px on phones. A label can grow the
@@ -339,6 +339,7 @@ off around the exact value. The label, rail and hit area stay still.
 [![Air Glass in motion. Light desktop and dark phone controls over the same lake. Select to watch the interaction study.](../../docs/air/evidence/air-glass/motion.webp)](../../docs/air/evidence/air-glass/motion.mp4)
 
 [Watch the 9.7-second study](../../docs/air/evidence/air-glass/motion.mp4) ·
+[Compare touch with Glassloom](glass-motion.md#touch-compared-with-glassloom) ·
 [See six more controls in motion](../../docs/air/evidence/air-glass/feedback.mp4) ·
 [Watch a layer move and return](../../docs/air/evidence/air-glass/stack.mp4) ·
 [Try the offline example](glass-motion.md#try-the-study) ·
@@ -384,8 +385,9 @@ off around the exact value. The label, rail and hit area stay still.
 Each crop is 320px wide. The picture is held still to isolate the feedback.
 
 1. **Rest.** The solid tile and 18px mark identify Vivid.
-2. **Preview.** Warm takes `surface-hover` under the pointer. The mark stays
-   on Vivid. A second mark here would imply two choices.
+2. **Preview.** Warm takes `surface-hover` under a mouse. Drag Vivid with a
+   finger and its glass follows, keeping the original width. The mark stays
+   on Vivid until release. A second mark here would imply two choices.
 3. **Keyboard.** With Warm committed and focused, the outline surrounds the
    tile. Tab away and only the outline disappears. Lifting a finger over
    Warm commits the same selection without adding a keyboard ring.
@@ -470,6 +472,14 @@ shows `105`.
 
 ### Press, drag and release
 
+[![Previous and refined touch responses on a phone and tablet. Compare the preset, the Exposure value and the Preview switch.](../../docs/air/evidence/air-glass/contact.png)](../../docs/air/evidence/air-glass/touch.mp4)
+
+[Watch the touch comparison](../../docs/air/evidence/air-glass/touch.mp4).
+Touch Exposure just to the right of centre. It should still read 0.0 EV.
+Drag, reverse and return to that point. The value returns to 0.0.
+The [Glassloom comparison](glass-motion.md#touch-compared-with-glassloom)
+explains how the glass follows the finger while the type stays still.
+
 ![Cancel and Apply in both appearances at rest, with Cancel pressed, then with Apply pressed. Both silhouettes stay fixed.](../../docs/air/evidence/air-glass/press.png)
 
 Read across each row from rest to Cancel held to Apply held. The face darkens
@@ -497,12 +507,15 @@ Compare [the same actions on phone, tablet and laptop](glass-coverage.md#control
   keyboard selection keep their usual immediate behaviour.
 - **Switches** use a 44×26px track, 20px resting thumb and 18px travel on compact layouts. On larger layouts use 48×28px, 22px and 20px respectively.
   Use `ink-secondary` on `surface-soft` when off and `surface` on `accent` when
-  on. Tap, label click or Space toggles once. On a horizontal drag preview the
+  on. Tap, label click or Space toggles once. Let the label tolerate small
+  finger movements. On a horizontal drag starting on the track preview the
   side under the pointer. Resolve the side from the actual release position.
   Returning to the start side makes no change. Keep the thumb within the track.
   If saving fails, restore the confirmed value and offer retry.
 - **Continuous ranges** update the preview and accessible value as the user
-  moves. Keep the thumb centred on the value. Draw signed fill from zero and
+  moves. A finger can grab either edge of the thumb without changing its
+  value. A tap on the bare rail seeks on release. Keep the thumb centred
+  on the value. Draw signed fill from zero and
   unsigned fill from the minimum. For an asymmetric signed range, locate zero at
   `(0 − min) / (max − min)`. Preserve min, max, step, units, arrows, Home/End
   and a precise entry path. A drag produces at most one undo step. In a staged
