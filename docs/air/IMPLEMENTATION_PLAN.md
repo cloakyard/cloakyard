@@ -9,6 +9,8 @@ Use the [type checks](../../design/air/glass-coverage.md#typography-checks)
 to compare text fit, baseline alignment and reflow across font stacks.
 Use the [motion study](../../design/air/glass-motion.md) for interrupted
 drags, presence, nested dismissal and a live reduced-motion change.
+Check the [app scenarios](../../design/air/glass-scenarios.md) for the
+current tool, its completion rules, secondary surfaces and failure cases.
 
 After approval, start in the existing gallery. Compare a reversible preset,
 a signed adjustment and a nested export dialog side by side with their current

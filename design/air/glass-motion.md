@@ -87,6 +87,12 @@ The distances and timings above are the Air Glass proposal.
 
 ## Component review
 
+Repeat these transitions in the [app scenarios](glass-scenarios.md). When a
+tool changes while a panel is leaving, let only the active panel commit.
+When a compact picker replaces a long strip, retain the selected name
+without animating through other values. In a batch queue move the dragged
+step independently of progress, errors and the running file count.
+
 Use each row with its [interaction and type checks](glass-coverage.md#component-checks).
 The table defines the intended behaviour. The small study below exercises a subset.
 

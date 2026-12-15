@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Reviews 14 and 15 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 16 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -14,7 +14,7 @@ that a minus sign is as clear as the digit beside it.
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Measurements](#shared-measurements) ·
 [Motion](#motion) · [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
-[Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [Glassloom study](glass-rendering.md)
+[Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [App scenarios](glass-scenarios.md) · [Glassloom study](glass-rendering.md)
 
 This proposal covers the Cloakyard web family, including product sites, installed
 web apps, custom controls and third-party adapters. The [Air contract](contract.md),
@@ -347,6 +347,27 @@ Use the same capsule for a selected tile on a dock or segmented control.
 Centre the mark under the label with 4px clear below it. Draw focus last.
 Leave space outside the 4px inset for the outline's 5px reach.
 
+### Six choices on a phone
+
+![A 390px phone at 100% text in both themes. The Light group shows Exposure, Contrast, Highlights, Shadows, Whites and Blacks, with the first and last choices selected in turn.](../../docs/air/evidence/air-glass/parameters.webp)
+
+The current [CloakIMG adjustment strip](glass-scenarios.md#review-evidence)
+can leave only the first letter of Whites visible. In this proposed layout,
+all six parameters share one recessed surface. Only the selected one catches
+light. The field and track keep their positions as the unit changes.
+
+At 390px, a 358px panel leaves 326px for the group. Two 4px insets and
+two 4px gaps give each choice about 103×44px. Read across each row in
+order. Keep one tab stop for a single-choice group and the same arrow
+order after reflow. Update the value and mark together. Never slide a
+highlight across the intervening choices.
+
+Measure the longest label with the actual font. When a second row would
+hide the active control, or three columns would clip a label, use a
+labelled picker showing the current parameter. Keep its field, value and
+focus in the same editing context. Reserve scrolling strips for content
+that benefits from visual comparison, such as image thumbnails.
+
 ### Feedback on a plain surface
 
 ![Light and dark examples of a focused invalid file name, mixed metadata with Preview off and a moving slider, then measured file progress.](../../docs/air/evidence/air-glass/details.png)
@@ -577,7 +598,9 @@ three sequences before wider adoption.
    dismiss in reverse. Verify draft, focus, scroll, safe-area clearance and the
    actual exported document. No decoration may reach the output.
 
-Use the [per-family checks](glass-coverage.md#component-checks) to cover the remaining variants.
+Pair the [per-family checks](glass-coverage.md#component-checks) with the
+[app scenarios](glass-scenarios.md). Check the same action inside a real
+tool, a batch flow, a nested dialog and an error state wherever it appears.
 Record each applicable state against [the component matrix](COMPONENTS.md)
 and the product surface inventory. Cover every [required inspection size](contract.md#6-responsive-and-accessibility-contract)
 in light and dark, Chromium and WebKit, fine and coarse input, keyboard and

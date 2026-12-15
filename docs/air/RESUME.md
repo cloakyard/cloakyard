@@ -10,7 +10,11 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
-and [coverage checklist](../../design/air/glass-coverage.md) together. Reviews
+and [coverage checklist](../../design/air/glass-coverage.md) together. Review 16
+maps [the seven web products](../../design/air/glass-scenarios.md) and
+proposes a [compact group for six image adjustments](../../design/air/glass-web.md#six-choices-on-a-phone).
+Use the [view ledger and source check](../../design/air/glass-scenarios.md#review-evidence)
+before adding variants. Reviews
 14 and 15 cover [numeric corrections](../../design/air/glass-web.md#correcting-a-number)
 and [system colours](../../design/air/glass-coverage.md#system-colours-and-focus).
 In the [offline study](../../design/air/glass-motion.md#try-the-study), tap

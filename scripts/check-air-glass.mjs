@@ -1,8 +1,10 @@
-// Documentation guard only. No product checkout or graphics adapter required.
+// The default documentation check needs no product checkout or graphics adapter.
+// Pass --family <directory> to include the seven web source trees.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { exportLayout, reviewSizes } from "../docs/air/evidence/air-glass/layout.mjs";
 import { roles } from "../docs/air/evidence/air-glass/typography.mjs";
+import { checkViews } from "./check-air-glass-views.mjs";
 
 const read = (name) => readFileSync(new URL("../design/air/" + name, import.meta.url), "utf8");
 const coverage = read("glass-coverage.md");
@@ -41,6 +43,19 @@ const map = rows(proposal, "Component", "Current Air reference");
 const checks = rows(coverage, "Family", "Air contract");
 assert.deepEqual(names(map), families, "Align the Air Glass map with COMPONENTS.md");
 assert.deepEqual(names(checks), families, "Supply a variant check for each Air family");
+
+const family = process.argv.indexOf("--family");
+const root = family === -1 ? undefined : process.argv[family + 1];
+assert(family === -1 || root, "Pass the directory containing all seven products after --family");
+checkViews({
+  coverage,
+  rows,
+  root,
+  scenarios: read("glass-scenarios.md"),
+  products: readdirSync(new URL("../design/air/products/", import.meta.url))
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => file.slice(0, -3)),
+});
 
 const typeTable = rows(proposal, "Text role", "Size (rem)");
 const typeNames = names(typeTable);

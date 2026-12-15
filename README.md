@@ -97,7 +97,8 @@ The production site is a small client-rendered React app. There is no router, ba
 
 [Air Glass for web](design/air/glass-web.md) is the next design direction for the family.
 The [component checklist](design/air/glass-coverage.md) covers shared and custom
-controls. The [type study](design/air/glass-web.md#typography) shows how a
+controls. The [app scenarios](design/air/glass-scenarios.md) cover the seven
+web products and record the views checked. The [type study](design/air/glass-web.md#typography) shows how a
 phone sheet adapts to larger text. [Try the motion study](design/air/glass-motion.md#try-the-study)
 to compare dragging, interruption and reduced motion. The [material study](design/air/glass-rendering.md) explains the edges,
 pressed states and contrast limits. Air 1.11.4 governs the shipped controls during review.

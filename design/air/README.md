@@ -12,7 +12,8 @@ Start with the [paired controls](glass-web.md#one-language-across-the-interface)
 [type roles and enlargement](glass-web.md#typography),
 [phone and tablet layouts](glass-web.md#phone-and-tablet-layouts) and [export picker](glass-web.md#popups-menus-and-modals).
 The [coverage checklist](glass-coverage.md) connects all 21 families to their
-shared styles. See the [rendering study](glass-rendering.md) for measurements. The control
+shared styles. The [app scenarios](glass-scenarios.md) trace individual tools,
+utilities, writing sections and site interactions. See the [rendering study](glass-rendering.md) for measurements. The control
 refresh awaits approval. Air 1.11.4 remains the implementation baseline.
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).

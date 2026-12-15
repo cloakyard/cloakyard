@@ -146,6 +146,37 @@ At 1440×900 the dark interior sampled `#5a5c60`, giving 6.03:1 against
 The [Glassloom bounds](../../design/air/glass-web.md#proposed-material-values)
 use the proposed shader recipe.
 
+The [sixteenth review](../../design/air/glass-scenarios.md#review-evidence)
+compared the seven web builds at the revisions in the
+[source inventory](../../design/air/glass-coverage.md#product-variants).
+The source check matched 401 web entries and eight registries. It also
+accounted for eight HTML entry pages and the CloakTools ActionStudy and
+GlassSamples illustrations. The three native installer backgrounds were
+outside the review.
+
+In Chromium, 141 distinct views and states were opened across four viewport
+sizes in both appearances. The 1,128 combinations fit the page width.
+The tests used the multipage demo from CloakPDF, CloakIMG’s orange fixture
+and a populated local résumé. Model consent was dismissed before downloading.
+The follow-up pass waited for the final PDF canvas, populated template
+cards and the active tab panel in each of the four résumé review tabs.
+It changed all six PDF format choices. The checks did not verify generated
+file contents or run a production install.
+
+The [editor comparison](../../scripts/test-air-editors.mjs) used the same
+four sizes in Chromium. The 24 editor, viewport and appearance combinations
+covered 104 control instances. Across their 312 default, hover and focus
+comparisons, the measured styles matched the current portable Air reference.
+The controls sampled were text fields, editor export, dialog dismissal,
+Download, Copy and Add photo where present. This is a baseline for later
+review of an approved refresh.
+
+On the 390×844 phone, internal scrolling left a partial control label in
+the Light group. In the [Air Glass example](evidence/air-glass/parameters.webp),
+each choice measured 103×44px at 100% text, with no clipped labels. The
+328px panel leaves the image visible. This is a static design example,
+separate from the current product and interactive study.
+
 These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.

@@ -22,7 +22,7 @@ Shared design commands:
 
 - `node scripts/sync-air-design.mjs --bundle` generates full portable contracts and bundles.
 - `node scripts/sync-air-design.mjs --bundle --check` verifies synchronized copies.
-- `node scripts/check-air-glass.mjs` checks the draft against the component matrix, contract names, motion timings, text roles and Air classes, then verifies the export layout examples at fine and coarse input sizes. The [offline renderer](design/air/glass-rendering.md#reproduce-the-plates) measures text fit in Chromium. The [motion check](design/air/glass-motion.md#verification) exercises the isolated study.
+- `node scripts/check-air-glass.mjs` checks the draft against the component matrix, contract names, motion timings, text roles, Air classes and [app scenarios](design/air/glass-scenarios.md). It verifies export layout examples at fine and coarse input sizes. Add `--family /path/to/checkouts` to compare the recorded source lists and view registries with the seven pinned trees. The [offline renderer](design/air/glass-rendering.md#reproduce-the-plates) measures text fit in Chromium. The [motion check](design/air/glass-motion.md#verification) exercises the isolated study.
 - `node scripts/check-air-design.mjs` checks tokens, provenance and migrated sources.
 - `node scripts/check-air-portability.mjs` checks the independent bundle.
 - `node scripts/air-inventory.mjs` updates the surface list while preserving evidence.

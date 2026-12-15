@@ -1,0 +1,197 @@
+{
+  "viewports": [
+    [390, 844],
+    [768, 1024],
+    [1280, 720],
+    [1440, 900]
+  ],
+  "themes": ["light", "dark"],
+  "products": {
+    "cloakyard": {
+      "revision": "5e11b15243e332696faa7cc5f0e900ab2bea05da",
+      "inventoryEntries": 23,
+      "pathHash": "271128e2cf084f79eb881fbd65ab168dc13ce4fe4cb9b7a44c6dd171e7fff52a",
+      "panels": ["home", "privacy", "404", "principle"],
+      "registry": {},
+      "additionalSources": ["404.html", "index.html", "privacy/index.html"]
+    },
+    "cloakdrop": {
+      "revision": "dbd2c4cd99c15149d3c9c6d84415de55738367c0",
+      "inventoryEntries": 21,
+      "pathHash": "cef2e14466c74907a6e4cab631ae440ad639d36492d8d265b52572945e8c22e8",
+      "panels": ["home", "privacy", "404", "digest"],
+      "registry": {},
+      "additionalSources": []
+    },
+    "cloakroll": {
+      "revision": "c2c2448d86ac02f8852d2c0bdf56b47691896cad",
+      "inventoryEntries": 15,
+      "pathHash": "cf661d204a9d357da211e63c29e1e9916952738507438ac96f03d001e9483c07",
+      "panels": ["home", "privacy", "404", "frame"],
+      "registry": {},
+      "additionalSources": []
+    },
+    "cloaktools": {
+      "revision": "7dd9d7bc6d650bf1bee9878b784aa8aa7709ce1c",
+      "inventoryEntries": 22,
+      "pathHash": "0145e82afb054ae5b8dbd52e2039624cb44765151349cf498b45b5bb832a0810",
+      "panels": ["home", "privacy", "404", "install", "support", "source", "license", "rule"],
+      "registry": {},
+      "additionalSources": [
+        "apps/site/src/components/ActionStudy.astro",
+        "apps/site/src/components/GlassSamples.astro"
+      ]
+    },
+    "cloakimg": {
+      "revision": "090bd9795bec8a105dace86c1f040c7478296512",
+      "inventoryEntries": 106,
+      "pathHash": "0bdcf0a1253cd0cb85f7fd6117c2a6457b76626fd4683299438e6ec1a5a75c5d",
+      "panels": [
+        "home",
+        "privacy",
+        "404",
+        "editor",
+        "export",
+        "file-info",
+        "batch",
+        "relight-consent",
+        "bgblur-consent"
+      ],
+      "registry": {
+        "Image tool": {
+          "move": "Move",
+          "tapfix": "Tap to fix",
+          "crop": "Crop & rotate",
+          "perspective": "Perspective",
+          "adjust": "Adjust",
+          "tod": "Time of day",
+          "relight": "Relight",
+          "filter": "Filters",
+          "levels": "Levels",
+          "hsl": "Selective color",
+          "spot": "Spot heal",
+          "bgblur": "Portrait blur",
+          "bgrm": "Remove BG",
+          "redact": "Redact",
+          "text": "Text",
+          "shapes": "Shapes",
+          "draw": "Draw",
+          "emoji": "Emoji",
+          "mark": "Watermark",
+          "pen": "Pen",
+          "image": "Place image",
+          "color": "Color picker",
+          "resize": "Resize",
+          "idphoto": "ID photo sheet",
+          "frame": "Frame",
+          "border": "Border"
+        }
+      },
+      "additionalSources": ["404.html", "index.html", "privacy/index.html"]
+    },
+    "cloakpdf": {
+      "revision": "cc0fbca6b1346ef9d134461e4029c37670f44165",
+      "inventoryEntries": 111,
+      "pathHash": "5f8a240e524a18df58918ccb2b4d32000097a28a604bffeaed73b4f998f9f2c0",
+      "panels": ["home", "privacy", "404", "editor", "export", "proof"],
+      "registry": {
+        "PDF tool": {
+          "annotate-pdf": "Annotate",
+          "signature": "Signature",
+          "fill-pdf-form": "Fill form",
+          "select-text": "Select text",
+          "auto-fill": "Auto-fill",
+          "organize-pages": "Organize",
+          "redact-pdf": "Redact",
+          "find-act": "Find & Act",
+          "pdf-scrub": "Scrub",
+          "metadata": "Metadata",
+          "crop-pages": "Crop",
+          "strip-furniture": "Trim headers & footers",
+          "smart-erase": "Erase",
+          "ocr": "OCR",
+          "nup-pages": "N-up",
+          "stamp-pdf": "Stamp",
+          "add-page-numbers": "Page numbers",
+          "header-footer": "Header & footer",
+          "bates-numbering": "Bates",
+          "qr-stamp": "QR / barcode",
+          "add-bookmarks": "Bookmarks",
+          "file-attachment": "Attach"
+        },
+        "PDF search action": {
+          "capture-table": "Capture a table",
+          "copy-figure": "Copy a figure",
+          "link-to-detail": "Link to a detail"
+        },
+        "PDF utility": {
+          "merge": "Merge PDFs",
+          "images-to-pdf": "Images to PDF",
+          "extract-images": "Extract images",
+          "pdf-password": "PDF password",
+          "compare-pdf": "Compare PDFs",
+          "digital-signature": "Digital signature",
+          "ask-pdf": "Ask your PDF"
+        },
+        "PDF format": {
+          "images": "Images",
+          "contact": "Contact sheet",
+          "split": "Split pages (.zip)",
+          "text": "Text (.txt)",
+          "markdown": "Markdown (.md)",
+          "pdf": "PDF"
+        }
+      },
+      "additionalSources": ["privacy/index.html"]
+    },
+    "cloakresume": {
+      "revision": "94b77089510c80b85313a46fa8c1a40c2ac8bcac",
+      "inventoryEntries": 103,
+      "pathHash": "16d0f33e3d2a0970e5720388891e785fdd49fc1096ac87547450c23e73bf803e",
+      "panels": ["home", "privacy", "404", "editor", "export", "drafts", "templates", "scan"],
+      "registry": {
+        "Résumé section": {
+          "profile": "Profile",
+          "contact": "Contact",
+          "experience": "Experience",
+          "skills": "Skills",
+          "projects": "Projects",
+          "education": "Education",
+          "certifications": "Certifications",
+          "awards": "Awards",
+          "languages": "Languages",
+          "interests": "Interests & tools",
+          "stats": "Quick stats",
+          "custom": "Custom",
+          "jd": "Job description"
+        },
+        "Template": {
+          "classic-sidebar": "Classic Sidebar",
+          "classic-impact": "Classic Impact",
+          "ledger": "Ledger",
+          "executive-serif": "Executive Serif",
+          "monograph": "Monograph",
+          "ats-professional": "ATS Professional",
+          "ats-plain": "ATS Plain",
+          "modern-minimal": "Modern Minimal",
+          "aurora": "Aurora",
+          "prism": "Prism",
+          "horizon": "Horizon",
+          "minimalist": "Minimalist",
+          "compact-timeline": "Compact Timeline",
+          "typographic": "Typographic",
+          "bauhaus": "Bauhaus",
+          "gradient-header": "Gradient Header",
+          "academic": "Academic CV"
+        },
+        "Review tab": {
+          "overview": "Overview",
+          "keywords": "Job match",
+          "insights": "Insights",
+          "parse": "Parse"
+        }
+      },
+      "additionalSources": ["privacy/index.html"]
+    }
+  }
+}

@@ -215,6 +215,12 @@ screen readers on physical phones and tablets.
 
 ## Product variants
 
+Use the [view-by-view ledger](glass-scenarios.md) to find each tool, section,
+utility and public site. Start with [how the action completes](glass-scenarios.md#how-to-read-a-control).
+For example, closing an ID photo guide, applying an image adjustment and
+leaving an autosaved résumé section have different consequences even when
+they share a compact header.
+
 The linked snapshots contain **404 inventory entries**. Three are native
 installer backgrounds, one each in Drop, Roll and Tools. The other **401**
 include web components, styles, artwork and supporting files. Counts describe
@@ -273,10 +279,11 @@ many products while its review location stays the same.
 </details>
 
 Run `node scripts/check-air-glass.mjs` from the repository root. It compares
-the proposal with the component matrix, contract rows and shared CSS. A new
-custom control can reuse a class or use no shared class at all. Check the
-product inventory separately when a new variant appears. Record the role,
-states, input methods, screen sizes and output checks before adoption.
+the proposal with the component matrix, contract rows, shared CSS and
+recorded views. Add `--family /path/to/checkouts` to compare the
+[product sources](glass-scenarios.md#review-evidence) too. A new control
+inside an existing file may keep both its class and its tool ID. Review
+changed behaviours, input methods, screen sizes and output separately.
 
 [cloakyard]: https://github.com/cloakyard/cloakyard/blob/5e11b15243e332696faa7cc5f0e900ab2bea05da/docs/air/surfaces.json
 [cloakimg]: https://github.com/cloakyard/cloakimg/blob/090bd9795bec8a105dace86c1f040c7478296512/docs/air/surfaces.json
