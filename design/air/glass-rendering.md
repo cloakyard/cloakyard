@@ -65,8 +65,9 @@ Evaluate unrounded values on the actual control.
    only the backdrop detail through the shape. A press can affect the local
    highlight while the other labels remain in place.
 
-The reference uses this blend, with `d` measured inward from the circular
-capsule in CSS pixels. Use the same sRGB encoding on the two inputs.
+Measure `d` inward from the **same continuous contour** used for refraction,
+in CSS pixels. A circular mask drifts away from the rim at the shoulders.
+Use the same sRGB encoding for both inputs.
 
 ```text
 t = clamp((d − 1) / 3, 0, 1)
@@ -80,6 +81,32 @@ depends on the compositing space, opaque backdrop, colours and coverage above.
 Changing any of those, adding a highlight over the face, or using secondary ink
 requires a new check. If the label crosses the fade, enlarge the surface or
 use the solid treatment.
+
+## Control sizes and contrast
+
+The [editor](glass-web.md) uses the same material on the sky and the water.
+The [compact presets](glass-web.md#one-selection-three-states) keep all five
+choices. Each group samples the original illustration once per render, before
+any other control is drawn. The lowest ratios below compare `ink` against the
+tinted backing before painting state, text or icons.
+
+| Group in CSS pixels         | Light 1× | Light 2× | Dark 1× | Dark 2× |
+| --------------------------- | -------: | -------: | ------: | ------: |
+| Compare and zoom · 208 × 48 |  14.23:1 |  14.19:1 |  8.09:1 |  8.06:1 |
+| Presets · 404 × 48          |   9.72:1 |   9.72:1 |  8.77:1 |  8.74:1 |
+| Compact presets · 284 × 52  |  10.27:1 |  10.25:1 |  8.65:1 |  8.65:1 |
+
+Sample a 20px-high band centred on each foreground item. Use 20px width for
+an icon, 44px for the zoom value, 46px for a compact preset and 48px for a wide
+preset. Require full tint coverage at every sampled pixel. Check the outer
+labels first when a translation, type size or corner changes.
+
+Test the opaque states separately. In light and dark respectively, `ink` on
+the preview fill measures 13.40:1 and 11.42:1. The accent mark and focus ring
+on `surface` measure 5.94:1 and 8.92:1. The [picker check](glass-web.md#popups-menus-and-modals)
+on `surface-soft` measures 5.30:1 and 7.82:1. These colour pairs meet the
+4.5:1 text and 3:1 indicator thresholds. Verify placement, clipping and
+visibility again in the actual control.
 
 ## Shape and refraction
 
@@ -172,9 +199,16 @@ Check cancellable interactions, focus and output independently of still images.
 The [offline renderer](../../docs/air/evidence/air-glass/render.mjs) reads
 the [glass shader][shader] and [copy pass][copy] from Glassloom commit
 `7add2b325de13af44c75ad0f9402b591985ef9b3`. It checks both SHA-256 digests
-before compiling. The fixtures are drawn locally from paths and colour stops.
-The plates use Chromium 156.0.8078.79, SwiftShader, Playwright 1.62.1 and
-Liberation Sans for the sample label.
+before compiling. A separate shader pass calls Glassloom's `continuous_member`
+to record the smooth tint ramp and solid coverage in two 8-bit channels.
+This leaves the raw material pass unchanged.
+
+The calibration scenes use paths and colour stops. The editor uses the
+[alpine illustration](../../docs/air/evidence/air-glass/alpine.webp) generated
+for the original Air Glass study. The renderer reads light and dark colours
+from [Air CSS](air.css) and draws the controls as static annotations.
+These captures use Chromium 156.0.8078.79, SwiftShader, Playwright 1.62.1 and
+Liberation Sans.
 
 From the Cloakyard repository root, supply the local Glassloom checkout and a
 fresh output directory. Use Node 24 with Playwright and a WebGPU-capable
@@ -185,12 +219,17 @@ installations.
 node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-glass-review
 ```
 
-The renderer writes three PNGs and prints the measurements. It checks the
-minimum Air contrast, the direction of the moving split and the falloff of the
-neutral crest. Compare the images before accepting a revision. Each 256 × 128
-fixture uses a 512 × 256 `rgba8unorm` texture, five mip levels, linear sampling,
-one centred member, continuous corners, 26px radius and 45px input bend.
-The sample uses normal contrast and no button or inactive-window override.
+The renderer prints the measurements as JSON and writes `material.png`,
+`labels.png`, `split.png`, `editor.webp`, `states.png` and `export.webp`.
+All readings precede image encoding. It checks foreground coverage and
+contrast, the direction of the moving split and the falloff of the neutral
+crest. Compare the images before accepting a revision.
+
+Each 256 × 128 calibration fixture uses a 512 × 256 `rgba8unorm` texture,
+five mip levels, linear sampling, one centred member, continuous corners,
+26px radius and 45px input bend. Editor groups use their actual positions
+and half their height for the radius. Both use normal contrast and no button
+or inactive-window override.
 
 This is a browser replay of pinned Glassloom shading on synthetic content.
 Native views, live editor performance, browser parity, touch and physical

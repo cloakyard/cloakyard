@@ -6,11 +6,12 @@ after the user-authorized review on 2026-10-13. Product adoption and feature/dev
 evidence remain separate.
 See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
-**Air Glass for web** is the family direction under review. Start with the
-[component map](glass-web.md#component-map), then compare the
-[rendered material and label treatments](glass-rendering.md). The review
-covers all 21 component families. The control refresh awaits approval.
-Air 1.11.4 remains the implementation baseline.
+**[Air Glass for web](glass-web.md)** is the family direction under review.
+Start with the editor, [compact presets](glass-web.md#one-selection-three-states)
+and [export picker](glass-web.md#popups-menus-and-modals). The
+[component map](glass-web.md#component-map) covers all 21 families. See the
+[rendering study](glass-rendering.md) for the measured surfaces. The control
+refresh awaits approval. Air 1.11.4 remains the implementation baseline.
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
 

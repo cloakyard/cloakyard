@@ -8,10 +8,11 @@ Component coverage must include custom implementations inside every editor.
 The [Air Glass component map](glass-web.md#component-map) follows the rows
 below in order. For each component, review the resting surface, active part
 and persistent state separately. A switch can have a moving thumb while its
-label stays on solid ground. A choice can preview another value while its
-committed marker stays in place. Use the [material comparison](glass-rendering.md)
-for the surface. Existing reference and product validation entries retain
-their original scope.
+label stays on an opaque surface. A [preset](glass-web.md#one-selection-three-states)
+keeps its mark during preview. A [picker](glass-web.md#popups-menus-and-modals)
+keeps its check as focus moves. Use the [material comparison](glass-rendering.md)
+for the surface. Existing reference and product validation entries retain their
+original scope.
 
 For every component, define: anatomy and tokens; meaning/semantics; default,
 hover, focus, active/selected, disabled, empty, error, busy and overflow states as

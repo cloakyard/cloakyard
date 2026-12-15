@@ -10,8 +10,10 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
-and [component matrix](../../design/air/COMPONENTS.md) together. The second
-review measures the label treatment against Glassloom Regular in both themes.
+and [component matrix](../../design/air/COMPONENTS.md) together. The third
+review shows a photo editor, compact preset states and an export picker.
+The [control measurements](../../design/air/glass-rendering.md#control-sizes-and-contrast)
+cover three floating groups at 1× and 2× in both themes.
 The seven product appendices identify first review cases. The gallery and
 product control refresh await approval. Continue to use Air 1.11.4 for
 implementation and preserve all outstanding device checks.

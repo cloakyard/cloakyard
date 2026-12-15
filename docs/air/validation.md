@@ -8,6 +8,13 @@ the minimum dark-theme ink contrast improved from 2.25:1 to 8.27:1. In light
 appearance it improved from 5.33:1 to 10.64:1. The study also checks a moving
 colour boundary at three positions and a neutral edge.
 
+The [control study](../../design/air/glass-rendering.md#control-sizes-and-contrast)
+uses Glassloom's continuous contour for both refraction and tint. Across three
+group sizes, two appearances and two scales, all sampled foreground regions
+had full tint coverage. The lowest ink contrast was 8.06:1 under the dark
+zoom group at 2×. The lowest tested accent contrast was 5.30:1 for the
+light picker check.
+
 These are synthetic material checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.

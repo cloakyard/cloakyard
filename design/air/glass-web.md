@@ -1,22 +1,20 @@
 # Air Glass for web
 
-**Web design direction · Review 2 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 3 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
-Keep the work in focus. A floating tool picks up a little of the image beneath
-it. A slider thumb catches light as it moves. The value, selection and keyboard
-focus stay clear throughout.
+Let the image come through at the edge of a tool. Keep the centre quiet enough
+to read a value at a glance. Give the work itself the most space and colour.
 
-![Exposure in both themes over Glassloom Regular, Air Glass and an opaque backing](../../docs/air/evidence/air-glass/labels.png)
+![An alpine lake at sunset with floating compare, zoom and preset controls. A solid Adjust panel shows two signed sliders, a Preview switch and Cancel and Apply.](../../docs/air/evidence/air-glass/editor.webp)
 
-**The middle column is the target.** The edge keeps the colour and curvature
-of Glassloom Regular. Under the text, a neutral Air surface protects contrast.
-On this backdrop the weakest dark-theme label improved from 2.25:1 to 8.27:1.
-The right column is the treatment when transparency is unavailable or unwanted.
-See the [rendering study and measurements](glass-rendering.md).
+Look at the water behind the presets. The left end picks up the blue of the
+trees and the right end catches the sunset. **Vivid** holds the same short
+blue mark as **Light** in the inspector. The numeric fields stay opaque so
+that a minus sign is as clear as the digit beside it.
 
 [Design changes](#what-would-change-in-air) · [Measurements](#shared-measurements) ·
 [Interaction](#interaction-rules) · [Component map](#component-map) ·
-[Device checks](#device-and-accessibility-checks)
+[Device checks](#device-and-accessibility-checks) · [Glassloom study](glass-rendering.md)
 
 This proposal covers the Cloakyard web family, including product sites, installed
 web apps, custom controls and third-party adapters. The [Air contract](contract.md),
@@ -56,17 +54,16 @@ pattern in the family matrix before introducing a product-specific treatment.
 
 ### Three decisions in the photo editor
 
-1. **Choose a look.** Compare and zoom share one capsule. A separate preset
-   group carries a short blue line under Vivid. Drag over Mono to preview it.
-   The line stays on Vivid until release. Slide out and release to keep Vivid.
+1. **Choose a look.** Compare and zoom share one capsule. Drag from Vivid to
+   Warm in the [preset group](#one-selection-three-states) to preview a change.
+   Slide out and release to keep Vivid.
 2. **Adjust the image.** Open the inspector. Exposure fills from zero while
    the thumb widens under the pointer. The numeric field stays sharp. Preview
    temporarily bypasses the changes. Cancel restores the entry state and Apply
    accepts the edit once. A magnifier, when available, enlarges only the image.
-3. **Export.** Open the format picker inside the export dialog. The chosen
-   format has a trailing check. Escape closes the picker first. A second Escape
-   follows the dialog's dismissal policy. Keep the draft and focus through
-   rotation or a change to the sheet layout. Distinguish Preview from Download.
+3. **Export.** Open the [format picker](#popups-menus-and-modals) inside the
+   dialog. Inspect another format without changing the draft. Keep previewing
+   separate from downloading the file.
 
 The [Glassloom research][loom] informs the [shared toolbar][toolbar],
 [picker preview][picker], [slider lift][slider] and [switch reversal][switch].
@@ -115,8 +112,9 @@ Avoid stacked blur, glow, animated shine and permanent reflections on every key.
 Keep every glyph inside the fully tinted region. At 8-bit sRGB precision the
 worst-case interior contrast with `ink` is 5.53:1 in light mode and 5.26:1 in
 dark mode. Give the accent marker and focus ring their own opaque backing.
-Use the [composition recipe](glass-rendering.md#compose-the-face) and check
-the actual states. A solid treatment is always available.
+Follow the [composition recipe](glass-rendering.md#compose-the-face), then
+check the actual [control sizes](glass-rendering.md#control-sizes-and-contrast).
+If a label reaches the reflective edge, give it more room or use a solid face.
 
 ### A component should survive a change of context
 
@@ -139,6 +137,29 @@ the actual states. A solid treatment is always available.
 | Unavailable and read-only | Disable activation and remove press feedback. Give a reason where needed. Preserve visible focus for a focusable unavailable action. Read-only values remain legible and selectable.                                |
 | Busy and complete         | Reserve the longest translated label. Block duplicate execution, keep the label readable and announce real progress or the result outside the busy subtree. Ignore stale completions.                               |
 | Empty, error and recovery | Keep the field, draft or selection in place. State what happened and provide the next available action. Pair invalid fields with associated error text. Keep recovery reachable at large text sizes.                |
+
+### One selection, three states
+
+![Three compact preset groups. Vivid is selected, Warm is previewed with Vivid still selected, then Warm is selected and keyboard focused.](../../docs/air/evidence/air-glass/states.png)
+
+Each crop is 320px wide. The picture is held still to isolate the feedback.
+
+1. **Rest.** The solid tile and 16px mark identify Vivid.
+2. **Preview.** Warm takes `surface-hover` under the pointer. The mark stays
+   on Vivid. A second mark here would imply two choices.
+3. **Keyboard.** With Warm committed and focused, the outline surrounds the
+   tile. Tab away and only the outline disappears. Lifting a finger over
+   Warm commits the same selection without adding a keyboard ring.
+
+The compact group fits five 52×44px targets, four 4px gaps and two 4px
+insets in 284px. Use these dimensions only while the labels fit. For longer
+translations or larger text, wrap or open a labelled picker with the same
+choices, order and current value. Preserve the selected name in the trigger.
+
+Use the round ends of the floating group for its selected tile. On a solid
+segmented control use the 8px corner. In both, centre the mark under the
+label with 4px clear below it. Draw focus last. Allow for the 5px reach of
+the outline beyond a target even when the group has only 4px of inset.
 
 ### Press, drag and release
 
@@ -207,6 +228,14 @@ The references identify today's starting points for a future review.
 | Landing / reading / footer       | [Reading shell](reading.html), `.air-page-header`, `.air-page-footer`                    | Keep copy, navigation, links, disclosures and skip targets clear on solid backgrounds. Confine product colours and decorative light to artwork.                                                           |
 
 ### Popups, menus and modals
+
+![An Export image dialog with JPEG checked and WebP focused. On a compact dark sheet the picker has closed and focus has returned to JPEG.](../../docs/air/evidence/air-glass/export.webp)
+
+**One key closes one layer.** The check belongs to JPEG while the keyboard
+outline is on WebP. Escape closes the list, returns focus to Format and
+leaves JPEG selected. The compact view shows the same draft after dismissal.
+Another Escape follows the dialog's dismissal policy. If space changes while
+the list is open, reposition it and keep the active option in view.
 
 - **Select and action menu.** Keep an 8px gap from the trigger and 16px
   viewport clearance. Flip or shift before clipping. Use 8px inner padding,
