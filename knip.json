@@ -4,6 +4,7 @@
     "design/air/*.mjs",
     "design/air/*.tsx",
     "design/air/pwa-updates.ts",
+    "design/air/visible-viewport.ts",
     "src/privacy-document.tsx",
     "design/air/privacy-build.ts",
     "design/air/privacy-navigation.ts"

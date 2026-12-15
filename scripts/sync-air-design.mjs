@@ -156,6 +156,7 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
       "presence.mjs",
       "presence.d.mts",
       "presence.tsx",
+      "visible-viewport.ts",
       "artwork.mjs",
       "artwork.d.mts",
       "composer.mjs",

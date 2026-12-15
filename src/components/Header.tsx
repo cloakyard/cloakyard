@@ -13,7 +13,7 @@ export function Header({ reading = false }: { reading?: boolean }) {
   const disclosure = useRef<HTMLDetailsElement>(null);
   return (
     <>
-      <a className="skip-link air-button" href="#main">
+      <a className="air-page-skip air-button" href="#main">
         Skip to content
       </a>
       <header className="air-page-header site-header site-frame">

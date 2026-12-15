@@ -1,6 +1,13 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.11.2 covers selection, focus, precision inputs and busy actions. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.11.3 covers mobile layouts, cutouts and keyboard clearance. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+
+### Mobile layouts · 2026-12-15
+
+- [x] Check public navigation, cutouts, compact editors, tool searches, export
+      and template dialogs. See the [mobile audit](docs/air/evidence/2026-12-15-mobile.md).
+- [ ] Verify keyboard transitions, cutouts, swipe dismissal and screen reader
+      focus with physical iOS and Android devices.
 
 ### Air controls · 2026-12-13
 
