@@ -282,12 +282,15 @@ function level(name, unit, min, max, step = 1) {
   }
   rail.classList.toggle("signed", min < 0);
   rail.style.setProperty("--zero", percent(0));
+  const precision = String(step).split(".")[1]?.length ?? 0;
   function set(value, typing = false) {
     slider.value = value;
     const v = slider.valueAsNumber;
-    if (!typing) number.value = v;
+    // Align the decimal through zero while preserving a draft and its caret.
+    const reading = v.toFixed(precision);
+    if (!typing) number.value = reading;
     rail.style.setProperty("--p", percent(v));
-    slider.setAttribute("aria-valuetext", v + " " + unit);
+    slider.setAttribute("aria-valuetext", reading + " " + unit);
     if (name === "Quality") quality = v;
     else {
       draft[name] = v;

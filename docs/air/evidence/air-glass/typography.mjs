@@ -1,6 +1,6 @@
 // Offline annotations only. Sizes are rem, leading is unitless and tracking is em.
 export const roles = {
-  title: { size: 1.375, weight: 500, leading: 1.25, tracking: -0.02 },
+  title: { size: 1.375, weight: 500, leading: 1.25, tracking: -0.025 },
   action: { size: 0.875, weight: 500, leading: 1.4, tracking: 0 },
   label: { size: 0.8125, weight: 500, leading: 1.4, tracking: 0 },
   body: { size: 0.875, weight: 400, leading: 1.5, tracking: 0 },
@@ -66,7 +66,7 @@ export function measureType({ roles, plans, sizes }) {
       );
       fit("Format", "label", format.w, large ? 44 : 20);
       fit("JPEG", editable, format.w - 48, format.h);
-      fit("Quality", "label", format.w - quality.w - 12, quality.h);
+      fit("Quality", "body", format.w - quality.w - 12, quality.h);
       fit("100", editable, quality.w - plan.suffix - 24, quality.h);
       fit("%", "note", plan.suffix - 8, quality.h);
       fit("Keep metadata", "body", metadata.w - sizes.choice - sizes.choiceGap, metadata.h);

@@ -869,7 +869,7 @@ try {
           label("Remove the slash from the name.", 46, 120, "note", colors.danger, "left");
           metadata(344, 33, "mixed");
           await previewSwitch(512, 33, 104, false);
-          left("Quality", 344, 82);
+          label("Quality", 344, 82, "body", colors.ink, "left", "editable");
           well(520, 60, 68, 44);
           label("85", 576, 82, "editable", colors.ink, "right");
           label("%", 596, 82, "note", colors["ink-secondary"], "left", "editable");
@@ -920,12 +920,12 @@ try {
           left("Alpine lake", 38, 126, "body");
           label(".jpg", 346, 126, "note", colors["ink-secondary"], "right", "body");
           await segments(24, 166, 336, ["JPEG", "WebP", "PNG"], 0);
-          left("Quality", 24, 242);
+          left("Quality", 24, 242, "body");
           well(264, 226, 68, 32);
           label("85", 320, 242, "body", colors.ink, "right");
           label("%", 340, 242, "note", colors["ink-secondary"], "left", "body");
           await range(36, 278, 312, 0.85);
-          left("Size", 24, 314);
+          left("Size", 24, 314, "body");
           for (const [i, name] of ["Original", "Half"].entries()) {
             choice(181 + 107 * i, 314, "radio", !i);
             left(name, 202 + 107 * i, 314, "body");
@@ -1025,7 +1025,7 @@ try {
         const rise = state === "open" ? -2 : 2;
         for (const s of [-1, 1]) rule(x + w - 20 + 4 * s, cy - rise, x + w - 20, cy + rise);
         const qy = quality.y + quality.h / 2;
-        label("Quality", x, qy, "label", colors.ink, "left");
+        label("Quality", x, qy, "body", colors.ink, "left", plan.editable);
         well(quality.x, quality.y, quality.w - plan.suffix, quality.h);
         label("85", x + w - plan.suffix - 12, qy, plan.editable, colors.ink, "right");
         label(
@@ -1279,7 +1279,7 @@ try {
             label("Reset", 280, 38, "action", colors["ink-secondary"], "right");
             await segments(24, 66, 256, ["Light", "Color"], 0);
             const measure = async (title, y, value, unit, amount) => {
-              label(title, 24, y, "label", colors.ink, "left");
+              label(title, 24, y, "body", colors.ink, "left");
               well(172, y - 16, 80, 32);
               label(value, 242, y, "body", colors.ink, "right");
               label(unit, 260, y, "note", colors["ink-secondary"], "left", "body");

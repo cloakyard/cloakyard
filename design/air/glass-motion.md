@@ -119,7 +119,9 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
 ```
 
 - **Desktop.** Drag Exposure past zero, reverse, then press Escape while
-  holding. Try Preview and Apply. Drag from Vivid to Warm and back. Release
+  holding. Watch the [decimal point and unit](glass-web.md#reading-the-controls)
+  stay in place. Type `1` and press Tab. The field should read `1.0`.
+  Try Preview and Apply. Drag from Vivid to Warm and back. Release
   outside to keep the old preset.
 - **Phone and tablet.** Tap Adjust. Try a narrow split view and short
   landscape. Open Export, then Format. Move to WebP and dismiss without
@@ -144,6 +146,10 @@ The same `CHROME_PATH` and `PLAYWRIGHT_MODULE` overrides as the plate renderer a
 ```sh
 node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
 ```
+
+The check compares the inspector, sheet, dialog and picker to the
+[type roles](glass-web.md#typography). It also verifies field bounds,
+precision, the slider’s accessible value and the draft before committing.
 
 Profile a sustained drag, rapid open and close, and the first interaction
 after idle on a phone and a tablet. Check for missed frames, expensive

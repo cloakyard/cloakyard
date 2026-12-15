@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { inspectionSizes } from "../layout.mjs";
+import { roles } from "../typography.mjs";
 
 const html = await readFile(process.argv[2], "utf8");
 const contract = await readFile(
@@ -39,6 +40,54 @@ async function point(p, selector, fraction = 0.5) {
   assert(r, selector);
   return [r.x + r.width * fraction, r.y + r.height / 2];
 }
+// Compare the study's real controls to the roles used for the rendered plates.
+async function checkType(p, surface) {
+  const differences = await p.evaluate(
+    ({ roles, surface }) => {
+      const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const family = getComputedStyle(document.body).fontFamily;
+      const field = matchMedia("(pointer: coarse), (max-width: 640px)").matches
+        ? "editable"
+        : "body";
+      const errors = [];
+      const selectors = {
+        title: "h1, h2",
+        action: "#reset, [role=radio], .actions button",
+        body: ".row label, #preview, .file, [role=option]",
+        label: "#format-label",
+        note: ".unit, small",
+        field: ".reading input, #value",
+      };
+      for (const [name, selector] of Object.entries(selectors)) {
+        const role = roles[name === "field" ? field : name];
+        const px = root * role.size;
+        for (const node of document.querySelector(surface).querySelectorAll(selector)) {
+          if (!node.getClientRects().length) continue;
+          const style = getComputedStyle(node);
+          if (
+            style.fontFamily !== family ||
+            +style.fontWeight !== role.weight ||
+            Math.abs(parseFloat(style.fontSize) - px) > 0.05 ||
+            Math.abs(parseFloat(style.lineHeight) - role.leading * px) > 0.05 ||
+            Math.abs((parseFloat(style.letterSpacing) || 0) - role.tracking * px) > 0.05 ||
+            (node.matches(".reading input, small") &&
+              !style.fontVariantNumeric.includes("tabular-nums"))
+          )
+            errors.push([
+              node.id || node.textContent.trim(),
+              name,
+              style.font,
+              style.letterSpacing,
+              style.fontVariantNumeric,
+            ]);
+        }
+      }
+      return errors;
+    },
+    { roles, surface },
+  );
+  assert.deepEqual(differences, []);
+}
 try {
   const desktop = await specimen(false),
     phone = await specimen(true);
@@ -50,18 +99,34 @@ try {
     const range = "#Exposure + .rail";
     const slider = p.locator("#Exposure");
     const original = await slider.inputValue();
+    const reading = p.locator("#levels input[type=number]").first();
+    const bounds = await reading.boundingBox();
+    async function checkReading(value) {
+      assert.equal(await reading.inputValue(), value);
+      assert.equal(await slider.getAttribute("aria-valuetext"), value + " EV");
+      assert.deepEqual(await reading.boundingBox(), bounds);
+    }
+    await checkReading("0.0");
     const mouse = p.mouse;
     await mouse.move(...(await point(p, range)));
     await mouse.down();
     await mouse.move(...(await point(p, range, 0.75)));
     assert.equal(await slider.inputValue(), "1");
+    await checkReading("1.0");
     await mouse.move(...(await point(p, range, 0.25)));
     assert.equal(await slider.inputValue(), "-1");
+    await checkReading("-1.0");
     await p.keyboard.press("Escape");
     await mouse.up();
     assert.equal(await slider.inputValue(), original);
+    await checkReading("0.0");
     await slider.press("ArrowRight");
     assert.equal(await slider.inputValue(), "0.1");
+    await checkReading("0.1");
+    await reading.fill("1");
+    assert.equal(await reading.inputValue(), "1");
+    await reading.blur();
+    await checkReading("1.0");
     const toggle = p.locator("#preview");
     await mouse.move(...(await point(p, ".track", 0.75)));
     await mouse.down();
@@ -185,6 +250,12 @@ try {
     await fit(".dock");
     await hit("#adjust");
     await fit("#panel");
+    await checkType(p, "main");
+    if (width === 320 && height === 568) {
+      const tools = await p.locator("#panel .tools").boundingBox();
+      const preview = await p.locator("#preview").boundingBox();
+      assert(preview.y + preview.height <= tools.y + tools.height);
+    }
     const apply = width < 768 || height < 500 ? "#accept" : "#apply";
     await fit(apply);
     await hit(apply);
@@ -193,6 +264,7 @@ try {
     await fit("#download");
     await hit("#format");
     await fit("#picker");
+    await checkType(p, "dialog");
     await p.keyboard.press("Escape");
     await p.keyboard.press("Escape");
     assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
@@ -201,6 +273,7 @@ try {
   await phone.setViewportSize({ width: 320, height: 568 });
   await phone.evaluate(() => (document.documentElement.style.fontSize = "200%"));
   await phone.tap("#adjust");
+  await checkType(phone, "main");
   const overflow = await phone.evaluate(() =>
     [...document.querySelectorAll("header, #panel .heading, #panel .tools, #panel .row")]
       .filter((node) => node.offsetWidth && node.scrollWidth > node.clientWidth + 1)
@@ -208,6 +281,11 @@ try {
   );
   assert.deepEqual(overflow, []);
   await phone.tap("#discard");
+  await phone.tap("#open");
+  await phone.tap("#format");
+  await checkType(phone, "dialog");
+  await phone.keyboard.press("Escape");
+  await phone.keyboard.press("Escape");
   await phone.evaluate(() => document.documentElement.style.removeProperty("font-size"));
   await phone.tap("#adjust");
   const session = await phone.context().newCDPSession(phone);

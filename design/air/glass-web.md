@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 7 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 8 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -120,6 +120,14 @@ field and 48px actions. Keep touch targets when a hardware keyboard is attached 
 
 ## Typography
 
+![Close views of Adjust on desktop and phone, then Export image on a tablet. Exposure, Contrast, Preview and Quality share a left edge within their panels.](../../docs/air/evidence/air-glass/inspector.webp)
+
+Read down the left edge of **Adjust**. Exposure, Contrast and Preview form
+one column of equally important settings. They share a size and weight even
+when the control changes from a slider to a switch. In **Export image**,
+Quality follows the same rule. Format sits above its field, so it steps
+down to a smaller caption. [Try the controls](glass-motion.md#try-the-study).
+
 **Light belongs on the rim. Type stays still.** Watch the word **Warm**
 in the [preset sequence](#one-selection-three-states). Its position, weight
 and spacing hold through preview, selection and focus. The mark moves.
@@ -135,34 +143,40 @@ value must still be distinct through size, position and space.
 
 | Text role | Size (rem) | Weight | Line height | Tracking (em) | Use                                                                                                                    |
 | --------- | ---------: | -----: | ----------: | ------------: | ---------------------------------------------------------------------------------------------------------------------- |
-| Title     |      1.375 |    500 |        1.25 |         -0.02 | 22px for the task heading in an inspector, dialog or sheet.                                                            |
+| Title     |      1.375 |    500 |        1.25 |        -0.025 | 22px for the task heading in an inspector, dialog or sheet.                                                            |
 | Action    |      0.875 |    500 |         1.4 |             0 | 14px for buttons, tabs, segments, rail tools and named commands.                                                       |
-| Label     |     0.8125 |    500 |         1.4 |             0 | 13px for a field name, group heading or menu section.                                                                  |
-| Body      |      0.875 |    400 |         1.5 |             0 | 14px for values, menu options, settings, rows, notices and progress.                                                   |
+| Label     |     0.8125 |    500 |         1.4 |             0 | 13px for captions above fields, group headings and menu sections.                                                      |
+| Body      |      0.875 |    400 |         1.5 |             0 | 14px for inline setting names, values, menu options, rows, notices and progress.                                       |
 | Editable  |          1 |    400 |         1.5 |             0 | 16px minimum for fields and select triggers at ≤640px or with a coarse pointer, including tablets. Use Body otherwise. |
 | Note      |     0.8125 |    400 |         1.5 |             0 | 13px for suffixes, shortcuts, dimensions, hints and inline corrections.                                                |
 | Meta      |       0.75 |    400 |         1.5 |             0 | 12px floor for optional timestamps or provenance. Keep essential instructions at Note or larger.                       |
 
 Sizes in pixels assume a 16px root. Use Air’s relative `text-body`,
 `text-label`, `text-editable` and `text-meta` sizes. Line heights are
-unitless. Keep sentence case and native tracking on controls. Reserve the
-slightly tighter setting for titles where the script allows it. Keep
+unitless. Use the font’s kerning and automatic optical sizing where available.
+Keep sentence case and native spacing on controls. Tighten only the title,
+where the script allows it. Keep
 `ink` for decisions and values, `ink-secondary` for context and `on-action`
 on the primary face. Check small text against the [actual backing](glass-rendering.md#the-label-sets-the-limit)
 in both themes, including the pressed state.
 
 ### Reading the controls
 
-- **Labels and actions.** Leave 8px between a label and its field. Centre the
+- **Labels and actions.** Leave 8px below a field caption. Centre the
   text line within the face. Let a second line grow the row. Allow space
   for the marker, check or shortcut even before selection. Keep the same
   baseline when a spinner replaces an icon.
-- **Numbers and units.** Align values to the inline end. Use
-  `font-variant-numeric: tabular-nums` for dimensions, percentages, zoom,
-  progress and aligned counts. Reserve the widest formatted value, including
-  sign and decimal separator. Align the unit to the value’s baseline in its
-  own slot. Keep localized punctuation, draft input and the caret intact.
-  Use monospace only for code and machine identifiers.
+- **Numbers and units.** Set the row name, value and unit on one baseline.
+  Align values to the inline end and give the unit its own slot. Reserve
+  the widest formatted value, including the sign and decimal separator.
+  Use `font-variant-numeric: lining-nums tabular-nums` for dimensions,
+  percentages, zoom, progress and aligned counts. Use monospace only for
+  code and machine identifiers.
+- **While adjusting.** Keep the decimal point still. Exposure advances in
+  tenths, so it reads `-0.1`, `0.0`, `0.1` through zero. Contrast advances
+  in whole percentages. Match the spoken value and unit to the visible
+  reading. Respect local number formats. While typing, leave the draft and
+  caret alone until the user commits the value.
 - **Reading and writing.** Keep the [Air display scale](contract.md#type)
   for landing and reading pages. Body prose stays at 1–1.125rem with 1.6
   line height on an opaque surface. Apply the control roles to the toolbar.

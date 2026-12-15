@@ -85,8 +85,15 @@ after padding, icons, the switch track and the dismiss target.
 | Tablet                                             | At 1024px with touch, keep 16px field text. In the 252px column, reserve 134px for Keep metadata, 12px between controls and 106px for Preview. Give each a full row as text grows.                                                                                                    |
 | Translation and filenames                          | In **32 additional samples**, a German action, Arabic checkbox text, a Japanese correction and a French filename fit within three lines after reflow. These use the full available row at 320px and 1024px with both stacks and text sizes. The Arabic sample resolves right to left. |
 
-These are text measurements and static drawings. After approval, check real
-controls in Chromium and WebKit. Test 200% text and 200% zoom separately.
+The [standalone study](glass-motion.md#verification) checks the computed
+family, size, weight, line height and spacing of visible controls against
+the same roles at all 14 inspection sizes. Repeat at 320px with double
+text size. Compare [the two inspectors and the export dialog](../../docs/air/evidence/air-glass/inspector.webp).
+The numeric field keeps its bounds when the sign changes. At 320×568
+with normal text the entire Preview row fits before scrolling.
+
+After approval, check product controls in Chromium and WebKit.
+Test 200% text and 200% zoom separately.
 Check accents and joining scripts, right-to-left control order, selection,
 composition, caret position and suffix alignment. Repeat with user text
 spacing, font substitution, combined insets, keyboard, focus return and

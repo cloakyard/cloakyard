@@ -52,6 +52,14 @@ panel, actions, modal and picker bounds at all 14 inspection sizes.
 The [9.7-second film](evidence/air-glass/motion.mp4) uses sampled animation
 times. Device frame delivery, battery use and product behaviour remain open.
 
+The [eighth review](../../design/air/glass-web.md#typography) compares
+[desktop, phone and tablet controls](evidence/air-glass/inspector.webp).
+The study’s computed type matched the reference roles at all 14 sizes and
+at 320×568 with a 32px root. At normal size the full Preview row now fits
+on that phone. During desktop and phone drags, Exposure kept the same field
+bounds and one decimal place through zero. Its accessible value included
+the unit. Typing `1` kept the draft intact until blur, then displayed `1.0`.
+
 These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.
