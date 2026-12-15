@@ -7,6 +7,17 @@
 }
 :root {
   --gap: 24px;
+  /* Outer painted corners. CSS clamps a full round to half the short side. */
+  --glass-radius-row: 10px;
+  --glass-radius-field: 14px;
+  --glass-radius-popup: 18px;
+  --glass-radius-panel: 24px;
+  --glass-radius-dialog: 26px;
+  --glass-radius-full: 999px;
+  --group-inset: 4px;
+  --preset-width: 76px;
+  --action-min: var(--target);
+  --action-pad: 8px;
   --target: 40px;
   --thumb: 22px;
   --travel-width: 28px;
@@ -95,7 +106,7 @@ button {
   line-height: 1.4;
   min-height: var(--target);
   min-width: var(--target);
-  border-radius: 999px;
+  border-radius: var(--glass-radius-full);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   user-select: none;
@@ -135,14 +146,15 @@ button.face {
 .glass,
 .toolbar button,
 .segments,
-[role="radio"],
+:is([role="tab"], [role="radio"]),
 button.face {
   isolation: isolate;
 }
 .glass::before,
 .toolbar button::before,
 .segments::before,
-[role="radio"]::before,
+.selection::before,
+:is([role="tab"], [role="radio"])::before,
 button.face::before {
   content: "";
   position: absolute;
@@ -161,8 +173,8 @@ button.face::before {
 }
 .glass {
   display: flex;
-  border-radius: 999px;
-  padding: 4px;
+  border-radius: var(--glass-radius-full);
+  padding: 4px var(--group-inset);
   gap: 4px;
   align-items: center;
 }
@@ -193,9 +205,16 @@ button.face::before {
   left: var(--left);
   bottom: var(--bottom);
   max-width: calc(100% - var(--left) - var(--right));
-  flex-wrap: wrap;
-  justify-content: center;
-  border-radius: 26px;
+  --cell: max(var(--preset-width), 3rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cell)), 1fr));
+  grid-auto-rows: 1fr;
+  width: calc(5 * var(--cell) + 16px + 2 * var(--group-inset));
+  align-items: stretch;
+}
+.dock[data-wrapped],
+.segments[data-wrapped] {
+  border-radius: var(--glass-radius-panel);
 }
 @media (width >= 768px) and (height >= 500px) {
   main:has(#panel:not([hidden])) .dock {
@@ -203,24 +222,26 @@ button.face::before {
   }
 }
 .dock button {
-  min-width: max(76px, var(--target));
-  padding: 0 6px;
+  min-width: var(--target);
+  overflow-wrap: anywhere;
+  padding: 0;
   touch-action: pan-y;
 }
-[role="radio"] {
+:is([role="tab"], [role="radio"]) {
   position: relative;
   /* Keep the descenders above the mark when users enlarge the type. */
   min-height: max(var(--target), 1.4em + 20px);
 }
 /* Light fades into the local fill within 4px. Nothing overlays the glyphs. */
 .toolbar button::before,
-[role="radio"]::before {
+.selection::before,
+:is([role="tab"], [role="radio"])::before {
   inset-block: var(--segment-inset);
 }
 button.face::before {
   inset-block: var(--action-inset);
 }
-[role="radio"][aria-checked="true"]::before,
+.selection::before,
 button.face::before,
 svg.face {
   --fill: var(--air-surface);
@@ -237,7 +258,7 @@ svg.face {
     var(--crest)
   );
   box-shadow: var(--elevation);
-  border-radius: 999px;
+  border-radius: var(--glass-radius-full);
 }
 button.face.primary::before {
   --fill: var(--air-action);
@@ -257,22 +278,23 @@ button.face.primary {
     var(--elevation),
     0 0 0 6px var(--air-surface);
 }
-[role="radio"][aria-checked="true"]::after {
+.selection::after {
   content: "";
   position: absolute;
+  left: calc(50% - var(--marker-width) / 2);
   bottom: calc(var(--segment-inset) + var(--marker-gap, 4px));
   width: var(--marker-width);
   height: var(--marker-height);
   background: var(--air-accent);
-  border-radius: 2px;
+  border-radius: var(--glass-radius-full);
 }
-[role="radio"][aria-checked="false"].candidate::before {
+:is([role="radio"][aria-checked="false"], [role="tab"][aria-selected="false"]).candidate::before {
   background: var(--air-surface-hover);
 }
 .raised {
   container: controls / inline-size;
   position: absolute;
-  border-radius: 24px;
+  border-radius: var(--glass-radius-panel);
   box-shadow: var(--glow), var(--air-shadow-surface);
   padding: 16px 24px 24px;
   display: flex;
@@ -352,16 +374,19 @@ input[type="number"],
 }
 .segments {
   display: flex;
-  border-radius: 999px;
-  padding: 4px;
+  border-radius: var(--glass-radius-full);
+  padding: 4px var(--group-inset);
   gap: 4px;
 }
 .segments button {
   flex: 1;
 }
-/* The mark and new values appear immediately. Only the selected face settles. */
-.segments [aria-checked="true"]::before {
-  transition: background-color var(--response);
+/* Sits between the common backing and all labels, outside the hit order. */
+.selection {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: var(--glass-radius-full);
 }
 .control {
   margin-top: 12px;
@@ -418,7 +443,9 @@ input[type="number"],
 #format {
   --trim: var(--field-inset);
   --edge: var(--boundary);
-  border-radius: 14px;
+  /* A transparent block border expands the hit area. Its inner curve loses
+     the border width on that axis, so add it back before clipping the fill. */
+  border-radius: var(--glass-radius-field) / calc(var(--glass-radius-field) + var(--trim));
   color: var(--air-ink);
   border-block: var(--trim) solid transparent;
   background-clip: padding-box;
@@ -484,7 +511,7 @@ input[type="range"]::-moz-range-thumb {
   width: 100%;
   position: relative;
   background: var(--boundary);
-  border-radius: 3px;
+  border-radius: var(--glass-radius-full);
 }
 .rail::before,
 .rail.signed::after {
@@ -518,7 +545,9 @@ input[type="range"]::-moz-range-thumb {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 50%;
+  /* Compensate for horizontal stretch so the moving ends stay round. */
+  --stretch: 1;
+  border-radius: calc(50% / var(--stretch)) / 50%;
   --lens: var(--air-surface);
   --stroke: var(--air-accent);
   background: linear-gradient(
@@ -529,7 +558,9 @@ input[type="range"]::-moz-range-thumb {
     border-box;
   box-shadow: 0 1.5px 4px var(--shadow);
   border: 1.5px solid var(--stroke);
-  transition: transform var(--response);
+  transition:
+    transform var(--response),
+    border-radius var(--response);
 }
 input:focus-visible + .rail .knob {
   outline: 2px solid var(--air-accent);
@@ -541,7 +572,7 @@ input:focus-visible + .rail .knob {
   min-height: 44px;
   font: inherit;
   margin: 4px 0;
-  border-radius: 10px;
+  border-radius: var(--glass-radius-row);
   touch-action: pan-y;
 }
 .track {
@@ -555,7 +586,7 @@ input:focus-visible + .rail .knob {
     var(--track) 5px
   );
   box-shadow: inset 0 0 0 1px var(--track-line, var(--boundary));
-  border-radius: calc(var(--switch-height) / 2);
+  border-radius: var(--glass-radius-full);
   pointer-events: none;
 }
 .track .knob {
@@ -584,14 +615,15 @@ input:focus-visible + .rail .knob {
   outline-offset: 3px;
 }
 [data-contact] .knob::before {
-  transform: scaleX(var(--press-scale));
+  --stretch: var(--press-scale);
+  transform: scaleX(var(--stretch));
   background: color-mix(in srgb, var(--lens) 74%, transparent);
 }
 [data-contact="move"] .knob::before {
-  transform: scaleX(var(--move-scale));
+  --stretch: var(--move-scale);
 }
 [data-contact="hold"] .knob::before {
-  transform: scaleX(var(--hold-scale));
+  --stretch: var(--hold-scale);
 }
 [data-drag] .knob {
   transition: none;
@@ -606,8 +638,15 @@ input:focus-visible + .rail .knob {
 }
 .actions button {
   flex: 1;
-  padding: 8px 16px;
+  min-height: var(--action-min);
+  padding: var(--action-pad) 16px;
   min-width: min-content;
+  /* Cap the curve at one line when a translated action wraps. */
+  --cap: max(var(--action-min) / 2, 0.7em + var(--action-pad));
+  border-radius: var(--cap);
+}
+.actions button.face::before {
+  border-radius: calc(var(--cap) - var(--action-inset));
 }
 /* Tone and shadow settle on contact. Release immediately, including on leave. */
 button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::before,
@@ -629,8 +668,17 @@ button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::
     box-shadow var(--response);
 }
 @media (hover: hover) and (pointer: fine) {
-  button:not(.glass, .face, #format, #preview, #close, [role="radio"], .toolbar *):hover,
-  [role="radio"][aria-checked="false"]:hover::before,
+  button:not(
+      .glass,
+      .face,
+      #format,
+      #preview,
+      #close,
+      [role="tab"],
+      [role="radio"],
+      .toolbar *
+    ):hover,
+  :is([role="radio"][aria-checked="false"], [role="tab"][aria-selected="false"]):hover::before,
   .toolbar button:hover::before,
   [role="option"]:hover {
     background: var(--air-surface-hover);
@@ -669,7 +717,7 @@ dialog .raised {
   height: max-content;
   max-height: calc(100% - 32px);
   box-shadow: var(--glow), var(--air-shadow-dialog);
-  border-radius: 26px;
+  border-radius: var(--glass-radius-dialog);
 }
 @media (width > 640px) {
   dialog .raised {
@@ -696,7 +744,7 @@ dialog .raised {
 .file img {
   width: 84px;
   height: 56px;
-  border-radius: 10px;
+  border-radius: var(--glass-radius-row);
 }
 .file small {
   display: block;
@@ -794,8 +842,8 @@ dialog:has(#picker:not([hidden])) > * {
 }
 #picker {
   position: absolute;
-  padding: 8px;
-  border-radius: 18px;
+  padding: calc(var(--glass-radius-popup) - var(--glass-radius-row));
+  border-radius: var(--glass-radius-popup);
   z-index: 2;
   background: var(--panel);
   box-shadow: var(--glow), var(--air-shadow-menu);
@@ -819,7 +867,7 @@ dialog:has(#picker:not([hidden])) > * {
 [role="option"] {
   padding: 6px 12px;
   min-height: var(--target);
-  border-radius: 10px;
+  border-radius: var(--glass-radius-row);
   cursor: pointer;
 }
 [role="option"][aria-selected="true"] {
@@ -844,6 +892,7 @@ dialog:has(#picker:not([hidden])) > * {
     --target: 44px;
     --field: var(--air-text-editable);
     --title: 1.25rem;
+    --preset-width: 64px;
     --segment-inset: 4px;
     --action-inset: 2px;
     --number-inset: 4px;
@@ -860,10 +909,10 @@ dialog:has(#picker:not([hidden])) > * {
     min-height: 44px;
   }
   .actions button {
-    min-height: 48px;
+    --action-min: 48px;
   }
   button.face:focus-visible,
-  [role="radio"]:focus-visible {
+  :is([role="tab"], [role="radio"]):focus-visible {
     outline-offset: 1px;
   }
 }
@@ -882,6 +931,8 @@ dialog:has(#picker:not([hidden])) > * {
 @media (width < 768px), (height < 500px) {
   :root {
     --title: 1.125rem;
+    --group-inset: 3px;
+    --preset-width: 60px;
     --bar-inset: 2px;
     --segment-inset: 5px;
     --marker-gap: 3px;
@@ -956,6 +1007,7 @@ dialog:has(#picker:not([hidden])) > * {
 @media (width <= 360px), (height < 500px) {
   :root {
     --bar-inset: 4px;
+    --preset-width: 52px;
     --segment-inset: 7px;
     --marker-gap: 2px;
     --action-inset: 5px;
@@ -963,7 +1015,7 @@ dialog:has(#picker:not([hidden])) > * {
     --field-inset: 4px;
     --number-inset: 6px;
   }
-  [role="radio"] {
+  :is([role="tab"], [role="radio"]) {
     min-height: max(var(--target), 1.4em + 24px);
   }
 }
@@ -975,7 +1027,6 @@ dialog:has(#picker:not([hidden])) > * {
     left: 0;
     right: 0;
     margin: auto;
-    width: max-content;
   }
   #panel {
     bottom: var(--bottom);
@@ -984,23 +1035,6 @@ dialog:has(#picker:not([hidden])) > * {
     inset-inline: var(--left) var(--right);
     margin-inline: auto;
     --editor-panel-offset: translateY(12px);
-  }
-}
-@media (max-width: 860px) {
-  .dock button {
-    min-width: 44px;
-  }
-  .dock button:first-child {
-    min-width: 64px;
-  }
-  .dock button:nth-child(3) {
-    min-width: 54px;
-  }
-  .dock button:nth-child(4) {
-    min-width: 46px;
-  }
-  .dock button:last-child {
-    min-width: 52px;
   }
 }
 /* Keep the full target when the available height contracts. */
@@ -1090,7 +1124,7 @@ dialog:has(#picker:not([hidden])) > * {
   dialog .raised {
     width: 100%;
     top: auto;
-    border-radius: 26px 26px 0 0;
+    border-radius: var(--glass-radius-dialog) var(--glass-radius-dialog) 0 0;
     padding: 8px max(20px, var(--safe-right)) max(16px, var(--safe-bottom))
       max(20px, var(--safe-left));
     max-height: calc(100% - max(16px, var(--safe-top)));
@@ -1188,9 +1222,6 @@ dialog:has(#picker:not([hidden])) > * {
   #open svg {
     display: none;
   }
-  .dock {
-    border-radius: 24px;
-  }
 }
 @container controls (width < 14rem) {
   dialog .heading {
@@ -1218,7 +1249,8 @@ dialog:has(#picker:not([hidden])) > * {
     }
     dialog .actions button {
       flex-basis: 0;
-      padding: 4px 8px;
+      --action-pad: 4px;
+      padding: var(--action-pad) 8px;
     }
   }
   .segments button {
@@ -1237,6 +1269,7 @@ dialog:has(#picker:not([hidden])) > * {
   (prefers-contrast: more),
   (forced-colors: active) {
   [data-contact] .knob::before {
+    --stretch: 1;
     transform: none;
     background: var(--lens);
   }
@@ -1254,6 +1287,7 @@ dialog:has(#picker:not([hidden])) > * {
   input[type="number"] {
     /* Forced colours can paint transparent borders as solid bands. */
     border-block-width: 0;
+    border-radius: var(--glass-radius-field);
     padding-block: calc(3px + var(--trim));
     outline: 1px solid ButtonText;
     outline-offset: -1px;
@@ -1265,7 +1299,7 @@ dialog:has(#picker:not([hidden])) > * {
   }
   /* Draw inside the existing bounds. A border takes the short inspector
      below its 16rem layout threshold and moves the switch when toggled. */
-  :where(.glass, .raised, .face, .segments, [role="radio"][aria-checked="true"]),
+  :where(.glass, .raised, .face, .segments, .selection),
   #picker {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
@@ -1282,7 +1316,7 @@ dialog:has(#picker:not([hidden])) > * {
     box-shadow: inset 0 0 0 1px CanvasText;
   }
   .rail::before,
-  [role="radio"][aria-checked="true"]::after,
+  .selection::after,
   #preview[aria-checked="true"] .track {
     background: Highlight;
     forced-color-adjust: none;

@@ -53,7 +53,7 @@ export function measureType({ roles, plans }) {
         return bounds.width;
       }
       if (width === 320 && !large && coarse)
-        report.presets.push({ stack, natural: fit("Natural", "action", 52, 20) });
+        report.presets.push({ stack, warm: fit("Warm", "action", 42, 20) });
       fit("Export image", "title", dismiss.x - viewport.x - 12, viewport.y - 12, true);
       const infoWidth = plan.inline ? preview.w : format.w - preview.w - 12;
       const nameHeight = (large ? 32 : 16) * roles.body.size * roles.body.leading;

@@ -41,7 +41,7 @@
         </button>
       </header>
       <div class="dock glass" role="radiogroup" aria-label="Image preset">
-        <button role="radio">Natural</button><button role="radio">Vivid</button>
+        <button role="radio">None</button><button role="radio">Vivid</button>
         <button role="radio">Warm</button><button role="radio">Cool</button
         ><button role="radio">Mono</button>
       </div>
@@ -59,10 +59,14 @@
           </div>
         </div>
         <div class="tools">
-          <div class="segments" role="radiogroup" aria-label="Adjustment section">
-            <button role="radio">Light</button><button role="radio">Color</button>
+          <div class="segments" role="tablist" aria-label="Adjustment section">
+            <button role="tab" id="light-tab" aria-controls="light-panel">Light</button>
+            <button role="tab" id="color-tab" aria-controls="color-panel">Color</button>
           </div>
-          <div id="levels"></div>
+          <div id="levels">
+            <div role="tabpanel" id="light-panel" aria-labelledby="light-tab"></div>
+            <div role="tabpanel" id="color-panel" aria-labelledby="color-tab" hidden></div>
+          </div>
           <button role="switch" id="preview" aria-checked="true">
             Preview
             <span class="track"><span class="knob"></span></span>

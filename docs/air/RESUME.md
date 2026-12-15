@@ -11,6 +11,13 @@ resolve them against the latest checkpoint and source before repeating work.
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
+Reviews 24–25 pair the [corner comparison](evidence/air-glass/corners.png)
+with [animated tabs and presets](evidence/air-glass/selection.mp4).
+Follow the [shape table](../../design/air/glass-proportions.md#corner-radii)
+and [switching rules](../../design/air/glass-motion.md#switching-tabs-and-presets).
+The [browser checks](validation.md#air-glass-corners-and-selection) visit
+every option and interrupt the highlight in both directions.
+
 Review 23 adapts [control sizes](../../design/air/glass-proportions.md)
 across all 21 families. Start with the [phone comparison](evidence/air-glass/mobile-sizing.webp)
 and [four scales](evidence/air-glass/scales.png). Keep the painted surface

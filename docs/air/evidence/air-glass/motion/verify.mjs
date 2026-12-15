@@ -5,6 +5,7 @@ import { controlScale, exportLayout, inspectionSizes, sizes } from "../layout.mj
 import { roles } from "../typography.mjs";
 import { checkRecovery } from "./recovery.mjs";
 import { sweep } from "./viewports.mjs";
+import { checkCorners } from "./corners.mjs";
 
 const html = await readFile(process.argv[2], "utf8");
 const contract = await readFile(
@@ -43,6 +44,56 @@ async function point(p, selector, fraction = 0.5) {
   assert(r, selector);
   return [r.x + r.width * fraction, r.y + r.height / 2];
 }
+// Freeze the moving glass between cells and retarget while it is in flight.
+async function checkSelection(p, selector) {
+  await settle(p);
+  const result = await p.locator(selector).evaluate((group) => {
+    const marker = group.querySelector(".selection");
+    const buttons = [...group.querySelectorAll("button")];
+    const checked = () => group.querySelector('[aria-selected="true"],[aria-checked="true"]');
+    const start = checked(),
+      end = buttons.at(-1);
+    const before = buttons.map((el) => el.getBoundingClientRect().left);
+    const position = () => marker.getBoundingClientRect().left;
+    const x = position();
+    end.click();
+    const move = marker.getAnimations()[0];
+    if (!move) return { missing: group.className };
+    move.pause();
+    move.currentTime = move.effect.getTiming().duration * 0.22;
+    const mid = position();
+    const active =
+      checked() === end &&
+      (!end.hasAttribute("aria-controls") ||
+        !document.getElementById(end.getAttribute("aria-controls")).hidden);
+    const width = marker.getBoundingClientRect().width;
+    start.click();
+    const reverse = marker.getAnimations()[0];
+    reverse.pause();
+    reverse.currentTime = 0;
+    const resume = position();
+    reverse.finish();
+    return {
+      active,
+      moving: x < mid && mid < before.at(-1),
+      stable: buttons.every(
+        (el, i) =>
+          Math.abs(el.getBoundingClientRect().width - width) < 0.05 &&
+          el.getBoundingClientRect().left === before[i],
+      ),
+      continuous: Math.abs(resume - mid) < 0.05,
+      returned: checked() === start && Math.abs(position() - x) < 0.05,
+    };
+  });
+  assert.deepEqual(result, {
+    active: true,
+    moving: true,
+    stable: true,
+    continuous: true,
+    returned: true,
+  });
+}
+
 // Sample the painted face, including any accidental overlay, away from rim and text.
 async function checkPress(scale) {
   const p = await specimen(false, scale);
@@ -103,7 +154,7 @@ async function checkType(p, surface) {
       const errors = [];
       const selectors = {
         title: "h1, h2",
-        action: "#adjust, #open, #reset, [role=radio], .actions button",
+        action: "#adjust, #open, #reset, [role=radio], [role=tab], .actions button",
         body: ".row label, #preview, .file, #lossless, #message, [role=option]",
         label: "#format-label",
         note: ".unit, small, .correction",
@@ -158,9 +209,10 @@ async function checkProportions(s) {
   if ($("#panel").hidden) $("#adjust").click();
   for (const scale of [100, 200]) {
     document.documentElement.style.fontSize = scale + "%";
+    await frame();
     if (scale === 100) {
       check(face(".segments") === s.bar && face(".toolbar") === s.bar, "glass bands");
-      check(face('.segments [aria-checked="true"]') === s.segment, "selection face");
+      check(face(".segments .selection") === s.segment, "selection face");
       check(well("#levels input[type=number]") === s.numberFace, "number face");
       check(
         s.applyFace ? face("#accept") === s.applyFace : face("#apply") === s.actionFace,
@@ -168,7 +220,7 @@ async function checkProportions(s) {
       );
     }
     const track = rect(".track");
-    const marker = getComputedStyle($('.segments [aria-checked="true"]'), "::after");
+    const marker = getComputedStyle($(".segments .selection"), "::after");
     check(
       parseFloat(marker.width) === s.marker && parseFloat(marker.height) === s.markerThickness,
       "segment",
@@ -299,7 +351,7 @@ function checkReflow() {
     const panel = $("#panel").getBoundingClientRect();
     if (dock.width && dock.right > panel.left && dock.top < panel.bottom)
       failures.push([innerWidth, innerHeight, size, mode, "presets overlap settings"]);
-    $(".segments button:last-child").click();
+    $(".segments button:last-of-type").click();
     inspect("#panel");
     $(".segments button").click();
     $("#levels input[type=number]").value = "2.5";
@@ -477,7 +529,7 @@ async function checkCorrections(p, touch) {
   assert.equal(await p.getAttribute("#Exposure", "aria-valuetext"), "-0.6 EV");
   assert.equal(await preview(), last);
   await checkType(p, "#panel");
-  await hit(".segments button:last-child");
+  await hit(".segments button:last-of-type");
   assert(!(await field.isVisible()));
   await hit(apply);
   assert(await focused(field));
@@ -660,12 +712,13 @@ try {
     // Switching sections must never fade the field names or their units.
     const opacity = await p.evaluate(() => {
       const levels = document.querySelector("#levels");
-      document.querySelector(".segments button:last-child").click();
+      document.querySelector(".segments button:last-of-type").click();
       const value = getComputedStyle(levels).opacity;
       document.querySelector(".segments button").click();
       return value;
     });
     assert.equal(opacity, "1");
+    await checkSelection(p, ".segments");
     const range = "#Exposure + .rail";
     // Resolve each contact shape without relying on wall-clock animation timing.
     const widths = await p.locator("#Exposure").evaluate((input) => {
@@ -675,7 +728,14 @@ try {
         box.dataset.contact = phase;
         getComputedStyle(knob, "::before").transform;
         for (const a of knob.getAnimations({ subtree: true })) a.finish();
-        const matrix = new DOMMatrix(getComputedStyle(knob, "::before").transform);
+        const style = getComputedStyle(knob, "::before");
+        const matrix = new DOMMatrix(style.transform);
+        // A contact grows in width while retaining circular end caps.
+        for (const corner of ["TopLeft", "TopRight", "BottomRight", "BottomLeft"]) {
+          const [x, y = x] = style["border" + corner + "Radius"].split(" ").map(parseFloat);
+          if (Math.abs(x * matrix.a - 50) > 0.05 || y !== 50)
+            throw new Error("Distorted thumb during " + phase);
+        }
         return Math.round(matrix.a * knob.offsetWidth);
       });
       delete box.dataset.contact;
@@ -739,6 +799,7 @@ try {
     }
     await p.click(small ? "#discard" : "#cancel");
     await settle(p);
+    await checkSelection(p, ".dock");
     await mouse.move(...(await point(p, ".dock button:nth-child(2)")));
     await mouse.down();
     await mouse.move(...(await point(p, ".dock button:nth-child(4)")));
@@ -899,6 +960,7 @@ try {
     cases += result.count;
   }
   console.log("Verified", cases, "text reflow cases.");
+  await checkCorners(phone, desktop, contract);
   let proportions = 0;
   for (const colorScheme of ["light", "dark"]) {
     for (const [width, height] of inspectionSizes(contract)) {

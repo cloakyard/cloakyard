@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 23 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Reviews 24–25 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -12,7 +12,7 @@ trees and the right end catches the sunset. **Vivid** holds the same short
 blue mark as **Light** in the inspector. The numeric fields stay opaque so
 that a minus sign is as clear as the digit beside it.
 
-[Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Measurements](#shared-measurements) ·
+[Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
 [Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [App scenarios](glass-scenarios.md) · [Glassloom study](glass-rendering.md)
 
@@ -45,7 +45,7 @@ what the download will contain. The switch changes what the user sees now.
 Keep those meanings when the controls move into a sheet. The pictured
 values illustrate a draft. Preserve each product’s privacy defaults.
 
-Give segments and presets the same 4px horizontal gap and end insets.
+Give each tab or segment an equal share of its group. Leave 4px between targets.
 Use [the window’s control scale](glass-proportions.md#the-scale) for both.
 A small phone has a 30px selection in a 36px group. A tablet has a 36px
 selection in a 44px group. Both accept a 44px tap across the full height.
@@ -156,7 +156,7 @@ and spacing hold through preview, selection and focus. The mark moves.
 Use that same behaviour for a tab, a menu command and a primary action.
 Keep the letters at full opacity, clear of the lens, with no shadow,
 outline or colour sampled from the image. Switch from Light to Color.
-Only the selected face changes tone. The new values and units appear at
+The glass moves beneath the labels. The new values and units appear at
 [full contrast](glass-rendering.md#panels-and-button-faces) on the first frame.
 
 Use Air’s native UI family with one proposed fallback change,
@@ -255,7 +255,7 @@ are proposed additions. Product styles continue to consume the family values.
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Type            | Follow the [seven text roles](#typography) across themes and input methods. Let text reflow and preserve the minimum target.                                                                                                                              |
 | Icons and space | Lucide at 1.6 stroke, 16–18px action icons. Start with 8px inside, 12px between controls, 24px between tasks and 16px button side padding. On phones use 6px beside units and 4–6px between adjustment rows.                                              |
-| Corners         | A 5px checkbox, 10px row or chip, 14px field, 18px popup, 24px floating panel and 26px dialog. Round only the upper corners of a sheet. Leave edges attached to the viewport square.                                                                      |
+| Corners         | Use the [corner scale](glass-proportions.md#corner-radii) for checks, rows, fields, popups, panels and dialogs. Round only the upper corners of a sheet. Leave edges attached to the viewport square.                                                     |
 | Targets         | 40px normal. Reserve 32px for dense fine-pointer controls. Provide at least 44×44px on coarse input at every width, including secondary actions. Keep 48px compact editor Cancel and Apply targets. Centre a 32px circular dismiss face in a 44px target. |
 | State colour    | `action` with `on-action` for the dominant action. `accent` for focus, selection and active values. Use `paper-accent` on white paper in both themes. Use the existing semantic colours with an icon or explicit text.                                    |
 | Selection       | Centre an 18×2px mark on compact layouts or 20×3px on larger ones. Rotate it on the leading edge of vertical rails. Options use a trailing check.                                                                                                         |
@@ -268,7 +268,7 @@ are proposed additions. Product styles continue to consume the family values.
 | `glass-tint`   | 60% `surface` in light, 68% in dark                                    | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content.                                                                                                                                     |
 | `glass-blur`   | 12px for the CSS approximation                                         | Soften the backing layer once. Skip this filter when the material renderer already samples the backdrop.                                                                                                                                  |
 | `glass-rim`    | A narrow reflection in the colour of the face                          | Keep the crest strongest along horizontal edges and let it fade at the shoulders. Preserve the dark side edge.                                                                                                                            |
-| `glass-inset`  | 4px                                                                    | Horizontal end inset. Use 3px above and below selected faces on compact layouts and 4px elsewhere. Leave room for focus.                                                                                                                  |
+| `glass-inset`  | 3px compact, 4px regular                                               | Use the same inset at the ends as above and below the selected face. Leave room for focus.                                                                                                                                                |
 | `glass-radius` | Half the shorter side                                                  | Standalone actions, selected segments, single-row or single-column groups and switches. A wrapping group uses the floating panel curve. Multiline actions can expand vertically, with their radius capped at half the single-line height. |
 | `glass-face`   | Equal parts `surface` and `surface-soft`                               | Base for raised surfaces. A detached dialog or panel over artwork may borrow up to 8% diffuse scene colour. Keep other reading surfaces opaque.                                                                                           |
 | `glass-line`   | 82% `line-control` and 18% `ink` in sRGB                               | Essential boundaries, empty checks and slider tracks. A focus contour replaces the field boundary.                                                                                                                                        |
@@ -276,7 +276,7 @@ are proposed additions. Product styles continue to consume the family values.
 | `glass-thumb`  | 20px or 22px at rest. Add 4px on press, 6px in travel and 2px on hold. | Expand the painted thumb around the current value. Return to rest on release. Keep the track, input bounds and value mapping fixed.                                                                                                       |
 
 For a fine-pointer zoom pair, two 40px targets, an 8px gap and two 4px insets
-give a 96×48px group. On touch the same pair occupies 104×44px with a 36, 40 or 44px visible shell. A label can grow the
+give a 96×48px group. The equivalent touch pair occupies 104×44px on tablets and 102×44px on phones. A label can grow the
 group. Reflow the actions before reducing the target or text size.
 
 Paint the backdrop, tint, rim, state, content and focus in that order. Clip
@@ -343,8 +343,8 @@ off around the exact value. The label, rail and hit area stay still.
 - **Contact.** A button changes tone in place. A slider widens under the
   pointer and relaxes during a pause. A switch follows a drag directly and
   settles into its chosen side. Each response uses the same 120ms interval.
-- **Choice.** Preview follows the pointer. The selected mark and accessible
-  state change together on commit. Keyboard focus, edits, validation and
+- **Choice.** Preview follows the pointer. On commit, update the accessible
+  state and start the [moving highlight](glass-motion.md#switching-tabs-and-presets). Keyboard focus, edits, validation and
   undo appear immediately. Keep numbers, text and focus rings steady.
 - **Opening.** Bring in a picker from its trigger and a sheet from the bottom.
   The title, controls and actions arrive together. A second tap reverses the
@@ -361,7 +361,7 @@ off around the exact value. The label, rail and hit area stay still.
 | Keyboard focus            | Show a 2px `accent` outline with a 3px gap around the visible face or switch track. Give it a solid `surface` backing over imagery. Inset the ring on menu rows. Replace field borders in place.     |
 | Pointer press             | Change a button’s tone in place over 120ms or lift a thumb. Never scale a label or its outline.                                                                                                      |
 | Preview                   | A reversible candidate can change the image or the thumb position. Preserve the committed marker, form value, accessible selection and history until a discrete choice commits.                      |
-| Selected                  | Update state and mark together, immediately. Keep the mark visible when focus moves. Focus, pointer hover and the current selection may be on different items.                                       |
+| Selected                  | Commit immediately. Move the one equal-width highlight and mark together. Keep the mark visible when focus moves. Focus, pointer hover and the current selection may be on different items.          |
 | Unavailable and read-only | Disable activation and remove press feedback. Give a reason where needed. Preserve visible focus for a focusable unavailable action. Read-only values remain legible and selectable.                 |
 | Busy and complete         | Reserve the longest translated label. Block duplicate execution, keep the label readable and announce real progress or the result outside the busy subtree. Ignore stale completions.                |
 | Empty, error and recovery | Keep the field, draft or selection in place. State what happened and provide the next available action. Pair invalid fields with associated error text. Keep recovery reachable at large text sizes. |
@@ -372,18 +372,29 @@ off around the exact value. The label, rail and hit area stay still.
 
 Each crop is 320px wide. The picture is held still to isolate the feedback.
 
-1. **Rest.** The solid tile and 20px mark identify Vivid.
+1. **Rest.** The solid tile and 18px mark identify Vivid.
 2. **Preview.** Warm takes `surface-hover` under the pointer. The mark stays
    on Vivid. A second mark here would imply two choices.
 3. **Keyboard.** With Warm committed and focused, the outline surrounds the
    tile. Tab away and only the outline disappears. Lifting a finger over
    Warm commits the same selection without adding a keyboard ring.
 
-In this 284×36px group the five 44px-high targets measure 64, 44, 54, 46 and
-52px across. Four 4px gaps and two 4px insets complete the row. The longer
-word **Natural** gets more room. Measure the actual labels first. For longer
-translations or larger text, wrap or open a labelled picker with the same
-choices, order and current value. Preserve the selected name in the trigger.
+**One group, one width.** The 282×36px strip contains five 52×44px
+targets, four 4px gaps and two 3px end insets. Each selected face is
+52×30px. **None** means the original image without a preset. In the
+390px example the slots grow to 60px each. Switching between None and
+Warm changes the position of the glass. Its width, radius and baseline
+stay fixed. [Watch the tabs and presets switch](../../docs/air/evidence/air-glass/selection.mp4).
+
+Use the longest label to size the whole group. Keep labels concise and
+use the same kind of content for each choice. For longer translations or
+enlarged text, let all slots grow equally. Reflow the group or use a
+labelled picker before any label clips. Preserve order and selection.
+Follow this rule for tabs, exclusive segments and peer destinations,
+including a custom bottom tab bar. Independent toolbar commands can keep
+their own intrinsic sizes. See Apple’s guidance on
+[segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls)
+and [tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars).
 
 Use the same capsule for a selected tile on a dock or segmented control.
 Centre the mark under the label with [2–4px clear below it](glass-proportions.md#the-scale).
@@ -398,11 +409,11 @@ can leave only the first letter of Whites visible. In this proposed layout,
 all six parameters share one recessed surface. Only the selected one catches
 light. The field and track keep their positions as the unit changes.
 
-At 390px, a 358px panel leaves 326px for the group. Two 4px insets and
-two 4px gaps give each choice about 103×44px. Read across each row in
+At 390px, a 358px panel leaves 326px for the group. Two 3px insets and
+two 4px gaps give each choice 104×44px. Read across each row in
 order. Keep one tab stop for a single-choice group and the same arrow
-order after reflow. Update the value and mark together. Never slide a
-highlight across the intervening choices.
+order after reflow. Keep every slot the same size, including the final row.
+Slide within a row. When changing rows, settle directly at the destination.
 
 Measure the longest label with the actual font. When a second row would
 hide the active control, or three columns would clip a label, use a
@@ -508,10 +519,10 @@ contract, shared classes and product-specific variations.
 | Text / multiline fields          | [Fields](components.html#field-study), [compound fields](components.html#compound-study) | Recessed face, continuous 1px boundary, persistent label and one replacement focus contour. Keep clear and stepper actions inside. Reserve a 20px slot beside a precision field for its unit. Preserve caret, composition, undo and validation. |
 | Select                           | [Select](components.html#select-study), [collection picker](collections.tsx)             | A recessed trigger with a reserved chevron opens a raised option list. Keep selection, active option and hover distinct. Preserve form value, typeahead, disabled choices and nesting.                                                          |
 | Checkbox / radio                 | [Choices](components.html#choice-study), `.air-check`                                    | Use a 20 or 22px glyph, 12px gap and 44px label target. Use an accent fill and a surface tick, dot or dash for checked, radio or mixed. Keep native inputs. Group with a legend.                                                                |
-| Segmented choices                | `.air-segments`, `.air-segment`                                                          | Use a recessed group, one raised capsule and the bottom marker. Reserve drag preview for reversible presets. Preserve tab panels, radio groups and spatial grids.                                                                               |
+| Segmented choices                | `.air-segments`, `.air-segment`                                                          | Use equal slots, one sliding capsule and a bottom marker. Reserve drag preview for reversible presets. Preserve tab panels, radio groups and spatial grids.                                                                                     |
 | Switch                           | [Switch](components.html#reference-switch), `.air-switch-row`                            | Keep an open label row and a lit thumb in a recessed track. Neutral off, accent on. Position communicates state. Apply the thumb behaviour above.                                                                                               |
 | Slider / numeric entry           | [Range study](components.html#workspace), `.air-precision-value`                         | Pair the live track and thumb with a tabular value and unit. Preserve the last valid value during incomplete entry. Reset only the intended parameter or clearly labelled group.                                                                |
-| Navigation / tool rail           | `.air-page-nav`, `.air-editor-dock`, `.air-editor-shortcuts`                             | Keep page links and attached bars on the foundation. A detached group shares one outline and independent targets. Maintain order, active marker, labelled alternatives and access to overflow actions.                                          |
+| Navigation / tool rail           | `.air-page-nav`, `.air-editor-dock`, `.air-editor-shortcuts`                             | Keep attached bars flush and tabs equal in width. A detached group shares one outline and independent targets. Maintain order, active marker, labelled alternatives and access to overflow actions.                                             |
 | Dialog / sheet                   | [Export dialog](components.html#export-dialog), `.air-modal`, `.air-dismiss`             | One raised surface and shared scrim. Keep title, dismissal and completion reachable around a scrolling body. Preserve the same draft and transaction on compact sheets.                                                                         |
 | Popover / context menu / tooltip | [Floating controls](overlays.tsx), `.air-menu`, `.air-popover`, `.air-tooltip`           | Use a solid raised surface. Preserve distinct command, settings and hint semantics. Provide a visible equivalent to a context gesture.                                                                                                          |
 | Notices / toast / progress       | `.air-notice`, [file progress](files.html)                                               | Solid message, semantic icon and labelled recovery. Use measured progress when known and a named phase otherwise. Announce once. Keep essential actions visible.                                                                                |

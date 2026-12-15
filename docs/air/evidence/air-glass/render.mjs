@@ -641,7 +641,8 @@ try {
           commands?.push(["action", primary, pressed]);
           const base = primary ? rgb(colors.action) : rgb(colors.surface);
           const face = pressed ? press(base, dark) : base;
-          const draw = await edge(x, y, w, h, h / 2, face, "button");
+          const radius = Math.min(w, h) / 2;
+          const draw = await edge(x, y, w, h, radius, face, "button");
           ctx.save();
           ctx.shadowColor = shadow;
           ctx.shadowBlur = scale * (pressed ? 2 : 6);
@@ -649,7 +650,15 @@ try {
           draw();
           ctx.restore();
           if (!primary)
-            box(x + 0.5, y + 0.5, w - 1, h - 1, h / 2, null, dark ? "#eef6ff36" : "#24345030");
+            box(
+              x + 0.5,
+              y + 0.5,
+              w - 1,
+              h - 1,
+              radius - 0.5,
+              null,
+              dark ? "#eef6ff36" : "#24345030",
+            );
         }
         async function actions(x, y, w, h, verb, held, stacked = false) {
           const half = stacked ? w : (w - 12) / 2;
@@ -787,7 +796,7 @@ try {
             cy - r,
             r * 2,
             r * 2,
-            radio ? r : 4.5,
+            radio ? r : sizes.check - 0.5,
             selected ? accent : colors.surface,
             selected ? accent : boundary,
           );
@@ -1191,13 +1200,23 @@ try {
         );
         if (state === "open") {
           const top = y + h + 8;
-          await raised(x, top, w, 3 * h + 16, "menu");
-          box(x + 8, top + 8, w - 16, h, sizes.row, colors["surface-soft"]);
+          const pad = sizes.popup - sizes.row;
+          await raised(x, top, w, 3 * h + 2 * pad, "menu");
+          box(x + pad, top + pad, w - 2 * pad, h, sizes.row, colors["surface-soft"]);
           const tick = x + w - 28,
-            ty = top + 8 + h / 2;
+            ty = top + pad + h / 2;
           rule(tick - 6, ty, tick - 2, ty + 4, colors.accent, 2);
           rule(tick - 2, ty + 4, tick + 6, ty - 4, colors.accent, 2);
-          box(x + 9, top + 9 + h, w - 18, h - 2, sizes.row - 1, null, colors.accent, 2);
+          box(
+            x + pad + 1,
+            top + pad + 1 + h,
+            w - 2 * (pad + 1),
+            h - 2,
+            sizes.row - 1,
+            null,
+            colors.accent,
+            2,
+          );
           for (const [i, name] of ["JPEG", "WebP", "PNG"].entries())
             label(name, x + 20, ty + i * h, "body", colors.ink, "left");
         }
@@ -1350,18 +1369,17 @@ try {
             label("100%", 152, 48, "body");
           }
 
-          const options = ["Natural", "Vivid", "Warm", "Cool", "Mono"];
-          // Share the same 260px of compact target space by label length.
-          const widths = compact ? [64, 44, 54, 46, 52] : options.map(() => 76);
+          const options = ["None", "Vivid", "Warm", "Cool", "Mono"];
           const profile = compact ? layouts.small.scale : sizes;
+          const widths = options.map(() => profile.preset);
           const target = profile.segment;
-          let groupWidth = sizes.inset;
+          let groupWidth = profile.inset;
           const cells = widths.map((cell) => {
             const centre = groupWidth + cell / 2;
             groupWidth += cell + sizes.gap;
-            return [centre, compact ? cell - 12 : 52];
+            return [centre, compact ? cell - 10 : 52];
           });
-          groupWidth += sizes.inset - sizes.gap;
+          groupWidth += profile.inset - sizes.gap;
           const left = compact ? (width - groupWidth) / 2 : 24;
           const top = height - (compact ? 16 : 24) - profile.bar;
           await surface(left, top, groupWidth, profile.bar, cells);

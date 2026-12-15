@@ -107,6 +107,16 @@ must fit the dialog and footer above the 21px bottom inset. At 390×844
 with 59px above and 34px below, tap one pixel inside the top edge of
 Export and Format. Each tap must open its own surface.
 
+### Corner and selection checks
+
+Run [the browser check](glass-motion.md#verification) for the
+[corner scale](glass-proportions.md#corner-radii). Compare every corner
+of the visible face, including the inner edge of a transparent border.
+Check the 640px sheet boundary in both directions. At 200% text a group
+that wraps switches to panel corners. Its last row keeps the same slot
+width. Check both ends of a sliding selection and interrupt it mid-press.
+The active panel, keyboard focus and selected value must change at once.
+
 ### Control edges and focus
 
 Start with [the tablet at 100% text](glass-web.md#press-drag-and-release).
@@ -221,7 +231,7 @@ after padding, icons, the switch track and the dismiss target.
 
 | Inspect                                            | What changed                                                                                                                                                                                                                                                                          |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Compact tools                                      | The **Natural** label measured 45.14px with the current stack and 49.17px with the proposed stack on Linux. A 52px reading area inside a 64px target keeps the label clear of the rim.                                                                                                |
+| Compact tools                                      | The **Warm** label measured 36.81px with the current stack and 39.47px with the proposed stack on Linux. The five equal 52px targets each have a 42px reading area.                                                                                                                   |
 | [320px sheet](glass-web.md#at-twice-the-text-size) | At double text size the title has two lines beside Close. The name and two lines of dimensions need 120px before spacing. The preview block grew from 108px to 128px. The percentage slot grew from 28px to 36px.                                                                     |
 | Tablet                                             | At 1024px with touch, keep 16px field text. In the 252px column give Keep metadata and Preview separate rows. Sharing a row needs 272px in the English study with the wider switch.                                                                                                   |
 | Translation and filenames                          | In **32 additional samples**, a German action, Arabic checkbox text, a Japanese correction and a French filename fit within three lines after reflow. These use the full available row at 320px and 1024px with both stacks and text sizes. The Arabic sample resolves right to left. |

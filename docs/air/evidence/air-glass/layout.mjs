@@ -11,12 +11,19 @@ export function reviewSizes(contract) {
   return [...inspectionSizes(contract), [639, 720], [640, 720], [641, 720]];
 }
 
-export const sizes = {
+// Outer corners of the visible surface, independent of hit area and density.
+export const radii = Object.freeze({
+  check: 5,
+  row: 10,
   field: 14,
   row: 10,
   popup: 18,
   panel: 24,
   dialog: 26,
+});
+
+export const sizes = {
+  ...radii,
   normal: 40,
   touch: 44,
   compactAction: 48,
@@ -39,6 +46,7 @@ export const sizes = {
   title: 22,
   bar: 48,
   segment: 40,
+  preset: 76,
   fieldFace: 40,
   numberFace: 32,
   actionFace: 40,
@@ -56,6 +64,7 @@ export function controlScale(width, height, coarse) {
       title: 20,
       bar: 44,
       segment: 36,
+      preset: 64,
       numberFace: 36,
       actionFace: 44,
     };
@@ -67,12 +76,14 @@ export function controlScale(width, height, coarse) {
     title: 18,
     bar: tight ? 36 : 40,
     segment: tight ? 30 : 34,
+    preset: tight ? 52 : 60,
     fieldFace: tight ? 36 : 38,
     numberFace: tight ? 32 : 34,
     actionFace: tight ? 38 : 40,
     applyFace: tight ? 32 : 36,
     marker: 18,
     markerGap: tight ? 2 : 3,
+    inset: 3,
     markerThickness: 2,
     choice: 20,
     chevron: 18,

@@ -2,7 +2,12 @@
 // Pass --family <directory> to include the seven web source trees.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { controlScale, exportLayout, reviewSizes } from "../docs/air/evidence/air-glass/layout.mjs";
+import {
+  controlScale,
+  exportLayout,
+  radii,
+  reviewSizes,
+} from "../docs/air/evidence/air-glass/layout.mjs";
 import { roles } from "../docs/air/evidence/air-glass/typography.mjs";
 import { checkViews } from "./check-air-glass-views.mjs";
 
@@ -50,6 +55,21 @@ assert.deepEqual(
   families,
   "Compare all Air families to the control scale",
 );
+const cornerRows = rows(proportions, "Shape", "Radius (px)");
+assert.deepEqual(
+  cornerRows.map(([name, radius]) => [name.toLowerCase(), Number(radius)]),
+  Object.entries(radii),
+  "Align each visible corner with the Glassloom renderer",
+);
+const studyCSS = readFileSync(
+  new URL("../docs/air/evidence/air-glass/motion/study.css", import.meta.url),
+  "utf8",
+);
+for (const [name, radius] of Object.entries(radii)) {
+  // The checkbox currently appears only on the rendered plates.
+  if (name !== "check")
+    assert(studyCSS.includes(`--glass-radius-${name}: ${radius}px;`), "Study corner for " + name);
+}
 const scales = [
   controlScale(360, 640, true),
   controlScale(390, 844, true),
@@ -59,6 +79,7 @@ const scales = [
 const dimensions = {
   "Tool group": (s) => s.bar,
   "Selected face": (s) => s.segment,
+  "Preset slot width": (s) => s.preset,
   "Field or select": (s) => s.fieldFace,
   "Precision input": (s) => s.numberFace,
   "Footer action": (s) => s.actionFace,
@@ -83,6 +104,7 @@ for (const s of scales) {
   assert.equal(s.switchHeight - s.thumb, 6, "Leave 3px around the thumb");
   assert(s.travelling <= s.switchHeight, "The moving thumb must fit at either end");
   assert(s.progress > s.track, "Measured progress needs more weight than a slider rail");
+  assert.equal(s.bar - s.segment, 2 * s.inset, "Use matching horizontal and vertical insets");
   assert(s.segment < s.bar && s.segment >= s.title + 10, "Leave room for the label and mark");
 }
 for (const [width, height, touch, expected] of [

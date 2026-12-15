@@ -97,11 +97,11 @@ tinted backing before painting state, text or icons.
 | --------------------------- | -------: | -------: | ------: | ------: |
 | Compare and zoom · 208 × 48 |  14.23:1 |  14.19:1 |  8.09:1 |  8.06:1 |
 | Presets · 404 × 48          |   9.72:1 |   9.72:1 |  8.77:1 |  8.74:1 |
-| Compact presets · 284 × 36  |  10.14:1 |  10.07:1 |  8.74:1 |  8.71:1 |
+| Compact presets · 282 × 36  |  10.07:1 |  10.07:1 |  8.81:1 |  8.74:1 |
 
 Sample a 20px-high band centred on each foreground item. Use 20px width for
 an icon, 44px for the zoom value and 52px for a wide preset. The compact
-bands measure 52, 32, 42, 34 and 40px across, following label width. Check
+bands each measure 42px inside a 52px slot. Check
 both the advance and the ink bounds of each preset. Require full tint coverage
 at every sampled pixel. Repeat after a font, translation or corner change.
 
@@ -135,6 +135,12 @@ action and the selected format. The file name sits in a shallow recess.
   shifts each face channel by 20 levels before rendering the rim. Clamp
   each channel to the sRGB range before interpolation. A wash above the
   label changes the ink too and leaves little feedback on the primary.
+- **Corners.** Use the [painted outer radius](glass-proportions.md#corner-radii)
+  for the perimeter and mask. Inset the centre of a stroke by half its
+  width and reduce its radius by the same amount. For a transparent
+  border above and below a field, add its width to the outer vertical
+  radius so the visible inner edge stays circular. Remove that extra
+  radius when forced colours replace the border with padding.
 - **Recess.** Fade from `line` to the opaque field colour in the first
   5px. Use `surface-soft` for a segmented group. On a switch, blend 28%
   of the control boundary into the track at the top and fade it over the
@@ -148,7 +154,7 @@ The [earlier size comparison](../../docs/air/evidence/air-glass/proportions.png)
 holds a 44px field, type and row centres fixed to isolate individual parts.
 For the current phone, tablet and desktop drawings, use the
 [adaptive sizes](glass-proportions.md#the-scale) in the
-[layout model](../../docs/air/evidence/air-glass/layout.mjs). The 284×36px
+[layout model](../../docs/air/evidence/air-glass/layout.mjs). The 282×36px
 capsule sits inside a 44px target. Measure contrast on the visible glass.
 The progress fill and remainder must contrast by at least 3:1. The renderer
 checks the colours before encoding, independently of the bar outline.

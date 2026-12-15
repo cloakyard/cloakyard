@@ -389,6 +389,37 @@ areas, screen readers and sustained drag performance remain device checks.
 This evidence covers the isolated design study. Live controls and web
 products remain on the approved Air baseline.
 
+### Air Glass corners and selection
+
+**Review 24 · Curves.** In the [phone comparison](evidence/air-glass/corners.png)
+the 68×44px input has 6px of transparent border above and below. A 14px
+outer radius left only 8px on the vertical axis of the painted edge.
+Compensating for that inset restored a circular 14px corner. In forced
+colours the transparent border becomes padding and the compensation goes
+away. The [shape table](../../design/air/glass-proportions.md#corner-radii)
+covers all 21 families, including attached edges and nested clips.
+
+**Review 25 · Equal choices.** Watch [the two groups](evidence/air-glass/selection.mp4).
+The short preset strip previously allocated 64px to Natural and 44px to
+Vivid. Five 52px slots now share a 282px strip. None removes the preset.
+Glassloom measured a minimum 8.74:1 ink contrast over the compact strip in
+both appearances and at 1× and 2×. The same study uses 60px, 64px and
+76px slots in the other profiles. The Light and Color tabs control separate
+labelled panels. The preset group retains radio selection.
+
+The [browser measurements](evidence/air-glass/motion/corners.mjs) cover
+22 sizes in light and dark at 100% and 200% text, plus three sizes in
+both forced colour schemes and text sizes (100 combinations). They compare
+all four corners, check the 639/640/641px sheet transition and visit every
+option. The [motion check](evidence/air-glass/motion/verify.mjs) interrupts
+the slide on phone and desktop to check continuity, stationary labels and
+immediate state changes. The 62 installed-window cases and 868 viewport,
+input and text combinations passed again. At widths of 320, 390, 768 and
+1280px a separate check exercised tab activation, keyboard focus, reversed
+horizontal arrows in RTL and enabling reduced motion during travel.
+The films sample scripted animation time. Physical devices, WebKit,
+assistive technology and live product screens still need acceptance.
+
 ## Air 1.11.4 · 2026-12-15
 
 The [phone and tablet motion review](evidence/2026-12-15-motion.md) includes the

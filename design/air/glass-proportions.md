@@ -35,6 +35,7 @@ root. Allow surfaces and rows to grow with enlarged or translated text.
 | ---------------------------- | -------------: | -----------: | -----------: | -----------: |
 | Tool group                   |             36 |           40 |           44 |           48 |
 | Selected face                |             30 |           34 |           36 |           40 |
+| Preset slot width            |             52 |           60 |           64 |           76 |
 | Field or select              |             36 |           38 |           40 |           40 |
 | Precision input              |             32 |           34 |           36 |           32 |
 | Footer action                |             38 |           40 |           44 |           40 |
@@ -63,13 +64,54 @@ zero tick extends 2px each side of the rail. Leave 12px between a choice
 and its label. Centre the selection mark 2, 3, 4 or 4px above the lower
 edge of its face respectively. Turn the mark vertically for a side rail.
 Check descenders where the face is 30px high. Use a 4px horizontal gap
-between adjacent segments and 4px at the ends.
+between adjacent segments. Use the same inset on every side of the
+selected face at either end, 3px on compact layouts or 4px on larger
+ones. See [equal widths and motion](glass-motion.md#switching-tabs-and-presets).
 
 **Space for words.** The 320px sheet has 280px between its gutters.
 A 152px setting, a 12px gap and 116px Preview row can fit side by side.
 A 252px tablet column gives each setting a row. Use actual text widths
 and writing direction. Align a choice to the first line of wrapped copy.
 At 200% text give the reading and slider their own lines as needed.
+
+## Corner radii
+
+**Measure the edge you see.** The 68×44px number input below has a
+32px-high face. On the left, two transparent 6px borders flattened the
+ends into 14×8px curves. On the right, the field has the same 14px radius
+on both axes. Its touch area and baseline are unchanged.
+
+![The same phone field and tabs in light and dark, enlarged. The refined number field has round corners and the selected tab has a matching inset on all sides.](../../docs/air/evidence/air-glass/corners.png)
+
+Use one set of outer radii for all [four sizes](#the-scale), appearances
+and states. Limit the radius to half the shorter painted dimension. A
+focused, pressed or invalid field keeps the same outer silhouette.
+
+| Shape  | Radius (px) | Where it belongs                                             |
+| ------ | ----------: | ------------------------------------------------------------ |
+| Check  |           5 | Checkbox and small keycap. Keep a radio circular.            |
+| Row    |          10 | List highlight, chip, option and thumbnail frame.            |
+| Field  |          14 | Text, search, select, numeric, date and multiline wells.     |
+| Popup  |          18 | Menu, tooltip, popover or compact notice.                    |
+| Panel  |          24 | Detached inspector, card, drop zone and wrapped group.       |
+| Dialog |          26 | Floating modal or the two exposed corners of a bottom sheet. |
+
+- **Flush edges.** Keep attached rails and full-bleed surfaces square.
+  A bottom sheet reads `26, 26, 0, 0` clockwise from the top left.
+  A full-screen dialog is square on every side.
+- **Full rounds.** Cap a standalone button, selected tab, single-line
+  strip, slider rail, switch or progress track at half its short side.
+  A square icon face becomes a circle. Cap a wrapped button at its
+  single-line radius. Keep the round ends when a thumb widens.
+- **Nested curves.** Subtract the actual inset from the outer radius,
+  down to zero, when edges follow each other. A popup with 8px padding
+  contains a 10px row. A 36px segment group has an 18px radius. Its
+  selected face sits 3px inside it and has a 15px radius. A 14px field
+  with a 2px inner focus stroke has a 12px inner edge. Independent
+  controls in a dialog keep their own shapes.
+- **Clip once.** Derive masks and image backings from the same outline.
+  Keep focus clear of clipping. Preserve original document corners,
+  swatches, artwork and export dimensions.
 
 ## Installed windows
 
@@ -121,29 +163,29 @@ Read each row alongside the [state checks](glass-coverage.md#component-checks)
 and [surface owners](glass-layers.md). The numeric scale above applies to
 repeated parts wherever the control appears.
 
-| Component                        | Compare with            | What to verify                                                                                                                                 |
-| -------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Buttons / icon actions           | Adjacent field          | Match ordinary heights. Centre 16–18px icons optically. Keep a 32px circular Close face inside its 44px target.                                |
-| Text / multiline fields          | Single-line input       | Share the first baseline, inset and boundary. Grow the text area by lines. Leave room for clear, password, date and error actions.             |
-| Select                           | Text field and list     | Match the trigger to the field. Reserve the chevron slot and a trailing check in the list. Keep the active row in view when text grows.        |
-| Checkbox / radio                 | Switch thumb            | Use the current thumb diameter for unchecked, checked and mixed. Keep the full label clickable.                                                |
-| Segmented choices                | Button row              | Inset the painted face by 3px on phones or 4px in wider layouts. Keep the mark clear of descenders and focus. Reflow long choices in order.    |
-| Switch                           | Checkbox row            | Keep the label baseline and 12px minimum gap. Hold the track fixed through off, drag, on and reversal.                                         |
-| Slider / numeric entry           | Precision input         | Centre the rail in a 40 or 44px target. Keep the thumb, signed origin and unit clear at both limits.                                           |
-| Navigation / tool rail           | Segmented choices       | Share the selection mark and icon scale across tabs, tools and bottom navigation. Keep overflow controls reachable.                            |
-| Dialog / sheet                   | Form inside it          | Preserve field widths where possible. Stack competing settings before shrinking them. Leave one whole row between fixed actions and heading.   |
-| Popover / context menu / tooltip | Trigger                 | Use full option rows with aligned icons, checks and shortcuts. A tooltip sizes to its text and supplies no competing target.                   |
-| Notices / toast / progress       | Field and slider        | Use the 8 or 10px measured bar, a stable count and normal actions. Keep Retry or Stop separate from the readout.                               |
-| Lists / layers / history         | Check and icon rows     | Keep thumbnails independent of check, visibility and reorder targets. A history scrubber uses the slider scale.                                |
-| Upload / drop zone               | Browse button and queue | Keep Browse at normal size and the per-file bar at 8 or 10px. Let filenames wrap before narrowing Cancel.                                      |
-| Rich writing                     | Editor toolbar          | Group style pickers with normal triggers and pressed actions. Keep document fonts and text selection handles independent.                      |
-| Signature / drawing              | Stroke settings         | Apply the slider scale to thickness. Show a stroke sample at the true width. Keep Undo and Clear reachable beside the drawing.                 |
-| Colour / curves / levels         | Numeric slider          | Use the common thumb for linear values. Preserve colour samples and precise curve points. Provide enlarged hit areas and numeric alternatives. |
-| Canvas / document chrome         | Tool rail               | Keep zoom and compare controls at UI scale while the page zooms. Maintain target spacing around edge handles.                                  |
-| Search / template / icon library | Search input            | Align filter triggers and clear actions with the field. Use the same selected mark on filters and 20 or 22px checks on multi-select tiles.     |
-| AI / privacy / recovery          | Settings and progress   | Reuse full consent rows and the measured bar for known byte totals. Keep phase, size and retry readable at enlarged text.                      |
-| PWA / install / update           | Notice actions          | Hide Install in standalone. Fit Update, Later and Close above the bottom inset without covering actions.                                       |
-| Landing / reading / footer       | Standard actions        | Match search, navigation and disclosures to their UI peers. Keep inline reading links in the text rhythm. Preserve artwork proportions.        |
+| Component                        | Compare with            | Shape                            | What to verify                                                                                                                                 |
+| -------------------------------- | ----------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Buttons / icon actions           | Adjacent field          | Full round                       | Match ordinary heights. Centre 16–18px icons optically. Keep a 32px circular Close face inside its 44px target.                                |
+| Text / multiline fields          | Single-line input       | Field                            | Share the first baseline, inset and boundary. Grow the text area by lines. Leave room for clear, password, date and error actions.             |
+| Select                           | Text field and list     | Field → Popup → Row              | Match the trigger to the field. Reserve the chevron slot and a trailing check in the list. Keep the active row in view when text grows.        |
+| Checkbox / radio                 | Switch thumb            | Check or circle                  | Use the current thumb diameter for unchecked, checked and mixed. Keep the full label clickable.                                                |
+| Segmented choices                | Button row              | Full round, Panel when wrapped   | Inset the painted face by 3px on phones or 4px in wider layouts. Keep the mark clear of descenders and focus. Reflow long choices in order.    |
+| Switch                           | Checkbox row            | Full round                       | Keep the label baseline and 12px minimum gap. Hold the track fixed through off, drag, on and reversal.                                         |
+| Slider / numeric entry           | Precision input         | Full round and Field             | Centre the rail in a 40 or 44px target. Keep the thumb, signed origin and unit clear at both limits.                                           |
+| Navigation / tool rail           | Segmented choices       | Flush or Full round              | Share the selection mark and icon scale across tabs, tools and bottom navigation. Keep overflow controls reachable.                            |
+| Dialog / sheet                   | Form inside it          | Dialog with flush attached edges | Preserve field widths where possible. Stack competing settings before shrinking them. Leave one whole row between fixed actions and heading.   |
+| Popover / context menu / tooltip | Trigger                 | Popup and Row                    | Use full option rows with aligned icons, checks and shortcuts. A tooltip sizes to its text and supplies no competing target.                   |
+| Notices / toast / progress       | Field and slider        | Popup and Full round             | Use the 8 or 10px measured bar, a stable count and normal actions. Keep Retry or Stop separate from the readout.                               |
+| Lists / layers / history         | Check and icon rows     | Row                              | Keep thumbnails independent of check, visibility and reorder targets. A history scrubber uses the slider scale.                                |
+| Upload / drop zone               | Browse button and queue | Panel                            | Keep Browse at normal size and the per-file bar at 8 or 10px. Let filenames wrap before narrowing Cancel.                                      |
+| Rich writing                     | Editor toolbar          | Field and Full round             | Group style pickers with normal triggers and pressed actions. Keep document fonts and text selection handles independent.                      |
+| Signature / drawing              | Stroke settings         | Panel and Full round             | Apply the slider scale to thickness. Show a stroke sample at the true width. Keep Undo and Clear reachable beside the drawing.                 |
+| Colour / curves / levels         | Numeric slider          | Field or circle                  | Use the common thumb for linear values. Preserve colour samples and precise curve points. Provide enlarged hit areas and numeric alternatives. |
+| Canvas / document chrome         | Tool rail               | Flush or Panel                   | Keep zoom and compare controls at UI scale while the page zooms. Maintain target spacing around edge handles.                                  |
+| Search / template / icon library | Search input            | Field and Row                    | Align filter triggers and clear actions with the field. Use the same selected mark on filters and 20 or 22px checks on multi-select tiles.     |
+| AI / privacy / recovery          | Settings and progress   | Panel and Full round             | Reuse full consent rows and the measured bar for known byte totals. Keep phase, size and retry readable at enlarged text.                      |
+| PWA / install / update           | Notice actions          | Popup                            | Hide Install in standalone. Fit Update, Later and Close above the bottom inset without covering actions.                                       |
+| Landing / reading / footer       | Standard actions        | Flush and Full round             | Match search, navigation and disclosures to their UI peers. Keep inline reading links in the text rhythm. Preserve artwork proportions.        |
 
 ## Where to compare the proposal
 

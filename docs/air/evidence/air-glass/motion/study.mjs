@@ -203,24 +203,82 @@ for (const button of document.querySelectorAll(
   );
 }
 
+const instantSelection = matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)");
 function choices(group, initial, commit, tryLook) {
   const items = [...group.querySelectorAll("button")];
-  let selected = initial;
+  const tabs = group.getAttribute("role") === "tablist";
+  const state = tabs ? "aria-selected" : "aria-checked";
+  const highlight = document.createElement("span");
+  highlight.className = "selection";
+  highlight.setAttribute("aria-hidden", "true");
+  group.append(highlight);
+  let selected, flight;
+
+  // One surface moves behind stationary labels. Sample the interrupted
+  // position before cancelling, then animate only the remaining distance.
+  function place(animate = false) {
+    const origin = group.getBoundingClientRect();
+    const target = items[selected].getBoundingClientRect();
+    const from = highlight.getBoundingClientRect();
+    flight?.cancel();
+    if (!target.width) return;
+    const x = target.left - origin.left,
+      y = target.top - origin.top;
+    Object.assign(highlight.style, {
+      left: x + "px",
+      top: y + "px",
+      width: target.width + "px",
+      height: target.height + "px",
+    });
+    if (!animate || !from.width || instantSelection.matches) return;
+    // Reflow and changes between rows must never sweep across other rows.
+    const sameRow = Math.abs(from.top - target.top) < 0.5;
+    const style = getComputedStyle(group);
+    const duration = motionMilliseconds(
+      style.getPropertyValue(sameRow ? "--air-motion-popover" : "--air-motion-press"),
+    );
+    const frames = sameRow
+      ? [
+          { transform: "translateX(" + (from.left - target.left) + "px)" },
+          { transform: "translateX(0px)" },
+        ]
+      : [{ opacity: 0.65 }, { opacity: 1 }];
+    if (duration > 0)
+      flight = highlight.animate(frames, {
+        duration,
+        easing: style.getPropertyValue("--air-ease-out").trim(),
+      });
+  }
+  const observer = new ResizeObserver(() => {
+    const first = items[0];
+    group.toggleAttribute(
+      "data-wrapped",
+      items.at(-1).offsetTop > first.offsetTop + first.offsetHeight / 2,
+    );
+    place();
+  });
+  observer.observe(group);
+  observer.observe(items[0]);
+  instantSelection.addEventListener("change", () => flight?.cancel());
   function choose(index) {
+    if (index === selected) return;
+    const animate = selected !== undefined;
     selected = index;
     items.forEach((item, i) => {
       item.tabIndex = i === index ? 0 : -1;
-      item.setAttribute("aria-checked", i === index);
+      item.setAttribute(state, i === index);
     });
     commit(index);
+    place(animate);
   }
   choose(initial);
   group.addEventListener("keydown", (e) => {
+    const forward = getComputedStyle(group).direction === "rtl" ? -1 : 1;
     const to = {
-      ArrowLeft: selected - 1,
-      ArrowUp: selected - 1,
-      ArrowRight: selected + 1,
-      ArrowDown: selected + 1,
+      ArrowLeft: selected - forward,
+      ArrowUp: tabs ? undefined : selected - 1,
+      ArrowRight: selected + forward,
+      ArrowDown: tabs ? undefined : selected + 1,
       Home: 0,
       End: items.length - 1,
     }[e.key];
@@ -436,12 +494,8 @@ function level(name, unit, min, max, step = 1) {
   controls[name] = { box, number, set, validate };
   return box;
 }
-$("#levels").append(
-  level("Exposure", "EV", -2, 2, 0.1),
-  level("Contrast", "%", -100, 100),
-  level("Saturation", "%", -100, 100),
-  level("Hue", "°", -180, 180),
-);
+$("#light-panel").append(level("Exposure", "EV", -2, 2, 0.1), level("Contrast", "%", -100, 100));
+$("#color-panel").append(level("Saturation", "%", -100, 100), level("Hue", "°", -180, 180));
 $("#quality").append(level("Quality", "%", 0, 100));
 controls.Quality.set(quality);
 function syncLevels() {
@@ -449,7 +503,8 @@ function syncLevels() {
 }
 syncLevels();
 const selectSection = choices($(".segments"), 0, (i) => {
-  Object.keys(draft).forEach((name, n) => (controls[name].box.hidden = Math.floor(n / 2) !== i));
+  $("#light-panel").hidden = i !== 0;
+  $("#color-panel").hidden = i !== 1;
 });
 function focusError(control) {
   control.number.focus({ preventScroll: true });
