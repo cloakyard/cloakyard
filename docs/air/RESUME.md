@@ -7,6 +7,12 @@ implementation history and evidence. Older “Next” suggestions are historical
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
 
+### Air 1.11.4 · 2026-12-15
+
+The [phone and tablet motion review](evidence/2026-12-15-motion.md) records
+drawer reversals, menu scrolling, install images and cleanup. Repeat the Actions
+checks at both text sizes and compare fresh PWA captures after editor changes.
+
 ### Air 1.11.3 · 2026-12-15
 
 The [mobile layout audit](evidence/2026-12-15-mobile.md) documents safe-area

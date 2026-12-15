@@ -1,6 +1,11 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.11.3 covers mobile layouts, cutouts and keyboard clearance. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and install screenshots. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+
+### Compact motion · 2026-12-15
+
+- [x] Align drawer transitions, menu hit targets and install screenshots.
+      See the [phone and tablet review](docs/air/evidence/2026-12-15-motion.md).
 
 ### Mobile layouts · 2026-12-15
 
