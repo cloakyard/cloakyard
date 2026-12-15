@@ -1,5 +1,10 @@
 ## CloakPDF product requirements
 
+**Air Glass review.** Check zoom over fine print and high-contrast scans.
+Keep page controls clear of the reading area. Place redaction warnings,
+password fields and the export summary on solid surfaces. Verify that a
+floating tool cannot obscure a selection handle or alter the exported page.
+
 - Scope: landing, all standalone utilities, persistent editor, every tool panel,
   overview/thumbnails, canvas overlays, command palette, export, privacy, AI model
   flows, loading/error boundary, encrypted-file notices and PWA updates.

@@ -2,6 +2,11 @@
 
 2026-10-13 · Version 1.0.0 · **Locked for implementation**
 
+This record covers the original Air decision. The subsequent
+[Air Glass web direction](../../design/air/glass-web.md) has a separate
+review. The original implementation approval applies to Air. The proposed
+control refresh still needs its own go-ahead.
+
 The user authorized one final agent review followed by implementation. That review
 is complete: the expanded gallery navigation needed wrapping at phone widths;
 the correction passes 320/390/768/1440px in both themes

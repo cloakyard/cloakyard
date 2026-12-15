@@ -1,5 +1,20 @@
 # Air implementation plan
 
+## Air Glass web review
+
+The [web direction](../../design/air/glass-web.md) has a separate approval
+step before changes to the shared controls. The [material study](../../design/air/glass-rendering.md)
+provides a repeatable visual target for detached tools and their opaque fallback.
+
+After approval, start in the existing gallery. Compare a reversible preset,
+a signed adjustment and a nested export dialog side by side with their current
+behaviour. Review the remaining matrix rows, including input and interruption,
+before versioning the family changes. Product adoption follows the same
+bounded checks below. Keep the existing standalone CSS and product pins until
+the candidate passes its own review.
+
+## Original Air sequence
+
 Prepared 2026-10-12 after the request to commit the current work and plan rollout.
 This document defines execution order and commit boundaries. The exhaustive scope
 remains in [UX_REFRESH_TODO.md](../../UX_REFRESH_TODO.md); the component matrix is

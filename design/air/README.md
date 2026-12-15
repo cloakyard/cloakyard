@@ -6,9 +6,11 @@ after the user-authorized review on 2026-10-13. Product adoption and feature/dev
 evidence remain separate.
 See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
-The [Air Glass web proposal](glass-web.md) maps the current component families
-to a shared material and interaction design. It is pending review. Air 1.11.4
-remains the approved contract and the shipped controls are unchanged.
+**Air Glass for web** is the family direction under review. Start with the
+[component map](glass-web.md#component-map), then compare the
+[rendered material and label treatments](glass-rendering.md). The review
+covers all 21 component families. The control refresh awaits approval.
+Air 1.11.4 remains the implementation baseline.
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
 
@@ -30,6 +32,8 @@ They may add domain rules; they may not maintain alternate component designs.
 | [motion.mjs](motion.mjs), [LIGHT.md](LIGHT.md)                                       | Shared motion behavior and the optional Shaders light study                                                        |
 | [products/](products/)                                                               | Product-specific routes, feature invariants and output exceptions                                                  |
 | [COMPONENTS.md](COMPONENTS.md)                                                       | Component refinement coverage and remaining review gates                                                           |
+| [glass-web.md](glass-web.md)                                                         | Proposed web surfaces, interaction and component rules                                                             |
+| [glass-rendering.md](glass-rendering.md)                                             | Pinned Glassloom inputs, Air contrast measurements, rendering options and reproduction steps                       |
 | [../../docs/air/validation.md](../../docs/air/validation.md)                         | Actual checks, visual evidence and limitations                                                                     |
 
 `contract.md` is the visual and interaction contract. Product appendices preserve

@@ -1,5 +1,14 @@
 # Air rollout ledger
 
+## Air Glass web direction
+
+The [specification](../../design/air/glass-web.md) and [optical study](../../design/air/glass-rendering.md)
+are available for review on `spec/air-glass-web`. No control changes, product
+adoption or deployment are included. Record a product here only after its
+own implementation review and release checks.
+
+## Earlier Air releases
+
 Current 2026-10-30: [CloakIMG Air is deployed and production-verified](cloakimg-release-2026-10-30.md) through IMG #20/#21. Main/dev are synchronized; 89 raw live assets, both-engine responsive journeys and actual exports pass. Other products are unchanged. Physical/family acceptance remains separate. The historical rollout records below retain their original scope.
 
 ## Four-site Air deployment — 2026-10-21

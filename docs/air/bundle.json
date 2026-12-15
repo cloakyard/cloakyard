@@ -4,7 +4,7 @@
     "repository": "https://github.com/cloakyard/cloakyard",
     "directory": "design/air",
     "status": "approved",
-    "contractSha256": "446687b30876dfc23d6dba53430d9b9d33d13bc727e810bb8fb610ff641203de"
+    "contractSha256": "a04144df6fd6476812e859ef3c02e4ae8c4a39cd1ea883bb1b125021d4bfe9bc"
   },
   "stylesheet": "src/styles/air.css",
   "studyAssets": {
@@ -12,7 +12,7 @@
     "social.html": "441cfed178be614735d9f9b54163a07bff5b9af54a933fb55687a9357e01bd3c",
     "render-social.mjs": "3fb659e3632129759469cd0785555218e006e4308073a6981125c568ef770664",
     "check-social.mjs": "93b4467b8ce043800a7aa7f7617f86916374a2b476bb9aa215a4492a3ce1f242",
-    "social-previews.md": "89d5a5b8d9b23a09867ca0c2ab511ab5f753e142450b16136e278c2a31b27193",
+    "social-previews.md": "db6626ac978ceca91b8f49e69d7344f48bcc37c21b5afd097b4a3649e2fa0f1f",
     "reading.html": "c4deb6a3cf442217c1c66e8e354b65f2b4d76a21a514dba775c673a226fe9cb3",
     "recovery.html": "91e8dc11005286732f227338d58496bf7e767bc88ab924bf1efec49937fe8af4",
     "pages.mjs": "11af689c60479af4e3c0a12fb85c31f2f7028ffabc79c4f05b67ee5b8a4e4824",

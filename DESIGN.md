@@ -6,7 +6,7 @@ date: 2026-12-15
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: 446687b30876dfc23d6dba53430d9b9d33d13bc727e810bb8fb610ff641203de
+family-contract-sha256: a04144df6fd6476812e859ef3c02e4ae8c4a39cd1ea883bb1b125021d4bfe9bc
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
@@ -19,6 +19,14 @@ The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
 complete. The reference remains an interactive design study, not proof of product
 conformance. Each adopted surface still passes its own feature and device gates.
+
+**Design review · Air Glass for web.** The next direction keeps reading and
+editing surfaces opaque, groups detached tools over visual content and uses
+local highlights during direct manipulation. The proposal and measured
+Glassloom reference live in `design/air/glass-web.md` and
+`design/air/glass-rendering.md` in `cloakyard/cloakyard`. This note and the
+product review notes are informational. Air 1.11.4 remains the approved
+implementation contract. The control refresh awaits separate approval.
 
 This is the portable design contract for the Cloakyard web family.
 It applies to existing and future products, all routes, all states, and every
@@ -1644,6 +1652,11 @@ journeys across all apps; it is not inferred from the pilot alone.
 <!-- END CLOAKYARD AIR CONTRACT -->
 
 ## Cloakyard product requirements
+
+**Air Glass review.** Check that page navigation, directory links and principle
+selectors remain readable as the mobile and book move. Keep the book cover,
+logo reflections and closing glass cell inside the artwork. Use the same focus
+and selection cues as the rest of the web family.
 
 - Scope: the family directory and its complete responsive navigation, product
   listing, principles, experiment link, footer, metadata and social artwork.

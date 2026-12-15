@@ -1,5 +1,10 @@
 ## CloakRoll website requirements
 
+**Air Glass review.** The filmstrip keeps its own photographic treatment.
+Check the replay action, release link and compact navigation for consistent
+focus, including with motion disabled. Keep hardware requirements and
+originals handling legible on a solid surface.
+
 - Scope is the static Astro website under `apps/site`: landing, privacy, recovery,
   header/footer, release links and local artwork. Native SwiftUI stays unchanged.
 - Preserve the product's Apple silicon/macOS 26+ requirements, actual beta status,

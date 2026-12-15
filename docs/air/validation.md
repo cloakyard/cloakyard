@@ -1,5 +1,17 @@
 # Air refresh — validation evidence
 
+## Air Glass for web · material review
+
+The [reference plates and measurements](../../design/air/glass-rendering.md)
+use Glassloom `7add2b3` in Chromium with SwiftShader. In the fixed test band,
+the minimum dark-theme ink contrast improved from 2.25:1 to 8.27:1. In light
+appearance it improved from 5.33:1 to 10.64:1. The study also checks a moving
+colour boundary at three positions and a neutral edge.
+
+These are synthetic material checks. The [component map](../../design/air/glass-web.md#component-map)
+covers the review scope. Interaction, browser, device and product evidence
+must come from the eventual implementations.
+
 ## Air 1.11.4 · 2026-12-15
 
 The [phone and tablet motion review](evidence/2026-12-15-motion.md) includes the

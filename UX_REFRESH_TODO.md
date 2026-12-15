@@ -2,6 +2,14 @@
 
 Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and install screenshots. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
 
+### Air Glass for web · design review
+
+- [x] Map the [21 Air families](design/air/glass-web.md#component-map) to shared surfaces, states and behaviour.
+- [x] Replay the [pinned Glassloom material](design/air/glass-rendering.md) against coloured and neutral backdrops. Measure the Air label treatment in both themes.
+- [ ] Obtain approval to refresh the existing reference controls.
+- [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.
+- [ ] Verify adoption separately in each affected web product. Keep physical-device and assistive-technology checks open until observed.
+
 ### Compact motion · 2026-12-15
 
 - [x] Align drawer transitions, menu hit targets and install screenshots.

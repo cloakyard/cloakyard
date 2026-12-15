@@ -1,5 +1,10 @@
 # Air motion review — refinement 03
 
+For the subsequent [Air Glass interaction proposal](../../design/air/glass-web.md#press-drag-and-release),
+review the thumb width separately from the value. Test reversal, pointer
+cancellation and a reduced-motion change mid-gesture. The observations below
+describe the original Air study.
+
 Scope: the shared reference, its CSS controls, native export dialogs and completion
 feedback. Production components and physical-device behaviour are separate gates.
 

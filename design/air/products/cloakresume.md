@@ -1,5 +1,10 @@
 ## CloakResume product requirements
 
+**Air Glass review.** Use the writing panel to check solid fields, selection
+and caret visibility. Keep formatting controls together and the paper clear.
+Exercise the date picker, template chooser and compact Close action with a
+long draft. Preserve autosave, pagination and the printed result.
+
 Mobile section dismissal uses a visible **Close** label and returns to the section
 picker. It preserves the autosaved draft; do not imply rollback with an X or invent
 an Apply transaction. Keep the existing accessible section-specific name.

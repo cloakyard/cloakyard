@@ -7,6 +7,14 @@ authorized one final agent review followed by implementation; that review is
 complete. The reference remains an interactive design study, not proof of product
 conformance. Each adopted surface still passes its own feature and device gates.
 
+**Design review · Air Glass for web.** The next direction keeps reading and
+editing surfaces opaque, groups detached tools over visual content and uses
+local highlights during direct manipulation. The proposal and measured
+Glassloom reference live in `design/air/glass-web.md` and
+`design/air/glass-rendering.md` in `cloakyard/cloakyard`. This note and the
+product review notes are informational. Air 1.11.4 remains the approved
+implementation contract. The control refresh awaits separate approval.
+
 This is the portable design contract for the Cloakyard web family.
 It applies to existing and future products, all routes, all states, and every
 custom or third-party control rendered inside a product. A landing page alone

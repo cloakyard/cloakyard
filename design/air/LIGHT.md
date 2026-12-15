@@ -1,5 +1,10 @@
 # Air light study
 
+For floating web controls, use the [Air Glass rendering study](glass-rendering.md).
+This page covers the separate landing artwork. Keep its logo tint, light motion
+and loading lifecycle within the illustration. Control highlights follow their
+own backdrop and input state.
+
 This is the canonical, locally bundled landing light. Product wrappers import
 `light-runtime.mjs`; the reference gallery uses the same runtime through
 `light-controller.mjs`. Production/device acceptance is tracked per app.

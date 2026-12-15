@@ -1,10 +1,18 @@
 # Air Glass for web
 
-**Draft for review · Based on [Air 1.11.4](contract.md) · Implementation pending approval**
+**Web design direction · Review 2 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Keep the work in focus. A floating tool picks up a little of the image beneath
 it. A slider thumb catches light as it moves. The value, selection and keyboard
 focus stay clear throughout.
+
+![Exposure in both themes over Glassloom Regular, Air Glass and an opaque backing](../../docs/air/evidence/air-glass/labels.png)
+
+**The middle column is the target.** The edge keeps the colour and curvature
+of Glassloom Regular. Under the text, a neutral Air surface protects contrast.
+On this backdrop the weakest dark-theme label improved from 2.25:1 to 8.27:1.
+The right column is the treatment when transparency is unavailable or unwanted.
+See the [rendering study and measurements](glass-rendering.md).
 
 [Design changes](#what-would-change-in-air) · [Measurements](#shared-measurements) ·
 [Interaction](#interaction-rules) · [Component map](#component-map) ·
@@ -13,7 +21,7 @@ focus stay clear throughout.
 This proposal covers the Cloakyard web family, including product sites, installed
 web apps, custom controls and third-party adapters. The [Air contract](contract.md),
 [shared styles](air.css) and product appendices remain authoritative. This draft
-changes no shipped tokens, components, reference pages or generated bundles.
+keeps the live controls, stylesheet and reference gallery unchanged.
 Native apps, KERR, brand artwork and user documents remain outside its scope.
 
 ## One language across the interface
@@ -86,9 +94,9 @@ are proposed additions. Product styles continue to consume the family values.
 
 | Name           | Starting value                                                                       | Use                                                                                                                                 |
 | -------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `glass-tint`   | 76% `surface` over the backdrop in both themes                                       | Use full-strength `ink` for floating labels and icons. Keep secondary copy on solid surfaces.                                       |
-| `glass-blur`   | 12px                                                                                 | Blur the backing layer once, clipped to the detached group. Leave foreground content untouched.                                     |
-| `glass-rim`    | 1px inside the silhouette, white at 60% in light and 16% in dark                     | Catch light on the upper edge, fading towards the sides. Leave the lower edge to the contact shadow.                                |
+| `glass-tint`   | 60% `surface` in light, 68% in dark                                                  | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content.                               |
+| `glass-blur`   | 12px for the CSS approximation                                                       | Soften the backing layer once. Skip this filter when the material renderer already samples the backdrop.                            |
+| `glass-rim`    | A narrow reflection in the colour of the face                                        | Keep the crest strongest along horizontal edges and let it fade at the shoulders. Preserve the dark side edge.                      |
 | `glass-inset`  | 4px                                                                                  | Space inside the shared outline. Keep separate, non-overlapping targets and enough room for focus.                                  |
 | `glass-radius` | Half the shorter side of a single-row or single-column floating group                | Use a circle for a detached square icon. A wrapping group uses the 18px panel radius. Ordinary buttons retain 10px corners.         |
 | `glass-thumb`  | 18px diameter at rest, 22×18px pressed, up to 24×18px travelling, 20×18px held still | Expand the painted thumb around the current value. Return to rest on release. Keep the track, input bounds and value mapping fixed. |
@@ -104,12 +112,20 @@ may reveal the track locally while its outline and exact value remain legible.
 Never bend a label, the focus indicator, nearby controls or the underlying work.
 Avoid stacked blur, glow, animated shine and permanent reflections on every key.
 
-For a first contrast check, composite the tint over black in light mode and
-over white in dark mode. With 8-bit sRGB rounding the resulting backgrounds are
-`#c2c2c2` and `#515358`. Air `ink` yields 8.84:1 and 6.93:1 respectively.
-Air `accent` yields 3.34:1 and 4.07:1, so reserve it for indicators on glass.
-These estimates cover the uniform interior. Verify the actual rendering near
-edges, under hover and during movement.
+Keep every glyph inside the fully tinted region. At 8-bit sRGB precision the
+worst-case interior contrast with `ink` is 5.53:1 in light mode and 5.26:1 in
+dark mode. Give the accent marker and focus ring their own opaque backing.
+Use the [composition recipe](glass-rendering.md#compose-the-face) and check
+the actual states. A solid treatment is always available.
+
+### A component should survive a change of context
+
+| When the same action moves              | Keep                                                | Change                                                                                                 |
+| --------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Zoom from an inspector to a photo       | Icon, accessible name, value and keyboard operation | Share one floating capsule for the controls. Hide the individual button edges at rest.                 |
+| A choice from the dock into a picker    | Selected value and enabled options                  | Exchange the blue dock marker for the trailing check. Keyboard focus stays independent.                |
+| A setting from a popover into a sheet   | Switch geometry, help, value and error state        | Change the containing surface and scroll region. Leave the switch beside its label.                    |
+| Export from desktop to a compact editor | Action identity, enabled state and result           | Use Air's named quiet icon in the compact header. Keep the completion action inside the output dialog. |
 
 ## Interaction rules
 
@@ -256,9 +272,9 @@ space. Target size follows input capability independently.
 
 ## Review before adoption
 
-**The next step requires explicit approval to refresh the controls.** Until then,
-keep this document separate from the versioned contract, reference gallery,
-shared stylesheet and product bundles.
+**Refreshing the controls requires explicit approval.** Publishing this direction
+allows design review. Air 1.11.4 still governs implementation. The review notes
+in the contract and product appendices describe scope only.
 
 After approval, compare the existing studies with the proposed equivalents in
 three sequences before wider adoption.

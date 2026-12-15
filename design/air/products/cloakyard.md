@@ -1,5 +1,10 @@
 ## Cloakyard product requirements
 
+**Air Glass review.** Check that page navigation, directory links and principle
+selectors remain readable as the mobile and book move. Keep the book cover,
+logo reflections and closing glass cell inside the artwork. Use the same focus
+and selection cues as the rest of the web family.
+
 - Scope: the family directory and its complete responsive navigation, product
   listing, principles, experiment link, footer, metadata and social artwork.
 - The product registry remains the source of destinations/platform/status/copy.

@@ -2,6 +2,11 @@
 
 Family homepage approved · 3 December 2026
 
+For the [Air Glass web review](../../design/air/glass-web.md), keep the
+primary action and reading copy on stable surfaces. Reserve the product's
+own glass effects for its illustration. Confirm that a visitor can still
+start or download while the illustration moves or is disabled.
+
 Cloakyard introduces six tools through their official app logos. Each product page should show what you can do with the one you picked. Start with the Cloakyard homepage review. Its mobile carries each logo to the corresponding app, and its three printed pages explain the family principles. Carry the opening interaction, illustrated task and closing action into each app in turn, with materials and subject matter drawn from its own work. Show an original task with materials that suit the subject. Repeat an object from that task where a chapter explains its result. A reader should be able to point to the original and the result in a still image. The first upload, start or download action stays available throughout. [Current family artwork direction](../../DESIGN.md#product-landing-artwork) · [Existing landing coverage](product-landing-reveals-2026-11-24.md)
 
 ## Delivery order

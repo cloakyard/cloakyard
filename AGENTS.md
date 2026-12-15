@@ -4,6 +4,11 @@ Read `CLAUDE.md` for repository commands and architecture. Read `DESIGN.md` befo
 changing any visible UI. The approved family direction is **Air**; `DESIGN.md`
 supersedes earlier visual rules in other documents.
 
+For Air Glass web design reviews, use [the proposal](design/air/glass-web.md)
+and [Glassloom rendering reference](design/air/glass-rendering.md). The
+published direction is separate from approval to refresh the controls.
+Keep the current Air baseline for implementation until that approval.
+
 The complete refresh is tracked in `UX_REFRESH_TODO.md`; do not call a landing-only
 or token-only change a completed product migration. Audit custom controls, editor
 interiors, canvas chrome, overlays, edge states and every required viewport class.

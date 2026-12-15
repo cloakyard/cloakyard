@@ -5,6 +5,11 @@ and section order. Product-specific capabilities, privacy boundaries, build tool
 and release limits remain explicit. Native SwiftUI apps keep their own design and
 verification requirements; the Air contract governs web UI.
 
+When mentioning [Air Glass for web](../design/air/glass-web.md), identify it
+as a design direction under review. Use current product captures for feature
+documentation. A material study can illustrate a design decision only when
+clearly labelled as a study.
+
 Start with one H1 product name, a short bold description and Website / Source /
 Support links (website subdirectories may link to the product README instead).
 Optional badges are centered and must describe supported facts. Root READMEs

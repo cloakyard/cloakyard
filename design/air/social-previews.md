@@ -7,6 +7,10 @@ The renderer captures only the existing landing artwork at its reduced-motion re
 pose. It never opens user files or captures editor state. README/PWA screenshots
 remain separate real application captures.
 
+The Air Glass web material plates are design references. Keep the landing
+composition and the current product screenshots as the sources for social
+cards and install previews respectively.
+
 Build the website first, then run from the repository root:
 
 ```sh

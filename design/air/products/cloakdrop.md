@@ -1,5 +1,10 @@
 ## CloakDrop website requirements
 
+**Air Glass review.** Check the primary download, platform details and
+installation steps against the solid action and reading patterns. Keep
+screenshots faithful to the native app. A visitor must be able to choose
+the correct release with all material effects disabled.
+
 - This specification governs **`apps/site`**: landing, product/craft/privacy,
   download/install content, privacy document, 404, navigation, footer and artwork.
   It does not restyle the SwiftUI application or its native controls.

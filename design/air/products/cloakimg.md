@@ -1,5 +1,11 @@
 ## CloakIMG product requirements
 
+**Air Glass review.** Use compare and zoom over a photograph to judge the
+shared floating surface. Check the signed slider at zero, a cancelled preset
+preview and a nested export picker. Keep the colour wheel, mask, histogram,
+guides and output pixels free of UI effects. Compare the same crop before and
+after changing appearance.
+
 - Scope: landing/start/import, full editor/canvas, every tool and panel, layers,
   history/scrubber/compare, batch, file properties/privacy audit, AI flows, export,
   custom colour/curve/slider/select controls, mobile UI, policy and PWA updates.

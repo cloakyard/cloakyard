@@ -4,6 +4,12 @@ Read `AGENTS.md` and the complete `DESIGN.md` before visible changes. The genera
 the implementation baseline. `design/air/` in this repository owns the family
 contract; products receive self-contained, pinned copies.
 
+Air Glass is the web direction under review. Start with
+[the component map](design/air/glass-web.md#component-map) and the
+[rendering study](design/air/glass-rendering.md). Its offline renderer reads
+pinned Glassloom sources for the documentation plates only. Production has
+no dependency on the study or on another checkout. The control refresh awaits approval.
+
 ## Commands
 
 The toolchain is Vite+, with Node.js 24 or newer and pinned dependency versions.

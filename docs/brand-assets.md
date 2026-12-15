@@ -4,6 +4,11 @@ The directory displays each product’s circular mark at 36 × 36 CSS pixels. Th
 adjacent heading supplies its accessible name. The circle and square share the
 same foreground geometry, product colours and frosted detail on an Air surface.
 
+In [Air Glass](../design/air/glass-web.md), keep the registered mark intact.
+The small reflection in an app icon belongs to the artwork. The reflection on
+a floating tool follows the scene behind it. Keep both independent of the
+shared blue selection and focus indicators.
+
 | Mark        | Product checkout and circular master            |
 | ----------- | ----------------------------------------------- |
 | Cloakyard   | `cloakyard/public/cloakyard-mark.svg`           |

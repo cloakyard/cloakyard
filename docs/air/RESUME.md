@@ -7,6 +7,15 @@ implementation history and evidence. Older “Next” suggestions are historical
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
 
+### Air Glass web review
+
+Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
+and [component matrix](../../design/air/COMPONENTS.md) together. The second
+review measures the label treatment against Glassloom Regular in both themes.
+The seven product appendices identify first review cases. The gallery and
+product control refresh await approval. Continue to use Air 1.11.4 for
+implementation and preserve all outstanding device checks.
+
 ### Air 1.11.4 · 2026-12-15
 
 The [phone and tablet motion review](evidence/2026-12-15-motion.md) records

@@ -1,0 +1,206 @@
+# How Air Glass catches light
+
+[Air Glass for web](glass-web.md) · Material reference for review · 15 December 2026
+
+Look at the cream stripe where it meets the top of the capsule. It turns
+inwards, then straightens under the label. The rim picks up the blue on one
+side and the coral on the other. These are the details to preserve when the
+background moves.
+
+![Light and dark Clear, Regular and Frosted surfaces over the same curved bands of colour](../../docs/air/evidence/air-glass/material.png)
+
+The six samples use the unmodified [Glassloom shader][shader] at
+[`7add2b3`][source]. They show a single **180 × 52** continuous capsule at 2×
+with no text, additional tint or CSS effects. Each column uses the same
+geometry and the same input pixels. The top row uses light appearance.
+
+| Material | Strength | Frost input | What to inspect                                                                  |
+| -------- | -------- | ----------- | -------------------------------------------------------------------------------- |
+| Clear    | 0        | 0.45        | Fine detail and the narrow reflection at the shoulder.                           |
+| Regular  | 0.5      | 8           | The reference for a detached toolbar. Colour comes through while detail softens. |
+| Frosted  | 1        | 30          | The change in colour and detail at the strong end of the scale.                  |
+
+Strength is the Glassloom material parameter. Frost is sampled in logical
+units before display scaling. Neither value specifies a CSS opacity or blur
+radius. These three samples calibrate one family material. The user sees a
+consistent treatment across tools.
+
+## The label sets the limit
+
+Glassloom models the surface. Air owns the legibility of what sits on it.
+The left column places the normal Air label directly on Regular. In dark mode
+the coral washes out the right side of the word. The middle column keeps the
+edge and adds an Air surface behind the label. The right column shows the
+same bounds and type with transparency removed.
+
+![Exposure over raw Regular, the proposed Air Glass face and an opaque surface, in light and dark](../../docs/air/evidence/air-glass/labels.png)
+
+| Minimum foreground contrast | Regular | Air Glass |  Opaque |
+| --------------------------- | ------: | --------: | ------: |
+| Light appearance            |  5.33:1 |   10.64:1 | 15.74:1 |
+| Dark appearance             |  2.25:1 |    8.27:1 | 15.20:1 |
+
+For each cell we compared the theme's full-strength `--air-ink` with **every
+background pixel** in a centred 120 × 20 logical rectangle before painting the
+letters. These are the lowest WCAG relative-luminance ratios in 9,600 pixels
+per cell, rounded for display. The comparison excludes antialiasing, the rim,
+and states such as focus or hover. The minimum for an ordinary label is 4.5:1.
+Evaluate unrounded values on the actual control.
+
+### Compose the face
+
+1. Paint the image or illustration in its own coordinate space. Sample that
+   layer once for the group, before any label, icon, menu, selection or focus
+   outline. A control must never pick up an earlier frame of itself.
+2. Start from the active Regular surface described below. Keep the outer
+   1px visible. Blend in the Air `surface` colour between 1 and 4px from
+   the edge, reaching 60% in light appearance and 68% in dark. Apply this
+   blend to the backing layer alone.
+3. Keep the full bounds of the foreground at least 4px inside the contour,
+   including near curved ends. Use the solid selected tile beneath the marker
+   and a solid backing beneath a focus ring. Keep supporting copy, validation,
+   dense text, scrims and form fields on the opaque path.
+4. Paint foreground, interaction states and focus in ordinary UI coordinates.
+   Clip the material independently of the focus outline. On scroll, move
+   only the backdrop detail through the shape. A press can affect the local
+   highlight while the other labels remain in place.
+
+The reference uses this blend, with `d` measured inward from the circular
+capsule in CSS pixels. Use the same sRGB encoding on the two inputs.
+
+```text
+t = clamp((d − 1) / 3, 0, 1)
+alpha = themeAmount × t² × (3 − 2t)
+face = (1 − alpha) × regular + alpha × surface
+```
+
+At full coverage, even black under the light treatment or white under the dark
+treatment gives 5.53:1 or 5.26:1 respectively with 8-bit rounding. This bound
+depends on the compositing space, opaque backdrop, colours and coverage above.
+Changing any of those, adding a highlight over the face, or using secondary ink
+requires a new check. If the label crosses the fade, enlarge the surface or
+use the solid treatment.
+
+## Shape and refraction
+
+The [Rust surface][rust] clamps the radius to half the shorter side. At
+Regular strength, with an active window and standard contrast, the shader
+limits the distance a ray can travel by the local geometry. For a single
+capsule use `r` for its end radius. In a joined group of equal circles use the
+member radius. In a mixed trio use half the smallest diameter. For a standalone
+button use half its shorter dimension.
+
+| Glassloom path                  | Maximum inward sample distance | Depth where the bend ends |
+| ------------------------------- | ------------------------------ | ------------------------- |
+| [Single capsule][capsule]       | min(45, r)                     | 0.55 × r                  |
+| [Joined toolbar members][group] | min(45, 1.07 × r)              | 0.48 × r                  |
+| [Standalone button][button]     | min(45, r)                     | 0.49 × r                  |
+
+These are alternative paths. A continuous group around several actions uses
+the **single capsule** path. Its contents retain independent hit targets.
+Joining separate circles is appropriate only when the silhouette actually
+has several lobes. A lifted thumb has its own optical behaviour. Do not
+apply the positive capsule displacement to a switch track.
+
+For an interior point the active Regular approximation in logical units is
+
+```text
+u = clamp(inwardDistance / max(1, endDepth), 0, 1)
+reach = maximumDistance × (1 − sqrt(u × (2 − u)))
+samplePoint = position − outwardNormal × reach
+```
+
+For the 52px capsule, the edge limit is 26px and displacement reaches zero
+14.3px inside. At half that depth the offset is about 3.48px. The centre stays
+registered to the image. Scale coordinates, radius, bend and frost together
+once when converting to device pixels. The shader also handles continuous
+shoulders, subpixel coverage, tone, blur and the directional reflection.
+Use the shader for the full shading model.
+
+The [rim study][rim] explains why a white stroke looks wrong over colour.
+Let the crest follow the local hue, strongest on the horizontal edges, with a
+fainter transition around the shoulders. Retain a fine dark boundary on the
+exposed sides. Keep the silhouette fixed across light and dark. A second inner
+border, a pale seam between neighbours or a stripe bent across the label fails
+review.
+
+## Check the moving background
+
+![The same Regular capsule over a teal and cream split at minus 40, zero and plus 40 logical pixels in light and dark](../../docs/air/evidence/air-glass/split.png)
+
+In this second fixture the capsule stays fixed. The boundary between teal
+`#14666f` and cream `#ffdeb0` moves 40px either side of centre. The samples
+below are the raw Regular RGB values at device pixel (256, 128). A static
+gradient painted into the control cannot produce this response.
+
+| Appearance | Boundary at −40px | Centred       | Boundary at +40px |
+| ---------- | ----------------- | ------------- | ----------------- |
+| Light      | 255, 239, 192     | 213, 219, 191 | 91, 176, 185      |
+| Dark       | 199, 163, 112     | 140, 156, 130 | 31, 121, 131      |
+
+For a neutral check, render `#808080` and inspect the vertical centre line.
+The first two interior rows and the centre measure 245, 219, 179 in light
+appearance and 202, 174, 131 in dark, per channel. These values identify
+this capture. Review the falloff and colour response across renderers
+before interpreting single-channel differences.
+
+## Web rendering choices
+
+| Situation                                                      | Treatment                                                                                                                                                                             |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Detached tools above a renderer that already owns the backdrop | The measured Regular shape and Air label treatment are the visual target. Keep sampling bounded to the necessary area.                                                                |
+| Ordinary DOM tools above visual content                        | A clipped backing layer may use `backdrop-filter: blur(12px)` and the theme's surface tint. Preserve the thin edge and quiet centre. A CSS blur softens the scene without bending it. |
+| Opaque UI or uncertain support, cost or contrast               | Keep Air `surface`, `ink` and role-specific separation. The target, indicator, name, focus and behaviour stay identical.                                                              |
+
+Draw the solid version first. A supported filter alone cannot establish
+contrast or performance. Prefer solid surfaces for reduced transparency,
+increased contrast, constrained devices and failed effects. Respect forced
+colours and remove decorative response with reduced motion. On deactivation
+let the highlight settle without changing the selection or theme. Avoid
+extra passes over the full editor, screen capture, document readback and
+idle redraws. No product depends on WebGPU or the study renderer.
+
+For a future implementation, inspect the raw image, resting control, press,
+reversal, release, keyboard focus and solid fallback at the same bounds.
+Repeat with fine rules, high-frequency text, a photograph, partial occlusion,
+scrolling and a scale change at 1× and 2×. A passing surface keeps the
+background aligned, every label readable and all foreground geometry stable.
+Check cancellable interactions, focus and output independently of still images.
+
+## Reproduce the plates
+
+The [offline renderer](../../docs/air/evidence/air-glass/render.mjs) reads
+the [glass shader][shader] and [copy pass][copy] from Glassloom commit
+`7add2b325de13af44c75ad0f9402b591985ef9b3`. It checks both SHA-256 digests
+before compiling. The fixtures are drawn locally from paths and colour stops.
+The plates use Chromium 156.0.8078.79, SwiftShader, Playwright 1.62.1 and
+Liberation Sans for the sample label.
+
+From the Cloakyard repository root, supply the local Glassloom checkout and a
+fresh output directory. Use Node 24 with Playwright and a WebGPU-capable
+Chromium available. `PLAYWRIGHT_MODULE` and `CHROME_PATH` can select external
+installations.
+
+```sh
+node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-glass-review
+```
+
+The renderer writes three PNGs and prints the measurements. It checks the
+minimum Air contrast, the direction of the moving split and the falloff of the
+neutral crest. Compare the images before accepting a revision. Each 256 × 128
+fixture uses a 512 × 256 `rgba8unorm` texture, five mip levels, linear sampling,
+one centred member, continuous corners, 26px radius and 45px input bend.
+The sample uses normal contrast and no button or inactive-window override.
+
+This is a browser replay of pinned Glassloom shading on synthetic content.
+Native views, live editor performance, browser parity, touch and physical
+display acceptance remain separate checks.
+
+[source]: https://github.com/cloakyard/glassloom/tree/7add2b325de13af44c75ad0f9402b591985ef9b3
+[rust]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/crates/glassloom/src/lib.rs#L385-L432
+[shader]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/shaders/glass.wgsl
+[copy]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/ports/linux/renderer/copy.wgsl
+[capsule]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#regular-capsule-calibration
+[group]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#refraction-under-moving-content
+[button]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/shaders/glass.wgsl#L155-L183
+[rim]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#toolbar-rim-and-highlights

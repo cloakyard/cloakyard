@@ -7,6 +7,10 @@ An unused-looking filename or legacy token is not proof of dead code. Do not add
 new abstractions or dependencies solely to tidy a surface. Historical evidence
 keeps its original filenames; current source inventories and handoffs must agree.
 
+The [Air Glass renderer](evidence/air-glass/render.mjs) is an offline
+documentation tool. Its consumers are the [material plates](../../design/air/glass-rendering.md).
+Keep it out of production imports and portable product bundles.
+
 ## 2026-10-21 — CloakResume Options and export
 
 Product details: `../cloakresume/docs/air/code-cleanup.md` (relative to the family
