@@ -62,6 +62,10 @@ function track(panel) {
         start: frames[0].transform,
         end: frames.at(-1).transform,
         controls: target.querySelectorAll("button").length,
+        easing: animation.effect.getTiming().easing,
+        innerOpacity: [...target.querySelectorAll(".air-editor-switch")].map(
+          (el) => getComputedStyle(el).opacity,
+        ),
       });
     }
   });
@@ -130,6 +134,15 @@ async function checkInsets(page, editor, insets) {
   const dock = page.locator(".air-editor-dock");
   for (const font of [16, 32]) {
     await setTextSize(page, font);
+    if (font === 16) {
+      const frame = await dock.boundingBox();
+      assert.equal(frame.y + frame.height, height, "Dock must include the safe area");
+      assert.equal(
+        frame.height - insets.bottom,
+        editor.persistent ? 65 : 64,
+        "Single-row dock and divider",
+      );
+    }
     assert.deepEqual(await dock.evaluate(inspectShortcuts), []);
     const boxes = await dock
       .locator("button")
@@ -188,6 +201,7 @@ async function exercise(page, editor, landscape) {
   );
   assert.equal(dockStart?.duration, 180);
   assert.equal(dockStart.start, "translateY(4px)");
+  assert.equal(dockStart.easing, "cubic-bezier(0.23, 1, 0.32, 1)");
   await button(editor.open).tap();
   await settled(editor.panel);
   const opened = await page.evaluate(() => changes.splice(0));
@@ -195,6 +209,8 @@ async function exercise(page, editor, landscape) {
   assert.equal(panel?.duration, 240);
   assert.equal(panel.start, landscape ? "translateX(12px)" : "translateY(12px)");
   assert.equal(panel.inert, false);
+  assert.equal(panel.easing, "cubic-bezier(0.32, 0.72, 0, 1)");
+  assert.deepEqual(panel.innerOpacity, ["1"], "The panel and its controls must arrive together");
   if (editor.persistent) {
     assert.deepEqual(await dock.boundingBox(), resting);
     assert(!opened.some((c) => c.part === "dock"));
@@ -212,6 +228,7 @@ async function exercise(page, editor, landscape) {
   assert.equal(exit?.duration, 160);
   assert(exit.inert && exit.controls > 0);
   assert.equal(exit.end, panel.start);
+  assert.equal(exit.easing, panel.easing);
   if (!editor.persistent) assert.equal(closed.find((c) => c.part === "dock")?.duration, 180);
   assert.deepEqual(await dock.boundingBox(), resting);
   if (!editor.persistent) {
@@ -271,9 +288,15 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
     for (const [width, height] of [
       [390, 844],
       [667, 375],
+      [844, 390],
+      [600, 560],
+      [768, 1024],
+      [834, 1194],
     ])
       for (const colorScheme of ["light", "dark"])
         for (const editor of editors) {
+          // PDF and IMG have persistent side rails on a full-height tablet.
+          if (width >= 768 && height >= 500 && editor.name !== "Resume") continue;
           const page = await browser.newPage({
             viewport: { width, height },
             colorScheme,
@@ -287,7 +310,7 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
           try {
             if (engine === "chromium" && process.env.AIR_INSETS) {
               const insets =
-                width < height
+                height >= 500
                   ? { top: 47, bottom: 34, left: 0, right: 0 }
                   : colorScheme === "light"
                     ? { top: 0, bottom: 21, left: 44, right: 16 }
@@ -296,7 +319,7 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
               await session.send("Emulation.setSafeAreaInsetsOverride", { insets });
               await checkInsets(page, editor, insets);
             } else {
-              await exercise(page, editor, width > height);
+              await exercise(page, editor, height < 500);
             }
             assert.deepEqual(errors, []);
             console.log(engine, editor.name, width, colorScheme, "passed");

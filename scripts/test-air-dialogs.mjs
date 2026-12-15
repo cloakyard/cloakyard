@@ -1,7 +1,8 @@
 /** Actual app dialogs: scrolling/focus, fixed dismiss/actions, classic gutter and all Air sizes.
  * Supply PLAYWRIGHT_MODULE, AIR_DIALOG_URLS (PDF,IMG,Resume) and optionally AIR_PDF_FIXTURE.
- * This emulates classic gutter geometry in Chrome on macOS, not a physical Windows run. */
+ * AIR_BROWSER=chromium AIR_INSETS=1 also checks simulated display cutouts. */
 import assert from "node:assert/strict";
+import { phoneInsets } from "./air-phone-insets.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 const { chromium, webkit } = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
@@ -16,6 +17,9 @@ const sizes = [
   [375, 812],
   [390, 844],
   [430, 932],
+  [536, 320],
+  [568, 320],
+  [667, 375],
   [844, 390],
   [768, 1024],
   [1024, 768],
@@ -25,7 +29,7 @@ const sizes = [
   [1920, 1080],
 ];
 let rows = [];
-for (const engine of ["chromium", "webkit"]) {
+for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chromium", "webkit"]) {
   const b = await (engine === "webkit"
     ? webkit.launch()
     : chromium.launch({
@@ -43,6 +47,10 @@ for (const engine of ["chromium", "webkit"]) {
           reducedMotion: "reduce",
           serviceWorkers: "block",
         });
+        const cdp =
+          engine === "chromium" && process.env.AIR_INSETS === "1"
+            ? await p.context().newCDPSession(p)
+            : null;
         p.setDefaultTimeout(10000);
         await p.goto(urls[{ pdf: 0, img: 1, resume: 2 }[app]]);
         if (app === "pdf") {
@@ -70,6 +78,11 @@ for (const engine of ["chromium", "webkit"]) {
         for (const [width, height] of sizes)
           for (const font of [16, 32]) {
             await p.setViewportSize({ width, height });
+            const insets =
+              cdp && (width <= 430 || height <= 390)
+                ? phoneInsets(width, height, theme)
+                : { left: 0, right: 0, top: 0, bottom: 0 };
+            if (cdp) await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets });
             await p.evaluate((f) => (document.documentElement.style.fontSize = f + "px"), font);
             await p.evaluate(() => document.fonts.ready);
             await p.waitForTimeout(50);
@@ -91,6 +104,8 @@ for (const engine of ["chromium", "webkit"]) {
                 close: {
                   width: close.width,
                   height: close.height,
+                  left: close.left,
+                  right: close.right,
                   top: close.top,
                   bottom: close.bottom,
                 },
@@ -102,7 +117,7 @@ for (const engine of ["chromium", "webkit"]) {
                   overflow: getComputedStyle(s).overflowY,
                 },
                 overflow: d.scrollWidth > d.clientWidth + 1,
-                bodyVisible: r && r.height > 24,
+                bodyVisible: r && r.height >= 44,
               };
             }, scrollSelector);
             const key = `${engine}-${app}-${width}-${theme}-${font}`;
@@ -116,7 +131,9 @@ for (const engine of ["chromium", "webkit"]) {
             assert(
               initial.close.width >= 44 &&
                 initial.close.height >= 44 &&
-                initial.close.top >= 0 &&
+                initial.close.left >= insets.left &&
+                initial.close.right <= width - insets.right &&
+                initial.close.top >= insets.top &&
                 initial.close.bottom <= height,
               key + " close " + JSON.stringify(initial),
             );

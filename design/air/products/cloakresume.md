@@ -80,7 +80,7 @@ an Apply transaction. Keep the existing accessible section-specific name.
   groups reflow at enlarged text; narrow headers retain the named mark link.
 - Portrait compact editing starts with equal preview/editor panes; enlarged text may
   give the writing panel up to 60% while preserving at least 40% preview. From 536–1023px on
-  screens at most 600px high, the two panes sit side by side. Both remain scrollable;
+  screens below 500px high, the two panes sit side by side. Both remain scrollable;
   expanded Preview and the skip-to-editor action remain available. No rotation lock.
 - The panel heading and Close action stay outside the independently scrolling body. Picker handoffs move
   focus to the selected section or back to its selected row; resizing does not steal

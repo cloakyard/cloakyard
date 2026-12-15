@@ -57,8 +57,10 @@
   in the scrollable body; the fixed header retains its tool title and actions.
   Phone shows one exact parameter/slider at a time; tablet groups related values.
   Curves and All adjustments remain reachable views without shrinking the preview.
-  At 768px use the tablet split. Phones from 536px wide and at most 500px
-  high place controls beside the photo and the dock below both. Enlarged text
+  At 768px use the tablet split. Below 500px high, screens from 536px through
+  1023px wide place controls beside the photo with the dock below both. Keep
+  the compact rail and completion actions until the full photo inspector and
+  header actions fit at 1180px. Enlarged text
   may grow the rail or wrap the dock into two rows. Only the parameter strip
   may scroll horizontally. Keep a visible results list below search in Tools.
 - The landing artwork moves a circular glass loupe across an original coastal print.

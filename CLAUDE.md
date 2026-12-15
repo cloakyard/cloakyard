@@ -24,6 +24,7 @@ Shared design commands:
   Editable text uses the larger size on touch devices and at widths up to 640px.
 - `node scripts/test-air-family.mjs` compares built Yard/PDF/Drop/Resume/Roll/IMG/Tools public pages and secondary reading/recovery shells.
 - `node scripts/test-air-menu-motion.mjs` checks compact headers and reading menus in Chrome and WebKit with the same `AIR_FAMILY_URLS` order. Set `PLAYWRIGHT_MODULE` for external tooling and `CHROME_PATH` for an installed Chrome. Run `AIR_ACTION_MENUS=1 node scripts/test-air-presence.mjs` to check the three compact editor action sheets.
+- `node scripts/test-air-compact-actions.mjs` checks real menu motion, reduced motion, forced colours, enlarged labels, scrolling and focus return across phone and tablet widths. Supply the PDF, IMG and Resume builds in `AIR_EDITOR_URLS`, plus `PLAYWRIGHT_MODULE`, `CHROME_PATH` and `AIR_PDF_FIXTURE`.
 - `node scripts/test-air-docks.mjs` checks mobile toolbar entry, inspector direction, exit, interruption, focus and reduced motion in the three editors. Supply `AIR_PDF_FIXTURE` or generate the demo PDF. Both menu and dock checks accept `AIR_BROWSER=chromium` or `webkit` for a single-engine run.
 - `node scripts/test-air-host-recovery.mjs` checks missing URLs at two path depths and follows the return link with JavaScript disabled. Supply `AIR_FAMILY_URLS` for the Workers previews or deployed origins and `PLAYWRIGHT_MODULE` for the browser driver.
 - `node scripts/test-air-growth.mjs` checks the homepage glass mobile, scroll handoffs, static preferences, responsive layout and directory links against the production build.
@@ -39,6 +40,7 @@ Shared design commands:
   for Firefox, otherwise Chrome covers both themes. Profiles are disposable.
 - `node scripts/test-air-privacy.mjs` compares all seven public policies, explicit home/contents navigation, theme and text reflow. Set `AIR_PRIVACY_URLS` in the same product order and `PUPPETEER_MODULE` for external tooling.
 - `node scripts/check-air-pwa-manifests.mjs` checks the three built install manifests, launcher icons, narrow/wide screenshot labels and dimensions, and precache exclusions. Pass a family checkout directory to use other builds.
+  For exact comparison, capture each PWA with `PREVIEW_OUTPUT_DIR=$AIR_CAPTURE_ROOT/<repository-name>` and `pnpm generate-screenshots` in the same browser and font environment. Set `SCREENSHOT_URL` for Resume and PDF or `BASE_URL` for IMG. Run the manifest check with `AIR_CAPTURE_ROOT` set to compare all four files per app.
 - `node scripts/test-air-notices.mjs` compares built PDF/Resume/IMG PWA notices with real
   disposable workers across all eleven required viewport sizes, themes and enlarged
   text, including exact cross-app screenshot comparisons. Set `PUPPETEER_MODULE`

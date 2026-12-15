@@ -149,7 +149,7 @@ export default function App() {
   }, [privacy]);
 
   return (
-    <div className="site-shell" ref={shell}>
+    <div className="site-shell air-safe-frame" ref={shell}>
       <Header reading={privacy} />
       <main ref={main} id="main" tabIndex={-1} className={privacy ? "site-frame" : undefined}>
         {privacy ? (

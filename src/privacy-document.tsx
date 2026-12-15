@@ -3,7 +3,7 @@ import { Footer } from "./components/Footer";
 import { PrivacyPolicy } from "./components/PrivacyPolicy";
 export function PrivacyDocument() {
   return (
-    <div className="site-shell">
+    <div className="site-shell air-safe-frame">
       <Header reading />
       <main className="site-frame" id="main" tabIndex={-1}>
         <PrivacyPolicy />

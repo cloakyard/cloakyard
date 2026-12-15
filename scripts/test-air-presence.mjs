@@ -105,23 +105,44 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
           () => window.airMotionAudit.exits++,
         );
         window.airMotionAudit.controller.update(true);
+        el.getAnimations()[0].pause();
       });
-      await harness.waitForTimeout(60);
       const reverse = await harness.evaluate(() => {
         const { el, controller } = window.airMotionAudit;
+        const entry = el.getAnimations()[0];
+        entry.pause();
+        entry.currentTime = 60;
         const before = getComputedStyle(el).transform;
+        const progress = Number(getComputedStyle(el).opacity);
         controller.update(false);
         const after = getComputedStyle(el).transform;
-        return { before, after, duration: el.getAnimations()[0].effect.getTiming().duration };
+        const exit = el.getAnimations()[0];
+        const duration = exit.effect.getTiming().duration;
+        exit.pause();
+        exit.currentTime = duration / 4;
+        const remaining = 1 - Number(getComputedStyle(el).opacity);
+        const closing = getComputedStyle(el).transform;
+        controller.update(true);
+        return {
+          before,
+          after,
+          duration,
+          progress,
+          closing,
+          reopened: getComputedStyle(el).transform,
+          remaining,
+          returnDuration: el.getAnimations()[0].effect.getTiming().duration,
+        };
       });
       assert.equal(
         reverse.before,
         reverse.after,
         "Interrupted close jumps away from the current pose",
       );
-      assert.equal(reverse.duration, 160);
-      await harness.waitForTimeout(40);
-      await harness.evaluate(() => window.airMotionAudit.controller.update(true));
+      assert(reverse.progress > 0 && reverse.progress < 1);
+      assert.equal(reverse.duration, Math.round(160 * reverse.progress));
+      assert.equal(reverse.closing, reverse.reopened);
+      assert.equal(reverse.returnDuration, Math.round(240 * reverse.remaining));
       await settle(harness);
       assert.equal(
         await harness.evaluate(() => window.airMotionAudit.exits),

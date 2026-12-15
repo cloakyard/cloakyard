@@ -61,16 +61,6 @@ summary:focus-visible {
   margin-inline: auto;
   padding-inline: var(--air-space-32);
 }
-.skip-link {
-  position: fixed;
-  z-index: var(--air-z-navigation);
-  top: 8px;
-  left: 16px;
-  transform: translateY(-150%);
-}
-.skip-link:focus {
-  transform: none;
-}
 .text-link {
   display: inline-flex;
   align-items: center;

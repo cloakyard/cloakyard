@@ -1,5 +1,16 @@
 # Air refresh — validation evidence
 
+## Air 1.11.4 · 2026-12-15
+
+The [phone and tablet motion review](evidence/2026-12-15-motion.md) includes the
+menu and drawer checks, visual comparisons and install screenshot verification.
+
+## Air 1.11.3 · 2026-12-15
+
+The [mobile layout audit](evidence/2026-12-15-mobile.md) covers public menus
+and safe areas, compact tool panels, draft preservation and dialog reflow.
+The report includes links to the navigation, viewport and dialog tests.
+
 ## Air 1.11.2 · 2026-12-13
 
 The [control review](evidence/2026-12-13-controls.md) covers selection and

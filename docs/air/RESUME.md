@@ -1,11 +1,23 @@
 # Air refresh — current handoff
 
-## Start here in a new conversation — saved 2026-12-13
+## Start here in a new conversation — saved 2026-12-15
 
 This section is the current entry point. The dated checkpoints below preserve the
 implementation history and evidence. Older “Next” suggestions are historical;
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
+
+### Air 1.11.4 · 2026-12-15
+
+The [phone and tablet motion review](evidence/2026-12-15-motion.md) records
+drawer reversals, menu scrolling, install images and cleanup. Repeat the Actions
+checks at both text sizes and compare fresh PWA captures after editor changes.
+
+### Air 1.11.3 · 2026-12-15
+
+The [mobile layout audit](evidence/2026-12-15-mobile.md) documents safe-area
+handling on all seven sites and the shared visible viewport hook for PDF, IMG
+and Resume. Keep real-device keyboard and screen reader checks open.
 
 ### Air 1.11.2 · 2026-12-13
 
