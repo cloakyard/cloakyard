@@ -10,9 +10,11 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
-and [coverage checklist](../../design/air/glass-coverage.md) together. Review 11
-checks [resizing the editor](../../design/air/glass-coverage.md#resizing-the-editor)
-in the [offline study](../../design/air/glass-motion.md#try-the-study).
+and [coverage checklist](../../design/air/glass-coverage.md) together. Review 12
+compares [control edges and focus](../../design/air/glass-coverage.md#control-edges-and-focus)
+in the [offline study](../../design/air/glass-motion.md#try-the-study) with
+the pinned button colours. Repeat the [resize checks](../../design/air/glass-coverage.md#resizing-the-editor)
+with the touch inspector on either side of 588px high.
 Start with [100% text](../../design/air/glass-web.md#the-editor-at-100-text)
 before checking [enlarged controls](../../design/air/glass-web.md#at-twice-the-text-size).
 Check the seven text roles alongside [motion for each family](../../design/air/glass-motion.md#component-review).

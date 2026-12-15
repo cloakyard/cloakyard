@@ -17,7 +17,7 @@ function windows(contract) {
     for (const width of [360, 600, 768, 1024]) add(width, 500 + offset);
     for (const height of [366, 500, 567, 627]) add(568, height + offset);
     add(320, 490 + offset);
-    add(768, 589 + offset);
+    add(768, 588 + offset);
   }
   for (const [width, height] of [
     [375, 667],

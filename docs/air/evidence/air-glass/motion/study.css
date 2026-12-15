@@ -13,9 +13,10 @@
   --panel: color-mix(in srgb, var(--air-surface) 50%, var(--air-surface-soft));
   --tint: light-dark(rgb(255 255 255/0.65), rgb(26 29 35/0.72));
   --glint: light-dark(#ffffffea, #ffffff52);
-  --contact:
-    0 2px 6px light-dark(#14213724, #00000040), inset 0 1px 2px var(--glint),
-    inset 0 -1px 2px #23304824;
+  --shadow: light-dark(#14213724, #00000040);
+  --glow:
+    inset 0 1px 2px var(--glint), inset 0 0 7px light-dark(#23304830, #ffffff28),
+    inset 0 -1px 2px var(--glint);
   --response: var(--air-motion-press) var(--air-ease-out);
 }
 body {
@@ -63,6 +64,7 @@ input {
   min-width: 0;
 }
 button {
+  --elevation: 0 0 transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,10 +94,6 @@ svg {
   outline: 2px solid var(--air-accent);
   outline-offset: 3px;
 }
-.glass :focus-visible,
-.glass:focus-visible {
-  box-shadow: 0 0 0 6px var(--air-surface);
-}
 header {
   position: absolute;
   inset: var(--top) var(--right) auto var(--left);
@@ -105,17 +103,13 @@ header {
   gap: 12px;
   justify-content: space-between;
 }
-.glass,
-.raised {
-  background: var(--air-surface);
-  box-shadow:
-    inset 0 1px 2px var(--glint),
-    inset 0 -1px 2px var(--glint),
-    inset 0 0 0 1px #132c451f,
-    0 2px 4px #0a13222b,
-    0 12px 24px #14213714;
-}
 .glass {
+  --fill: var(--air-surface);
+  background: var(--fill);
+  --elevation:
+    inset 0 1px 2px var(--glint), inset 0 -1px 2px var(--glint), inset 0 0 0 1px #132c451f,
+    0 2px 4px #0a13222b, 0 12px 24px #14213714;
+  box-shadow: var(--elevation);
   display: flex;
   border-radius: 999px;
   padding: 4px;
@@ -124,7 +118,7 @@ header {
 }
 @supports (backdrop-filter: blur(12px)) {
   .glass {
-    background: var(--tint);
+    --fill: var(--tint);
     backdrop-filter: blur(12px) saturate(125%);
   }
 }
@@ -167,19 +161,46 @@ header {
   position: relative;
   /* Keep the descenders above the mark when users enlarge the type. */
   min-height: max(var(--target), 1.4em + 20px);
-  border: 1px solid transparent;
 }
+/* Light fades into the local fill within 4px. Nothing overlays the glyphs. */
 [role="radio"][aria-checked="true"],
 .face {
-  background: var(--air-surface);
-  box-shadow: var(--contact);
+  --fill: var(--air-surface);
+  --crest: light-dark(#ffffffba, #ffffff1f);
+  --rim:
+    inset 0 0 0 1px light-dark(#24345029, #eef6ff36),
+    inset 0 0 3px 1px light-dark(#14213713, #ffffff2a);
+  --elevation: var(--rim), 0 2px 6px var(--shadow);
+  background-color: var(--fill);
+  background-image: linear-gradient(
+    var(--crest),
+    transparent 4px,
+    transparent calc(100% - 4px),
+    var(--crest)
+  );
+  box-shadow: var(--elevation);
   border-radius: 999px;
-  border: 1px solid light-dark(#2434501f, #eef6ff36);
+}
+.primary {
+  --fill: var(--air-action);
+  --crest: light-dark(#ffffff2b, #ffffff49);
+  --rim:
+    inset 0 1px 1px light-dark(transparent, #ffffffa6),
+    inset 0 -1px 1px light-dark(transparent, #ffffffa6),
+    inset 0 0 2.5px 2px light-dark(#ffffff4b, #1421372e);
+  color: var(--air-on-action);
+}
+.glass :focus-visible,
+.glass:focus-visible {
+  z-index: 1;
+  box-shadow:
+    var(--elevation),
+    0 0 0 6px var(--air-surface);
 }
 [role="radio"][aria-checked="true"]::after {
   content: "";
   position: absolute;
-  bottom: 3px;
+  bottom: 4px;
   width: 16px;
   height: 2px;
   background: var(--air-accent);
@@ -190,9 +211,6 @@ header {
 }
 .raised {
   container: controls / inline-size;
-  --glow:
-    inset 0 1px 2px var(--glint), inset 0 0 7px light-dark(#23304830, #ffffff28),
-    inset 0 -1px 2px var(--glint);
   position: absolute;
   border-radius: 24px;
   box-shadow: var(--glow), var(--air-shadow-surface);
@@ -263,11 +281,16 @@ h2 {
   padding: 8px 8px 6px;
   scrollbar-width: thin;
 }
+.segments,
+input[type="number"],
+#format {
+  background: linear-gradient(var(--air-line), var(--well, var(--air-surface)) 5px) border-box;
+}
 .segments {
+  --well: var(--air-surface-soft);
   display: flex;
-  background: var(--air-surface-soft);
   border-radius: 999px;
-  box-shadow: inset 0 2px 4px #0a132219;
+  box-shadow: inset 0 0 0 1px var(--air-line);
   padding: 4px;
   gap: 4px;
 }
@@ -317,10 +340,8 @@ small,
 input[type="number"],
 #format {
   border-radius: 14px;
-  background: var(--air-surface);
   color: var(--air-ink);
   border: 1px solid var(--boundary);
-  box-shadow: inset 0 2px 4px #0a132215;
   font-size: var(--field);
   font-weight: 400;
   line-height: 1.5;
@@ -390,6 +411,7 @@ input[type="range"]::-moz-range-thumb {
 }
 .rail.signed::after {
   left: var(--zero);
+  transform: translateX(-50%);
   width: 1px;
   top: -2px;
   height: 8px;
@@ -410,12 +432,16 @@ input[type="range"]::-moz-range-thumb {
   position: absolute;
   inset: 0;
   border-radius: 9px;
-  background: var(--air-surface);
-  box-shadow:
-    0 1.5px 4px #14213733,
-    inset 0 1px 2px var(--glint),
-    inset 0 -2px 3px #14213726;
-  border: 1.5px solid var(--air-accent);
+  --lens: var(--air-surface);
+  --stroke: var(--air-accent);
+  background: linear-gradient(
+      color-mix(in srgb, var(--lens) 58%, white),
+      var(--lens) 20% 68%,
+      color-mix(in srgb, var(--lens) 76%, var(--stroke))
+    )
+    border-box;
+  box-shadow: 0 1.5px 4px var(--shadow);
+  border: 1.5px solid var(--stroke);
   transition: transform var(--response);
 }
 input:focus-visible + .rail .knob {
@@ -431,13 +457,15 @@ input:focus-visible + .rail .knob {
   touch-action: pan-y;
 }
 .track {
+  --track: var(--air-surface-soft);
   position: relative;
   width: 40px;
   height: 24px;
-  background: var(--air-surface-soft);
-  box-shadow:
-    inset 0 0 0 1px var(--boundary),
-    inset 0 2px 5px #1421372b;
+  background: linear-gradient(
+    color-mix(in srgb, var(--track) 72%, var(--boundary)),
+    var(--track) 5px
+  );
+  box-shadow: inset 0 0 0 1px var(--track-line, var(--boundary));
   border-radius: 12px;
   pointer-events: none;
 }
@@ -447,25 +475,28 @@ input:focus-visible + .rail .knob {
   transform: translateX(var(--x, 0px));
 }
 #preview[aria-checked="true"] .track {
-  background: var(--air-accent);
+  --track: var(--air-accent);
+  --track-line: var(--track);
   --x: 16px;
 }
 #preview[aria-checked="false"] .knob::before {
-  background: var(--air-ink-secondary);
+  --lens: var(--air-ink-secondary);
 }
 .track .knob::before {
-  border: 0;
+  --stroke: var(--lens);
 }
-#preview:focus-visible {
+#preview:focus-visible,
+#close:focus-visible {
   outline: 0;
 }
-#preview:focus-visible .track {
+#preview:focus-visible .track,
+#close:focus-visible .face {
   outline: 2px solid var(--air-accent);
-  outline-offset: 0;
+  outline-offset: 3px;
 }
 [data-contact] .knob::before {
   transform: scaleX(1.22222);
-  background: color-mix(in srgb, var(--air-surface) 74%, transparent);
+  background: color-mix(in srgb, var(--lens) 74%, transparent);
 }
 [data-contact="move"] .knob::before {
   transform: scaleX(1.33333);
@@ -481,7 +512,7 @@ input:focus-visible + .rail .knob {
   flex-wrap: wrap;
 }
 #panel .actions {
-  border-block-start: 1px solid var(--air-line);
+  box-shadow: inset 0 1px var(--air-line);
   padding-block-start: 14px;
 }
 .actions button {
@@ -489,37 +520,35 @@ input:focus-visible + .rail .knob {
   padding: 8px 16px;
   min-width: min-content;
 }
-.primary {
-  background: var(--air-action);
-  color: var(--air-on-action);
-  border-color: transparent;
+/* Tone and shadow settle on contact. Release immediately, including on leave. */
+.face:is([data-down], :active:focus-visible),
+#close:is([data-down], :active:focus-visible) .face {
+  --elevation: var(--rim), 0 1px 2px var(--shadow);
 }
-.face {
-  position: relative;
-}
-.face::before,
-#open::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: light-dark(#000, #fff);
-  opacity: 0;
-}
-#open {
-  position: relative;
-}
-.face[data-down]::before,
-#open[data-down]::before {
-  opacity: 0.08;
-  transition: opacity var(--response);
+.face:is([data-down], :active:focus-visible),
+#close:is([data-down], :active:focus-visible) .face,
+#open:is([data-down], :active:focus-visible) {
+  background-color: color-mix(in srgb, var(--fill) 92%, light-dark(black, white));
+  @supports (color: rgb(from white max(0, r - 20) g b)) {
+    background-color: light-dark(
+      rgb(from var(--fill) max(0, r - 20) max(0, g - 20) max(0, b - 20)),
+      rgb(from var(--fill) min(255, r + 20) min(255, g + 20) min(255, b + 20))
+    );
+  }
+  transition:
+    background-color var(--response),
+    box-shadow var(--response);
 }
 @media (hover: hover) and (pointer: fine) {
   button:not(.glass, .face, #format, #preview, #close, [aria-checked="true"]):hover,
   [role="option"]:hover {
     background: var(--air-surface-hover);
   }
+}
+#discard:is([data-down], :active:focus-visible),
+#reset:is([data-down], :active:focus-visible),
+.toolbar button:is([data-down], :active:focus-visible) {
+  background-color: color-mix(in srgb, var(--air-surface-hover) 94%, var(--air-ink));
 }
 dialog {
   position: fixed;
@@ -588,9 +617,7 @@ dialog .raised {
   border-radius: 18px;
   z-index: 2;
   background: var(--panel);
-  box-shadow:
-    var(--air-shadow-menu),
-    inset 0 1px 2px var(--glint);
+  box-shadow: var(--glow), var(--air-shadow-menu);
   outline: 0;
   overflow: auto;
   overscroll-behavior: contain;
@@ -659,8 +686,6 @@ dialog .raised {
     margin-left: -8px;
   }
   #accept {
-    background: var(--air-action);
-    color: var(--air-on-action);
     margin-left: 8px;
   }
   #reset {
@@ -702,10 +727,16 @@ dialog .raised {
   .dock button:nth-child(3) {
     min-width: 54px;
   }
+  .dock button:nth-child(4) {
+    min-width: 46px;
+  }
+  .dock button:last-child {
+    min-width: 52px;
+  }
 }
 /* A 376px bottom panel exceeds 60% of the window below 627px. A full
-   side panel needs 473px plus 116px for the header and outer insets. */
-@media (width < 768px) and (height < 627px), (height < 589px) {
+   side panel needs 472px plus 116px for the header and outer insets. */
+@media (width < 768px) and (height < 627px), (height < 588px) {
   #panel .tools {
     padding-block: 4px 0;
   }
@@ -754,7 +785,7 @@ dialog .raised {
     padding-block-start: 6px;
   }
 }
-@media (width >= 768px) and (500px <= height < 589px) {
+@media (width >= 768px) and (500px <= height < 588px) {
   #panel {
     padding-block: 8px 12px;
   }
@@ -767,7 +798,7 @@ dialog .raised {
 @media (height < 366px),
   (width < 536px) and (height < 567px),
   (500px <= height < 567px),
-  (width >= 768px) and (500px <= height < 589px) {
+  (width >= 768px) and (500px <= height < 588px) {
   @container controls (width >= 16rem) {
     #panel .control {
       display: grid;
@@ -911,14 +942,20 @@ dialog .raised {
   *::after {
     transition: none !important;
   }
+}
+@media (prefers-reduced-motion: reduce),
+  (prefers-reduced-transparency: reduce),
+  (prefers-contrast: more),
+  (forced-colors: active) {
   [data-contact] .knob::before {
     transform: none;
-    background: var(--air-surface);
+    background: var(--lens);
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   .glass,
   .raised {
+    --fill: var(--air-surface);
     background: var(--air-surface);
     backdrop-filter: none;
   }

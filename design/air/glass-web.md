@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 11 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 12 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -313,16 +313,16 @@ off around the exact value. The label, rail and hit area stay still.
 
 ## Interaction rules
 
-| State                     | Shared response                                                                                                                                                                                                     |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rest and hover            | Keep the silhouette stable. Fine-pointer hover changes only the target to `surface-hover` or the matching button state. Touch has no hover dependency.                                                              |
-| Keyboard focus            | Show one immediate 2px `accent` outline with a 3px offset. On variable imagery give the outline a solid `surface` backing. Use an inset ring on menu rows. Fields and switches replace their border at zero offset. |
-| Pointer press             | Change a button’s tone in place over 120ms or lift a thumb. Never scale a label or its outline.                                                                                                                     |
-| Preview                   | A reversible candidate can change the image or the thumb position. Preserve the committed marker, form value, accessible selection and history until a discrete choice commits.                                     |
-| Selected                  | Update state and mark together, immediately. Keep the mark visible when focus moves. Focus, pointer hover and the current selection may be on different items.                                                      |
-| Unavailable and read-only | Disable activation and remove press feedback. Give a reason where needed. Preserve visible focus for a focusable unavailable action. Read-only values remain legible and selectable.                                |
-| Busy and complete         | Reserve the longest translated label. Block duplicate execution, keep the label readable and announce real progress or the result outside the busy subtree. Ignore stale completions.                               |
-| Empty, error and recovery | Keep the field, draft or selection in place. State what happened and provide the next available action. Pair invalid fields with associated error text. Keep recovery reachable at large text sizes.                |
+| State                     | Shared response                                                                                                                                                                                      |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rest and hover            | Keep the silhouette stable. Fine-pointer hover changes only the target to `surface-hover` or the matching button state. Touch has no hover dependency.                                               |
+| Keyboard focus            | Show a 2px `accent` outline with a 3px gap around the visible face or switch track. Give it a solid `surface` backing over imagery. Inset the ring on menu rows. Replace field borders in place.     |
+| Pointer press             | Change a button’s tone in place over 120ms or lift a thumb. Never scale a label or its outline.                                                                                                      |
+| Preview                   | A reversible candidate can change the image or the thumb position. Preserve the committed marker, form value, accessible selection and history until a discrete choice commits.                      |
+| Selected                  | Update state and mark together, immediately. Keep the mark visible when focus moves. Focus, pointer hover and the current selection may be on different items.                                       |
+| Unavailable and read-only | Disable activation and remove press feedback. Give a reason where needed. Preserve visible focus for a focusable unavailable action. Read-only values remain legible and selectable.                 |
+| Busy and complete         | Reserve the longest translated label. Block duplicate execution, keep the label readable and announce real progress or the result outside the busy subtree. Ignore stale completions.                |
+| Empty, error and recovery | Keep the field, draft or selection in place. State what happened and provide the next available action. Pair invalid fields with associated error text. Keep recovery reachable at large text sizes. |
 
 ### One selection, three states
 
@@ -372,9 +372,17 @@ in light mode and brightens in dark mode. The corners, label and hit area stay
 fixed, following [Glassloom’s press study][press]. Quiet actions use a local
 surface fill. Preserve semantic danger, invalid and disabled colours.
 
+![Tablet at 100% text in both themes. Keyboard focus surrounds Preview on, Preview off and Apply held with Space.](../../docs/air/evidence/air-glass/focus.webp)
+
+**Follow the space inside the ring.** The 3px gap keeps focus visible even
+when the track and outline share the same blue. The ring stays with the
+track as the thumb moves. On Apply, only the face and its shadow change.
+Compare [the same actions on phone, tablet and laptop](glass-coverage.md#control-edges-and-focus).
+
 - **Buttons** activate once on a valid click. Leaving cancels the pressed
   appearance. Re-entry can restore it. Press alone never starts a destructive
-  action. Keep native Enter and Space behaviour.
+  action. Carry the same pressed face onto compact Apply and the circular
+  Close button. Keep native Enter and Space behaviour.
 - **Discrete presets** may preview only when the operation is reversible.
   Track the enabled choice under the pointer, including reversals. Release on
   another enabled choice commits once. Release on the original, in a gap, on a

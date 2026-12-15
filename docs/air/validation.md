@@ -90,6 +90,21 @@ verified focus transfer, the uncommitted Exposure value and scroll position
 for focused fields. The [browser check](../../design/air/glass-motion.md#verification)
 includes these cases and an optional sweep.
 
+The [twelfth review](../../design/air/glass-coverage.md#control-edges-and-focus)
+reproduced all 13 plates byte for byte with Glassloom `7add2b3`. The old
+dark Apply face changed from `#e9eef7` to `#eaeff7` under pressure. The
+corrected face reaches `#fdffff`. All 16 interior samples matched the
+reference across two actions, two states, both themes and 1× and 2× density.
+The CSS reflections remain an approximation.
+
+The [keyboard comparison](evidence/air-glass/focus.webp) shows the gap
+between the blue track and the focus outline at 100% text. Chromium
+checks covered both switch states in each theme at 1440×900 (1×),
+1280×720 (1.25×), 820×1180 (2×) and 375×812 (3×). The footer divider
+now sits inside the panel. At 1280×720 the top moved from 181.5px to
+182px. The full touch panel fits at 588px high. The viewport sweep
+and text cases passed again, including the revised threshold.
+
 These are isolated design checks. The [component map](../../design/air/glass-web.md#component-map)
 covers the review scope. Interaction, browser, device and product evidence
 must come from the eventual implementations.

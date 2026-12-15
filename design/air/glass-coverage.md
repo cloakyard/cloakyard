@@ -83,6 +83,21 @@ before scrolling. The export controls fit as well.
 | Tablet and split view | The 576px dialog has a 252×168 preview. From 641px to 640px it becomes a sheet. Keep the active option visible and the previous format selected until commit.         |
 | Laptop and desktop    | Keep the same preview and dialog width. Allow fine-pointer density in the inspector, and leave the remaining space to the image.                                      |
 
+### Control edges and focus
+
+Start with [the tablet at 100% text](glass-web.md#press-drag-and-release).
+Use an 820×1180 viewport at 2× density to reproduce the crops. Tab to Preview,
+toggle it off and on, then tab through Cancel and hold Space on Apply.
+Repeat in both themes.
+
+- The focus outline stays 3px beyond the track in both positions. Check
+  the gap at the curved ends and the outside edge of the scroll area.
+- On a laptop, press Apply and move outside without releasing. The contact
+  shadow should recover immediately. Check that the baseline stays put.
+- On a phone, compare the 48px Apply action to the 32px Close face in
+  Export. Both take the same light as their full-size counterparts.
+  The Close target remains at least 44px.
+
 ### Resizing the editor
 
 In the [interactive study](glass-motion.md#verification), edit Exposure and
@@ -94,7 +109,7 @@ Cancel. Test the same handoff when the height crosses 500px.
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Short landscape   | From 536px wide, keep the side panel and Export visible together. Check both sides of 1024px. Below 366px high, the full-width tracks would need 342px plus two 12px insets. Place the readings beside their tracks when they fit.              |
 | Bottom panel      | Keep 40% of the editor for the image. Below 627px high, tighten gaps around the 376px panel. Below 567px, even the 340px arrangement needs shorter rows. At 320×480 the three rows fit in 288px. In shorter windows scroll within the settings. |
-| Tablet and laptop | Below 589px high, the 473px touch panel and 116px reserved for the header and insets cannot fit together. Tighten the gaps and pair each field with its track. At 200% text, wrap the presets before they reach the inspector.                  |
+| Tablet and laptop | Below 588px high, the 472px touch panel and 116px reserved for the header and insets cannot fit together. Tighten the gaps and pair each field with its track. At 200% text, wrap the presets before they reach the inspector.                  |
 | Enlarged fields   | Resize with Contrast, Preview or Quality focused. Reveal the group when it fits and the individual field otherwise. In the 320×320 sheet, short action labels can share a line while longer ones can stack.                                     |
 
 The optional [viewport sweep](../../docs/air/evidence/air-glass/motion/viewports.mjs)

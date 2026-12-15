@@ -15,6 +15,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Check [reflow](design/air/glass-coverage.md#typography-checks) at intermediate and doubled text sizes with longer labels, substitute fonts and spacing overrides. Keep units at full contrast during section changes.
 - [x] Review the [default layouts](design/air/glass-coverage.md#default-layouts-in-the-interactive-study) on phones, tablets, laptops and desktops in both themes. Check compact targets, preview space and picker focus across split view.
 - [x] [Resize the study](design/air/glass-coverage.md#resizing-the-editor) through the layout changes. Keep Export visible, wrap the presets clear of the panel and preserve the focused action and draft.
+- [x] Compare the [interactive button faces and switch focus](design/air/glass-coverage.md#control-edges-and-focus) in both themes. Check the Glassloom samples at 1× and 2× and verify reduced transparency during touch input.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.
 - [ ] Verify adoption separately in each affected web product. Keep physical-device and assistive-technology checks open until observed.

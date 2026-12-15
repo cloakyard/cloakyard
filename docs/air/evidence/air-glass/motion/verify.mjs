@@ -16,9 +16,10 @@ const browser = await chromium.launch({
   args: ["--disable-background-networking"],
 });
 const errors = [];
-async function specimen(touch) {
+async function specimen(touch, deviceScaleFactor = 1) {
   const p = await browser.newPage({
     hasTouch: touch,
+    deviceScaleFactor,
     viewport: { width: touch ? 375 : 1024, height: touch ? 812 : 680 },
     colorScheme: touch ? "dark" : "light",
   });
@@ -41,6 +42,54 @@ async function point(p, selector, fraction = 0.5) {
   assert(r, selector);
   return [r.x + r.width * fraction, r.y + r.height / 2];
 }
+// Sample the painted face, including any accidental overlay, away from rim and text.
+async function checkPress(scale) {
+  const p = await specimen(false, scale);
+  const plate = await readFile(new URL("../press.png", import.meta.url), "base64");
+  await settle(p);
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme });
+    for (const [index, button] of ["#cancel", "#apply"].entries()) {
+      const box = await p.locator(button).boundingBox();
+      const x = box.x + 16,
+        y = box.y + box.height / 2;
+      const sample = async () =>
+        (await p.screenshot({ clip: { x, y, width: 2, height: 2 } })).toString("base64");
+      const rest = await sample();
+      await p.mouse.move(x, y);
+      await p.mouse.down();
+      await settle(p);
+      const held = await sample();
+      assert.deepEqual(await p.locator(button).boundingBox(), box);
+      await p.mouse.move(1, 1);
+      assert.equal(await sample(), rest, "Leave must restore the face before release");
+      await p.mouse.up();
+      const [reference, actual] = await p.evaluate(
+        async ({ plate, rest, held, index, colorScheme }) => {
+          async function rgb(data, x = 0, y = 0) {
+            const img = new Image();
+            img.src = "data:image/png;base64," + data;
+            await img.decode();
+            const ctx = document.createElement("canvas").getContext("2d");
+            ctx.drawImage(img, x, y, 1, 1, 0, 0, 1, 1);
+            return [...ctx.getImageData(0, 0, 1, 1).data];
+          }
+          // pressStudy draws three 312px pairs at 2×. Cancel is held in the second, Apply in the third.
+          const x = (index ? 162 : 24) + 16,
+            y = colorScheme === "light" ? 38 : 114;
+          return [
+            [await rgb(plate, 2 * x, 2 * y), await rgb(plate, 2 * (x + 312 * (1 + index)), 2 * y)],
+            [await rgb(rest), await rgb(held)],
+          ];
+        },
+        { plate, rest, held, index, colorScheme },
+      );
+      assert.deepEqual(actual, reference, [scale, colorScheme, button].join(" "));
+    }
+  }
+  await p.close();
+}
+
 // Compare the study's real controls to the roles used for the rendered plates.
 async function checkType(p, surface) {
   const differences = await p.evaluate(
@@ -201,8 +250,8 @@ async function checkResize(p) {
     [600, 567],
     [600, 626],
     [600, 627],
+    [768, 587],
     [768, 588],
-    [768, 589],
     [1023, 375],
     [1024, 375],
     [1280, 500],
@@ -249,6 +298,8 @@ async function checkResize(p) {
   await p.evaluate(() => document.documentElement.style.removeProperty("font-size"));
 }
 try {
+  for (const scale of [1, 2]) await checkPress(scale);
+  console.log("Verified resting and pressed face samples against press.png at 1× and 2×.");
   const desktop = await specimen(false),
     phone = await specimen(true);
   for (const p of [desktop, phone]) {
@@ -309,10 +360,17 @@ try {
     await mouse.move(...(await point(p, ".track", 0.25)));
     await mouse.up();
     assert.equal(await toggle.getAttribute("aria-checked"), "false");
-    await toggle.press("Space");
-    assert.equal(await toggle.getAttribute("aria-checked"), "true");
-    await toggle.press("Space");
-    assert.equal(await toggle.getAttribute("aria-checked"), "false");
+    for (const state of ["true", "false"]) {
+      await toggle.press("Space");
+      assert.equal(await toggle.getAttribute("aria-checked"), state);
+      assert.deepEqual(
+        await p.locator(".track").evaluate((el) => {
+          const style = getComputedStyle(el);
+          return [style.outlineStyle, style.outlineWidth, style.outlineOffset];
+        }),
+        ["solid", "2px", "3px"],
+      );
+    }
     await p.click(small ? "#discard" : "#cancel");
     await settle(p);
     await mouse.move(...(await point(p, ".dock button:nth-child(2)")));
@@ -510,8 +568,17 @@ try {
       touchPoints: x === undefined ? [] : [{ x, y }],
     });
   const track = "#Exposure + .rail";
+  await session.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-transparency", value: "reduce" }],
+  });
   await touch("touchStart", ...(await point(phone, track)));
   await touch("touchMove", ...(await point(phone, track, 0.75)));
+  const opaque = await phone.locator(track + " .knob").evaluate((el) => {
+    const thumb = getComputedStyle(el, "::before");
+    const panel = getComputedStyle(document.querySelector("#panel"));
+    return thumb.transform === "none" && thumb.backgroundColor === panel.backgroundColor;
+  });
+  assert(opaque, "Reduced transparency keeps the travelling thumb opaque");
   assert.equal(await phone.inputValue("#Exposure"), "1");
   await touch("touchCancel");
   assert.equal(await phone.inputValue("#Exposure"), "0");

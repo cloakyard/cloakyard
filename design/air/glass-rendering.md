@@ -129,7 +129,13 @@ action and the selected format. The file name sits in a shallow recess.
   button colour. Its weight is `0.55 × (1 − smoothstep(1, 4, d))`. At rest
   use a contact shadow with 2px vertical offset and 6px blur. On press use
   1px and 2px. The [press study](glass-web.md#press-drag-and-release)
-  shifts each face channel by 20 levels before rendering the rim.
+  shifts each face channel by 20 levels before rendering the rim. Clamp
+  each channel to the sRGB range before interpolation. A wash above the
+  label changes the ink too and leaves little feedback on the primary.
+- **Recess.** Fade from `line` to the opaque field colour in the first
+  5px. Use `surface-soft` for a segmented group. On a switch, blend 28%
+  of the control boundary into the track at the top and fade it over the
+  same distance. Keep the enabled blue edge continuous when switched on.
 - **Thumb.** The travelling slider example uses Clear with −3px bend on
   the track and blends 80% of the lens with the solid thumb. Keep the
   outline. Resting thumbs use a small local highlight on an opaque fill.
@@ -139,6 +145,13 @@ These are proposed web values. Glassloom supplies the optical passes.
 Air supplies the colour limits, geometry, shadows and foreground. For
 ordinary CSS retain the same curves, upper reflection, field recess and
 press response on an opaque face. Forced colours use the system palette.
+
+The [interactive study](glass-motion.md#verification) uses inset shadows
+and a 4px reflection on button faces. Compare the flat interior 16px in
+from the left at half height. Light Apply goes from `#222831` to `#0e141d`.
+Dark Apply goes from `#e9eef7` to `#fdffff`. These samples check the face
+colour only. Compare the reflection around the curve visually against
+the shader. Browsers without relative RGB use a simpler tint on press.
 
 | Contrast bounds outside the decorative rim  |   Light |    Dark |
 | ------------------------------------------- | ------: | ------: |

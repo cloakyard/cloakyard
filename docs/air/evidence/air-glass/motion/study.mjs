@@ -159,7 +159,9 @@ window.addEventListener("blur", cancelGesture);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) cancelGesture();
 });
-for (const button of document.querySelectorAll(".actions button,#open")) {
+for (const button of document.querySelectorAll(
+  "button.face, #close, #open, #discard, #reset, .toolbar button",
+)) {
   contact(
     button,
     () => {

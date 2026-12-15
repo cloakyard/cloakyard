@@ -39,7 +39,8 @@ short enough for that frame. Measure on the intended hardware.
 
 1. **Down.** A neutral face starts its [tone change](glass-web.md#proposed-material-values)
    on contact. Release or leave clears it immediately. No compression, moving
-   label or second activation on touch. Keyboard activation stays immediate.
+   label or second activation on touch. Show the same response while Space
+   is held. Keep native keyboard activation timing and the focus gap intact.
 2. **Move.** An 18px thumb widens to 22px on contact, up to 24px in travel.
    Its height stays 18px. Clip the local highlight to the lens. Move the
    centre directly with the value, including on reversal. Leave the
@@ -150,7 +151,11 @@ node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
 ```
 
 The check compares the inspector, sheet, dialog and picker to the
-[type roles](glass-web.md#typography). It also verifies field bounds,
+[type roles](glass-web.md#typography). At 1× and 2× it samples resting
+and pressed Cancel and Apply against the [Glassloom plate](glass-rendering.md#panels-and-button-faces)
+in each theme. It checks recovery on pointer leave, focus on both switch
+positions and thumb opacity during a reduced-transparency drag.
+It also verifies field bounds,
 precision, the slider’s accessible value and the draft before committing.
 It checks section opacity on the switch to Color and repeats the
 [reflow checks](glass-coverage.md#typography-checks) at each inspection size.
