@@ -1,6 +1,10 @@
 const $ = (sel) => document.querySelector(sel);
 const root = document.documentElement;
 const tabsList = [...document.querySelectorAll("#states button")];
+const labels = tabsList.map((tab) => tab.appendChild(el("span", "")));
+const states = $("#states"),
+  strip = $("#strip"),
+  trial = $("#launch");
 const library = $("#library"),
   drawer = $("#drawer"),
   drawerPanel = $("#drawer-panel"),
@@ -294,7 +298,10 @@ function navigate(i, n, focus = false) {
 function route() {
   const [key, no] = location.hash.slice(1).split("/");
   const i = components.findIndex((c) => c.id === key);
+  states.removeAttribute("data-carry");
   show(Math.max(0, i), ["1", "2", "3"].includes(no) ? Number(no) - 1 : 0);
+  // History changes the active tab without dispatching a key or click.
+  if (states.contains(document.activeElement)) tabsList[state].focus({ preventScroll: true });
 }
 function show(i, n) {
   const c = components[i];
@@ -344,14 +351,14 @@ function show(i, n) {
       if (description) block.append(el("p", description));
       rules.append(block);
     }
-    tabsList.forEach((tab, j) => {
-      tab.textContent = c.examples[j][0];
+    labels.forEach((label, j) => {
+      label.textContent = c.examples[j][0];
     });
     study = Object.keys(work).find((k) => work[k][1].split(" ").includes(c.id));
-    $("#launch").hidden = !study;
+    trial.hidden = !study;
     if (study) {
-      $("#launch").textContent = "Try " + work[study][0].toLowerCase();
-      $("#launch").insertAdjacentHTML("beforeend", glyph("open"));
+      trial.textContent = "Try " + work[study][0].toLowerCase();
+      trial.insertAdjacentHTML("beforeend", glyph("open"));
     }
   }
   state = n;
@@ -360,7 +367,8 @@ function show(i, n) {
     tab.setAttribute("aria-selected", n === j);
     tab.tabIndex = n === j ? 0 : -1;
   });
-  $("#states").style.setProperty("--choice", n);
+  states.style.setProperty("--choice", n);
+  if (changed) fitStates();
   $("#description").textContent = caption;
   $("#case").setAttribute("aria-labelledby", tabsList[n].id);
   const sample = frame(c.id, n);
@@ -370,16 +378,37 @@ function show(i, n) {
   $("#stage").dataset.frame = n;
   $("#stage").setAttribute("aria-label", c.title + " · " + label + " preview");
 }
-const states = $("#states");
-const orientation = () => getComputedStyle(states).getPropertyValue("--axis").trim();
-new ResizeObserver(() => {
-  states.setAttribute("aria-orientation", orientation());
-  // A reflow changes the slot geometry. Don't glide across unrelated rows.
+function fitStates() {
+  const width = (el) => el.getBoundingClientRect().width;
+  const style = getComputedStyle(states);
+  const available = width(states) - 2 * parseFloat(style.paddingInlineStart);
+  const slot = (available - (labels.length - 1) * parseFloat(style.columnGap)) / labels.length;
+  const longest = Math.max(...labels.map(width));
+  const beside = width(states) + parseFloat(getComputedStyle(strip).columnGap) + width(trial);
+  // Measure the real text with its padding, independent of the current axis.
+  const inset = parseFloat(style.getPropertyValue("--label-inset"));
+  states.ariaOrientation = Math.ceil(longest) + 2 * inset > slot ? "vertical" : "horizontal";
+  // Keep the panel next to its tabs and the tab order in reading order.
+  const parent = beside <= width(strip) ? strip : $("#example");
+  if (!trial.hidden && trial.parentElement !== parent) {
+    const focused = document.activeElement === trial;
+    parent.append(trial);
+    if (focused) trial.focus({ preventScroll: true });
+  }
+  // A different family or a reflow has no previous slot to travel from.
   for (const animation of $("#pill").getAnimations())
     if (animation.transitionProperty === "transform") animation.finish();
-}).observe(states);
+}
+// Fit the window before paint. Font changes also resize the observed
+// labels, so schedule that pass outside the observer's delivery cycle.
+window.addEventListener("resize", fitStates);
+const measureTabs = new ResizeObserver(() => requestAnimationFrame(fitStates));
+for (const el of [strip, states, trial, ...labels]) measureTabs.observe(el);
 tabsList.forEach((tab, i) => {
-  tab.onclick = () => navigate(current, i);
+  tab.onclick = (event) => {
+    states.toggleAttribute("data-carry", event.detail > 0);
+    navigate(current, i);
+  };
   tab.onkeydown = (e) => {
     const forward = (state + 1) % 3,
       back = (state + 2) % 3;
@@ -390,13 +419,14 @@ tabsList.forEach((tab, i) => {
       Home: 0,
       End: 2,
     };
-    if (orientation() === "vertical") {
+    if (states.ariaOrientation === "vertical") {
       keys.ArrowDown = forward;
       keys.ArrowUp = back;
     }
     const dest = keys[e.key];
     if (dest === undefined) return;
     e.preventDefault();
+    states.removeAttribute("data-carry");
     navigate(current, dest);
     tabsList[dest].focus();
   };
@@ -428,7 +458,7 @@ function launch(id) {
   demo.append(iframe);
   demo.showModal();
 }
-$("#launch").onclick = () => launch(study);
+trial.onclick = () => launch(study);
 $("#return").onclick = () => demo.close();
 demo.onclose = () => demo.querySelector("iframe")?.remove();
 const extras = el("div", "");

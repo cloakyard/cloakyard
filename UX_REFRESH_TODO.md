@@ -53,6 +53,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Compare [all 21 families at phone scale](docs/air/evidence/air-glass/guide-controls.webp) and check [control alignment](docs/air/validation.md#air-glass-control-alignment) across viewports. Measure visible field heights, touch areas, stacked selection and plain title gutters.
 - [x] Carry the selected [appearance and finish](design/air/glass-rendering.md#switching-between-glass-and-solid) into all six studies. Check the attached sheet edge, focus return and [density fallback](docs/air/validation.md#air-glass-appearance).
 - [x] Check [component navigation](docs/air/validation.md#air-glass-component-navigation) across the sheet, dialog and sidebar. Keep the current row in view after rotation and preserve the query, focus and text selection when the layout changes.
+- [x] Fit [guide tabs](design/air/glass-web.md#keeping-tabs-with-their-panel) to their labels. Check [tap and keyboard markers](docs/air/validation.md#air-glass-state-tabs), history focus and the study action before and after resizing.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.

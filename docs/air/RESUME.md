@@ -12,6 +12,11 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 50 keeps [state tabs beside their preview](../../design/air/glass-web.md#keeping-tabs-with-their-panel).
+Compare [tap and keyboard motion](evidence/air-glass/guide-tabs.mp4)
+and repeat the [state checks](validation.md#air-glass-state-tabs) after
+changing fonts, slot widths, history handling or the study action.
+
 Review 49 brings the [component list](../../design/air/glass-web.md#browsing-a-long-list)
 into the same sheet, dialog and sidebar layouts. Compare [phone text sizes](evidence/air-glass/guide-index.webp)
 and [tablet spacing](evidence/air-glass/guide-index-tablet.webp). Repeat the

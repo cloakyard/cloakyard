@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 49 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 50 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -497,6 +497,25 @@ and [tab bars](https://developer.apple.com/design/human-interface-guidelines/tab
 Use the same capsule for a selected tile on a dock or segmented control.
 Centre the mark under the label with [2–4px clear below it](glass-proportions.md#the-scale).
 Draw focus last and leave enough room outside the painted face for the ring.
+
+### Keeping tabs with their panel
+
+[![The same 390px phone at 125% text. Three equal tabs fit on one line above the preset. Try editor follows the caption.](../../docs/air/evidence/air-glass/guide-tabs.webp)](../../docs/air/evidence/air-glass/guide-tabs.mp4)
+
+Keep the tabs directly above the panel they change. Put a related action
+beside the group when both fit. If it would take a line of its own,
+place it after the panel and its caption. Match the keyboard order to
+that reading order.
+
+At 125% text, **Committed** needs 92px in the [component guide](glass-states.md#review-the-examples).
+Each slot on this phone has 112px. All three labels fit with at least
+8px on each side. The preview starts 145px higher with the same type
+size. At 200% the longest name needs 147px, so the group becomes a
+column. Keep the selected state and move its mark to the leading edge.
+
+Only [slide the face](glass-motion.md#switching-tabs-and-presets) when
+the user changes tabs within the same group. When the whole set of
+choices changes, show the new selection in place.
 
 ### Six choices on a phone
 

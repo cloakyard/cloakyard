@@ -24,6 +24,11 @@ async function open(width, height, theme, options = {}) {
   });
   page.setDefaultTimeout(6000);
   page.on("pageerror", (e) => errors.push(e.message));
+  await page.addInitScript(() => {
+    window.addEventListener("error", (event) => {
+      if (event.message.includes("ResizeObserver")) window.resizeWarning = event.message;
+    });
+  });
   await page.route("**/*", (route) => {
     if (route.request().url() === origin)
       return route.fulfill({ contentType: "text/html", body: html });
@@ -197,6 +202,20 @@ function inspect({ components, zoom, scale }) {
           "uniform states",
         );
         check(rect(t).height >= (scale.name === "Pointer" ? 40 : 44), "state target");
+        const label = rect(t.querySelector("span"));
+        const clearance = $("#states").ariaOrientation === "vertical" ? 20 : 8;
+        check(label.width <= rect(t).width - 2 * clearance + 0.6, "state text clearance");
+      }
+      if (!$("#launch").hidden) {
+        const action = rect($("#launch"));
+        const group = rect($("#states"));
+        if ($("#strip").contains($("#launch"))) {
+          check(action.left >= group.right && near(
+            action.top + action.height / 2, group.top + group.height / 2,
+          ), "action beside tabs");
+        } else {
+          check(action.top >= rect($("#description")).bottom, "action after caption");
+        }
       }
       const pill = rect($("#pill")),
         selected = rect(tabs[j]);
@@ -222,6 +241,44 @@ function inspect({ components, zoom, scale }) {
     }
   }
   return issues;
+}
+
+// Sample a tap and reversal in one browser task so wall time cannot
+// hide a jump. Keyboard focus should get its own stationary mark.
+function checkTravel() {
+  const $ = (s) => document.querySelector(s);
+  const pill = $("#pill");
+  const glide = () => pill.getAnimations().find((a) => a.transitionProperty === "transform");
+  const tap = (id) => $(id).dispatchEvent(new MouseEvent("click", { detail: 1 }));
+  const face = () => pill.getBoundingClientRect();
+  const marker = (el) => getComputedStyle(el, "::after");
+  glide()?.finish();
+  const width = face().width;
+  tap("#three");
+  const out = glide();
+  if (!out || out.effect.getTiming().duration !== 180) throw Error("Tab travel timing");
+  out.pause();
+  out.currentTime = 60;
+  const mid = face();
+  if (marker(pill).display === "none" || marker($("#three")).content !== "none")
+    throw Error("One moving tap marker");
+  if (mid.left <= $("#two").getBoundingClientRect().left ||
+      mid.left >= $("#three").getBoundingClientRect().left || Math.abs(mid.width - width) > 0.6)
+    throw Error("Keep one slot in motion");
+  tap("#one");
+  const back = glide();
+  back.pause();
+  back.currentTime = 0;
+  if (Math.abs(face().left - mid.left) > 0.6) throw Error("Tap reversal jumped");
+  back.finish();
+  $("#one").focus();
+  $("#one").dispatchEvent(new KeyboardEvent("keydown", { key: "End" }));
+  if (document.activeElement !== $("#three") || marker(pill).display !== "none" ||
+      marker($("#three")).content === "none")
+    throw Error("Keyboard mark at destination");
+  glide()?.finish();
+  $("#next").click();
+  if (glide()) throw Error("Highlight travelled between unrelated families");
 }
 
 // Compare what the renderer actually uses, including the painted pseudo
@@ -346,6 +403,12 @@ try {
     assert.equal(await p.evaluate(() => document.activeElement.id), "three");
     await p.goBack();
     assert.equal(await p.locator("#one").getAttribute("aria-selected"), "true");
+    assert.equal(await p.evaluate(() => document.activeElement.id), "one");
+    await p.goForward();
+    await p.waitForSelector('#three[aria-selected="true"]');
+    assert.equal(await p.evaluate(() => document.activeElement.id), "three");
+    await p.goBack();
+    await p.waitForSelector('#one[aria-selected="true"]');
     await p.locator("#states").evaluate((e) => (e.dir = "rtl"));
     await p.locator("#one").press("ArrowLeft");
     assert.equal(await p.evaluate(() => document.activeElement.id), "two");
@@ -360,6 +423,10 @@ try {
     if (width === 390) {
       // Keep the same tab focused while the guide reflows at large text.
       await p.focus("#one");
+      await p.evaluate(() => (document.documentElement.style.fontSize = "125%"));
+      await p.evaluate(() => new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await p.getAttribute("#states", "aria-orientation"), "horizontal");
       await p.evaluate(() => (document.documentElement.style.fontSize = "200%"));
       await p.waitForSelector('#states[aria-orientation="vertical"]');
       for (const [key, id] of [
@@ -387,6 +454,15 @@ try {
       await p.emulateMedia({ reducedMotion: "reduce" });
       await p.evaluate(() => document.documentElement.style.removeProperty("font-size"));
       await p.waitForSelector('#states[aria-orientation="horizontal"]');
+      await p.focus("#launch");
+      await p.setViewportSize({ width: 820, height: 1180 });
+      await p.waitForSelector("#strip > #launch:focus");
+      await p.click("#launch");
+      await p.setViewportSize({ width: 390, height: 860 });
+      await p.waitForSelector("#example > #launch");
+      await p.click("#return");
+      await p.waitForSelector("#launch:focus");
+      assert.equal(await p.evaluate(() => window.resizeWarning), undefined);
     }
     if (width < 800) await p.click("#browse");
     await p.fill("#search", "not-a-family");
@@ -402,6 +478,9 @@ try {
       .locator("#pill")
       .evaluate((e) => e.getAnimations().some((a) => a.transitionProperty === "transform"));
     assert(transition, "The selection should glide between equal slots");
+    await p.evaluate(checkTravel);
+    await p.click("#previous");
+    assert.equal(await p.textContent("#name"), "Checkboxes & radios");
     await p.click("#solid");
     await p.click("#mode");
     assert.equal(

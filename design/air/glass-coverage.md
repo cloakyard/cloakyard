@@ -26,7 +26,9 @@ demonstrate input handling, cancellation and return focus.
    Progress, three of five fills 60% without a thumb. Stop and Resume
    occupy a separate named action.
 3. Keep a state selected, enlarge the text until the selector stacks,
-   then switch to both ends. The face should fill one slot at rest.
+   then switch to both ends. [Compare 125% and 200% text](glass-web.md#keeping-tabs-with-their-panel).
+   The face should fill one slot. Change families mid-review and check
+   that the highlight lands immediately in the new set of choices.
    Check Up and Down in a column, both directions across a row and
    immediate settling with motion reduced. Repeat with forced colours.
 4. Choose the opposite appearance to the system. Open each working

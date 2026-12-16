@@ -1,5 +1,42 @@
 # Air refresh — validation evidence
 
+## Air Glass state tabs
+
+Review 50 · 16 December 2026 · [Phone comparison](evidence/air-glass/guide-tabs.webp) ·
+[Tap and keyboard](evidence/air-glass/guide-marker.webp) ·
+[Motion](evidence/air-glass/guide-tabs.mp4) · [Layout rules](../../design/air/glass-web.md#keeping-tabs-with-their-panel)
+
+Open **Segmented choices** in the [offline guide](../../design/air/glass-states.md#review-the-examples).
+The earlier layout stacked the tabs whenever the available width fell
+below 18rem. It also placed Try editor between the tabs and the preview
+when the action wrapped. Compare the top of the artwork at the same
+screen size and text setting.
+
+| Window   | Text | Example           | Previous top | Revised top |
+| -------- | ---: | ----------------- | -----------: | ----------: |
+| 320×568  | 100% | Select            |        331px |       283px |
+| 390×844  | 125% | Segmented choices |        434px |       289px |
+| 390×844  | 200% | Segmented choices |        790px |       742px |
+| 820×1180 | 100% | Segmented choices |        236px |       236px |
+
+At 390px the tabs stay in one row at 125% and stack at 200%.
+In the browser sweep, all 5,040 illustrations passed the checks for
+equal slots, label clearance and action placement. All 104 component
+index layouts and the six working studies also passed offline.
+
+- Use End and Home, then Back and Forward. The old guide could leave
+  focus on a tab outside the tab order. The restored tab now owns both
+  focus and selection. Resize with Try editor focused, open the study,
+  resize again and return. Check that focus follows the action.
+- Reverse a tap at 60ms. The new slide begins within 0.6 CSS pixels of
+  the interrupted position. Changing component families clears the
+  slide immediately. Repeat with reduced motion and forced colours.
+
+The 5.64-second clip samples scripted input in Chromium every 20ms
+during each 180ms slide. The two 390×844 captures use 125% text at 2×.
+Pauses allow time to read. Device frame rates, Safari and physical
+touch and keyboard input remain unverified.
+
 ## Air Glass component navigation
 
 Review 49 · 16 December 2026 · [Before and after](evidence/air-glass/guide-index.webp) ·

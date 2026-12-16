@@ -95,19 +95,21 @@ works offline. See the [test record](../../docs/air/validation.md#air-glass-comp
    Down focuses the first match. Enter in Search opens it. Escape in a
    populated field clears the query. Press again to dismiss the sheet.
    Use the previous and next arrows to move through the full set.
-2. Choose a state using the tabs or arrow keys. Use Up and Down when
-   they stack. The highlight follows one slot and the marker identifies
-   the active state even with motion reduced. Each state has its own
-   fragment, such as `#select/2`. Press Back to revisit a comparison.
+2. Choose a state using the [tabs or arrow keys](glass-motion.md#switching-tabs-and-presets).
+   Use Up and Down when they stack. The marker identifies the active
+   state even with motion reduced. Each state has its own fragment,
+   such as `#select/2`. Press Back or Forward with focus in the group
+   and check that focus and selection return to the same tab.
    The illustrations stay still so you can inspect a transient state.
 3. Compare the same frame with **Solid surfaces** and **Dark appearance**.
    Check the focus contour, position of the selected mark and readable
    label on each backing. Expand the size, type, timing, material,
    layer and state tables below the example.
-4. For live interaction use **Try** where present, or choose one of
-   **Interactive studies** at the bottom. Each opens a separate example
-   with its own controls and starting state. It opens in the guide’s
-   [chosen appearance](glass-rendering.md#switching-between-glass-and-solid).
+4. For live interaction, look for **Try** [beside the tabs or below the
+   caption](glass-web.md#keeping-tabs-with-their-panel). All six examples
+   are available under **Interactive studies** at the bottom. Each uses
+   the guide’s [chosen appearance](glass-rendering.md#switching-between-glass-and-solid)
+   and has its own controls and starting state.
    A theme change inside a study stays local. **Back to guide** returns
    focus to the opener and preserves the illustrated case. The examples
    use bundled artwork.

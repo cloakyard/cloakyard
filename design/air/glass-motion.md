@@ -214,6 +214,14 @@ while moving and immediately after reversing.
    the final position immediately. Keep the highlight out of hit testing
    and the accessibility tree.
 
+[![Tap and keyboard at 0, 40 and 180ms. The blue mark moves with the tapped face while the keyboard mark lands immediately inside the focus ring.](../../docs/air/evidence/air-glass/guide-marker.webp)](../../docs/air/evidence/air-glass/guide-tabs.mp4)
+
+[Watch both inputs together](../../docs/air/evidence/air-glass/guide-tabs.mp4).
+At 40ms the glass crosses **Preview**. The panel already shows
+**Committed**. On the right, the focus ring and mark identify that tab.
+If the tab list owns focus, Back and Forward restore focus alongside
+the selected state. Leave focus elsewhere when the user has moved on.
+
 ### Between two choices
 
 [![Release in the same gap from opposite sides. The earlier strip returns to Vivid twice. The refined strip keeps Warm in light mode and Cool in dark mode.](../../docs/air/evidence/air-glass/scrub.webp)](../../docs/air/evidence/air-glass/scrub.mp4)
