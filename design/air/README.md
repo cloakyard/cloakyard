@@ -23,6 +23,7 @@ Start with the [paired controls](glass-web.md#one-language-across-the-interface)
 [reordering and Undo](glass-motion.md#following-an-item-through-an-edit),
 [layer previews and touch targets](glass-web.md#layer-rows),
 [dragging a layer](glass-motion.md#dragging-a-layer),
+[layer commands](glass-web.md#layer-commands),
 [resizable table columns](glass-web.md#resizing-table-columns),
 [installed windows](glass-proportions.md#installed-windows),
 [layer order](glass-layers.md), [motion study](glass-motion.md),

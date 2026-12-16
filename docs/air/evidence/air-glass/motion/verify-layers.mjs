@@ -213,7 +213,7 @@ async function checkLayout(page, width, height, scale) {
     }
     if (innerWidth === 320 && innerHeight === 320 && stack.clientHeight < 2 * minimum)
       issues.push("clipped second row");
-    for (const el of document.querySelectorAll("button,label,.grip")) {
+    for (const el of document.querySelectorAll(".layers :is(button,label,.grip)")) {
       el.scrollIntoView({ block: "nearest" });
       const { x, y, width, height } = el.getBoundingClientRect();
       if (
@@ -231,6 +231,43 @@ async function checkLayout(page, width, height, scale) {
         if (row.top < view.top - 1 || row.bottom > view.bottom + 1)
           issues.push("offscreen after " + id);
       }
+    }
+    // Check both anchors while the browser still has this layout.
+    const more = document.querySelector("#more"),
+      menu = document.querySelector("#layer-menu");
+    const row = stack.querySelector("input:checked");
+    for (const source of [more, row]) {
+      if (source === more) more.click();
+      else
+        source.dispatchEvent(
+          new KeyboardEvent("keydown", { bubbles: true, key: "F10", shiftKey: true }),
+        );
+      const box = menu.getBoundingClientRect();
+      const anchor = (source === more ? more : source.closest("li")).getBoundingClientRect();
+      const button = menu.querySelector("button");
+      if (
+        !menu.contains(document.activeElement) ||
+        box.left < 15 ||
+        box.top < 15 ||
+        box.right > innerWidth - 15 ||
+        box.bottom > innerHeight - 15 ||
+        menu.scrollWidth > menu.clientWidth
+      )
+        issues.push("menu clipped");
+      if (Math.max(anchor.top - box.bottom, box.top - anchor.bottom, anchor.left - box.right) < 7)
+        issues.push("menu covers anchor");
+      for (const item of menu.querySelectorAll("button")) {
+        if (item.offsetHeight < parseFloat(getComputedStyle(item).getPropertyValue("--target")))
+          issues.push("small command");
+      }
+      for (const key of ["End", "Home"]) {
+        document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+        const active = document.activeElement.getBoundingClientRect();
+        if (active.bottom > box.bottom + 1 || active.top < box.top - 1)
+          issues.push("focus clipped " + key);
+      }
+      button.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      if (document.activeElement !== source) issues.push("focus lost");
     }
     return issues;
   }, scale);
@@ -508,8 +545,170 @@ async function checkDrag(touch, colorScheme) {
   await page.close();
 }
 
+// A hold can place a live action under the releasing finger. Require a
+// separate press and keep the command bound to the layer that opened it.
+async function checkCommands() {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    offline: true,
+    reducedMotion: "reduce",
+  });
+  page.setDefaultTimeout(4500);
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.setContent(html);
+  const menu = page.locator("#layer-menu"),
+    more = page.locator("#more"),
+    first = page.locator("li:first-child");
+  const session = await page.context().newCDPSession(page);
+  const send = (type, ...touchPoints) =>
+    session.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const centre = async (el) => {
+    const r = await el.boundingBox();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  };
+  const selected = () => page.inputValue("input:checked");
+  const unchanged = async () => {
+    assert.equal(await selected(), "emblem");
+    assert.equal(await page.locator("li").count(), 3);
+    assert.equal(await page.getAttribute("#undo", "aria-disabled"), "true");
+  };
+  const closed = async () => menu.waitFor({ state: "hidden" });
+  const start = async (el) => {
+    const point = await centre(el);
+    await send("touchStart", point);
+    return point;
+  };
+  await first.waitFor();
+  await nextFrame(page);
+  const label = first.locator("label");
+  await start(label);
+  await menu.waitFor();
+  assert.equal(await page.textContent("#layer-name"), "Lettering");
+  assert.equal(
+    await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle),
+    "none",
+  );
+  await unchanged();
+  const remove = menu.locator('[data-command="remove"]');
+  await send("touchMove", await centre(remove));
+  await send("touchEnd");
+  await nextFrame(page);
+  assert.ok(await menu.isVisible());
+  await unchanged();
+  const disabled = await centre(menu.locator('[aria-disabled="true"]'));
+  await page.touchscreen.tap(disabled.x, disabled.y);
+  assert.ok(await menu.isVisible());
+  await menu.locator('[data-command="visibility"]').tap();
+  await closed();
+  assert.equal(await first.locator(".eye").getAttribute("aria-pressed"), "false");
+  assert.equal(await selected(), "emblem");
+  await page.tap("#undo");
+  await unchanged();
+  const delayed = async () => {
+    await page.waitForTimeout(570);
+    assert.equal(await menu.isVisible(), false);
+  };
+  const grip = await start(first.locator(".grip"));
+  await delayed();
+  await send("touchMove", { x: grip.x, y: grip.y + 52 });
+  await nextFrame(page);
+  assert.equal(await page.textContent("#position"), "2 of 3");
+  await page.keyboard.press("Escape");
+  await send("touchEnd");
+  await start(first.locator(".eye"));
+  await delayed();
+  await send("touchCancel");
+  const moved = await start(label);
+  await send("touchMove", { x: moved.x + 22, y: moved.y });
+  await delayed();
+  await send("touchEnd");
+  const extra = await start(label);
+  await send("touchStart", { ...extra, id: 0 }, { x: 24, y: 32, id: 1 });
+  await delayed();
+  await send("touchEnd");
+  await unchanged();
+  // Secondary click, typeahead, dismissal and keyboard equivalence.
+  await label.click({ button: "right" });
+  await menu.waitFor();
+  await page.keyboard.press("Escape");
+  await closed();
+  assert.ok(await first.locator("input").evaluate((el) => document.activeElement === el));
+  await page.keyboard.press("Shift+F10");
+  await menu.waitFor();
+  await page.keyboard.type("send");
+  assert.equal(await page.getAttribute(":focus", "data-command"), "back");
+  await page.keyboard.press("Enter");
+  await closed();
+  assert.equal(await page.inputValue("li:last-child input"), "lettering");
+  assert.equal(await selected(), "emblem");
+  await page.click("#undo");
+  await unchanged();
+  await more.press("ArrowDown");
+  await menu.waitFor();
+  assert.equal(await page.getAttribute(":focus", "data-command"), "front");
+  assert.equal(
+    await page.evaluate(() => getComputedStyle(document.activeElement).outlineWidth),
+    "2px",
+  );
+  await page.keyboard.press("Tab");
+  await closed();
+  assert.equal(await more.getAttribute("aria-expanded"), "false");
+  await more.tap();
+  await page.touchscreen.tap(7, 7);
+  await closed();
+  assert.ok(await more.evaluate((el) => document.activeElement === el));
+  await unchanged();
+  await label.click({ button: "right" });
+  await remove.click();
+  await closed();
+  assert.equal(await page.locator("li").count(), 2);
+  assert.equal(await selected(), "emblem");
+  assert.equal(await page.getAttribute(":focus", "id"), "undo");
+  await page.click("#undo");
+  await unchanged();
+  // Resize while open, including text-only growth without panel resize.
+  await page.setViewportSize({ width: 536, height: 320 });
+  await nextFrame(page);
+  await page.locator("li").nth(1).locator("label").click({ button: "right" });
+  assert.equal(await menu.getAttribute("data-placement"), "beside");
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  await nextFrame(page);
+  const box = await menu.boundingBox();
+  assert.ok(box.x >= 16 && box.x + box.width <= 520);
+  await page.keyboard.press("End");
+  await page.setViewportSize({ width: 320, height: 320 });
+  await nextFrame(page);
+  assert.ok(
+    await remove.evaluate((el) => {
+      const m = el.parentElement.getBoundingClientRect(),
+        r = el.getBoundingClientRect();
+      return el === document.activeElement && r.top >= m.top && r.bottom <= m.bottom + 1;
+    }),
+  );
+  await page.keyboard.press("Escape");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => (document.documentElement.style.fontSize = "100%"));
+  await nextFrame(page);
+  await page.evaluate(() => {
+    document.querySelector("#more").click();
+    const anim = document.querySelector("#layer-menu").getAnimations()[0];
+    anim.pause();
+    anim.currentTime = 45;
+  });
+  await page.keyboard.press("Escape");
+  await closed();
+  await unchanged();
+  assert.deepEqual(errors, []);
+  await page.close();
+}
 try {
   let count = 0;
+  await checkCommands();
+  console.log("Layer commands, held release, cancellation, keyboard and resizing passed.");
   await checkDrag(true, "light");
   await checkDrag(false, "dark");
   for (const colorScheme of ["light", "dark"]) await checkContacts(colorScheme);

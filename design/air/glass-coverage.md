@@ -268,6 +268,20 @@ with a pointer, touch and keyboard. Check both directions.
   Scroll from the eye, then use the arrow keys. Keep the whole focused
   row in view without changing visibility.
 
+### Layer commands
+
+- Hold the name of an unselected layer and lift over Remove. Check the
+  [target preview](glass-web.md#layer-commands), selection, visibility
+  and history. Try a fresh tap on a disabled move and then Hide layer.
+- Pause on the grip before dragging. Hold the eye, swipe the label and
+  add a second finger in separate trials. None should open a menu.
+- Compare right-click, Shift+F10 and More. Check typeahead, Home and
+  End, Tab, Escape during opening and an outside tap over another action.
+  Remove an unselected layer and check focus on Undo.
+- At 536×320 enlarge text with the menu open. Move focus to Remove and
+  narrow the window to 320px. Keep the command visible without activating
+  it. Verify keyboard and touch feedback independently.
+
 ### Control edges and focus
 
 Compare [the phone controls](glass-web.md#keyboard-focus) with Tab and

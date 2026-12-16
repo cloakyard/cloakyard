@@ -8,6 +8,9 @@ after changing appearance.
 Review [direct layer moves](../glass-motion.md#dragging-a-layer) alongside
 Raise and Lower. Keep selection, visibility and the original artwork intact
 through a cancelled drag.
+For [layer commands](../glass-web.md#layer-commands), confirm that
+holding a name leaves the selected object intact and that lifting over
+Remove cannot delete anything.
 
 - Scope: landing/start/import, full editor/canvas, every tool and panel, layers,
   history/scrubber/compare, batch, file properties/privacy audit, AI flows, export,

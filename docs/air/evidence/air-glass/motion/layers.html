@@ -75,6 +75,18 @@
               <path d="m15 4 6 6-6 6m6-6H10a6 6 0 0 0-6 6v3" />
             </svg>
           </button>
+          <button
+            id="more"
+            aria-haspopup="menu"
+            aria-controls="layer-menu"
+            aria-expanded="false"
+            aria-label="More layer actions"
+            title="More layer actions"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="4" />
+            </svg>
+          </button>
         </div>
         <div class="stack">
           <ol aria-label="Layer order, front to back"></ol>
@@ -98,6 +110,31 @@
         <div class="announcement" role="status" aria-atomic="true"></div>
       </section>
     </main>
+    <div id="commands" popover="manual">
+      <div id="layer-menu" role="menu" aria-labelledby="layer-name" data-air-surface>
+        <div id="layer-name" role="presentation"></div>
+        <button role="menuitem" tabindex="-1" data-command="front">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16M12 20V8m-6 6 6-6 6 6" />
+          </svg>
+          Bring to front
+        </button>
+        <button role="menuitem" tabindex="-1" data-command="back">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 20h16M12 4v12m-6-6 6 6 6-6" />
+          </svg>
+          Send to back
+        </button>
+        <button role="menuitem" tabindex="-1" data-command="visibility"></button>
+        <div role="separator"></div>
+        <button role="menuitem" tabindex="-1" data-command="remove">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+          </svg>
+          Remove layer
+        </button>
+      </div>
+    </div>
     <template id="item">
       <li>
         <label>

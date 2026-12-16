@@ -117,6 +117,12 @@ Reserve the header height when scrolling to a focused cell. The live
 width occupies the panel title’s space so the table stays still. The
 exact entry sheet owns modal focus above the whole panel.
 
+**Opening row commands.** Present the [layer menu](glass-web.md#layer-commands)
+above the scrolling inspector in the browser’s top layer. Keep the
+postcard visible without a dimmer. Hold a transparent pointer target
+behind the menu until dismissal finishes. A tap over an underlying
+command dismisses the menu once. Require another tap to run that command.
+
 ## When layers change
 
 - **Opening.** Close unrelated hints, menus and drag previews first. Make

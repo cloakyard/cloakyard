@@ -40,6 +40,14 @@
 .layers h1 {
   margin-inline-end: auto;
 }
+.layers #more[aria-expanded="true"] {
+  background: var(--air-surface-hover);
+}
+@container controls (width < 10rem) {
+  .layers h1 {
+    font-size: 1rem;
+  }
+}
 #position {
   color: var(--air-ink-secondary);
   font-variant-numeric: tabular-nums;
@@ -111,6 +119,8 @@
   z-index: 1;
 }
 .stack label {
+  user-select: none;
+  -webkit-touch-callout: none;
   position: relative;
   display: flex;
   min-width: 0;
@@ -289,6 +299,110 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+/* A transparent hit area remains in the top layer through dismissal. */
+#commands {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: max(16px, var(--safe-top)) max(16px, var(--safe-right)) max(16px, var(--safe-bottom))
+    max(16px, var(--safe-left));
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: var(--air-ink);
+  overflow: hidden;
+}
+#layer-menu {
+  position: absolute;
+  width: 18rem;
+  padding: calc(var(--glass-radius-popup) - var(--glass-radius-row));
+  background: linear-gradient(var(--panel), var(--air-surface));
+  border-radius: var(--glass-radius-popup);
+  box-shadow: var(--glow), var(--air-shadow-menu);
+  overscroll-behavior: contain;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  user-select: none;
+  transform-origin: right top;
+}
+#layer-menu[data-placement="above"] {
+  transform-origin: right bottom;
+}
+#layer-menu[data-placement="beside"] {
+  transform-origin: right center;
+}
+#layer-name,
+#layer-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: start;
+  gap: 12px;
+  padding: 8px 12px;
+}
+#layer-name {
+  font-size: var(--air-text-label);
+  color: var(--air-ink-secondary);
+  font-weight: 500;
+}
+#layer-name .sample {
+  --sample: 32px;
+  flex: none;
+}
+#layer-menu button {
+  width: 100%;
+  min-height: var(--target);
+  font-weight: 400;
+  border-radius: var(--glass-radius-row);
+  outline-offset: -2px;
+}
+#layer-menu button:focus-visible {
+  outline: 2px solid var(--air-accent);
+}
+#layer-menu button:is(:focus-visible, :active):not([aria-disabled="true"]) {
+  background: var(--air-surface-hover);
+}
+/* A delayed touch opening can match :focus-visible before any key input.
+   Keep focus in the menu without suggesting a command has been chosen. */
+@media (forced-colors: none) {
+  #layer-menu[data-touch] button:focus-visible:not(:active) {
+    outline: none;
+    background: transparent;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  #layer-menu button:not([aria-disabled="true"]):hover {
+    background: var(--air-surface-hover);
+  }
+}
+#layer-menu button[aria-disabled="true"] {
+  color: var(--air-ink-muted);
+  cursor: default;
+}
+#layer-menu [role="separator"] {
+  height: 1px;
+  background: var(--air-line);
+  margin: 4px 12px;
+}
+#layer-menu [data-command="remove"] {
+  color: var(--air-danger);
+}
+@media (forced-colors: active) {
+  #layer-menu {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  #layer-menu button[aria-disabled="true"] {
+    color: GrayText;
+  }
+  #layer-menu button:focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
 @media (width < 768px) and (height >= 500px), (width < 536px) {
   .layers {

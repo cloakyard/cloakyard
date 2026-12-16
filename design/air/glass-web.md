@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 40 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 41 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -15,7 +15,7 @@ that a minus sign is as clear as the digit beside it. Compare the
 in both themes. See how the [same tools look without displacement](glass-rendering.md#glass-without-displacement).
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
-[Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Table columns](#resizing-table-columns) · [Layer rows](#layer-rows) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
+[Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Table columns](#resizing-table-columns) · [Layer rows](#layer-rows) · [Layer commands](#layer-commands) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [App scenarios](glass-scenarios.md) · [Glassloom study](glass-rendering.md)
 
 This proposal covers the Cloakyard web family, including product sites, installed
@@ -660,6 +660,27 @@ Hold the eye beside Lettering and use the keyboard to move Emblem up.
 Release over Emblem. Both layers should stay visible. A fresh tap on
 Emblem's eye hides only Emblem. Apply the same rule to actions in
 [changing lists and tables](glass-scenarios.md#moving-items).
+
+### Layer commands
+
+[![On the left a held press opens Lettering’s commands while Emblem stays selected. On the right More opens Emblem’s menu with keyboard focus on Hide layer.](../../docs/air/evidence/air-glass/commands.webp)](../../docs/air/evidence/air-glass/commands.mp4)
+
+**Name the layer a command will change.** Hold Lettering while Emblem
+is selected. Repeat the thumbnail and name in the menu. Leave the blue
+selection mark on Emblem and the postcard untouched. More in the heading
+opens these same actions for the selected layer. Keep it visible on
+every device.
+
+[Watch the finger lift over Remove layer](../../docs/air/evidence/air-glass/commands.mp4).
+The menu stays open. Only a fresh tap can run a command. Hide Lettering
+and press Undo. Check the word on the postcard and the independent eye
+in the list. The selected layer stays the same throughout.
+
+Use a solid centre, the popup rim and a single divider above removal.
+Replace unavailable moves with their reason, such as **Already at front**.
+Leave the rows quiet on touch. When a keyboard takes over, show the
+inset focus ring on the active command. See the [gesture rules](glass-motion.md#holding-a-layer)
+and [short window comparison](glass-proportions.md#layer-menu-fit).
 
 ### Popups, menus and modals
 

@@ -167,6 +167,22 @@ the postcard and two complete rows remain visible.
 
 ![At 200% text in a 320px split, Lettering reaches the third slot. Escape restores the first two rows. The history and move controls stay fixed.](../../docs/air/evidence/air-glass/reorder-zoom.webp)
 
+### Layer menu fit
+
+![Two views of the same 536×320 landscape phone. The menu fits beside Layers at default size. At 200% text it moves below the addressed row and scrolls to show the last focused command.](../../docs/air/evidence/air-glass/commands-zoom.webp)
+
+Use the [command menu](glass-web.md#layer-commands) at 18rem where
+it fits. Keep the 18px outer radius, 8px padding and 10px row corners.
+The 32×24px preview identifies the layer without taking an action slot.
+Keep actions at least 44px tall on touch and 40px on a wide fine pointer.
+
+Allow 8px beside the inspector and at least 16px at the viewport edges.
+In this example, 12.5rem beside the panel is enough for the short labels.
+If that space is unavailable, clear the whole panel above when possible.
+Otherwise place the menu on the roomier side of the row or More button.
+Measure again when text grows, even if the window has stayed the same
+size. Keep the active command and its entire focus ring visible.
+
 ## Installed windows
 
 [Apple’s interface tips](https://developer.apple.com/design/tips/) give a

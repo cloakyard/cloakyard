@@ -370,6 +370,32 @@ can stay on a different row throughout the move.
    restores the original order and scroll offset. Returning to the original
    slot leaves Undo and Redo untouched.
 
+### Holding a layer
+
+Glassloom’s [row handling](https://github.com/cloakyard/glassloom/blob/533616b1627e26c1ad52c8ac55abd7e30eba4cf6/crates/glassloom/src/collection/tap.rs)
+checks the row again when the platform recognises a hold. Its
+[web implementation](https://github.com/cloakyard/glassloom/blob/533616b1627e26c1ad52c8ac55abd7e30eba4cf6/ports/web/table-input.mjs)
+waits 500ms and allows 10px of drift. Use that allowance for a touch
+on the name or thumbnail. Leave scrolling and pinch zoom available.
+
+- **Wait.** Bind the press to its original row and bounds. Cancel if
+  it travels more than 10 CSS pixels, the row moves, the window changes,
+  scrolling starts or a second contact arrives. A pause on the grip
+  still allows a drag. The eye keeps its own tap.
+- **Open.** Check the target again. A native context event and the timer
+  can arrive in either order. Open [one menu](glass-web.md#layer-commands)
+  over 180ms. Preserve selection. Lifting the original finger anywhere,
+  including over a destructive action, must never run a command.
+- **Choose.** Allow a fresh tap or click. Right-click the label or press
+  Shift+F10 on the row to open the same menu. From More, use Enter,
+  Space or an arrow. Preserve typeahead, arrows, Home and End. Tell
+  unavailable commands apart with explanatory text.
+- **Close.** Escape and outside taps dismiss without editing. Restore
+  focus to the source. Tab dismisses and continues navigation. Keep
+  the area underneath protected through the 160ms exit. If the layer
+  is removed, focus Undo. Reduced motion and forced colours settle
+  immediately.
+
 ### Moving a column divider
 
 [Glassloom’s table gestures](https://github.com/cloakyard/glassloom/blob/00276c8540506cfcd2fa3e2c21447dce17c05ae9/crates/glassloom/src/table/gesture.rs)
@@ -506,6 +532,8 @@ same slot. This study uses buttons and native radios. Its three layers,
 history and artwork exist only in the example. Drag Lettering down by
 its grip with Emblem selected. Release and Undo. Try the same move at
 200% text in a short window and press Escape while the list scrolls.
+Hold a layer name, release over Remove, then tap Hide layer. Press
+Undo. Open More, type “hide” and press Escape to compare keyboard focus.
 
 The [table example](../../docs/air/evidence/air-glass/motion/table.html)
 uses a fictional ferry timetable. Drag a divider, then tap it to set
@@ -570,6 +598,9 @@ finger over the eye and the preview during keyboard moves, tests the top
 and bottom of the eye and scrolls the list at 200% text. It also drags
 an unselected row, holds at both scroll limits, cancels with another
 finger and checks Undo after a drop.
+For each layout the check opens the menu from More and the row. A
+separate touch replay covers [holding a layer](#holding-a-layer),
+releasing over a command, dismissal and a change of text size while open.
 
 The first check compares the inspector, sheet, dialog and picker to the
 [type roles](glass-web.md#typography) and [control scale](glass-proportions.md#the-scale).

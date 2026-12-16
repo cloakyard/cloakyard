@@ -1,5 +1,33 @@
 # Air refresh — validation evidence
 
+## Air Glass layer commands
+
+Review 41 · 16 December 2026 · [Context and selection](evidence/air-glass/commands.webp) ·
+[Held release](evidence/air-glass/commands.mp4) · [Landscape zoom](evidence/air-glass/commands-zoom.webp)
+
+Glassloom `dev` at [`533616b`](https://github.com/cloakyard/glassloom/tree/533616b1627e26c1ad52c8ac55abd7e30eba4cf6)
+checks that a held row still owns the contact and excludes the reorder
+grip. The [web study](../../design/air/glass-motion.md#holding-a-layer)
+adopts its 500ms hold and 10px movement allowance. Both shader sources
+matched review 40. All 15 reference images reproduced byte for byte.
+
+In the 536×320 landscape window, enlarging text to 200% with the menu
+open initially left 192px of its width offscreen. Measuring the menu
+again moves its left edge from 224px to 16px. The 504px width now leaves
+16px on both sides. At default size all four commands fit beside Layers.
+
+The [browser checks](evidence/air-glass/motion/verify-layers.mjs) opened
+More and a row menu in each of 160 layouts in Linux Chromium 156 across
+20 viewport sizes, both themes, touch and mouse, and 100% and 200% text.
+The replay covered release over Remove, a second contact, paused grip,
+disabled moves, independent selection, Undo, Shift+F10, typeahead, Tab,
+Escape during entry, outside dismissal and focus after resize.
+
+The recording samples a scripted 390×888 viewport at 60 frames per
+second. The circle shows touch location in the recording only. Physical
+touch delivery, Safari, screen reader announcements and device frame
+times remain unverified. This study does not change production controls.
+
 ## Air Glass layer reordering
 
 Review 40 · 16 December 2026 · [Lift and release](evidence/air-glass/reorder.webp) ·

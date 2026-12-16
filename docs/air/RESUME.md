@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 41 adds [layer commands](../../design/air/glass-web.md#layer-commands)
+to the inspector study. Compare [release over Remove](evidence/air-glass/commands.mp4)
+with the [landscape window](evidence/air-glass/commands-zoom.webp).
+Repeat the [menu checks](validation.md#air-glass-layer-commands) after
+changes to holding, placement or focus. Production Air still awaits approval.
+
 Review 40 adds [direct layer moves](../../design/air/glass-motion.md#dragging-a-layer).
 Compare the [recording](evidence/air-glass/reorder.mp4) and the
 [200% split](evidence/air-glass/reorder-zoom.webp). Repeat the

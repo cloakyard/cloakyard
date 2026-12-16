@@ -1,5 +1,6 @@
 // A local postcard, three editable layers and a reversible edit history.
 import { motionMilliseconds } from "../../../../../design/air/motion.mjs";
+import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
 
 const $ = (selector) => document.querySelector(selector);
 const list = $(".stack ol"),
@@ -37,6 +38,7 @@ stack.addEventListener("scroll", settle);
 const rowAction = (target) => target?.closest(".stack label, .stack .eye");
 let contact;
 function cancelTap() {
+  clearTimeout(contact?.timer);
   if (contact) contact.cancelled = true;
 }
 function stillHere(action) {
@@ -51,12 +53,21 @@ document.addEventListener(
       cancelDrag();
       return cancelTap();
     }
+    clearTimeout(contact?.timer);
     contact = null;
     const grip = event.target.closest(".grip");
     if (event.pointerType === "mouse" && !grip) return;
     const action = rowAction(event.target);
     contact = { id: event.pointerId, action, box: action?.getBoundingClientRect() };
     if (grip) beginDrag(event, grip);
+    else if (event.pointerType === "touch" && action?.matches("label")) {
+      const { clientX: x, clientY: y } = event;
+      contact.start = { x, y };
+      contact.timer = setTimeout(() => {
+        if (stillHere(action) && rowAction(document.elementFromPoint(x, y)) === action)
+          openCommands(action.querySelector("input"), { touch: true });
+      }, 500);
+    }
   },
   true,
 );
@@ -64,12 +75,32 @@ document.addEventListener(
   "pointerup",
   (event) => {
     if (contact?.id !== event.pointerId || !contact.action) return;
+    clearTimeout(contact.timer);
     const hit = document.elementFromPoint(event.clientX, event.clientY);
     if (!stillHere(rowAction(hit))) cancelTap();
   },
   true,
 );
+document.addEventListener(
+  "pointermove",
+  (e) => {
+    if (contact?.id !== e.pointerId || !contact.start || contact.cancelled) return;
+    const { x, y } = contact.start;
+    if (Math.hypot(e.clientX - x, e.clientY - y) > 10) cancelTap();
+  },
+  true,
+);
 document.addEventListener("pointercancel", cancelTap, true);
+document.addEventListener(
+  "lostpointercapture",
+  (e) => {
+    if (contact?.id === e.pointerId) clearTimeout(contact.timer);
+  },
+  true,
+);
+document.addEventListener("visibilitychange", cancelTap);
+document.addEventListener("keydown", cancelTap, true);
+window.addEventListener("resize", cancelTap);
 stack.addEventListener("scroll", cancelTap);
 window.addEventListener("blur", cancelTap);
 document.addEventListener(
@@ -242,7 +273,11 @@ function keepVisible(row) {
 new ResizeObserver(() => {
   cancelDrag();
   settle();
-  keepVisible(list.querySelector("li:focus-within") ?? rows.get(state.selected));
+  keepVisible(
+    context?.anchor.closest("li") ??
+      list.querySelector("li:focus-within") ??
+      rows.get(state.selected),
+  );
 }).observe(stack);
 
 function play(element, frames, token) {
@@ -314,6 +349,7 @@ function render(message = "", preview) {
     up: index <= 0,
     down: index < 0 || index === order.length - 1,
     remove: index < 0,
+    more: index < 0,
     undo: !past.length,
     redo: !future.length,
   })) {
@@ -324,6 +360,7 @@ function render(message = "", preview) {
     ["up", "Move" + label + " up"],
     ["down", "Move" + label + " down"],
     ["remove", "Remove" + label],
+    ["more", selected ? "More actions for" + label : "More layer actions"],
   ]) {
     const button = document.getElementById(id);
     button.setAttribute("aria-label", action);
@@ -375,7 +412,7 @@ function moveRow(from, to, preview) {
   const position = (n) => name(id) + " moved to position " + (n + 1) + " of " + order.length + ".";
   commit({ ...state, order }, position(to), position(from), preview);
 }
-function edit(command) {
+function edit(command, selected = state.selected) {
   if (document.getElementById(command).getAttribute("aria-disabled") === "true") return;
   if (command === "undo" || command === "redo") {
     const undo = command === "undo";
@@ -385,7 +422,6 @@ function edit(command) {
     render(undo ? change.reverse : change.message);
     return;
   }
-  const { selected } = state;
   const from = state.order.indexOf(selected);
   if (command === "remove") {
     const order = [...state.order];
@@ -395,7 +431,10 @@ function edit(command) {
         ...state,
         order,
         hidden: state.hidden.filter((id) => id !== selected),
-        selected: order[Math.min(from, order.length - 1)] ?? null,
+        selected:
+          selected === state.selected
+            ? (order[Math.min(from, order.length - 1)] ?? null)
+            : state.selected,
       },
       name(selected) + " removed. Undo available.",
       name(selected) + " restored at position " + (from + 1) + " of " + state.order.length + ".",
@@ -405,7 +444,7 @@ function edit(command) {
   }
   moveRow(from, from + (command === "up" ? -1 : 1));
 }
-for (const button of document.querySelectorAll(".heading button,.order button")) {
+for (const button of document.querySelectorAll(".heading button:not(#more),.order button")) {
   button.onclick = () => edit(button.id);
 }
 // Frame each detail independently of its position on the postcard.
@@ -438,4 +477,183 @@ for (const id of state.order) {
   };
   rows.set(id, row);
 }
+
+// One top-layer surface serves the selected layer and directly addressed
+// rows. Hold the layer ID separately from the current selection.
+const overlay = $("#commands"),
+  menu = $("#layer-menu"),
+  more = $("#more");
+const items = [...menu.querySelectorAll("[role=menuitem]")];
+let context,
+  pressTarget,
+  prefix = "",
+  prefixAt = 0;
+const popup = createPresenceMotion(overlay, "popover", () => {
+  overlay.hidePopover();
+  context = null;
+});
+
+function placeMenu() {
+  if (!context || menu.inert) return;
+  const box = context.anchor.getBoundingClientRect();
+  const style = getComputedStyle(overlay);
+  const left = parseFloat(style.paddingLeft),
+    top = parseFloat(style.paddingTop);
+  const right = overlay.clientWidth - parseFloat(style.paddingRight);
+  const bottom = overlay.clientHeight - parseFloat(style.paddingBottom);
+  const panel = $(".layers .raised").getBoundingClientRect();
+  const sideWidth = panel.left - 8 - left;
+  const beside =
+    sideWidth >= 12.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  menu.style.maxWidth = (beside ? sideWidth : right - left) + "px";
+  const width = menu.offsetWidth;
+  // Clear the whole panel when space allows. Otherwise keep at least
+  // the addressed row in view and scroll only the menu.
+  const clear = panel.top - top - 8 >= menu.scrollHeight;
+  const edge = clear ? panel.top : box.top;
+  const above = edge - 8 - top,
+    below = bottom - box.bottom - 8;
+  const up = above >= menu.scrollHeight || above > below;
+  const space = beside ? bottom - top : Math.max(above, below);
+  menu.style.maxHeight = space + "px";
+  menu.dataset.placement = beside ? "beside" : up ? "above" : "below";
+  const x = beside
+    ? Math.max(left, panel.left - width - 8)
+    : Math.max(left, Math.min(right - width, (clear ? panel.right : box.right) - width));
+  const y = beside
+    ? Math.min(bottom - menu.offsetHeight, Math.max(top, box.top))
+    : up
+      ? edge - menu.offsetHeight - 8
+      : box.bottom + 8;
+  menu.style.left = x + "px";
+  menu.style.top = y + "px";
+  if (menu.contains(document.activeElement)) revealCommand(document.activeElement);
+}
+function revealCommand(item) {
+  const start = item.offsetTop - 8,
+    end = start + item.offsetHeight + 16;
+  if (menu.scrollTop > start) menu.scrollTop = start;
+  else if (menu.scrollTop + menu.clientHeight < end) menu.scrollTop = end - menu.clientHeight;
+}
+function focusCommand(item) {
+  item.focus({ preventScroll: true });
+  revealCommand(item);
+}
+function openCommands(trigger, { last = false, touch = false } = {}) {
+  if (context || drag) return;
+  const id = trigger === more ? state.selected : trigger.closest("li").querySelector("input").value;
+  const index = state.order.indexOf(id);
+  if (index < 0) return;
+  cancelTap();
+  settle();
+  const row = rows.get(id);
+  context = { id, trigger, anchor: trigger === more ? more : row };
+  prefix = "";
+  pressTarget = null;
+  $("#layer-name").replaceChildren(row.querySelector(".sample").cloneNode(true), name(id));
+  const hidden = state.hidden.includes(id);
+  const icon = row.querySelector(".eye svg").cloneNode(true);
+  if (hidden) icon.querySelector(".slash").remove();
+  else icon.querySelector("circle").remove();
+  items[2].replaceChildren(icon, hidden ? "Show layer" : "Hide layer");
+  for (const [button, blocked, normal, reason] of [
+    [items[0], index === 0, "Bring to front", "Already at front"],
+    [items[1], index === state.order.length - 1, "Send to back", "Already at back"],
+  ]) {
+    button.setAttribute("aria-disabled", blocked);
+    button.lastChild.textContent = blocked ? reason : normal;
+  }
+  if (trigger === more) more.setAttribute("aria-expanded", "true");
+  menu.inert = false;
+  menu.toggleAttribute("data-touch", touch);
+  overlay.showPopover();
+  menu.scrollTop = 0;
+  placeMenu();
+  popup.update(true);
+  focusCommand(last ? items.at(-1) : items.find((item) => item.ariaDisabled !== "true"));
+}
+function dismissCommands() {
+  if (!context || menu.inert) return;
+  menu.inert = true;
+  more.setAttribute("aria-expanded", "false");
+  context.trigger.focus({ preventScroll: true });
+  popup.update(false);
+}
+more.onclick = (e) => openCommands(more, { touch: e.pointerType === "touch" });
+more.onkeydown = (e) => {
+  if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+    e.preventDefault();
+    openCommands(more, { last: e.key === "ArrowUp" });
+  }
+};
+list.addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+  const label = e.target.closest("label");
+  if (!label || e.target.closest(".grip") || context || drag) return;
+  if (e.pointerType === "touch" && (!contact?.start || !stillHere(label))) return;
+  openCommands(label.querySelector("input"), { touch: e.pointerType === "touch" });
+});
+list.addEventListener("keydown", (e) => {
+  if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) {
+    e.preventDefault();
+    if (!e.repeat) openCommands(e.target);
+  }
+});
+document.addEventListener(
+  "keydown",
+  (e) => {
+    if (!context || menu.inert) return;
+    if (e.key === "Escape" || e.key === "Tab") {
+      if (e.key === "Escape") e.preventDefault();
+      dismissCommands();
+    }
+  },
+  true,
+);
+menu.onkeydown = (e) => {
+  menu.removeAttribute("data-touch");
+  const index = items.indexOf(e.target);
+  if (e.altKey || e.metaKey || e.ctrlKey || e.isComposing) return;
+  let next = {
+    ArrowDown: (index + 1) % items.length,
+    ArrowUp: (index + items.length - 1) % items.length,
+    Home: 0,
+    End: items.length - 1,
+  }[e.key];
+  if (e.key.length === 1 && e.key !== " ") {
+    prefix = (e.timeStamp - prefixAt > 600 ? "" : prefix) + e.key.toLowerCase();
+    prefixAt = e.timeStamp;
+    next = items.findIndex((item) => item.textContent.trim().toLowerCase().startsWith(prefix));
+  }
+  if (next === undefined) return;
+  e.preventDefault();
+  if (next >= 0) focusCommand(items[next]);
+};
+// Lifting the finger that opened a menu can generate a click on the
+// surface below it. A pointer command always needs its own fresh press.
+overlay.onpointerdown = (e) => {
+  pressTarget = e.button === 0 && e.isPrimary ? (e.target.closest("button") ?? overlay) : null;
+};
+overlay.onpointercancel = () => (pressTarget = null);
+overlay.onclick = (e) => {
+  const button = e.target.closest("button");
+  const fresh = pressTarget === (button ?? overlay);
+  pressTarget = null;
+  if (menu.inert || (e.detail && !fresh)) return;
+  if (e.target === overlay) return dismissCommands();
+  if (!button || button.ariaDisabled === "true") return;
+  const { id } = context;
+  const from = state.order.indexOf(id);
+  dismissCommands();
+  if (from < 0) return;
+  const command = button.dataset.command;
+  if (command === "remove") edit("remove", id);
+  else if (command === "visibility") rows.get(id).querySelector(".eye").click();
+  else moveRow(from, command === "front" ? 0 : state.order.length - 1);
+};
+window.addEventListener("resize", placeMenu);
+stack.addEventListener("scroll", placeMenu);
+// A text-only zoom can change the menu without resizing the panel.
+const menuLayout = new ResizeObserver(placeMenu);
+for (const el of [$(".layers .raised"), menu, $("#layer-name")]) menuLayout.observe(el);
 render();

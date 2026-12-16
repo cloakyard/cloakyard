@@ -274,6 +274,8 @@ Check [selection, the grip and the eye](glass-web.md#layer-rows) separately.
   [Drag an unselected layer](glass-motion.md#dragging-a-layer) through a
   scroll boundary. Cancel and check the original order, selection and
   scroll position. Repeat with Raise and Lower in the complete list.
+  Open [commands on an unselected layer](glass-web.md#layer-commands)
+  and check the name and preview. Compare More on the selected layer.
   Preserve object identity through the change. An eye stroke belongs to
   the list. It must never fade pixels into the exported image.
 - **CloakPDF.** In Organize, move adjacent pages with a command. Keep a
