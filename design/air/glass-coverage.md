@@ -179,6 +179,14 @@ on the [packed editor](glass-motion.md#verification). Compare the
 - Drag Vivid 45px, return to 20px, then move to 45px. Keep its width
   constant and its mark on Vivid. Cancel and check the original image.
   Repeat with a mouse on the same screen. Only touch lifts the selection.
+- Approach the [gap between Warm and Cool](glass-motion.md#between-two-choices)
+  from each side. The photo keeps the last preview. On release check
+  the starting positions of the glass and the mark separately. They
+  must finish on the same slot. Repeat with the Light and Color tabs.
+  Keep a gap beside a disabled item inactive.
+- Drag halfway on a white background in dark mode and on black in light
+  mode. Measure contrast under both labels where the curved edge passes.
+  Require at least 4.5:1. Check the reflection after reversing direction.
 - Change to reduced motion during the drag. Release over another choice.
   Keep the original choice. A new drag can commit without travelling glass.
   Flick a preset and tap Adjust immediately. Check that the first tap opens it.

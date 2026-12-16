@@ -85,11 +85,13 @@ and targets for the current layout.
 | Switch  | The [switch study][turn] measures a 37pt resting core and a 58pt lifted rim. [Rust][switch-release] distinguishes tap and drag. | A tap anywhere on the row toggles once. Only a drag starting on the track previews a side. Use the release position for the final choice. |
 
 Use the **actual pointer type** on hybrid devices. A mouse on a touch
-laptop keeps the pointer behaviour. A finger can start a horizontal edit
-after moving at least 6px and farther sideways than vertically. Keep a
-vertical scroll and a two-finger pinch available. Only a recognised
-one-finger edit may consume horizontal movement. After a flick the next
-tap must reach its own target.
+laptop keeps the pointer behaviour. Follow the first clear direction as in
+[Glassloom's web controls](https://github.com/cloakyard/glassloom/blob/bab90adc3af20c67c78d833ddb0b3c060d1380e1/ports/web/contact.mjs#L18-L71).
+When either axis reaches 6px, compare the distances from first contact.
+A longer horizontal movement starts an edit. Vertical movement or a tie
+returns control to the browser for the rest of that contact. This keeps
+scrolling available even if the finger curves across a second control.
+Leave pinch zoom available. After a flick the next tap must reach its own target.
 
 **Cancel on the second finger.** Follow Glassloom's [web contact handling](https://github.com/cloakyard/glassloom/blob/f9596cb02d3e575937eadc64a1d0f8048bb17f63/ports/web/contact.mjs).
 If another finger lands during a drag, restore the value, preview and
@@ -135,8 +137,8 @@ while moving and immediately after reversing.
    glass directly between the two end slots. Starting elsewhere gives
    ordinary candidate feedback. On release settle from the visible
    position. On cancellation return to the original slot.
-3. **Slide the glass.** Move the face and mark together behind the labels
-   over 180ms using Air’s ease-out curve. Keep width, height and corner
+3. **Slide the glass.** On a tap or key press, move the face and mark
+   together over 180ms using Air’s ease-out curve. Keep width, height and corner
    radius fixed. Crossing a slot never activates it. If the user reverses
    direction, sample the visible position and head to the new target from
    there. Selecting the current value again leaves it still.
@@ -145,6 +147,31 @@ while moving and immediately after reversing.
    the final position immediately. Keep the highlight out of hit testing
    and the accessibility tree. For RTL, follow the physical positions
    of the rendered options and reverse horizontal arrow navigation.
+
+### Between two choices
+
+[![Release in the same gap from opposite sides. The earlier strip returns to Vivid twice. The refined strip keeps Warm in light mode and Cool in dark mode.](../../docs/air/evidence/air-glass/scrub.webp)](../../docs/air/evidence/air-glass/scrub.mp4)
+
+[Watch the 9.25-second comparison](../../docs/air/evidence/air-glass/scrub.mp4).
+Follow the water behind the glass. In the previous version the colour
+changed as the finger passed through each 4px gap.
+
+- **Inside a row**, give the space between two enabled options to the
+  neighbour the pointer just left. A fresh tap in the gap goes to the
+  nearer neighbour. Use the physical midpoint so this works in either
+  reading direction. Preserve the visible gap and equal slot widths.
+- **On release**, the glass starts at the finger's last position and the
+  blue mark starts under the previous choice. Both arrive together using
+  the same 180ms curve. If the glass is already in place, only the mark
+  needs to travel. On cancellation the mark stays put. Keep the selected
+  value, focus and panel change synchronous with the input.
+- **At the edges**, leave a way to cancel. The rule excludes the outer
+  padding, a disabled neighbour, space between rows and an empty slot.
+  Keep native menus and independent commands on their own hit targets.
+
+The [upper reflection](glass-rendering.md#light-on-a-moving-selection)
+changes sides on reversal. The shape, text and blue mark keep their sizes
+throughout. With reduced motion the new choice appears immediately.
 
 ### Feedback inside a control
 

@@ -238,6 +238,24 @@ At 70% opacity, compositing the secondary text over those same limiting
 backgrounds gives only 2.99:1 in light mode and 4.09:1 in dark mode.
 The study now changes the selected face and leaves the unit at full opacity.
 
+## Light on a moving selection
+
+Watch where the curved end crosses the **W** in Warm. A highlight that
+looks right at rest can pass directly under the letter as the glass moves.
+This matters most in dark appearance over a bright photo.
+
+Keep the side edge quiet on the lifted face. Confine its brightest
+reflections to the top and bottom, fading to zero 5px in. Move the small
+upper reflection towards the leading shoulder as the finger changes
+direction. Use the press interval of 120ms for that change, ignoring
+drift below 2px. The face itself follows the finger directly. Sample the
+image only through the common backing. Leave the mark on a solid backing
+as it crosses the strip.
+
+Remove the moving reflection with reduced motion, reduced transparency,
+increased contrast or forced colours. The [browser measurement](../../docs/air/validation.md#air-glass-selection-in-motion)
+checks the midpoint between two slots as well as the resting state.
+
 ## Shape and refraction
 
 The [Rust surface][rust] clamps the radius to half the shorter side. At

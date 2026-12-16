@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 31 follows [one selection across a gap](evidence/air-glass/scrub.mp4).
+The [gesture rules](../../design/air/glass-motion.md#between-two-choices)
+keep the last preview between enabled neighbours. Check the new
+[contrast and touch results](validation.md#air-glass-selection-in-motion).
+The moving rim, tabs and presets are still confined to the web study.
+
 Review 30 brings [refraction to the web study](../../design/air/glass-rendering.md#refraction-in-the-browser).
 Glassloom `dev` at `f9596cb` adds checks for independent lighting, nine
 lenses and interrupted touch. [Watch the comparison](evidence/air-glass/refraction.mp4)

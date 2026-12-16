@@ -192,13 +192,19 @@ function contact(element, start, { capture = true, lift = false } = {}) {
       );
     let previous = event,
       travel = 0;
+    // Commit to the first clear direction, even if the last sample arrives
+    // with pointerup. A vertical pan cannot become an edit halfway through.
+    function direction(e) {
+      if (!touch || !capture || owner.horizontal) return "edit";
+      const dx = Math.abs(e.clientX - event.clientX);
+      const dy = Math.abs(e.clientY - event.clientY);
+      if (Math.max(dx, dy) < 6) return "tap";
+      return dx > dy ? "edit" : "scroll";
+    }
     on("pointermove", (e) => {
-      // Let a vertical pan become a scroll. A few pixels of fingertip
-      // drift must not turn a tap into a drag or keep a resting lens moving.
-      if (touch && capture && !owner.horizontal) {
-        const dx = Math.abs(e.clientX - event.clientX);
-        if (dx < 6 || dx <= Math.abs(e.clientY - event.clientY)) return;
-      }
+      const axis = direction(e);
+      if (axis === "scroll") return end(false);
+      if (axis === "tap") return;
       owner.horizontal = true;
       if (lifting && touch) {
         const delta = e.clientX - previous.clientX;
@@ -216,7 +222,7 @@ function contact(element, start, { capture = true, lift = false } = {}) {
       phase("move");
       interaction.move?.(e);
     });
-    on("pointerup", (e) => end(true, e));
+    on("pointerup", (e) => end(direction(e) !== "scroll", e));
     on("pointercancel", () => end(false));
     on("lostpointercapture", (e) => {
       if (element.contains(e.target)) end(false);
@@ -274,8 +280,12 @@ function choices(group, initial, commit, tryLook) {
   const highlight = document.createElement("span");
   highlight.className = "selection";
   highlight.setAttribute("aria-hidden", "true");
-  group.append(highlight);
-  let selected, flight;
+  // The glass follows a finger. The mark belongs to the committed option.
+  const mark = document.createElement("span");
+  mark.className = "selection-mark";
+  mark.setAttribute("aria-hidden", "true");
+  group.append(highlight, mark);
+  let selected, flight, markFlight;
 
   // One surface moves behind stationary labels. Sample the interrupted
   // position before cancelling, then animate only the remaining distance.
@@ -283,18 +293,22 @@ function choices(group, initial, commit, tryLook) {
     const origin = group.getBoundingClientRect();
     const target = items[selected].getBoundingClientRect();
     const from = highlight.getBoundingClientRect();
+    const markFrom = mark.getBoundingClientRect();
     flight?.cancel();
+    markFlight?.cancel();
     delete group.dataset.gliding;
     highlight.style.removeProperty("transform");
     if (!target.width) return;
     const x = target.left - origin.left,
       y = target.top - origin.top;
-    Object.assign(highlight.style, {
+    const bounds = {
       left: x + "px",
       top: y + "px",
       width: target.width + "px",
       height: target.height + "px",
-    });
+    };
+    Object.assign(highlight.style, bounds);
+    Object.assign(mark.style, bounds);
     if (!animate || !from.width || instantSelection.matches) return;
     // Reflow and changes between rows must never sweep across other rows.
     const sameRow = Math.abs(from.top - target.top) < 0.5;
@@ -302,17 +316,19 @@ function choices(group, initial, commit, tryLook) {
     const duration = motionMilliseconds(
       style.getPropertyValue(sameRow ? "--air-motion-popover" : "--air-motion-press"),
     );
-    const frames = sameRow
-      ? [
-          { transform: "translateX(" + (from.left - target.left) + "px)" },
-          { transform: "translateX(0px)" },
-        ]
-      : [{ opacity: 0.65 }, { opacity: 1 }];
-    if (duration > 0)
-      flight = highlight.animate(frames, {
-        duration,
-        easing: style.getPropertyValue("--air-ease-out").trim(),
-      });
+    if (duration <= 0) return;
+    const timing = { duration, easing: style.getPropertyValue("--air-ease-out").trim() };
+    function settle(part, start) {
+      if (!sameRow) return part.animate([{ opacity: 0.65 }, { opacity: 1 }], timing);
+      const dx = start.left - target.left;
+      if (Math.abs(dx) < 0.01) return;
+      return part.animate(
+        [{ transform: "translateX(" + dx + "px)" }, { transform: "translateX(0px)" }],
+        timing,
+      );
+    }
+    flight = settle(highlight, from);
+    markFlight = settle(mark, markFrom);
   }
   const observer = new ResizeObserver(() => {
     if (gesture?.element === group) cancelGesture();
@@ -328,6 +344,7 @@ function choices(group, initial, commit, tryLook) {
   instantSelection.addEventListener("change", () => {
     if (gesture?.element === group) cancelGesture();
     flight?.cancel();
+    markFlight?.cancel();
   });
   function choose(index) {
     if (index === selected) return;
@@ -362,9 +379,26 @@ function choices(group, initial, commit, tryLook) {
       if (e.detail === 0) choose(i);
     };
   }
-  const indexAt = (e) => {
-    const item = document.elementFromPoint(e.clientX, e.clientY)?.closest("button");
-    return item && !item.matches(':disabled,[aria-disabled="true"]') ? items.indexOf(item) : -1;
+  const indexAt = (e, previous = -1) => {
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    const item = hit?.closest("button");
+    const disabled = ':disabled,[aria-disabled="true"]';
+    if (item) return item.matches(disabled) ? -1 : items.indexOf(item);
+    if (hit !== group) return -1;
+    // Bridge only an internal gap on the same row. The last neighbour owns
+    // it during a scrub. For a fresh tap, split it at the physical midpoint.
+    const row = items
+      .map((button, index) => ({ button, index, box: button.getBoundingClientRect() }))
+      .filter(({ box }) => e.clientY >= box.top && e.clientY < box.bottom)
+      .sort((a, b) => a.box.left - b.box.left);
+    const right = row.findIndex(({ box }) => e.clientX < box.left);
+    if (right < 1) return -1;
+    const a = row[right - 1],
+      b = row[right];
+    if (e.clientX < a.box.right || a.button.matches(disabled) || b.button.matches(disabled))
+      return -1;
+    if (previous === a.index || previous === b.index) return previous;
+    return e.clientX < (a.box.right + b.box.left) / 2 ? a.index : b.index;
   };
   contact(group, (e) => {
     const first = indexAt(e);
@@ -388,11 +422,17 @@ function choices(group, initial, commit, tryLook) {
           min: Math.min(...ends),
           max: Math.max(...ends),
           offset: highlight.getBoundingClientRect().left - left,
+          last: e.clientX,
         };
         flight?.cancel();
         group.dataset.gliding = "";
       }
       const x = clamp(glide.offset + event.clientX - e.clientX, glide.min, glide.max);
+      if (Math.abs(event.clientX - glide.last) >= 2) {
+        const side = event.clientX > glide.last ? "right" : "left";
+        if (group.dataset.lifted !== side) group.dataset.lifted = side;
+        glide.last = event.clientX;
+      }
       highlight.style.transform = "translateX(" + x + "px)";
     }
     let last = -1;
@@ -406,14 +446,17 @@ function choices(group, initial, commit, tryLook) {
     return {
       move: (event) => {
         if (follow) followFinger(event);
-        visit(indexAt(event));
+        visit(indexAt(event, last));
       },
       end: (valid, release) => {
-        const i = valid ? indexAt(release) : -1;
+        const i = valid ? indexAt(release, last) : -1;
         delete group.dataset.lifted;
-        visit(-1);
+        items[last]?.classList.remove("candidate");
         if (i >= 0 && i !== selected) choose(i);
-        else if (glide) place(true);
+        else {
+          if (last !== selected) tryLook?.(selected);
+          if (glide) place(true);
+        }
         if (group.contains(document.activeElement)) items[selected].focus({ preventScroll: true });
       },
     };

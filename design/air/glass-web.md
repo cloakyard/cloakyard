@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 30 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 31 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -406,6 +406,12 @@ targets, four 4px gaps and two 3px end insets. Each selected face is
 Warm changes the position of the glass. Its width, radius and baseline
 stay fixed. [Watch the tabs and presets switch](../../docs/air/evidence/air-glass/selection.mp4).
 
+**Keep the preview continuous.** Slide from Vivid across Warm and pause
+in the narrow space before Cool. The glass stays with the finger, the
+photo stays Warm and the blue mark stays under Vivid. Lift to choose
+Warm. Approach the same point from Cool and the photo stays Cool.
+[Watch both directions](glass-motion.md#between-two-choices).
+
 Use the longest label to size the whole group. Keep labels concise and
 use the same kind of content for each choice. For longer translations or
 enlarged text, let all slots grow equally. Reflow the group or use a
@@ -509,9 +515,10 @@ Compare [the same actions on phone, tablet and laptop](glass-coverage.md#control
 - **Discrete presets** may preview only when the operation is reversible.
   Track the enabled choice under the pointer, including reversals. Release on
   another enabled choice commits once. If the group has focus, move it to
-  the committed choice so Space keeps that value. Release on the original, in a gap, on a
-  disabled item or outside restores the original. Native radio, tab, menu and
-  keyboard selection keep their usual immediate behaviour.
+  the committed choice so Space keeps that value. A gap between enabled
+  neighbours in one row keeps the last neighbour visited. Release on the
+  original, between rows, on a disabled item or outside restores the original.
+  Native radio, tab, menu and keyboard selection keep their usual immediate behaviour.
 - **Switches** use a 44×26px track, 20px resting thumb and 18px travel on compact layouts. On larger layouts use 48×28px, 22px and 20px respectively.
   Use `ink-secondary` on `surface-soft` when off and `surface` on `accent` when
   on. Tap, label click or Space toggles once. Let the label tolerate small

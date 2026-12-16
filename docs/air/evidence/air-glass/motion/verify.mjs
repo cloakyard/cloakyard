@@ -151,6 +151,29 @@ async function checkMaterial(width, height, touch, colorScheme) {
   };
   const minimum = await measure(clip);
   assert(minimum >= 4.5, "Preset label contrast");
+  if (touch) {
+    // At halfway the curved ends of the moving glass cross two labels.
+    // Test the actual backing on both extremes, including the seam.
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await p.addStyleTag({ content: ".dock button { -webkit-text-fill-color:transparent }" });
+    const [left, cy] = await point(p, ".dock button:nth-child(2)");
+    const [right] = await point(p, ".dock button:nth-child(3)");
+    const finger = (type, x) =>
+      session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: x === undefined ? [] : [{ x, y: cy }],
+      });
+    await finger("touchStart", left);
+    await finger("touchMove", (left + right) / 2);
+    await p.waitForSelector('.dock[data-gliding][data-lifted="right"]');
+    await settle(p);
+    const moving = await measure({ x: left - 22, y: cy - 8, width: right - left + 44, height: 16 });
+    console.log(width, colorScheme, "mid-drag label minimum", moving.toFixed(2));
+    assert(moving >= 4.5, "Moving rim across the labels");
+    await finger("touchCancel");
+    await p.waitForSelector(".dock[data-gliding]", { state: "detached" });
+    await p.emulateMedia({ reducedMotion: "reduce" });
+  }
   const open = p.locator("#open");
   assert.deepEqual(await open.evaluate(hideLabel), ink);
   const [x, y] = await point(p, "#open", 0.65);
@@ -327,7 +350,7 @@ async function checkProportions(s) {
       );
     }
     const track = rect(".track");
-    const marker = getComputedStyle($(".segments .selection"), "::after");
+    const marker = getComputedStyle($(".segments .selection-mark"), "::after");
     check(
       parseFloat(marker.width) === s.marker && parseFloat(marker.height) === s.markerThickness,
       "segment",
@@ -808,7 +831,9 @@ async function checkResize(p) {
 }
 try {
   for (const [width, height, touch] of [
+    [320, 568, true],
     [375, 812, true],
+    [390, 844, true],
     [820, 1180, true],
     [1280, 800, false],
     [1600, 960, false],

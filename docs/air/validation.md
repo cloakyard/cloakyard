@@ -1,5 +1,48 @@
 # Air refresh — validation evidence
 
+## Air Glass selection in motion
+
+Review 31 · 16 December 2026 · [Previous and refined](evidence/air-glass/scrub.mp4) ·
+[Gesture rules](../../design/air/glass-motion.md#between-two-choices) ·
+[Moving rim](../../design/air/glass-rendering.md#light-on-a-moving-selection)
+
+In [review 30](https://github.com/cloakyard/cloakyard/tree/20c22917b91650df42a95899dc3d57a72f72d706/docs/air/evidence/air-glass/motion),
+moving a finger from Warm into the gap before Cool restored Vivid.
+Releasing there discarded the preview. The same contact now keeps Warm.
+Approaching from Cool keeps Cool. The recording pairs the same gestures
+at 390 × 844 and 2×. Rings indicate contact. The 222 frames play at
+24 fps with holds and a slowed release for inspection.
+
+The [touch check](evidence/air-glass/motion/touch.mjs) runs in both themes
+at 320 × 568, 390 × 844, 768 × 1024 and 1024 × 768. It pauses the first
+release frame and compares the glass and blue mark with their last
+positions before release. Both finish under the committed label. The
+Light panel stays open until release from Color. A vertical start followed
+by horizontal movement leaves the draft intact. This follows the locked
+direction in [Glassloom `dev` at `bab90ad`](https://github.com/cloakyard/glassloom/blob/bab90adc3af20c67c78d833ddb0b3c060d1380e1/ports/web/contact.mjs#L18-L71).
+The 15 reference images reproduced byte for byte with that revision.
+
+### Contrast during a drag
+
+The [browser check](evidence/air-glass/motion/verify.mjs) places the
+lifted glass halfway from Vivid to Warm. Hide the glyphs and sample a
+16px-high strip extending 22px outside each label centre. Check the
+original ink against every pixel on black and white. The previous dark
+finish reached 2.86:1 over white at 390 × 844 even though it passed
+at rest. The new side treatment keeps this band above 4.5:1.
+
+| Minimum contrast at 2× | 320 × 568 | 375 × 812 | 390 × 844 | 820 × 1180 |
+| --- | ---: | ---: | ---: | ---: |
+| Light | 5.12:1 | 5.12:1 | 5.12:1 | 5.12:1 |
+| Dark | 5.36:1 | 5.36:1 | 5.36:1 | 5.36:1 |
+
+Also checked fresh taps and clicks on both sides of the midpoint, with
+left-to-right and right-to-left layout and a disabled neighbour. Reviewed
+light and dark at 320, 390, 820, 1280 and 1600px wide. The isolated
+Chromium study passed 868 layout, input and text-size combinations and
+62 installed window checks. Physical devices and other engines remain
+open. Production controls are unchanged.
+
 ## Air Glass web refraction
 
 Review 30 · 16 December 2026 · [Comparison](evidence/air-glass/refraction.mp4) ·

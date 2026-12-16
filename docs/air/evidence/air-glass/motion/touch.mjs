@@ -77,6 +77,66 @@ async function run(width, height, colorScheme) {
   await settle();
   assert.deepEqual(await preset(), start);
   assert.equal(await image(), before);
+
+  // Move through a seam from each direction. Keep the last preview and
+  // the original mark independent of the travelling surface.
+  const mark = ".dock .selection-mark";
+  const [cool] = await point(".dock button:nth-child(4)");
+  const seam = (warm + cool) / 2;
+  await down(x, y);
+  await move(warm, y);
+  const warmImage = await image();
+  await move(seam, y);
+  assert.equal(await image(), warmImage);
+  assert.equal(await page.getAttribute(".dock", "data-lifted"), "right");
+  await move(cool, y);
+  const coolImage = await image();
+  assert.notEqual(coolImage, warmImage);
+  await move(seam, y);
+  assert.equal(await image(), coolImage);
+  assert.equal(await page.getAttribute(".dock", "data-lifted"), "left");
+  assert.equal(await selected(), "Vivid");
+  assert.deepEqual(await box(mark), start);
+  const lifted = await preset();
+  // Pause both parts on the release frame, before the next screen paint.
+  await page.evaluate(() => {
+    window.addEventListener(
+      "pointerup",
+      () => {
+        for (const part of document.querySelectorAll(".dock .selection,.dock .selection-mark")) {
+          const move = part.getAnimations()[0];
+          move.pause();
+          move.currentTime = 0;
+        }
+      },
+      { once: true },
+    );
+  });
+  await release();
+  await page.waitForSelector('.dock button:nth-child(4)[aria-checked="true"]');
+  assert.equal(await image(), coolImage);
+  assert.deepEqual(await preset(), lifted);
+  assert.deepEqual(await box(mark), start);
+  await page.evaluate(() =>
+    document
+      .getAnimations()
+      .filter((a) => a.playState === "paused")
+      .forEach((a) => a.finish()),
+  );
+  await settle();
+  assert.deepEqual(await box(mark), await preset());
+  assert(Math.abs((await point(mark))[0] - cool) < 0.1);
+  await page.tap(".dock button:nth-child(2)");
+  await settle();
+  // A vertical start below the browser's pan threshold still cancels
+  // preview. Turning sideways later cannot restart the gesture.
+  await down(warm, y);
+  await move(warm, y - 7);
+  assert.equal(await image(), before);
+  await move(cool, y - 7);
+  await release();
+  assert.equal(await selected(), "Vivid");
+  assert.equal(await image(), before);
   // The selection stays put for a mouse on the very same touch screen.
   await page.mouse.move(x, y);
   await page.mouse.down();
@@ -123,6 +183,9 @@ async function run(width, height, colorScheme) {
   await move(color, row);
   assert(await page.isVisible("#light-panel"));
   assert(Math.abs((await point(".segments .selection"))[0] - color) < 0.1);
+  await move((light + color) / 2, row);
+  assert.equal(await page.locator(".segments .candidate").textContent(), "Color");
+  assert(await page.isVisible("#light-panel"));
   await release();
   assert(await page.isVisible("#color-panel"));
   await page.tap(".segments button:first-of-type");

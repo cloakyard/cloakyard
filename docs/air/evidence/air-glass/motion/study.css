@@ -296,8 +296,7 @@ button.face.primary {
     var(--elevation),
     0 0 0 6px var(--air-surface);
 }
-.selection::after,
-[data-gliding] > :is([aria-checked="true"], [aria-selected="true"])::after {
+.selection-mark::after {
   content: "";
   position: absolute;
   left: calc(50% - var(--marker-width) / 2);
@@ -307,13 +306,8 @@ button.face.primary {
   background: var(--air-accent);
   border-radius: var(--glass-radius-full);
 }
-/* During a touch drag the single mark stays below the committed label.
-   The face keeps its slot width and cannot intercept the next hit. */
-[data-gliding] .selection::after {
-  display: none;
-}
-[data-gliding] > :is([aria-checked="true"], [aria-selected="true"])::after {
-  pointer-events: none;
+/* A moving mark may briefly cross the translucent strip on its own. */
+.glass .selection-mark::after {
   box-shadow: 0 0 0 1px var(--air-surface);
 }
 .selection::before {
@@ -323,10 +317,42 @@ button.face.primary {
 }
 [data-lifted] .selection::before {
   --fill: color-mix(in srgb, var(--air-surface) 32%, transparent);
-  --elevation: var(--glow), 0 2px 8px var(--shadow);
+  /* The rounded ends pass behind letters during a drag. Keep the same
+     shadow order as the resting face so the two states interpolate. */
+  --elevation:
+    inset 0 1px 1px light-dark(#fffffff0, #ffffff0c),
+    inset 0 -1px 1px light-dark(#ffffffb0, #ffffff08),
+    inset 0 0 0 1px light-dark(#26344a20, #10182842), inset 0 0 5px light-dark(#fff6, #ffffff24),
+    0 2px 8px var(--shadow);
 }
-[data-lifted] .selection::after {
-  box-shadow: 0 0 0 1px var(--air-surface);
+/* Light follows the leading shoulder. Mask off the sides rather than
+   washing the letters or displacing the underlying artwork a second time. */
+@supports (mask-image: linear-gradient(black, transparent)) {
+  .selection:not(.selection-mark)::after {
+    content: "";
+    position: absolute;
+    inset: var(--segment-inset) 0;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 1px 1px var(--glint),
+      inset 0 -1px 1px light-dark(#ffffff9c, #ffffff70);
+    mask-image: linear-gradient(#000, transparent 5px, transparent calc(100% - 5px), #000);
+    background: radial-gradient(ellipse 18% 4px at 50% 0, light-dark(white, #ffffffbc), transparent)
+      center top / 150% 100% no-repeat;
+    opacity: 0;
+    transition:
+      opacity var(--response),
+      background-position var(--response);
+  }
+  [data-lifted] .selection::after {
+    opacity: 1;
+  }
+  [data-lifted="right"] .selection::after {
+    background-position: 18% 0;
+  }
+  [data-lifted="left"] .selection::after {
+    background-position: 82% 0;
+  }
 }
 :is([role="radio"][aria-checked="false"], [role="tab"][aria-selected="false"]).candidate::before {
   background: var(--air-surface-hover);
@@ -428,11 +454,15 @@ input[type="number"],
   flex: 1;
 }
 /* Sits between the common backing and all labels, outside the hit order. */
-.selection {
+.selection,
+.selection-mark {
   position: absolute;
   pointer-events: none;
   z-index: -1;
   border-radius: var(--glass-radius-full);
+}
+.selection-mark:not(.selection) {
+  z-index: 0;
 }
 .control {
   margin-top: 12px;
@@ -1523,6 +1553,9 @@ dialog:has(#picker:not([hidden])) > * {
     --elevation: var(--rim), 0 2px 6px var(--shadow);
     transition: none;
   }
+  .selection:not(.selection-mark)::after {
+    content: none;
+  }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   .glass::after,
@@ -1572,7 +1605,7 @@ dialog:has(#picker:not([hidden])) > * {
     box-shadow: inset 0 0 0 1px CanvasText;
   }
   .rail::before,
-  .selection::after,
+  .selection-mark::after,
   #preview[aria-checked="true"] .track {
     background: Highlight;
     forced-color-adjust: none;
