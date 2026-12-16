@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 50 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 51 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -829,6 +829,28 @@ first line of a wrapped name.
   search at the first match. Show an empty result directly below the
   field. When space changes, keep the focused result visible and carry
   the query and text selection across layouts.
+
+### Returning from a full-screen study
+
+[![Before and after at 390px and at 320px with double text size. Back now shares the title line and the export failure is readable above the actions.](../../docs/air/evidence/air-glass/guide-study.webp)](../../docs/air/evidence/air-glass/guide-study.mp4)
+
+[Watch the return in both appearances](../../docs/air/evidence/air-glass/guide-study.mp4) ·
+[Tablet with Layers open](../../docs/air/evidence/air-glass/guide-study-tablet.webp) ·
+[Landscape at 200% text](../../docs/air/evidence/air-glass/guide-study-landscape.webp)
+
+Give the attached bar a solid backing and a fine lower edge. Keep the
+glass over the work. Use the neutral [corner action](glass-proportions.md#corner-actions)
+for **Back to guide**. Its chevron leaves the entire study. The × inside
+Export closes only that dialog.
+
+Centre a short title between equal end slots. Use Action type and align
+the first line with the centre of Back. Let a second line grow downwards.
+When the panel already names the task, name the work above it. For
+example, **Alpine postcard** stays visible while **Layers** is open.
+
+After a failure, keep the explanation in view when text grows. If the
+user is changing Format, prioritise the field and its options. Scroll
+only the settings between the dialog heading and the fixed actions.
 
 ### Changing an export format
 

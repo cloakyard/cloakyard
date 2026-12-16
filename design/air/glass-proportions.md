@@ -210,6 +210,14 @@ a phone has 20px above and beside its heading. A short window uses
   press change the tone and shadow without displacing the symbol.
   Name each action for assistive technology.
 
+In the [full-screen study bar](glass-web.md#returning-from-a-full-screen-study),
+use the same 32px face and 20px symbol inside a 44px target. Line up
+the painted edge with the work below. Use a 16px gutter on screens
+narrower than 768px and 24px elsewhere. At heights under 500px use 12px.
+Keep the whole target inside the safe area. Mirror the chevron and its
+slot together. A single line takes 56px on phones and touch screens,
+52px on wider pointer layouts or short screens, before safe insets.
+
 #### What we take from iOS
 
 Apple’s [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)

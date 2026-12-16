@@ -1,5 +1,36 @@
 # Air refresh — validation evidence
 
+## Air Glass study navigation
+
+Review 51 · 16 December 2026 · [Phone comparison](evidence/air-glass/guide-study.webp) ·
+[Tablet](evidence/air-glass/guide-study-tablet.webp) · [Landscape](evidence/air-glass/guide-study-landscape.webp) ·
+[Motion](evidence/air-glass/guide-study.mp4) · [Layout rules](../../design/air/glass-web.md#returning-from-a-full-screen-study)
+
+The old study bar hid the title at 640px and below. At 390×844 the
+revised bar fits Back and Editor in the same 56px, leaving 788px for
+the work. At 320×568 with 200% text, Export recovery wraps to two lines
+in 93px. The chevron stays level with the first line.
+
+- The [guide sweep](../../design/air/glass-states.md#review-the-examples)
+  passed 5,040 illustrations, 104 index layouts and all six studies
+  offline. The 144 header layouts combined nine window sizes, light
+  and dark, touch and mouse, 100% and 200% text and both reading
+  directions. The mirrored case included a 30px right inset.
+- Holding Escape in the picker closed one layer. Separate presses
+  returned focus to Format, Export and the original study opener.
+  Reversing the fade at 60ms preserved opacity. Immediate reopening
+  left one active study. Reduced motion and forced colours skipped
+  the fade. The clip samples browser animations at 20ms intervals
+  with pauses between actions.
+- Increasing text size after a failure could hide the explanation.
+  At 320×568, 390×844, 640×320 and 740×360, the revised study showed
+  the full message with both documents at 200% text. The check measures
+  the text inside the status row. Tabbing to Format revealed the field.
+  Back and Retry stayed fixed as the message scrolled into view again.
+
+These checks used Chromium emulation. Safari, installed mobile PWAs,
+device gestures and screen reader announcements still need direct review.
+
 ## Air Glass state tabs
 
 Review 50 · 16 December 2026 · [Phone comparison](evidence/air-glass/guide-tabs.webp) ·

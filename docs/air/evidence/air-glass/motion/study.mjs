@@ -996,28 +996,23 @@ function reveal(field) {
     region.scrollTop += scrollDelta(target, region, target === field && fitsHint ? hint : target);
   }
 }
-// Text enlargement can move the anchor without resizing the window.
-const anchorObserver = new ResizeObserver(() => {
-  if (picking) {
+// A text-only resize can move both the trigger and the recovery message
+// without changing the window. Give an active field or picker priority.
+function fitExport() {
+  if (!modal) return;
+  if (picking || document.activeElement === format) {
     reveal(format);
-    place();
-  }
-});
+    if (picking) place();
+  } else if (dialog.dataset.export === "failed") revealMessage();
+  else reveal(document.activeElement);
+}
+const anchorObserver = new ResizeObserver(fitExport);
 anchorObserver.observe(format);
 anchorObserver.observe(options);
 window.addEventListener("resize", () => {
   // Preserve the draft and scroll only the region that owns the current field.
-  if (
-    modal &&
-    !picking &&
-    dialog.dataset.export === "failed" &&
-    document.activeElement !== format
-  ) {
-    revealMessage();
-    return;
-  }
-  reveal(picking ? format : document.activeElement);
-  place();
+  if (modal) fitExport();
+  else reveal(document.activeElement);
 });
 
 // One export belongs to one opening of this dialog. Canvas encoding cannot

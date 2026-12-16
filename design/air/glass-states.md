@@ -110,9 +110,13 @@ works offline. See the [test record](../../docs/air/validation.md#air-glass-comp
    are available under **Interactive studies** at the bottom. Each uses
    the guide’s [chosen appearance](glass-rendering.md#switching-between-glass-and-solid)
    and has its own controls and starting state.
-   A theme change inside a study stays local. **Back to guide** returns
-   focus to the opener and preserves the illustrated case. The examples
-   use bundled artwork.
+   A theme change inside a study stays local. The examples use bundled
+   artwork. The chevron named [**Back to guide**](glass-web.md#returning-from-a-full-screen-study)
+   returns focus to the opener and preserves the illustrated case.
+5. From **Select** at `#select/2`, open **Try editor**, **Export** and
+   **Format**. Press Escape once per layer. Look for focus on Format,
+   then Export, then Try editor beside the original selection. Holding
+   Escape should dismiss only the list.
 
 To compare the finishes, open **Export recovery** twice with dark
 appearance selected. Turn on **Solid surfaces** for the second visit.

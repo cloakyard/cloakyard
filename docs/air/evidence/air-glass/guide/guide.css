@@ -599,8 +599,7 @@ body:has(dialog[open]) {
   border-radius: 100px;
 }
 #launch,
-#extras button,
-#return {
+#extras button {
   padding: 0 6px;
   color: var(--accent);
 }
@@ -776,11 +775,55 @@ footer span {
   background: var(--air-surface);
   display: flex;
   flex-direction: column;
+  overscroll-behavior: contain;
 }
-#demo .bar {
-  padding: max(6px, env(safe-area-inset-top)) 18px 6px;
+.study-bar {
+  --corner-target: 44px;
+  --corner-face: 32px;
+  --halo: calc((var(--corner-target) - var(--corner-face)) / 2);
+  display: grid;
+  flex: none;
+  grid-template-columns: var(--corner-target) minmax(0, 1fr) var(--corner-target);
+  align-items: start;
+  gap: 6px;
+  padding-block: max(4px, var(--safe-top)) 4px;
+  padding-left: max(var(--gap) - var(--halo), var(--safe-left));
+  padding-right: max(var(--gap) - var(--halo), var(--safe-right));
+  background: var(--panel);
+  box-shadow: inset 0 -1px var(--edge);
   max-height: 38dvh;
   overflow: auto;
+}
+#demo-title {
+  font-size: var(--air-text-body);
+  line-height: 1.4;
+  letter-spacing: normal;
+  /* Let additional lines grow downwards without moving Back. */
+  padding-block-start: max(0px, (var(--corner-target) - 1lh) / 2);
+  text-align: center;
+  text-wrap: balance;
+}
+#return {
+  --floating-face: var(--air-surface);
+  position: relative;
+  inset: auto;
+}
+#return::before {
+  transition:
+    background-color var(--response),
+    box-shadow var(--response);
+}
+#return:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+#return:active::before {
+  background-color: color-mix(in srgb, var(--fill) 92%, light-dark(black, white));
+  box-shadow: var(--rim), 0 1px 2px var(--shadow);
+}
+@media (height >= 500px) and (any-pointer: coarse), (height >= 500px) and (width < 768px) {
+  .study-bar {
+    padding-block: max(6px, var(--safe-top)) 6px;
+  }
 }
 iframe {
   border: 0;
@@ -794,6 +837,9 @@ iframe {
   #extras button:hover,
   #launch:hover {
     background: var(--air-surface-hover);
+  }
+  #return:hover:not(:active)::before {
+    background-color: var(--air-surface-hover);
   }
 }
 @media (max-width: 799px), (max-width: 59rem) {
@@ -854,9 +900,6 @@ iframe {
   #description {
     margin: 12px 0 20px;
     min-height: 0;
-  }
-  #demo-title {
-    display: none;
   }
 }
 @media (max-width: 23rem) {

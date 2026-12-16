@@ -12,6 +12,11 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 51 aligns [study navigation](../../design/air/glass-web.md#returning-from-a-full-screen-study)
+with the work below. [Watch Escape dismiss each layer](evidence/air-glass/guide-study.mp4)
+and repeat the [return and recovery checks](validation.md#air-glass-study-navigation)
+after changing dialog focus, header spacing or text scaling.
+
 Review 50 keeps [state tabs beside their preview](../../design/air/glass-web.md#keeping-tabs-with-their-panel).
 Compare [tap and keyboard motion](evidence/air-glass/guide-tabs.mp4)
 and repeat the [state checks](validation.md#air-glass-state-tabs) after

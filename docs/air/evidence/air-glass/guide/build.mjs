@@ -9,9 +9,12 @@ if (!output?.endsWith(".html") || dirname(resolve(output)) === import.meta.dirna
 const data = guideData();
 const art = "data:image/webp;base64," + read("../alpine.webp", "base64");
 const studies = {};
+const returnKey = read("study-return.mjs");
 for (const mode of ["editor", "recovery", "layers", "review", "table", "optics"]) {
   const page = await pack(mode === "editor" ? "" : "--" + mode);
-  studies[mode] = page.replaceAll(art, "$ALPINE");
+  studies[mode] = page
+    .replace("</body>", () => `<script type="module">${returnKey}</script></body>`)
+    .replaceAll(art, "$ALPINE");
 }
 const json = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 const html = read("guide.html")

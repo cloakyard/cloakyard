@@ -21,8 +21,8 @@ const scheme = matchMedia("(prefers-color-scheme: dark)");
 const work = {
   editor: ["Editor", "fields select segments switch slider navigation dialogs canvas"],
   recovery: ["Export recovery", "buttons progress"],
-  review: ["Image review", "choices"],
-  layers: ["Layers", "lists popovers"],
+  review: ["Image review", "choices", "Alpine lake"],
+  layers: ["Layers", "lists popovers", "Alpine postcard"],
   table: ["Table", ""],
   optics: ["Glass", ""],
 };
@@ -440,11 +440,13 @@ for (const [name, delta] of [
   btn.onclick = () => navigate((current + delta + components.length) % components.length, 0);
 }
 // Only start an embedded study when requested. Drop its document on return.
-function launch(id) {
+function launch(id, opener) {
+  if (demo.open) return;
   const iframe = document.createElement("iframe");
   iframe.setAttribute("sandbox", "allow-scripts allow-downloads");
   iframe.title = work[id][0] + " study";
-  $("#demo-title").textContent = iframe.title;
+  // Where the panel already names the task, identify its artwork in the bar.
+  $("#demo-title").textContent = work[id][2] ?? work[id][0];
   // Give the first paint the guide's explicit choices. Leave automatic
   // appearance to the system and keep each example's changes local.
   const page = studies[id].replaceAll("$ALPINE", artwork);
@@ -456,18 +458,47 @@ function launch(id) {
   ].filter(Boolean);
   iframe.srcdoc = page.replace("<html ", `<html ${settings.join(" ")} `);
   demo.append(iframe);
+  const events = new AbortController();
+  const { signal } = events;
+  // Keep the live document mounted and the guide inert until the last frame.
+  // Clean up this frame synchronously so a quick reopen owns a fresh one.
+  const motion = createPresenceMotion(demo, "fade", () => {
+    events.abort();
+    motion.destroy();
+    demo.close();
+    iframe.remove();
+    (opener.hidden ? $("#name") : opener).focus();
+  });
+  const dismiss = (event) => {
+    event?.preventDefault();
+    demo.inert = true;
+    motion.update(false);
+  };
+  $("#return").addEventListener("click", dismiss, { signal });
+  demo.addEventListener("cancel", dismiss, { signal });
+  // The sandbox has an opaque origin. Only the active frame can request a return.
+  window.addEventListener(
+    "message",
+    (event) => {
+      if (event.source === iframe.contentWindow && event.data === "air-guide:return") dismiss();
+    },
+    { signal },
+  );
+  demo.inert = false;
   demo.showModal();
+  motion.update(true);
 }
-trial.onclick = () => launch(study);
-$("#return").onclick = () => demo.close();
-demo.onclose = () => demo.querySelector("iframe")?.remove();
+demo.onkeydown = (event) => {
+  if (event.key === "Escape" && (event.repeat || event.isComposing)) event.preventDefault();
+};
+trial.onclick = () => launch(study, trial);
 const extras = el("div", "");
 extras.id = "extras";
 extras.append(el("h2", "Interactive studies"));
 for (const [id, [name]] of Object.entries(work)) {
   const btn = el("button", name);
   btn.insertAdjacentHTML("beforeend", glyph("open"));
-  btn.onclick = () => launch(id);
+  btn.onclick = () => launch(id, btn);
   extras.append(btn);
 }
 $("footer").before(extras);

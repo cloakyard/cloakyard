@@ -41,6 +41,11 @@ demonstrate input handling, cancellation and return focus.
    label and the current row. Select part of a query and widen the window
    until the sidebar appears. Check [focus and selection](../../docs/air/validation.md#air-glass-component-navigation)
    again on the way back.
+6. Open **Export recovery** and double the text size after the failure.
+   Check the last line of the message above Back and Retry. Tab to
+   Format and scroll back to the message. Compare [both positions in
+   landscape](../../docs/air/evidence/air-glass/guide-study-landscape.webp).
+   The heading and both actions should stay still.
 
 [See the measurements and scope of the checks](../../docs/air/validation.md#air-glass-control-alignment).
 

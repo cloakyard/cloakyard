@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { guideData } from "./source.mjs";
 import { verifyIndex } from "./verify-index.mjs";
+import { verifyStudies } from "./verify-studies.mjs";
 import { controlScale, inspectionSizes } from "../layout.mjs";
 const html = await readFile(process.argv[2], "utf8");
 const { components } = guideData();
@@ -518,6 +519,9 @@ try {
     for (const [name, trigger, result] of trials) {
       const btn = p.locator("#extras").getByRole("button", { name, exact: true });
       await btn.click();
+      await p.getByRole("button", { name: "Back to guide" }).waitFor();
+      const heading = { "Image review": "Alpine lake", Layers: "Alpine postcard" }[name] || name;
+      assert.equal(await p.innerText("#demo-title"), heading);
       const study = p.frameLocator("#demo iframe");
       await checkStudy(study, p, true);
       await study.locator(trigger).first().click();
@@ -553,6 +557,7 @@ try {
   ])
     await checkFinish(width, height, scale);
   await verifyIndex(open);
+  await verifyStudies(open);
   assert.deepEqual(errors, []);
   console.log(
     "Verified",

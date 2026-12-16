@@ -468,6 +468,11 @@ surface cannot receive initial focus.
   background inert through the final frame. Move focus to the chosen
   heading on selection or back to Components on dismissal. Settle
   immediately with reduced motion or forced colours.
+- [Watch a full-screen study return to the guide](../../docs/air/evidence/air-glass/guide-study.mp4).
+  Fade the bar and work together over 180ms in and 160ms out. Reverse
+  from the current opacity on an early return. Keep the guide inert
+  until the study disappears, then restore focus to its opener. With
+  reduced motion or forced colours, make that handoff immediately.
 - While a picker is open, an outside gesture belongs to that picker through
   the final click. Keep that guard even when reduced motion removes the
   list on pointer down. Check the [Export examples](glass-layer-audit.md#where-the-order-breaks). On a
