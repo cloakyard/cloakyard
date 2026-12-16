@@ -194,6 +194,12 @@ on the [packed editor](glass-motion.md#verification). Compare the
   of the grab point, then cancel. Expect 0, +1, −1 and 0 EV. Check the
   number, thumb centre and accessible value. At 200% text on the small
   phone, start a vertical scroll on the bare rail. Keep the draft intact.
+- [Catch a moving slider](glass-motion.md#taking-over-a-slider) during
+  Reset from both directions. Measure the centre before and after
+  pickup, then move a quarter of the rail. Allow half a step for
+  rounding. Cancel and confirm the image returns to zero. Repeat
+  with a mouse or pen at the thumb edge. While holding 1.0 EV, press
+  Right. Neither a late release nor cancellation can undo 1.1 EV.
 - Move 5px while tapping the Preview label. Expect one toggle. Drag the
   switch across the midpoint and back, release on each side and cancel.
   Keep the last confirmed value on interruption.

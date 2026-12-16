@@ -4,7 +4,7 @@ import { motionMilliseconds } from "../../../../../design/air/motion.mjs";
 import { refract } from "./refraction.mjs";
 
 const $ = (selector) => document.querySelector(selector);
-refract(document.querySelectorAll(".glass"));
+refract(document.querySelectorAll(".glass"), { sliders: true });
 const panel = $("#panel"),
   dock = $(".dock"),
   preview = $("#preview");
@@ -171,14 +171,17 @@ function contact(element, start, { capture = true, lift = false } = {}) {
         { capture: true, signal: controller.signal },
       );
     }
-    function end(valid, release) {
+    function detach() {
       controller.abort();
       gesture = undefined;
       phase();
       if (element.hasPointerCapture(id)) element.releasePointerCapture(id);
+    }
+    function end(valid, release) {
+      detach();
       interaction.end(valid, release, owner.horizontal);
     }
-    const owner = { end, element, horizontal: false };
+    const owner = { end, detach, element, horizontal: false };
     gesture = owner;
     // A second finger can turn a drag into a browser gesture. Restore
     // the draft immediately, even before the browser sends pointercancel.
@@ -222,7 +225,11 @@ function contact(element, start, { capture = true, lift = false } = {}) {
       phase("move");
       interaction.move?.(e);
     });
-    on("pointerup", (e) => end(direction(e) !== "scroll", e));
+    on("pointerup", (e) => {
+      const axis = direction(e);
+      if (touch && axis === "edit") owner.horizontal = true;
+      end(axis !== "scroll", e);
+    });
     on("pointercancel", () => end(false));
     on("lostpointercapture", (e) => {
       if (element.contains(e.target)) end(false);
@@ -611,7 +618,20 @@ function level(name, unit, min, max, step = 1) {
       render();
     }
   }
+  const range = box.querySelector(".range");
+  // A native edit supersedes this drag. Its late pointerup or cancel
+  // must never overwrite the newer keyboard or assistive input.
+  box.addEventListener(
+    "input",
+    () => {
+      if (gesture?.element === range) gesture.detach();
+    },
+    true,
+  );
   slider.oninput = () => set(slider.value);
+  slider.onblur = () => {
+    if (gesture?.element === range) cancelGesture();
+  };
   box.addEventListener("focusin", () => rail.removeAttribute("data-reset"));
   number.oninput = () => {
     if (number.value && number.validity.valid) set(number.value, true);
@@ -626,31 +646,47 @@ function level(name, unit, min, max, step = 1) {
     }
   };
   contact(
-    box.querySelector(".range"),
+    range,
     (event) => {
       // Map the painted rail. Ignore the native drag so Escape can cancel
       // even while the pointer is still held. Keyboard input stays native.
       event.preventDefault();
-      slider.focus({ preventScroll: true });
-      const initial = slider.value;
-      const invalidDraft = number.validity.valid ? null : number.value;
+      // Read before focus finishes Reset. Preserve this grip for every
+      // pointer type. Only a press on the bare rail seeks an absolute value.
       const { left, width } = rail.getBoundingClientRect();
       const touch = event.pointerType === "touch";
       const thumb = rail.querySelector(".knob").getBoundingClientRect();
-      const grabbed = touch && event.clientX >= thumb.left && event.clientX <= thumb.right;
+      const grabbed = event.clientX >= thumb.left && event.clientX <= thumb.right;
+      const centre = thumb.left + thumb.width / 2;
+      const catching =
+        grabbed &&
+        rail.hasAttribute("data-reset") &&
+        Math.abs(centre - left - (width * (slider.valueAsNumber - min)) / (max - min)) > 0.1;
+      slider.focus({ preventScroll: true });
+      const initial = slider.value;
+      const invalidDraft = number.validity.valid ? null : number.value;
+      const origin = catching ? min + ((centre - left) / width) * (max - min) : Number(initial);
+      if (catching) {
+        rail.removeAttribute("data-reset");
+        rail.style.setProperty("--p", percent(origin));
+      }
       const move = (e) => {
         const value = grabbed
-          ? Number(initial) + ((e.clientX - event.clientX) / width) * (max - min)
+          ? origin + ((e.clientX - event.clientX) / width) * (max - min)
           : min + clamp((e.clientX - left) / width, 0, 1) * (max - min);
         set(value);
       };
       // Wait for horizontal intent or a complete tap before jumping to a
       // rail position. Starting a scroll must never flash another exposure.
-      if (!touch) move(event);
+      if (!touch && !grabbed) move(event);
       return {
         move,
         end: (valid, e, tracking) => {
-          if (valid) {
+          if (catching && !tracking) {
+            // Touch alone cannot change the value committed by Reset.
+            rail.dataset.reset = "";
+            rail.style.setProperty("--p", percent(initial));
+          } else if (valid) {
             if (!grabbed || tracking) move(e);
           } else {
             if (touch && !tracking) return;

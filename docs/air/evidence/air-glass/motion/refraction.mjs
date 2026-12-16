@@ -7,6 +7,13 @@ function svg(name, attrs) {
   return node;
 }
 
+const thumbBend = 3;
+function thumbOffset(x, half) {
+  // Stay just inside the source. Out-of-bounds samples leave a hard
+  // step across the rail at the rounded ends in Chromium.
+  const reach = Math.min(Math.abs(x) / half, Math.max(0, half - Math.abs(x) - 1) / thumbBend);
+  return 127.5 * (1 + Math.sign(x) * reach);
+}
 function offsets(width, height, radius, scale) {
   const map = document.createElement("canvas");
   map.width = Math.round(width * scale);
@@ -27,6 +34,14 @@ function offsets(width, height, radius, scale) {
       const dx = x - Math.max(-halfX, Math.min(x, halfX));
       const d = Math.sqrt(dx * dx + dy * dy);
       const k = (j * map.width + i) * 4;
+      if (!radius) {
+        // Glassloom's negative bend samples farther out along each
+        // axis. A single normalised map fits every stretched thumb.
+        pixels.data[k] = thumbOffset(x, width / 2);
+        pixels.data[k + 1] = thumbOffset(y, height / 2);
+        pixels.data[k + 3] = 255;
+        continue;
+      }
       let normal = 0;
       if (d > radius - depth) {
         // Glassloom Regular approaches the flat centre with zero slope.
@@ -42,7 +57,7 @@ function offsets(width, height, radius, scale) {
   return map.toDataURL();
 }
 
-export function refract(tools) {
+export function refract(tools, { sliders = false } = {}) {
   if (
     !tools.length ||
     !CSS.supports("backdrop-filter", "blur(4px) url(#lens)") ||
@@ -61,14 +76,19 @@ export function refract(tools) {
   const defs = svg("defs", {});
   root.append(defs);
   document.body.append(root);
-  const layers = Array.from(tools, (tool, i) => ({ tool, id: "air-lens-" + i }));
+  const layers = Array.from(tools, (tool, i) => ({
+    tool,
+    id: "air-lens-" + i,
+    property: "--lens-filter",
+  }));
+  const thumb = { tool: document.documentElement, id: "air-thumb", property: "--thumb-filter" };
   function clear(layer) {
-    layer.tool.style.removeProperty("--lens-filter");
+    layer.tool.style.removeProperty(layer.property);
     layer.filter?.remove();
     layer.key = layer.filter = null;
   }
   function paint(layer) {
-    const { tool, id } = layer;
+    const { tool } = layer;
     const face = getComputedStyle(tool, "::before");
     const w = parseFloat(face.width),
       h = parseFloat(face.height);
@@ -93,6 +113,10 @@ export function refract(tools) {
       Math.max(w, h) * scale > 2048
     )
       return clear(layer);
+    install(layer, w, h, radius, scale);
+  }
+  function install(layer, w, h, radius, scale) {
+    const { tool, id, property } = layer;
     const key = [w, h, radius, scale].join("/");
     if (layer.key === key) return;
     clear(layer);
@@ -119,7 +143,7 @@ export function refract(tools) {
       in2: "offset",
       xChannelSelector: "R",
       yChannelSelector: "G",
-      scale: 2 * Math.min(45, radius),
+      scale: 2 * (radius ? Math.min(45, radius) : thumbBend),
     });
     layer.filter = filter;
     filter.append(image, bend);
@@ -132,7 +156,10 @@ export function refract(tools) {
     ready.decode().then(
       () => {
         if (layer.filter === filter)
-          tool.style.setProperty("--lens-filter", "blur(4px) url(#" + id + ")");
+          tool.style.setProperty(
+            property,
+            (radius ? "blur(4px) " : "blur(0.4px) ") + "url(#" + id + ")",
+          );
       },
       () => {
         if (layer.filter === filter) clear(layer);
@@ -147,6 +174,10 @@ export function refract(tools) {
     frame = requestAnimationFrame(() => {
       frame = 0;
       for (const layer of layers) paint(layer);
+      if (sliders) {
+        if (solid.matches) clear(thumb);
+        else install(thumb, 28, 22, 0, Math.min(devicePixelRatio, 2));
+      }
     });
   }
   const observer = new ResizeObserver(refresh);

@@ -195,6 +195,63 @@ async function run(width, height, colorScheme) {
   const [center, line] = await point(thumb);
   const offset = (await box(rail)).width / 4;
   const value = () => page.inputValue("#Exposure");
+  // Air uses the same grab point for a mouse on a hybrid display.
+  await page.mouse.move(center + 9, line);
+  await page.mouse.down();
+  assert.equal(await value(), "0");
+  await page.mouse.move(center + 9 + offset, line);
+  assert.equal(await value(), "1");
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  assert.equal(await value(), "0");
+
+  // The keyboard replaces a held edit. Neither a late release nor
+  // cancellation can revert the newer value or its image.
+  for (const finish of [release, cancel]) {
+    await down(center, line);
+    await move(center + offset, line);
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await value(), "1.1");
+    const replacement = await image();
+    await move(center - offset, line);
+    await finish();
+    await settle();
+    assert.equal(await value(), "1.1");
+    assert.equal(await page.getAttribute("#Exposure", "aria-valuetext"), "1.1 EV");
+    assert.equal(await image(), replacement);
+    await page.locator("#reset").click();
+    await settle();
+  }
+  // Take over an in-flight Reset from either side. Focus must not snap
+  // the visible thumb to zero, but a cancelled edit still restores zero.
+  for (const sign of [1, -1]) {
+    await page.evaluate((sign) => {
+      const slider = document.querySelector("#Exposure");
+      slider.value = 2 * sign;
+      slider.dispatchEvent(new Event("input"));
+      // Resolve the starting geometry so Reset has a distance to travel.
+      slider.getBoundingClientRect();
+      document.querySelector("#reset").click();
+      for (const a of document.querySelector("#levels").getAnimations({ subtree: true })) {
+        a.pause();
+        a.currentTime = 24;
+      }
+    }, sign);
+    const [caught] = await point(thumb);
+    assert(sign * (caught - center) > 5);
+    await down(caught + 4, line);
+    await settle();
+    assert(Math.abs((await point(thumb))[0] - caught) < 0.1);
+    assert.equal(await value(), "0");
+    await move(caught + 4 - sign * offset, line);
+    const target = caught - sign * offset;
+    assert(Math.abs((await point(thumb))[0] - target) <= offset / 20 + 0.1, "Nearest 0.1 EV");
+    await cancel();
+    await settle();
+    assert.equal(await value(), "0");
+    assert.equal(await image(), adjustedImage);
+    assert(Math.abs((await point(thumb))[0] - center) < 0.1);
+  }
   await down(center + 9, line);
   assert.equal(await value(), "0", "Touching the thumb must not change the draft");
   await move(center + 9, line - 3);

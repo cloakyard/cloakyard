@@ -1,5 +1,43 @@
 # Air refresh — validation evidence
 
+## Air Glass slider control
+
+Review 33 · 16 December 2026 · [Previous and refined](evidence/air-glass/slider.mp4) ·
+[Gesture](../../design/air/glass-motion.md#taking-over-a-slider) ·
+[Material](../../design/air/glass-rendering.md#glass-over-a-rail)
+
+In [review 32](https://github.com/cloakyard/cloakyard/tree/34706a02147e466b258bdbcc3325472fd079205c/docs/air/evidence/air-glass/motion)
+a mouse press 9px right of centre added 0.2 EV at 390 × 844 and
+1280 × 800. The same press now holds zero. Moving a quarter of the rail
+ends at 1.0 EV. Previously, releasing a finger after pressing Right
+reverted 1.1 EV to 1.0 EV. The keyboard edit now survives release and
+cancellation. The comparison pairs Chromium frames at 390 × 844 and 3×,
+with holds for inspection. Its 213 frames play at 24 fps. Values come
+from the range's accessible text.
+
+The [touch replay](evidence/air-glass/motion/touch.mjs) caught Reset
+24ms into its 180ms return from either side. At 320 × 568, 390 × 844,
+768 × 1024 and 1024 × 768 in both appearances the centre stayed within
+0.1px on pickup. The next movement reached the nearest step. Cancel
+restored the original image. Simulated pen drags on Exposure, Contrast,
+Saturation, Hue and Quality also preserved the edge grip and recovered on
+Escape at 390, 820, 1280 and 1600px wide.
+
+The [material check](evidence/air-glass/motion/feedback.mjs) compared
+the held switch and slider body and edge colours. The
+[optical check](evidence/air-glass/motion/verify-optics.mjs) captured the
+whole thumb at 4×, then sampled a column 4px right of centre. At half
+the red-channel difference between the rail and its surroundings,
+displacement reduced the visible span from 5 to 3.75 CSS px in light
+and from 4.5 to 3.25 in dark. Both use the same 5px rail and the same
+0.4px blur. The thumb bounds stayed fixed. The solid preferences kept
+the thumb opaque without stretch or displacement.
+
+All 15 optical plates matched the repository byte for byte using
+[Glassloom `dev` at `a876f70`](https://github.com/cloakyard/glassloom/tree/a876f7007815ea9579661e6d616e47f48163f652).
+These are local Chromium results. Physical touch and stylus, Safari
+and Firefox still need separate verification.
+
 ## Air Glass switch pickup
 
 Review 32 · 16 December 2026 · [Previous and refined](evidence/air-glass/pickup.mp4) ·

@@ -38,7 +38,7 @@ async function ready(p, selector = "#lens") {
   );
   await frame(p);
 }
-// Only the test fixture reads pixels, from screenshots of the 76 × 72 lens.
+// Only the test fixture reads pixels, from browser screenshots.
 async function difference(p, scale, first, second) {
   return p.evaluate(
     async ([d, ...captures]) => {
@@ -252,6 +252,56 @@ async function checkEditor() {
   assert.equal(await p.textContent('.dock [aria-checked="true"]'), "Mono");
   await p.close();
 }
+// Measure a cross-section through the unfilled rail. Compare the very
+// same lifted thumb and blur with the displacement disabled.
+async function checkThumb(theme) {
+  const scale = 4;
+  const p = await open(editor, theme, scale, 390, 844);
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await p.tap("#adjust");
+  await p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  const selector = "#Exposure + .rail .knob";
+  const thumb = p.locator(selector);
+  const { x, y, width, height } = await thumb.boundingBox();
+  const cx = x + width / 2,
+    cy = y + height / 2;
+  await p.mouse.move(cx, cy);
+  await p.mouse.down();
+  await ready(p, selector);
+  await p.waitForSelector(".range[data-contact=hold]");
+  await p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  // Include the whole lens in the capture. A one-column screenshot can
+  // clip the backdrop the displacement filter needs to sample.
+  const clip = { x: Math.round(cx) - 25, y: Math.round(cy) - 15, width: 50, height: 30 };
+  async function thickness() {
+    const capture = await p.screenshot({ clip });
+    return p.evaluate(
+      async ([src, d]) => {
+        const img = new Image();
+        img.src = "data:image/png;base64," + src;
+        await img.decode();
+        const ctx = document.createElement("canvas").getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        const pixels = ctx.getImageData(29 * d, 9 * d, 1, 12 * d).data;
+        const red = Array.from({ length: 12 * d }, (_, i) => pixels[4 * i]);
+        const centre = red[6 * d],
+          edge = (red[0] + red.at(-1)) / 2;
+        if (Math.abs(centre - edge) < 20) throw new Error("Rail disappeared under the thumb");
+        return red.filter((v) => (v - edge) / (centre - edge) >= 0.5).length / d;
+      },
+      [capture.toString("base64"), scale],
+    );
+  }
+  const bent = await thickness();
+  await p.addStyleTag({ content: ".range { --thumb-filter: blur(0.4px) }" });
+  await frame(p);
+  const flat = await thickness();
+  console.log(theme, "rail height at 4× in CSS px", { flat, bent });
+  assert(bent >= 3 && bent < flat && Math.abs(flat - 5) <= 0.5);
+  assert.deepEqual(await thumb.boundingBox(), { x, y, width, height });
+  await p.mouse.up();
+  await p.close();
+}
 async function fallback() {
   const p = await open(optics, "dark", 2, 390, 844);
   await ready(p);
@@ -279,6 +329,7 @@ async function fallback() {
 try {
   for (const theme of ["light", "dark"]) for (const scale of [1, 2]) await compare(theme, scale);
   await checkEditor();
+  for (const theme of ["light", "dark"]) await checkThumb(theme);
   await fallback();
   assert.deepEqual(errors, []);
   console.log(

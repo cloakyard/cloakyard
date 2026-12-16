@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 32 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 33 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -528,8 +528,9 @@ Compare [the same actions on phone, tablet and laptop](glass-coverage.md#control
   Returning to the start side makes no change. Keep the thumb within the track.
   If saving fails, restore the confirmed value and offer retry.
 - **Continuous ranges** update the preview and accessible value as the user
-  moves. A finger can grab either edge of the thumb without changing its
-  value. A tap on the bare rail seeks on release. Keep the thumb centred
+  moves. A finger, pen or mouse can [grab either edge](glass-motion.md#taking-over-a-slider)
+  without changing the value. A newer keyboard edit takes priority over
+  an unfinished drag. A tap on the bare rail seeks on release. Keep the thumb centred
   on the value. Draw signed fill from zero and
   unsigned fill from the minimum. For an asymmetric signed range, locate zero at
   `(0 − min) / (max − min)`. Preserve min, max, step, units, arrows, Home/End

@@ -170,6 +170,30 @@ async function checkEditor(page) {
   const thumb = await rail.locator(".knob").boundingBox();
   assert(Math.abs(thumb.x + thumb.width / 2 - bounds.x - bounds.width * 0.75) < 0.1);
   await page.mouse.up();
+  // The lifted slider and switch have the same translucent face and
+  // contour. Only the slider bends its backing, only while held.
+  await page.mouse.move(thumb.x + thumb.width / 2 + 9, thumb.y + thumb.height / 2);
+  await page.mouse.down();
+  assert.equal(await page.inputValue("#Exposure"), "1");
+  const material = () =>
+    page.evaluate(() => {
+      const style = getComputedStyle(document.querySelector("#Exposure + .rail .knob"), "::before");
+      return [style.backgroundColor, style.borderTopColor, style.backdropFilter];
+    });
+  await page.waitForSelector(".range[data-contact=hold]");
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  const held = await material();
+  assert(held[2].includes("#air-thumb"));
+  await page.mouse.up();
+  assert.equal((await material())[2], "none");
+  await page.locator("#preview").evaluate((el) => (el.dataset.contact = "hold"));
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  const lifted = await page.locator(".track .knob").evaluate((el) => {
+    const style = getComputedStyle(el, "::before");
+    return [style.backgroundColor, style.borderTopColor, style.backdropFilter];
+  });
+  assert.deepEqual(lifted, [held[0], held[1], "none"]);
+  await page.locator("#preview").evaluate((el) => delete el.dataset.contact);
 }
 
 async function checkReview(page, scale) {

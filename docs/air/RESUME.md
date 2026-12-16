@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 33 extends the switch finish to [all five sliders](evidence/air-glass/slider.mp4).
+Review the [grab and interruption rules](../../design/air/glass-motion.md#taking-over-a-slider),
+[rail optics](../../design/air/glass-rendering.md#glass-over-a-rail)
+and [measurements](validation.md#air-glass-slider-control). The web study
+keeps a newer keyboard edit when an earlier finger lifts. Physical
+devices and production adoption remain open.
+
 Review 32 keeps the [Preview switch](evidence/air-glass/pickup.mp4) under
 the finger, including when the user catches a moving thumb. See the
 [gesture](../../design/air/glass-motion.md#picking-up-a-switch),

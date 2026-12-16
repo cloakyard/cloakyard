@@ -238,6 +238,31 @@ At 70% opacity, compositing the secondary text over those same limiting
 backgrounds gives only 2.99:1 in light mode and 4.09:1 in dark mode.
 The study now changes the selected face and leaves the unit at full opacity.
 
+## Glass over a rail
+
+Use the same lifted face on a slider and a [switch](#switch-in-motion).
+At rest the slider has a solid centre and accent outline. Over 120ms
+the centre clears to 38% `surface` and the accent gives way to the
+contrasting rim. Keep the value, label, focus ring and hit area still.
+
+Look at the zero tick in the [slider comparison](../../docs/air/evidence/air-glass/slider.mp4).
+The tick and rail look a little smaller through the glass. Glassloom
+[paints a separate slider lens](https://github.com/cloakyard/glassloom/blob/a876f7007815ea9579661e6d616e47f48163f652/crates/glassloom/src/slider.rs#L43-L65).
+Its [negative bend](https://github.com/cloakyard/glassloom/blob/a876f7007815ea9579661e6d616e47f48163f652/shaders/glass.wgsl#L324-L327)
+samples farther from the centre along each axis.
+
+For the web study, soften the rail by 0.4px before displacement. Use
+the −3px bend from the optical plate. Scale the outward offset on
+each axis by distance from centre divided by the corresponding half
+size. Limit the reach just inside the source so a clipped sample cannot
+leave a step at the rim. One 28 × 22 map at up to 2× serves every
+thumb width. Apply it only under a held slider. Keep the 5px or 6px
+rail and signed fill at their original dimensions.
+
+If the filter is unavailable, keep the translucent face and rim.
+Reduced motion, reduced transparency, increased contrast and forced
+colours use an opaque body without displacement or stretch.
+
 ## Switch in motion
 
 [Glassloom `dev`](https://github.com/cloakyard/glassloom/blob/bab90adc3af20c67c78d833ddb0b3c060d1380e1/crates/glassloom/src/switch.rs#L360-L461)

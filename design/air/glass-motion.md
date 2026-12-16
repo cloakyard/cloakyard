@@ -118,6 +118,37 @@ transparency and increased contrast use opaque faces. Forced colours
 also preserve the system indicator. Check physical touch separately from
 the [browser replays](glass-coverage.md#touch-gesture-checks).
 
+### Taking over a slider
+
+Open **Adjust** and press near either edge of the Exposure thumb. The
+glass lifts. The photo and reading stay still. Try the same grip on
+Contrast, Saturation, Hue or export Quality. All five sliders use the
+[same lens](glass-rendering.md#glass-over-a-rail) and input rules.
+
+[![The dot marks a press near the right edge. Previously Exposure rose to 0.2 EV. In the refined study the thumb stays centred on zero in both themes.](../../docs/air/evidence/air-glass/slider.png)](../../docs/air/evidence/air-glass/slider.mp4)
+
+In the [slowed comparison](../../docs/air/evidence/air-glass/slider.mp4),
+the dot above the rail marks the horizontal contact position. Watch
+the value during three changes of input.
+
+- **Pick up either edge.** Mouse, pen and touch keep the original offset.
+  Pull a quarter of the rail to add 1 EV. Apply the step once to the
+  distance from first contact. Rounding each small movement loses precision.
+- **Change with a key.** Hold at 1.0 EV and press Right once. The native
+  range takes over at 1.1 EV. Release capture and settle the glass.
+  Further motion, release or cancellation from the old contact leaves
+  1.1 EV and the corresponding image intact.
+- **Catch Reset.** Reset commits zero immediately. Catching the thumb
+  during its 180ms return holds the visible thumb and fill together.
+  Start a new drag from that point and round to the nearest step.
+  A press without travel resumes the return. Cancelling restores zero.
+
+Glassloom [separates a directional drag from a tap or scroll](https://github.com/cloakyard/glassloom/blob/a876f7007815ea9579661e6d616e47f48163f652/crates/glassloom/src/touch.rs#L18-L54)
+and [ends the drag when the host supplies a new value](https://github.com/cloakyard/glassloom/blob/a876f7007815ea9579661e6d616e47f48163f652/crates/glassloom/src/slider_control.rs#L250-L264).
+On the web, leave vertical scroll and pinch zoom to the browser. A
+native input event takes priority on its own control. Losing focus
+during an unfinished drag restores the last value that control owned.
+
 ### Picking up a switch
 
 Try **Adjust → Preview**. With Preview on, touch the left edge of the
