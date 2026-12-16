@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 31 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 32 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -522,8 +522,9 @@ Compare [the same actions on phone, tablet and laptop](glass-coverage.md#control
 - **Switches** use a 44×26px track, 20px resting thumb and 18px travel on compact layouts. On larger layouts use 48×28px, 22px and 20px respectively.
   Use `ink-secondary` on `surface-soft` when off and `surface` on `accent` when
   on. Tap, label click or Space toggles once. Let the label tolerate small
-  finger movements. On a horizontal drag starting on the track preview the
-  side under the pointer. Resolve the side from the actual release position.
+  finger movements. [Keep the grab point](glass-motion.md#picking-up-a-switch)
+  on the moving thumb. A drag from the bare track centres it on the pointer.
+  Match the tint to the thumb. On release, choose the side under its centre.
   Returning to the start side makes no change. Keep the thumb within the track.
   If saving fails, restore the confirmed value and offer retry.
 - **Continuous ranges** update the preview and accessible value as the user

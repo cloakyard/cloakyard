@@ -255,6 +255,65 @@ async function run(width, height, colorScheme) {
   }
   const [right] = await point(".track", 0.75),
     [left] = await point(".track", 0.25);
+  const track = await box(".track");
+  const travel = track.width - track.height;
+  const origin = track.x + track.height / 2;
+  async function checkThumb(expected) {
+    const [x] = await point(".track .knob");
+    const tint = await page
+      .locator(".track")
+      .evaluate((el) => Number(getComputedStyle(el, "::after").opacity));
+    assert(Math.abs(x - expected) < 0.1, "Keep the switch grab point");
+    assert(
+      Math.abs(tint * travel - (x - origin)) < 0.1,
+      "Switch tint and thumb must move together",
+    );
+  }
+  // Starting 8px in from the centre used to turn a 7px movement into
+  // 15px and switch off the image. Try both an early and a late return.
+  const on = origin + travel;
+  const photo = await image();
+  for (const path of [[7], [7, 14, 7]]) {
+    await down(on - 8, sy);
+    for (const dx of path) {
+      await move(on - 8 - dx, sy);
+      await checkThumb(on - dx);
+      assert.equal(await checked(), "true");
+      assert.equal(await image(), photo, "An uncommitted switch drag changed the image");
+    }
+    await release();
+    await settle();
+    assert.equal(await checked(), "true");
+    await checkThumb(on);
+  }
+  // Grab a tap while its thumb is travelling and cancel the new drag.
+  await page.locator("#preview").evaluate((el) => {
+    el.click();
+    for (const effect of el.querySelector(".track").getAnimations()) {
+      effect.pause();
+      effect.currentTime = 12;
+    }
+  });
+  const [moving] = await point(".track .knob");
+  assert(moving > origin && moving < on);
+  await down(moving + 2, sy);
+  await checkThumb(moving);
+  await move(moving - 5, sy);
+  await checkThumb(moving - 7);
+  await cancel();
+  await settle();
+  assert.equal(await checked(), "false");
+  await checkThumb(origin);
+  // Mirror the pickup in the off position.
+  await down(origin + 8, sy);
+  await move(origin + 15, sy);
+  await checkThumb(origin + 7);
+  await release();
+  await settle();
+  assert.equal(await checked(), "false");
+  await page.tap("#preview");
+  await settle();
+  assert.equal(await checked(), "true");
   await down(right, sy);
   await move(left, sy);
   assert.equal(await checked(), "true");
@@ -270,6 +329,12 @@ async function run(width, height, colorScheme) {
   await move(right, sy);
   await cancel();
   assert.equal(await checked(), "false");
+  await settle();
+  await checkThumb(origin);
+  assert.equal(
+    await page.locator(".track").evaluate((el) => el.style.getPropertyValue("--switch-position")),
+    "",
+  );
 
   const [ex, ey] = await point("#open");
   await down(ex, ey);

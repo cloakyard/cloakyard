@@ -196,8 +196,13 @@ on the [packed editor](glass-motion.md#verification). Compare the
   phone, start a vertical scroll on the bare rail. Keep the draft intact.
 - Move 5px while tapping the Preview label. Expect one toggle. Drag the
   switch across the midpoint and back, release on each side and cancel.
-  Keep the last confirmed value on interruption. Slide off Export before
-  releasing. Check that the dialog stays closed.
+  Keep the last confirmed value on interruption.
+- [Pick up the thumb](glass-motion.md#picking-up-a-switch) 8px towards
+  the middle. Pull 7px, then 14px, then back to 7px. Check the centre
+  and tint at each stop. Release and repeat from the other end. Catch
+  the thumb during a tap, move it 7px and cancel. Expect the last
+  committed photo and value throughout that drag.
+- Slide off Export before releasing. Check that the dialog stays closed.
 
 ### Reordering and recovery
 

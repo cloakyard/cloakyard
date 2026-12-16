@@ -82,7 +82,7 @@ and targets for the current layout.
 | Button  | The 118pt face reaches 134pt on touch. It stays at 118pt with Reduce Motion.                                                    | Keep the face still so adjacent actions never collide. Change its tone and shadow. Activate on one valid click.                           |
 | Picker  | The 75.3pt selection becomes a clear lens about 103pt wide in travel.                                                           | Let the glass clear and travel under the finger. Keep its width equal to one slot. The blue mark identifies the committed choice.         |
 | Slider  | Width goes from 35 to 55.7pt on contact, 58.7pt moving, then 55.7pt held.                                                       | A compact 20px thumb lifts to 24px, reaches 26px in travel and holds at 24px. Keep the rail visible through the lens.                     |
-| Switch  | The [switch study][turn] measures a 37pt resting core and a 58pt lifted rim. [Rust][switch-release] distinguishes tap and drag. | A tap anywhere on the row toggles once. Only a drag starting on the track previews a side. Use the release position for the final choice. |
+| Switch  | The [switch study][turn] measures a 37pt resting core and a 58pt lifted rim. [Rust][switch-release] distinguishes tap and drag. | A tap anywhere on the row toggles once. Only a drag starting on the track previews a side. Choose by thumb centre on release.             |
 
 Use the **actual pointer type** on hybrid devices. A mouse on a touch
 laptop keeps the pointer behaviour. Follow the first clear direction as in
@@ -117,6 +117,32 @@ selection. Keep direct editing and immediate state changes. Reduced
 transparency and increased contrast use opaque faces. Forced colours
 also preserve the system indicator. Check physical touch separately from
 the [browser replays](glass-coverage.md#touch-gesture-checks).
+
+### Picking up a switch
+
+Try **Adjust → Preview**. With Preview on, touch the left edge of the
+thumb and pull gently to the left. Watch the dot in the
+[slowed comparison](../../docs/air/evidence/air-glass/pickup.mp4).
+It marks the same contact in both studies. The top row shows light mode.
+
+[![A 7px pull previously put the centre of the thumb under the dot. The refined thumb keeps the dot near its left edge and the track dims as it moves.](../../docs/air/evidence/air-glass/pickup.png)](../../docs/air/evidence/air-glass/pickup.mp4)
+
+1. **Pick up.** Measure the distance from the pointer to the visible
+   centre on contact, even partway through a tap. Keep this offset for
+   the whole drag. Starting on bare track gives an offset of zero.
+2. **Follow.** Once a horizontal drag starts, move by the distance
+   travelled since contact. Clamp the centre to its two stops. Reverse
+   without easing. The [track tint and rim](glass-rendering.md#switch-in-motion)
+   follow the thumb. Keep the photo and `aria-checked` unchanged.
+3. **Release.** Include the last pointer sample, as in
+   [Glassloom's release handling][release-dev]. Apply the same offset.
+   Choose On at or beyond halfway towards On. Settle over 120ms.
+   Cancellation returns to the last confirmed side. A tap on the row
+   or Space still toggles once.
+
+On a 44px track, the centres are at 13px and 31px. Start at 23px and
+drag to 16px. The old thumb jumped 15px and switched Preview off.
+The refined thumb travels 7px to 24px. Release here and Preview stays on.
 
 ### Switching tabs and presets
 
@@ -187,7 +213,7 @@ label, outline and neighbouring controls still. Never queue a second effect.
 
 | Control            | What to watch                                                                                                                                                                                  | What interrupts it                                                                                                                     |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Preview switch     | On a tap or Space, change the image and accessible state immediately. Ease the thumb, rim and track tint together over 120ms. Keep the rim visible on the first frame.                         | Reverse from the visible position. A drag takes the thumb directly and keeps the confirmed tint until release.                         |
+| Preview switch     | On a tap or Space, change the image and accessible state immediately. Ease the thumb, rim and track tint together over 120ms. Keep the rim visible on the first frame.                         | Reverse from the visible position. During a drag, move the tint with the thumb and commit the value on release.                       |
 | Reset              | Each changed, visible slider returns to its own default in 180ms. On a signed range the fill and thumb meet at zero. Commit numbers, units, accessible values and image together at the start. | A new drag, focus or key press takes over immediately. Skip travel on resize, initial load and draft restoration.                      |
 | Format picker      | Fold the chevron vertically in its fixed box over 120ms as the popup opens or closes. Transfer focus at once.                                                                                  | Escape reverses the fold. Leave the chosen value and check in place while browsing. Keep native pickers native.                        |
 | Checkbox and radio | Show the selected fill and its mark together. A tick or dot can grow from 72% to full size in place over 120ms. Show the mixed dash at full size.                                              | Remove the old mark immediately, including when reversing with the keyboard. Keep one radio selected and leave its outer circle still. |
@@ -444,6 +470,7 @@ with a screen reader, enlarged text, reduced motion and forced colours.
 [scores]: https://github.com/cloakyard/glassloom/blob/51a415bac1aae997d4c859c40ce15944e11f718b/evidence/interaction/ios/results.json
 [strain]: https://github.com/cloakyard/glassloom/blob/51a415bac1aae997d4c859c40ce15944e11f718b/crates/glassloom/src/slider.rs#L87-L130
 [switch-release]: https://github.com/cloakyard/glassloom/blob/51a415bac1aae997d4c859c40ce15944e11f718b/crates/glassloom/src/switch.rs#L175-L204
+[release-dev]: https://github.com/cloakyard/glassloom/blob/bab90adc3af20c67c78d833ddb0b3c060d1380e1/crates/glassloom/src/switch.rs#L182-L205
 [lift]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#slider-lift-recoil-and-release
 [turn]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#switch-reversals-and-reduce-motion
 [sheet]: https://github.com/cloakyard/glassloom/blob/7add2b325de13af44c75ad0f9402b591985ef9b3/docs/research.md#sheet-motion-and-focus

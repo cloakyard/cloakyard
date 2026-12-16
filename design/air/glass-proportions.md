@@ -64,7 +64,9 @@ Hit areas never overlap. Test the outermost pixel, the visible edge, the
 icon and the label. Draw focus around the whole target.
 
 **Alignment.** Leave 3px around the switch thumb, with 18px or 20px of
-centre travel. Reserve 13px or 14px at each end of a slider. The signed
+centre travel. [Measure from the visible centre](glass-motion.md#picking-up-a-switch)
+throughout a drag. The wider pressed rim leaves both stops in place.
+Reserve 13px or 14px at each end of a slider. The signed
 zero tick extends 2px each side of the rail. Leave 12px between a choice
 and its label. Centre the selection mark 2, 3, 4 or 4px above the lower
 edge of its face respectively. Turn the mark vertically for a side rail.

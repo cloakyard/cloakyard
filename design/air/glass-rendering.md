@@ -187,7 +187,7 @@ action and the selected format. The file name sits in a shallow recess.
 
 In the [touch example](glass-motion.md#touch-compared-with-glassloom),
 the selected face takes 32% `surface` over the protected strip during a
-finger drag. The filled thumb takes 38% of its ordinary colour over the
+finger drag. The slider thumb takes 38% of its ordinary colour over the
 track. Both retain their rims. These percentages apply only to the
 moving parts. Leave the strip's backing and the foreground at full
 strength. The optical plates keep their separate shader revision.
@@ -237,6 +237,27 @@ Keep this contrast through a [section change](glass-motion.md#opening-and-interr
 At 70% opacity, compositing the secondary text over those same limiting
 backgrounds gives only 2.99:1 in light mode and 4.09:1 in dark mode.
 The study now changes the selected face and leaves the unit at full opacity.
+
+## Switch in motion
+
+[Glassloom `dev`](https://github.com/cloakyard/glassloom/blob/bab90adc3af20c67c78d833ddb0b3c060d1380e1/crates/glassloom/src/switch.rs#L360-L461)
+lets stretch influence the track tint and draws a rim around the lifted
+thumb. The web study uses the visible position alone for tint. At a
+given point the track looks the same in either direction.
+
+- **Position.** Measure the fraction `t` of the 18px or 20px travel
+  from Off to On. Use `t` for both thumb displacement and accent opacity.
+  Ease this one value over 120ms on tap and release. During a
+  [drag](glass-motion.md#picking-up-a-switch), take it directly from the pointer.
+- **Lift.** A press raises the glass even at a stop. During a tap, raise
+  it through the first quarter of travel, hold it through the middle half
+  and lower it over the last quarter. Use the greater of contact lift
+  and `min(1, 4t, 4(1 − t))`. This keeps the edge visible as the colours cross.
+- **Finish.** At full lift, use 38% `surface` over the track, a 1px
+  dark rim in light mode or pale rim in dark mode and a fine inner
+  reflection. Return to an opaque face at rest. Keep the body opaque
+  for reduced motion, reduced transparency and increased contrast.
+  Forced colours use the system palette.
 
 ## Light on a moving selection
 

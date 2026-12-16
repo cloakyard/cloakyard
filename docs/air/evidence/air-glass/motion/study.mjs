@@ -489,24 +489,33 @@ contact(
     const { left, width, height } = track.getBoundingClientRect();
     const travel = width - height;
     const onTrack = e.clientX >= left && e.clientX <= left + width;
-    function pos(x) {
-      return clamp(x - left - height / 2, 0, travel);
+    const start = left + height / 2;
+    // Pick up the visible thumb, even midway through a previous tap.
+    // Starting on the bare track still aims its centre at the pointer.
+    const thumb = track.querySelector(".knob").getBoundingClientRect();
+    const grabbed = onTrack && e.clientX >= thumb.left && e.clientX <= thumb.right;
+    const grip = grabbed ? e.clientX - (thumb.left + thumb.width / 2) : 0;
+    const position = (x) => clamp((x - grip - start) / travel, 0, 1);
+    function follow(x) {
+      preview.dataset.drag = "";
+      track.style.setProperty("--switch-position", position(x));
     }
+    if (grabbed) follow(e.clientX);
+    const threshold = e.pointerType === "touch" ? 6 : 3;
     return {
       lift: onTrack,
       move: (event) => {
-        if (!dragged && Math.abs(event.clientX - e.clientX) < 3) return;
+        if (!dragged && Math.abs(event.clientX - e.clientX) < threshold) return;
         dragged = true;
-        if (!onTrack) return;
-        preview.dataset.drag = "";
-        track.style.setProperty("--x", pos(event.clientX) + "px");
+        if (onTrack) follow(event.clientX);
       },
       end: (valid, event) => {
         const inside =
           valid && preview.contains(document.elementFromPoint(event.clientX, event.clientY));
-        if (inside && dragged && onTrack) setPreview(pos(event.clientX) >= travel / 2);
-        if (!inside) dragged = true;
-        track.style.removeProperty("--x");
+        // The browser may coalesce the last movement with pointerup.
+        dragged ||= !inside || Math.abs(event.clientX - e.clientX) >= threshold;
+        if (inside && dragged && onTrack) setPreview(position(event.clientX) >= 0.5);
+        track.style.removeProperty("--switch-position");
         delete preview.dataset.drag;
       },
     };

@@ -1,5 +1,40 @@
 # Air refresh — validation evidence
 
+## Air Glass switch pickup
+
+Review 32 · 16 December 2026 · [Previous and refined](evidence/air-glass/pickup.mp4) ·
+[Gesture](../../design/air/glass-motion.md#picking-up-a-switch) ·
+[Material](../../design/air/glass-rendering.md#switch-in-motion)
+
+In [review 31](https://github.com/cloakyard/cloakyard/tree/08eae11ffe9c57465c8ce3fe9c5d2ab2f25cf0ea/docs/air/evidence/air-glass/motion),
+starting 8px left of the thumb centre and dragging 7px left moved the
+thumb 15px. The track stayed fully blue and release turned Preview off.
+The same drag now moves it 7px. At 11px of 18px travel the accent opacity
+is 0.611. Release keeps Preview on. The comparison uses Chromium at
+390 × 844 and 5× in both themes. The dot marks the pointer. We sampled
+and held frames for inspection, with 194 frames at 24 fps.
+
+The [touch replay](evidence/air-glass/motion/touch.mjs) checked both ends,
+reversal and cancellation in both themes at 320 × 568, 390 × 844,
+768 × 1024 and 1024 × 768. At each stop, the centre and the travel
+implied by tint were within 0.1px of each other. A second gesture caught
+the thumb 12ms into a tap and cancelled without changing the committed
+side. The [feedback check](evidence/air-glass/motion/feedback.mjs) sampled
+the 120ms transition. At 16ms the face had 38% opacity and the rim
+exceeded 75% opacity. Reversal at 24ms preserved both colours and position.
+
+We also inspected the editor through 1600 × 960 and repeated the
+off-centre pull with a mouse. At 390 × 844 the moving body stayed opaque
+under emulated reduced motion, reduced transparency, increased contrast
+and forced colours. Safari, Firefox and physical touch remain open.
+
+The viewport sweep passed 868 combinations and the installed layout
+check passed 62. All 15 optical plates matched the checked-in files byte
+for byte with the [Glassloom shaders at `bab90ad`](https://github.com/cloakyard/glassloom/tree/bab90adc3af20c67c78d833ddb0b3c060d1380e1).
+The switch motion is confined to the interactive study. We checked the
+ten generated Air 1.11.4 documents in isolation. The separate product
+checkouts still match their own 1.9.1 contract.
+
 ## Air Glass selection in motion
 
 Review 31 · 16 December 2026 · [Previous and refined](evidence/air-glass/scrub.mp4) ·

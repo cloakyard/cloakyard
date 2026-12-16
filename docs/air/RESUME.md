@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 32 keeps the [Preview switch](evidence/air-glass/pickup.mp4) under
+the finger, including when the user catches a moving thumb. See the
+[gesture](../../design/air/glass-motion.md#picking-up-a-switch),
+[finish](../../design/air/glass-rendering.md#switch-in-motion) and
+[browser checks](validation.md#air-glass-switch-pickup). The proposal
+remains in the offline study. Device checks and adoption approval are open.
+
 Review 31 follows [one selection across a gap](evidence/air-glass/scrub.mp4).
 The [gesture rules](../../design/air/glass-motion.md#between-two-choices)
 keep the last preview between enabled neighbours. Check the new

@@ -43,13 +43,34 @@ async function checkEditor(page) {
       thumb = $(".track .knob");
     const x = () => thumb.getBoundingClientRect().left;
     const edge = () => getComputedStyle(thumb, "::before").borderTopColor;
+    const face = () => getComputedStyle(thumb, "::before").backgroundColor;
+    const ctx = document.createElement("canvas").getContext("2d");
+    function alpha(color) {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, 1, 1);
+      return ctx.getImageData(0, 0, 1, 1).data[3] / 255;
+    }
     const start = x();
     const initialEdge = edge();
+    const initialFace = face();
     $("#preview").click();
     sample(track, 0, 120);
-    check(edge() === initialEdge, "Lost switch edge on first frame");
+    check(edge() === initialEdge && face() === initialFace, "Switch jumped on first frame");
+    // Inspect the centre of travel as well as the endpoints. The glass
+    // is translucent here and its edge must still be distinct.
+    sample(track, 16, 120);
+    const amount = Number(getComputedStyle(track, "::after").opacity);
+    check(
+      amount > 0.25 &&
+        amount < 0.75 &&
+        Math.abs(alpha(face()) - 0.38) < 0.01 &&
+        alpha(edge()) > 0.75,
+      "Switch lost its moving rim",
+    );
     sample(track, 24, 120);
     const interruptedEdge = edge();
+    const interruptedFace = face();
     const mid = x(),
       tint = Number(getComputedStyle(track, "::after").opacity);
     const travel = track.offsetWidth - track.offsetHeight;
@@ -62,7 +83,10 @@ async function checkEditor(page) {
     );
     $("#preview").click();
     sample(track, 0, 120);
-    check(edge() === interruptedEdge, "Switch edge jumped on reversal");
+    check(
+      edge() === interruptedEdge && face() === interruptedFace,
+      "Switch finish jumped on reversal",
+    );
     check($("#preview").ariaChecked === "true" && Math.abs(x() - mid) < 0.1, "Interrupted switch");
     for (const effect of track.getAnimations({ subtree: true })) effect.finish();
 

@@ -34,6 +34,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Compare [touch with Glassloom](design/air/glass-motion.md#touch-compared-with-glassloom). Test the slider grab point, a tap with movement, selection reversal, the first tap after a flick and a vertical scroll across an adjustment.
 - [x] Compare [web refraction](design/air/glass-rendering.md#refraction-in-the-browser) with Glassloom `dev`. Test the visible radius, moving backdrop, centre alignment, size limit and solid preferences in Chromium.
 - [x] Keep [selection continuous between neighbours](design/air/glass-motion.md#between-two-choices). Verify the preview, release, reversal, vertical scroll and contrast under the moving edge.
+- [x] Preserve the [switch grab point](design/air/glass-motion.md#picking-up-a-switch) and match the track tint to travel. Check reversal, interruption and release in both themes.
 - [ ] Check backdrop displacement and frame times in Safari, Firefox and installed mobile browsers. Retain the standard blur or solid surface wherever the enhanced path fails.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.
