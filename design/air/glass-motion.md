@@ -408,8 +408,9 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-optics.html --op
 ```
 
 In the [optics comparison](../../docs/air/evidence/air-glass/motion/optics.html),
-move the slider slowly through **Silk**. Compare **Standard blur** with
-**Air Glass**. Check the thin cream band at the
+move the slider slowly through **Silk**. Look at the change from **Air Glass**
+to the sample labelled **With refraction**. Without displacement, compare
+**Solid** with **Air Glass**. Check the thin cream band at the
 upper edge. Switch to **Lake** for fine detail, then **Split** and **Compact**
 to see the bend around a tight corner. Press the appearance button. The
 light and dark samples should turn at the same point. If both controls

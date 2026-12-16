@@ -1,4 +1,4 @@
-/* Side by side, the two samples differ only in the backdrop filter. */
+/* Compare depth on a common shape and background in either rendering path. */
 body {
   padding: max(16px, var(--safe-top)) max(16px, var(--safe-right)) max(16px, var(--safe-bottom))
     max(16px, var(--safe-left));
@@ -100,6 +100,14 @@ figcaption,
 [data-shape="compact"] .glass {
   width: 76px;
   height: 72px;
+}
+[data-compare-solid] figure:first-child .glass::before {
+  background: var(--air-surface);
+  backdrop-filter: none;
+  --glow: inset 0 0 0 1px var(--boundary);
+}
+[data-compare-solid] figure:first-child .glass::after {
+  content: none;
 }
 .pan {
   display: flex;

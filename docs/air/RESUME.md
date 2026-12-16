@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 36 brings the [CSS finish](../../design/air/glass-rendering.md#glass-without-displacement)
+closer to Regular. Compare [Firefox and WebKitGTK](evidence/air-glass/engines.png)
+and the [measured results](validation.md#air-glass-browser-finishes).
+Keep the study's displacement limited to the tested Chromium path.
+Safari, physical devices, frame times and product approval remain open.
+
 Review 35 compares [the browser finish with Glassloom Regular](../../design/air/glass-rendering.md#matching-glassloom-regular).
 The [three floating tools](evidence/air-glass/dock.png) share a reflection
 that follows the scene colour. Use the [matched pixel checks](validation.md#air-glass-reflection)

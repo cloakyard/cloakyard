@@ -425,6 +425,42 @@ above show the actual editor at 3×.
    before feathering by 0.8px. A fractional border alone can snap to
    different widths. Keep the first 4px clear of ink.
 
+## Glass without displacement
+
+Keep the tint, reflection and silhouette consistent when a browser cannot
+bend the background. In the first row the stripe takes a straighter path
+through the two web samples. In the second, compare the brightness of the
+sky and the amount of detail left in the mountains.
+
+![Glassloom Regular with Air tint, Firefox and WebKitGTK on identical curved stripes and lake backgrounds in both themes](../../docs/air/evidence/air-glass/engines.png)
+
+**Check the pixels.** In the [browser comparison](../../docs/air/validation.md#air-glass-browser-finishes)
+Firefox and WebKitGTK accepted the SVG filter and left a sharp, unfiltered
+image behind the labels. The study now starts with the CSS finish on
+supported browsers. It enables the [bend](#refraction-in-the-browser)
+only on Chromium, where the moving split tests show actual displacement.
+This is an explicit limit of the study. A browser name cannot establish
+support on a device. Verify a new renderer before enabling the bend there.
+
+![Phone toolbar and presets before and after. Firefox in light mode above and WebKitGTK in dark mode below](../../docs/air/evidence/air-glass/browser-controls.png)
+
+Use these [CSS settings](../../docs/air/evidence/air-glass/motion/study.css)
+on the toolbar, floating Export button and preset strip.
+
+| Appearance | Backdrop in paint order                                           | Tint at 2–3px | Total from 3px |
+| ---------- | ----------------------------------------------------------------- | ------------: | -------------: |
+| Light      | `blur(2px) contrast(42%) saturate(175%) brightness(143%)`         |           30% |            60% |
+| Dark       | `blur(2px) contrast(48%) saturate(242%) brightness(98%)`          |           34% |            68% |
+
+The filters approximate the [Regular tone response](#how-the-web-study-draws-the-surface).
+Paint the two bands on the filtered backing itself. On WebKitGTK a separate
+translucent layer made the light centre too pale. A second fill inside the
+middle band adds 42.9% light or 51.5% dark over that band. Keep the base
+clip at the border box so the softened colour reaches the outside edge.
+Add a narrow upper and lower reflection and leave the first 4px free of ink.
+The same bounds, focus ring and hit area apply while a map loads, when
+the map budget is exceeded and when the browser returns to solid colours.
+
 ## Refraction in the browser
 
 Watch the cream stripe where it meets the top edge on the right. It turns
@@ -470,7 +506,7 @@ ratios before increasing the strength of the [current reflection](#matching-glas
    reuses the same map. The map contains no artwork and stays out of exports.
 4. **Limit the cost.** Coalesce resize work to one pending animation frame.
    The study caps map resolution at 2×, 2,048 pixels on either axis and
-   160,000 pixels per map. Use ordinary blur while a map loads, when it
+   160,000 pixels per map. Use the [CSS finish](#glass-without-displacement) while a map loads, when it
    exceeds those limits or if the browser cannot build it. Solid preferences
    remove both the filter and the map. There is no idle animation.
 
@@ -487,13 +523,10 @@ blur, reflection and tint fixed.
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Detached tools above a renderer that already owns the backdrop | The measured Regular shape and Air label treatment are the visual target. Keep sampling bounded to the necessary area.                                 |
 | Floating tools in the [web study](#refraction-in-the-browser)  | Mix fine and soft detail, bend once and [light the group](#matching-glassloom-regular). Never sample each child separately.                               |
-| Standard DOM treatment                                         | Use `blur(8px) saturate(135%)` for floating tools and `blur(18px) saturate(120%)` for detached panels. Keep menus, fields and reading surfaces opaque. |
+| Standard DOM treatment                                         | Use the [CSS finish](#glass-without-displacement) for floating tools and `blur(18px) saturate(120%)` for detached panels. Keep menus, fields and reading surfaces opaque. |
 | Opaque UI or uncertain support, cost or contrast               | Keep Air `surface`, `ink` and role-specific separation. The target, indicator, name, focus and behaviour stay identical.                               |
 
-In the [standard blur fallback](../../docs/air/evidence/air-glass/motion/study.css),
-the toolbar has a light or dark base tint of 14% or 20%. A second coat of
-the same flat colour, inset 2px and feathered by 0.8px, adds 55% or 61%.
-The centre reaches 61.3% or 68.8% coverage. Panels use 24% then 90%, leaving
+Detached panels use 24% then 90%, leaving
 7.6% of the scene at the centre. Feather just the flat colour by 1.4px at
 a 3px inset. A docked sheet blends down from its top edge over 6px so
 the attached sides and bottom have no seam. Keep the menu interior opaque.
@@ -554,6 +587,14 @@ node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-regular 
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/verify-finish.mjs /tmp/air-glass-motion.html /tmp/air-regular
 ```
+
+Append `--css` to the last command to exercise an unrecognised browser
+identity in Chromium. To check another engine, append `--fixtures` instead.
+Open the resulting `light.html` and `dark.html` in a 900 × 680px viewport
+at 2×. Capture the composited content after the controls settle. Save the
+top-left 1024 × 512 device pixels as `capture-light.png` and `capture-dark.png`
+in the same directory. Run the last command with `--captures` to score them.
+Check that the capture includes backdrop effects before trusting the result.
 
 The default run prints the measurements as JSON and writes `material.png`,
 `labels.png`, `split.png`, `editor.webp`, `states.png`, `family.webp`,

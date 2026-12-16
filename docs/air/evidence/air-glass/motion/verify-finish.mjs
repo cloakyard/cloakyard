@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 const [, , study, dir] = process.argv;
+const css = process.argv.includes("--css");
+const fixture = process.argv.includes("--fixtures");
+const captures = process.argv.includes("--captures");
 assert(study && dir, "Pass the packed editor and the output of render.mjs --calibrate");
 const editor = await readFile(study, "utf8");
 const load = (name) => readFile(join(dir, name + ".png"), "base64");
@@ -10,6 +13,18 @@ const names = ["silk", "split", "grey", "lake"];
 const board = `<div id="board" style="position:fixed;inset:0;z-index:99;width:512px;height:256px;isolation:isolate">
 <img style="position:absolute;inset:0;width:100%;height:100%" src="data:image/png;base64,${await load("backdrops")}">
 ${names.map((_, i) => `<div class="glass" style="position:absolute;width:180px;height:52px;--bar-inset:0px;left:${38 + 256 * (i % 2)}px;top:${38 + 128 * (i >> 1)}px"></div>`).join("")}</div>`;
+const html = editor.replace("<body>", () => "<body>" + board);
+// Other engines can report a computed filter without painting it. Export
+// the same fixture for an external capture of the composited window.
+if (fixture) {
+  for (const theme of ["light", "dark"]) {
+    await writeFile(
+      join(dir, theme + ".html"),
+      html.replace("<html ", `<html data-air-theme="${theme}" `),
+    );
+  }
+  process.exit(0);
+}
 const { chromium } = (await import(process.env.PLAYWRIGHT_MODULE || "playwright")).default;
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH,
@@ -25,13 +40,18 @@ try {
       viewport: { width: 900, height: 680 },
       offline: true,
     });
-    await p.setContent(editor.replace("<body>", () => "<body>" + board));
+    if (css)
+      await p.evaluate(() => {
+        Object.defineProperty(navigator, "userAgentData", { value: undefined });
+        Object.defineProperty(navigator, "userAgent", { value: "Unverified engine" });
+      });
+    await p.setContent(html);
     await p.waitForFunction(
-      () =>
+      (soft) =>
         [...document.querySelectorAll("#board .glass")].every((el) =>
-          getComputedStyle(el, "::before").backdropFilter.includes("url("),
+          getComputedStyle(el, "::before").backdropFilter.includes(soft ? "contrast(" : "url("),
         ),
-      null,
+      css,
       { timeout: 5000 },
     );
     const capture = async () => {
@@ -42,7 +62,8 @@ try {
       return p.screenshot({ clip: { x: 0, y: 0, width: 512, height: 256 } });
     };
     const snap = await capture();
-    await writeFile(join(dir, "web-" + theme + ".png"), snap);
+    if (css) assert.equal(await p.locator("feImage").count(), 0, "No unused maps");
+    await writeFile(join(dir, (css ? "css-" : "web-") + theme + ".png"), snap);
     if (theme === "light") {
       await p.locator("#theme").evaluate((button) => button.click());
       switched = await capture();
@@ -93,17 +114,25 @@ try {
         });
         return { scores, referenceStep: step(a), webStep: step(b) };
       },
-      { target: await load(theme), actual: snap.toString("base64"), names },
+      {
+        target: await load(theme),
+        actual: captures ? await load("capture-" + theme) : snap.toString("base64"),
+        names,
+      },
     );
     await p.close();
     console.log(theme, scores, { referenceStep, webStep });
-    assert(
-      referenceStep > 10 && Math.abs(referenceStep - webStep) <= 5,
-      "The narrow transition across the split should survive the blur",
-    );
+    if (css || captures) {
+      assert(webStep >= 8 && webStep <= 50, "Soften the split without losing it");
+    } else {
+      assert(
+        referenceStep > 10 && Math.abs(referenceStep - webStep) <= 5,
+        "The narrow transition across the split should survive the blur",
+      );
+    }
     for (const { scene, rim, face } of scores) {
       assert(
-        rim < 10 && face < 3,
+        css || captures ? rim < 21 && face < 5 : rim < 10 && face < 3,
         theme + " " + scene + " differs from Glassloom Regular with the Air finish",
       );
     }

@@ -85,8 +85,16 @@ function regular(filter, dark) {
 }
 
 export function refract(tools, { sliders = false } = {}) {
+  // In the WebKitGTK and Firefox fixtures url() parses and computes, but
+  // the backdrop passes through unchanged. Keep this study's enhancement
+  // limited to the engine verified by the moving split. Local files and
+  // offline test documents may have no client hints.
+  const chromium =
+    navigator.userAgentData?.brands.some(({ brand }) => brand === "Chromium") ??
+    /\b(?:HeadlessChrome|Chrome|Chromium)\/\d+/.test(navigator.userAgent);
   if (
     !tools.length ||
+    !chromium ||
     !CSS.supports("backdrop-filter", "url(#lens)") ||
     !window.SVGFEDisplacementMapElement ||
     !window.ResizeObserver ||

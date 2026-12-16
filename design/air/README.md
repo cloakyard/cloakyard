@@ -9,6 +9,7 @@ See [the review record](../../docs/air/DESIGN_FREEZE.md).
 **[Air Glass for web](glass-web.md)** is the family direction under review.
 Start with the [paired controls](glass-web.md#one-language-across-the-interface),
 [Glassloom comparison](glass-rendering.md#matching-glassloom-regular),
+[Firefox and WebKitGTK finishes](glass-rendering.md#glass-without-displacement),
 [live refraction](glass-rendering.md#refraction-in-the-browser),
 [touch gestures](glass-motion.md#touch-compared-with-glassloom),
 [choosing from a popup](glass-motion.md#sliding-through-a-picker),

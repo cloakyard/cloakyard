@@ -18,7 +18,7 @@ const browser = await chromium.launch({
   args: ["--disable-background-networking"],
 });
 const errors = [];
-async function specimen(touch, deviceScaleFactor = 1) {
+async function specimen(touch, deviceScaleFactor = 1, css = false) {
   const p = await browser.newPage({
     hasTouch: touch,
     deviceScaleFactor,
@@ -30,6 +30,10 @@ async function specimen(touch, deviceScaleFactor = 1) {
   p.on("request", (r) => {
     if (/^https?:/.test(r.url())) errors.push(r.url());
   });
+  if (css)
+    await p.evaluate(() => {
+      HTMLCanvasElement.prototype.toDataURL = () => "";
+    });
   await p.setContent(html);
   await p.waitForSelector("#Exposure", { state: "attached" });
   return p;
@@ -95,8 +99,8 @@ async function checkSelection(p, selector) {
 }
 
 // Exercise both layers of the live tint against the extremes of an unknown scene.
-async function checkMaterial(width, height, touch, colorScheme) {
-  const p = await specimen(touch, touch ? 2 : 1);
+async function checkMaterial(width, height, touch, colorScheme, css = false) {
+  const p = await specimen(touch, touch ? 2 : 1, css);
   await p.emulateMedia({ reducedMotion: "reduce", colorScheme });
   await p.setViewportSize({ width, height });
   const session = await p.context().newCDPSession(p);
@@ -150,6 +154,11 @@ async function checkMaterial(width, height, touch, colorScheme) {
     );
   };
   const minimum = await measure(clip);
+  if (css)
+    assert.match(
+      await p.locator(".dock").evaluate((el) => getComputedStyle(el, "::before").backdropFilter),
+      /^blur\(2px\) contrast/,
+    );
   assert(minimum >= 4.5, "Preset label contrast");
   if (touch) {
     // At halfway the curved ends of the moving glass cross two labels.
@@ -217,7 +226,7 @@ async function checkMaterial(width, height, touch, colorScheme) {
   console.log(
     width,
     colorScheme,
-    "preset minimum on black and white",
+    css ? "CSS preset minimum on black and white" : "preset minimum on black and white",
     minimum.toFixed(2),
     "pressed Export",
     held.toFixed(2),
@@ -856,6 +865,7 @@ try {
     [1600, 960, false],
   ])
     for (const mode of ["light", "dark"]) await checkMaterial(width, height, touch, mode);
+  for (const mode of ["light", "dark"]) await checkMaterial(390, 844, true, mode, true);
   for (const scale of [1, 2]) await checkPress(scale);
   console.log("Verified resting and pressed face samples against press.png at 1× and 2×.");
   const desktop = await specimen(false),

@@ -1,5 +1,50 @@
 # Air refresh — validation evidence
 
+## Air Glass browser finishes
+
+Review 36 · 16 December 2026 · [Matched surfaces](evidence/air-glass/engines.png) ·
+[Phone controls](evidence/air-glass/browser-controls.png) ·
+[CSS recipe](../../design/air/glass-rendering.md#glass-without-displacement)
+
+Glassloom `dev` at [`aa75b51`](https://github.com/cloakyard/glassloom/tree/aa75b510f447911b256f4d8ac9bdff9f8bc1621f)
+retained the [review 35](#air-glass-reflection) glass shader and copy pass.
+We used the same four input scenes, fixed Air tint, 180 × 52px geometry
+and 2× reference captures. Both browsers accepted `url(#air-lens-0)` on
+the [previous controls](https://github.com/cloakyard/cloakyard/tree/1ea1e10bf8c390e904903815294690ed55855184/docs/air/evidence/air-glass/motion).
+The colour split remained sharp and texture was visible right under the
+labels. The revised controls use a single CSS backing in these engines.
+
+| Engine and appearance       | Rim before | Rim now | Centre before | Centre now |
+| --------------------------- | ---------: | ------: | ------------: | ---------: |
+| Firefox ESR 153.5.1 light   |      45.71 |   10.99 |         19.64 |       1.60 |
+| Firefox ESR 153.5.1 dark    |      25.34 |   13.32 |          6.74 |       1.81 |
+| WebKitGTK 2.52.6 light      |      45.33 |   11.97 |         19.86 |       1.55 |
+| WebKitGTK 2.52.6 dark       |      24.76 |   14.62 |          6.74 |       2.16 |
+
+Values are the mean absolute differences from the reference in 8-bit RGB
+levels. Measure the first 4 CSS px separately from the remaining interior.
+The [check](evidence/air-glass/motion/verify-finish.mjs) allows fewer than
+21 levels at the rim and 5 in the centre per scene for CSS. The split
+must still show a red change of 8–50 levels across 1.5 CSS px. Firefox
+gave 23 and 16. WebKitGTK gave 44 and 32. The stricter Chromium bend
+checks still pass, including the 36 and 17 level reference steps within
+five levels.
+
+We captured composited windows in virtual displays on Linux. The headless
+Firefox screenshot and WebKit view snapshot omitted backdrop effects,
+including a plain CSS blur on the test boundary. Inspect the actual window
+when a capture looks unfiltered. The [reproduction steps](../../design/air/glass-rendering.md#reproduce-the-plates)
+describe the crop and how to score saved images.
+
+At 390 × 844 and 2×, the Export press changed only the painted button in
+both engines and both appearances. The button remained 44px high. In
+Chromium with maps blocked, measured label contrast over black and white
+was at least 5.26:1 at rest, 4.86:1 during preset travel and 4.79:1 on
+held Export. The sweep passed 868 viewport, input and text combinations
+and 62 installed layouts. We also inspected the CSS finish in both themes
+at 320, 390, 820, 1280 and 1600px in Chromium. Safari, mobile hardware
+and delivered frame times remain open.
+
 ## Air Glass reflection
 
 Review 35 · 16 December 2026 · [Matched surfaces](evidence/air-glass/reflection.png) ·

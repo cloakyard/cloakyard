@@ -226,8 +226,8 @@ async function checkEditor() {
   assert(
     await p
       .locator(".dock")
-      .evaluate((el) => getComputedStyle(el, "::before").backdropFilter.startsWith("blur(8px)")),
-    "An oversized three-row group keeps the standard blur",
+      .evaluate((el) => getComputedStyle(el, "::before").backdropFilter.startsWith("blur(2px)")),
+    "An oversized three-row group keeps the CSS finish",
   );
   await p.evaluate(() => document.documentElement.style.removeProperty("font-size"));
   await ready(p, ".dock");
@@ -325,9 +325,10 @@ async function fallback() {
     .locator(".glass")
     .evaluateAll((nodes) => nodes.map((el) => getComputedStyle(el, "::before").backdropFilter));
   assert(
-    filters[0].includes("blur(8px)") && filters[0] === filters[1],
-    "Blocked maps keep standard blur",
+    filters[0] === "none" && filters[1].includes("blur(2px)"),
+    "A blocked map compares a solid control to the CSS finish",
   );
+  assert.deepEqual(await p.locator("figcaption").allTextContents(), ["Solid", "Air Glass"]);
   await p.close();
 }
 try {

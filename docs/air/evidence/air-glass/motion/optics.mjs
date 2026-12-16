@@ -38,12 +38,16 @@ const solid = matchMedia(
 );
 function report() {
   const filter = getComputedStyle(lens, "::before").backdropFilter;
-  document.querySelector("#status").textContent =
-    !filter || filter === "none"
-      ? "Both samples use the solid finish."
-      : filter.includes("url(")
-        ? ""
-        : "Both samples use the standard blur in this browser.";
+  const opaque = !filter || filter === "none";
+  const bent = !opaque && filter.includes("url(");
+  const [first, second] = document.querySelectorAll("figcaption");
+  // Keep a meaningful comparison when displacement is unavailable.
+  main.toggleAttribute("data-compare-solid", !opaque && !bent);
+  first.textContent = bent ? "Air Glass" : "Solid";
+  second.textContent = opaque ? "Solid" : bent ? "With refraction" : "Air Glass";
+  document.querySelector("#status").textContent = opaque
+    ? "Both samples use the solid finish."
+    : "";
 }
 solid.addEventListener("change", report);
 new MutationObserver(report).observe(lens, { attributes: true, attributeFilter: ["style"] });

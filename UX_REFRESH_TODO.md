@@ -38,7 +38,8 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Align the [slider lens and grab point](design/air/glass-motion.md#taking-over-a-slider) with the switch. Check mid-Reset pickup, keyboard takeover and local rail displacement.
 - [x] Check [drag selection in Format](design/air/glass-motion.md#sliding-through-a-picker), keyboard takeover, touch scrolling with enlarged text and the Download button beneath the list.
 - [x] Match the [floating tools to Glassloom Regular](design/air/glass-rendering.md#matching-glassloom-regular). Compare the reflection and centre on four identical backgrounds in light and dark and check label contrast in motion.
-- [ ] Check backdrop displacement and frame times in Safari, Firefox and installed mobile browsers. Retain the standard blur or solid surface wherever the enhanced path fails.
+- [x] Compare the [CSS finish](design/air/glass-rendering.md#glass-without-displacement) on Firefox ESR and WebKitGTK against the same Regular targets. Check the actual composited windows in both themes.
+- [ ] Verify displacement on Safari and installed mobile browsers. Measure frame times on devices across engines. Keep the CSS or solid surface wherever displacement fails.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.
