@@ -39,7 +39,7 @@ The separate Glass study compares material and refraction across families.
 | File intake | File intake | Drop a PDF, then a photo. Check the name, size and preview. Test queues and batch cancellation in the product. |
 | Rich writing | Illustration | Cancel a link edit and check the text selection and undo history. |
 | Drawing & signatures | Illustration | Undo Clear and compare the exported strokes and transparency. |
-| Colour & levels | Illustration | Enter a partial hex value and check the last valid swatch and alpha. |
+| Colour & levels | Colour picker | Sample the image, change opacity, then type a partial hex value. Check the last valid swatch and Undo. Test curves and levels in the product. |
 | Canvas & document | Editor | Compare the image with Preview off and on. Check zoom anchors and handles in the product. |
 | Search & libraries | Illustration | Clear an empty search while an earlier request is still pending. |
 | Privacy & recovery | Illustration | Decline the download and check that local editing stays available. |

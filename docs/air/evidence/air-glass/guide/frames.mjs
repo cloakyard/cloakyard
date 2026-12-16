@@ -205,14 +205,18 @@ export function frame(id, s) {
           ) +
           row(s === 1 ? "Undo clear" : "Clear", glyph(s === 1 ? "update" : "close")),
       );
-    case "colour":
+    case "colour": {
+      const ink = s === 2 ? "#207461" : "#3058AD";
+      const value = `<i class="swatch"></i>${s === 1 ? "#20" : ink}`;
       return example(
         heading("Stroke colour") +
-          `<div class="swatch" style="background:${s === 2 ? "#207461" : "#3058ad"}"></div>` +
-          well("Hex colour", pick("#3058AD", "#20", "#207461"), note("100%"), s === 1) +
-          (s === 1 ? note("Enter six digits.") : ""),
-        "solid",
+          `<div style="--ink:${ink}"><div class="cap">Opacity${note("75%")}</div>
+            <div class="range"><span class="rail" style="--p:75%"><span class="knob"></span></span></div>
+            ${well("Hex colour", value, "", s === 1)}</div>` +
+          (s === 1 ? note("Use six hex digits, such as #3058AD.") : ""),
+        "solid colour",
       );
+    }
     case "canvas":
       return example(
         tabs(["Fit", "150%", "Compare"], s, s === 0 ? 0 : 1) +

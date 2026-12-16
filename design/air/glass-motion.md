@@ -452,6 +452,15 @@ the same editor as a tap. Show the permitted range beside the field.
 Refresh that range on resize. Leave an invalid draft editable and
 return focus to the grip after Apply or Cancel.
 
+### Sampling a colour
+
+[Follow the point](../../docs/air/evidence/air-glass/colour.mp4).
+Use the full-screen fade for the sampler. Update the crosshair, loupe
+and hex reading in the same input event. Never ease the coordinate,
+wheel position, gradient or swatch towards a previous sample. Only the
+rim of the moving control responds to contact. Return the original
+value on cancellation. Keep opacity independent of the sample.
+
 ### Opening and interruption
 
 Follow the [layer order](glass-layers.md#when-layers-change) for the full
@@ -546,8 +555,9 @@ The table defines the intended behaviour. The examples below exercise a subset.
 ## Try the study
 
 The [offline component guide](glass-states.md#review-the-examples)
-includes the editor, export recovery, image review, layers, table, glass
-and file intake studies. Open a study to try a gesture in the [selected finish](glass-rendering.md#switching-between-glass-and-solid).
+includes the editor, export recovery, image review, layers, table, glass,
+file intake and colour picker studies. Open a study to try a gesture in
+the [selected finish](glass-rendering.md#switching-between-glass-and-solid).
 **Back to guide** closes the study, returns focus to its opener and
 restores the same reference state.
 
@@ -563,7 +573,14 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-layers.html --la
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-optics.html --optics
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-table.html --table
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-intake.html --intake
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-colour.html --colour
 ```
+
+In [Colour picker](glass-web.md#choosing-a-colour), choose **Sample image**.
+Tap a point or use the arrow keys to move one source pixel. Hold Shift
+for ten. Press Enter to apply. Change Opacity and try an incomplete
+hex value. Escape restores the previous colour. Open **Hue & saturation**
+to choose either value without dragging the wheel.
 
 In [File intake](../../docs/air/evidence/air-glass/motion/intake.html),
 drop a PDF on the lake and open Preview. Close it, choose a local image,
@@ -650,6 +667,8 @@ The [guide verification](glass-states.md#review-the-examples) runs the
 [file checks](../../docs/air/evidence/air-glass/guide/verify-intake.mjs)
 inside the study frame. This includes the height of the guide bar and
 the Escape handoff from Preview to File intake to the guide.
+It also runs the [colour checks](../../docs/air/evidence/air-glass/guide/verify-colour.mjs)
+against a separate decode of the picture.
 
 The [focus check](../../docs/air/evidence/air-glass/motion/verify-focus.mjs)
 samples the outline on all four sides at 2×. It pauses a keyboard change

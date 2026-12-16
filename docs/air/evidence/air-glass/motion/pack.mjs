@@ -8,18 +8,21 @@ const moduleURL = (source) =>
 const timing = moduleURL(await read(air + "motion.mjs"));
 export const presence = moduleURL((await read(air + "presence.mjs")).replace("./motion.mjs", timing));
 export const hints = moduleURL((await read("hints.mjs")).replace(air + "presence.mjs", presence));
-const modes = ["review", "recovery", "layers", "optics", "table", "intake"];
+const modes = ["review", "recovery", "layers", "optics", "table", "intake", "colour"];
 export async function pack(mode = "") {
   const recovery = mode === "--recovery";
   const example = mode && !recovery ? mode.slice(2) : "study";
-  const script = (await read(example + ".mjs"))
+  const code = await read(example + ".mjs");
+  const script = (example === "colour"
+    ? code.replace(air + "colour.mjs", moduleURL(await read(air + "colour.mjs")))
+    : code)
     .replace("./hints.mjs", hints)
     .replace("./refraction.mjs", moduleURL(await read("refraction.mjs")))
     .replace(air + "motion.mjs", timing)
     .replace(air + "presence.mjs", presence);
   const tokens = await read(air + "air.css"),
     css = await read("study.css");
-  const extra = ["layers", "optics", "table", "intake"].includes(example)
+  const extra = ["layers", "optics", "table", "intake", "colour"].includes(example)
     ? await read(example + ".css")
     : "";
   const html = (await read(example === "study" ? "index.html" : example + ".html"))

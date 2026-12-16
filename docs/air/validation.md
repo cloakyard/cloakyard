@@ -1,5 +1,46 @@
 # Air refresh — validation evidence
 
+## Air Glass colour picker
+
+Review 54 · 16 December 2026 · [Light and dark](evidence/air-glass/colour.webp) ·
+[Landscape](evidence/air-glass/colour-landscape.webp) ·
+[Sampling and Undo](evidence/air-glass/colour.mp4) ·
+[Design](../../design/air/glass-web.md#choosing-a-colour)
+
+The first short layouts clipped the wheel and left little room for
+the slider values. In the 740 × 360 guide, both rails and the hex field
+now fit beside the wheel. At 200% text the panel stacks the controls
+and scrolls below its heading. The dark solid thumb now stays light
+over the darkest part of the brightness rail. A correction beside the
+hex label keeps the field in place when both phrases fit.
+
+The [colour checks](evidence/air-glass/guide/verify-colour.mjs) cover
+12 window sizes from 320 × 320 to 1600 × 960, light and dark with
+Solid selected in dark, 100% and 200% text, inspector and sampler.
+The 96 layouts include the guide bar. The [offline guide](../../design/air/glass-states.md#review-the-examples)
+now has eight studies. [Fifteen families](../../design/air/glass-coverage.md#what-the-guide-demonstrates)
+link to working examples and six have illustrations only.
+
+- A separate canvas decoded the same 1800 × 1200 image. The sampler
+  matched the centre, the point after moving ten pixels up and one
+  right, and all four corners. The current sample survived rotation.
+  Escape during a drag restored the previous point. Cancel restored
+  focus to Sample image. Forced colours suppressed the fade.
+- A partial hex entry kept the last valid swatch. A valid replacement,
+  Undo and Redo kept opacity at 10%. Brightness returned from black to
+  red. A wheel drag starting at black produced cyan and took one Undo
+  to return to black. The hue and saturation ranges worked by keyboard.
+- The recording samples the standalone study every 20ms, with 40ms
+  steps during drags and pauses for reading. Both appearances sampled
+  `#D08C71`. At 63% opacity, entering `#20` left the colour unchanged.
+  Two Undo actions restored opacity, then the starting blue.
+
+This is a Chromium check with simulated input. The study samples its
+bundled sRGB image. Wide-gamut output, device colour management, screen
+reader speech, Safari, physical touch and installed PWAs remain open.
+Product curve and level editors need separate checks. Production Air
+controls are unchanged.
+
 ## Air Glass file intake
 
 Review 53 · 16 December 2026 · [Ready and rejected](evidence/air-glass/intake.webp) ·

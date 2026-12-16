@@ -111,7 +111,7 @@ the guide shows three states without a dedicated working example.
    label on each backing. Expand the size, type, timing, material,
    layer and state tables below the example.
 4. For live interaction, look for **Try** [beside the tabs or below the
-   caption](glass-web.md#keeping-tabs-with-their-panel). All seven examples
+   caption](glass-web.md#keeping-tabs-with-their-panel). All eight examples
    are available under **Interactive studies** at the bottom. Each uses
    the guide’s [chosen appearance](glass-rendering.md#switching-between-glass-and-solid)
    and has its own controls and starting state.
@@ -139,6 +139,8 @@ Check the top of the sheet, Close, Format and Retry against the
 | Lists · Removed | In Layers, remove Emblem, resize, then activate Undo with the keyboard. | Emblem returns to the same position with its selection mark. Focus stays on the persistent Undo button. |
 | File intake · Rejected | Drop a PDF on the photo, open Preview and press Escape. | The current photo and details survive. Focus returns to Preview with the rejection and Browse still available. |
 | File intake · Ready | Drop a second image before the first finishes opening. | Only the most recent choice may change the preview, metadata or announcement. Stop leaves the last accepted image in place. |
+| Colour & levels · Sample | Change opacity. Sample a pixel, rotate the screen and apply. Then Undo. | The point stays on the same source pixel. Apply and Undo both preserve opacity. |
+| Colour & levels · Partial | Enter `#20` and press Enter, then Escape. | The error describes the required digits. The existing swatch survives and Escape restores its hex value. |
 | Buttons · Retry | In Export recovery retry the sample operation, then stop it. | The result from the previous attempt cannot replace the current message or commit the draft. |
 
 The illustrated list uses a temporary inline Undo action. When it

@@ -12,6 +12,14 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 54 adds the [colour picker](../../design/air/glass-web.md#choosing-a-colour).
+Compare the [two appearances](evidence/air-glass/colour.mp4) and
+[landscape](evidence/air-glass/colour-landscape.webp). Repeat the
+[colour checks](validation.md#air-glass-colour-picker) after changing
+the wheel, opacity, loupe, input handling or image scale. Fifteen
+families now link to working interactions. Six still have illustrations
+only. The production refresh still awaits approval.
+
 Review 53 adds [File intake](../../design/air/glass-web.md#replacing-an-image).
 Try a PDF, then a photo. Compare [the two appearances](evidence/air-glass/intake.mp4)
 and [landscape at 200%](evidence/air-glass/intake-zoom.webp). Repeat the

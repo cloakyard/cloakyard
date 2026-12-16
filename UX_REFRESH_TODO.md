@@ -47,7 +47,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Refine [menu fit at 200%](design/air/glass-proportions.md#layer-menu-fit). Keep the name visible through scrolling and verify short labels, keyboard search and changes to the source row.
 - [x] Compare the [shared glass surface](design/air/glass-rendering.md#one-lens-per-surface) with Glassloom and the CSS fallback. Check tinted panels, selected controls, pressed actions, flat grey and moving imagery in both themes.
 - [x] Align [Cancel, Apply and Close](design/air/glass-proportions.md#corner-actions) with the panel and dialog curves. Check mirrored headers, enlarged text, safe areas, press and keyboard focus.
-- [x] Compare [63 states across the 21 component families](design/air/glass-states.md). Check the offline guide at both text sizes and open each of its seven working studies.
+- [x] Compare [63 states across the 21 component families](design/air/glass-states.md). Check the offline guide at both text sizes and open each of its eight working studies.
 - [ ] Verify displacement on Safari and installed mobile browsers. Measure frame times on devices across engines. Keep the CSS or solid surface wherever displacement fails.
 - [x] Align [sheet actions and titles](design/air/glass-proportions.md#corner-actions) with the content gutters. Check the same layout with one or two actions, unequal safe areas and 200% text.
 - [x] Compare [all 21 families at phone scale](docs/air/evidence/air-glass/guide-controls.webp) and check [control alignment](docs/air/validation.md#air-glass-control-alignment) across viewports. Measure visible field heights, touch areas, stacked selection and plain title gutters.
@@ -57,6 +57,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Align [study navigation](design/air/glass-web.md#returning-from-a-full-screen-study) with the work. Check [focus return, interrupted motion and enlarged recovery text](docs/air/validation.md#air-glass-study-navigation) in the offline guide.
 - [x] Map [working examples and illustration-only families](design/air/glass-coverage.md#what-the-guide-demonstrates). Check [icon hints](docs/air/validation.md#air-glass-hints-and-example-coverage) for timing, placement, menu handoff and focus during Undo.
 - [x] Test [image replacement](design/air/glass-web.md#replacing-an-image) through Browse, paste and drop. Check [cancellation, late decoding and 200% text](docs/air/validation.md#air-glass-file-intake).
+- [x] Verify the [colour picker](design/air/glass-web.md#choosing-a-colour) against [decoded source pixels](docs/air/validation.md#air-glass-colour-picker). Check corner samples, partial hex entry, opacity, rotation, cancellation and Undo.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.

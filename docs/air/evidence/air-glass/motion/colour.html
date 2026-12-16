@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Air Glass · Colour picker</title>
+    <link rel="stylesheet" href="../../../../../design/air/air.css" />
+    <link rel="stylesheet" href="./study.css" />
+    <link rel="stylesheet" href="./colour.css" />
+  </head>
+  <body>
+    <main>
+      <img class="art" src="../alpine.webp" alt="Alpine lake" draggable="false" />
+      <button id="sample" class="glass" aria-label="Sample image" aria-haspopup="dialog" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m10 6 8 8m-6-6 5-5a2.8 2.8 0 0 1 4 4l-5 5m-5-3-7 7-1 5 5-1 7-7" />
+        </svg>
+        <span>Sample<span class="suffix"> image</span></span>
+      </button>
+      <section id="inspector" aria-labelledby="title">
+        <div class="heading">
+          <h1 id="title" aria-label="Stroke colour"><span>Stroke </span>colour</h1>
+          <button id="undo" aria-label="Undo" data-hint="Undo colour change" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3" />
+            </svg>
+          </button>
+          <button id="redo" aria-label="Redo" data-hint="Redo colour change" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 4 6 6-6 6m6-6H10a6 6 0 0 0-6 6v3" />
+            </svg>
+          </button>
+        </div>
+        <div id="controls">
+          <div class="air-colour-wheel" aria-hidden="true">
+            <span class="air-colour-wheel__point"></span>
+          </div>
+          <div id="channels"></div>
+          <div id="entry">
+            <label class="caption" for="hex">Hex colour</label>
+            <div class="well">
+              <span id="swatch" aria-hidden="true"></span>
+              <input id="hex" value="#3058AD" autocomplete="off" autocapitalize="characters"
+                spellcheck="false" enterkeyhint="done" aria-describedby="error" />
+            </div>
+            <p id="error" role="alert" hidden>Use six hex digits.</p>
+          </div>
+          <details>
+            <summary>
+              Hue &amp; saturation
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+          </details>
+        </div>
+        <div id="status" class="sr" role="status" aria-atomic="true"></div>
+      </section>
+    </main>
+    <dialog aria-label="Sample image">
+      <div id="bar">
+        <button id="cancel" class="face" aria-label="Cancel sample">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+        </button>
+        <output id="reading" aria-label="Sample colour"></output>
+        <button id="apply" class="face primary" aria-label="Apply sample">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+        </button>
+      </div>
+      <div id="viewport">
+        <div id="image">
+          <canvas id="pixels" tabindex="0" autofocus aria-label="Choose a pixel"
+            aria-describedby="help"></canvas>
+          <span id="aim" aria-hidden="true"></span>
+        </div>
+        <canvas id="loupe" width="132" height="132" aria-hidden="true"></canvas>
+      </div>
+      <p id="help" class="sr">Tap or drag on the picture. Arrow keys move one pixel.
+        Hold Shift for ten. Enter applies the colour. Escape cancels.</p>
+    </dialog>
+    <script type="module" src="./colour.mjs"></script>
+  </body>
+</html>

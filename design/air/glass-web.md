@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 53 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 54 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -667,6 +667,32 @@ contract, shared classes and product-specific variations.
 | AI / privacy / recovery          | [Reading](reading.html), [recovery](recovery.html), [file workflow](files.mjs)           | Keep disclosure, consent, download size, cache state and recovery text opaque. Preserve local data, retry and cancellation. Confirm destructive loss explicitly.                                                                                |
 | PWA / install / update           | [Update notice](update-notice.tsx), [lifecycle](pwa-updates.ts)                          | Share the notice and modal patterns. Distinguish offline, downloading and ready. Protect unsaved work and preserve defer and retry actions.                                                                                                     |
 | Landing / reading / footer       | [Reading shell](reading.html), `.air-page-header`, `.air-page-footer`                    | Keep copy, navigation, links, disclosures and skip targets clear on solid backgrounds. Confine product colours and decorative light to artwork.                                                                                                 |
+
+### Choosing a colour
+
+[![The same colour inspector in light and dark. The left swatch starts at blue. The right shows a colour sampled from the ridge at 63% opacity.](../../docs/air/evidence/air-glass/colour.webp)](../../docs/air/evidence/air-glass/colour.mp4)
+
+**Keep glass over the work and colour on a solid surface.** The
+[Sample image button](glass-rendering.md#one-lens-per-surface) catches
+the ridge behind it. Inside the inspector the wheel stays at full
+brightness. The point and the left half of the swatch show the chosen
+RGB colour. The right half shows how it covers a checkerboard at the
+selected opacity. Keep the buttons and focus ring in the interface palette.
+
+[Watch the selection](../../docs/air/evidence/air-glass/colour.mp4).
+The mountain gives `#D08C71`. Lower opacity to 63%, then type `#20`.
+The field keeps the draft. The wheel, swatch and opacity stay put.
+On Enter or blur, show the correction beside the caption where it fits
+and below the field where it needs a line. Escape restores the last
+committed colour. Undo treats a completed drag as one edit.
+
+In [landscape](../../docs/air/evidence/air-glass/colour-landscape.webp),
+use spare width to place the wheel beside its controls. Keep the
+[exact values](glass-proportions.md#choosing-a-colour) reachable by
+keyboard when the wheel is small. In the sampler, put Close and Apply
+above the whole image. Centre the magnified view on the source pixel.
+The [point and loupe](glass-layers.md#sampling-an-image) never enter the
+sample. Applying a pixel changes RGB and preserves opacity.
 
 ### Replacing an image
 

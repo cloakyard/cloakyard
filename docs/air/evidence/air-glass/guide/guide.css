@@ -461,14 +461,45 @@ body:has(dialog[open]) {
   height: 1px;
   background: var(--panel-rule, var(--edge));
 }
-.paper,
-.swatch {
+.paper {
   padding: 14px;
   background: var(--air-page);
   border-radius: 14px;
 }
+.colour {
+  --checks: repeating-conic-gradient(#bec3cb 0 25%, white 0 50%) 0 0 / 8px 8px;
+}
+.colour .cap,
+.colour .well > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.colour .cap {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.colour .rail {
+  background: linear-gradient(to right, transparent, var(--ink)), var(--checks);
+  box-shadow: 0 0 0 1px var(--air-line-control);
+}
+.colour .knob::before {
+  --solid: #f6faff;
+  --rest-edge: #15203885;
+}
+.colour .rail::before {
+  content: none;
+}
 .swatch {
-  height: 54px;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  outline: 1px solid #72778270;
+  background:
+    linear-gradient(to right, var(--ink) 50%, color-mix(in srgb, var(--ink) 75%, transparent) 50%),
+    var(--checks);
 }
 .ink {
   width: 100%;

@@ -134,6 +134,24 @@ and contain travel at both ends. Moving through commands leaves the
 underlying inspector in place. If the source row scrolls out of reach,
 dismiss the menu and focus More without scrolling the row back.
 
+### Sampling an image
+
+Open [Sample image](glass-web.md#choosing-a-colour) over the inspector.
+Put the whole picture below the command bar so every edge is available.
+Read the unfiltered source at its original resolution. Translate the
+pointer through the displayed image bounds and clamp to the last
+pixel on each axis. Keep this coordinate through rotation.
+
+The target and magnifier ignore pointer input. The study magnifies
+11 × 11 source pixels without smoothing. When the neighbourhood crosses
+an image edge, leave the missing cells blank. Keep the selected pixel
+in the centre square. Move the magnifier below the point when it would
+cross the top edge. Preserve the clear gap around the point.
+
+Escape during contact restores the previous point. Escape again closes
+the sampler and returns focus to Sample image. An uncommitted sample
+never changes the editable hex value or history.
+
 ## When layers change
 
 - **Hints.** Attach one visible [hint](glass-web.md#hints-for-icon-buttons)

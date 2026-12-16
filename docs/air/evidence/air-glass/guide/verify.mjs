@@ -6,6 +6,7 @@ import { verifyIndex } from "./verify-index.mjs";
 import { verifyStudies } from "./verify-studies.mjs";
 import { verifyHints } from "./verify-hints.mjs";
 import { verifyIntake } from "./verify-intake.mjs";
+import { verifyColour } from "./verify-colour.mjs";
 import { controlScale, inspectionSizes } from "../layout.mjs";
 const html = await readFile(process.argv[2], "utf8");
 const { components, work } = guideData();
@@ -127,11 +128,12 @@ function inspect({ components, zoom, scale }) {
         thumb = rect(rail.querySelector(".knob"));
       check(track.height === scale.track && thumb.width === scale.thumb, "rail and thumb");
       check(near(track.left - rect(rail.parentElement).left, scale.travelling / 2), "end reserve");
+      const signed = rail.matches(".signed");
       check(
-        near(thumb.left + thumb.width / 2, track.left + track.width * 0.35),
-        "last valid exposure",
+        near(thumb.left + thumb.width / 2, track.left + track.width * (signed ? 0.35 : 0.75)),
+        signed ? "last valid exposure" : "retained opacity",
       );
-      check(near(px(rail, "height", "::after"), scale.track + 4), "zero tick");
+      if (signed) check(near(px(rail, "height", "::after"), scale.track + 4), "zero tick");
     }
     for (const bar of all(".bar-fill"))
       check(
@@ -520,6 +522,7 @@ try {
       ["Table", "[role=separator]", "dialog[open]"],
       ["Glass", "input[value=lake]", "main[data-scene=lake]"],
       ["File intake", "#expand", "dialog[open]"],
+      ["Colour picker", "#sample", "dialog[open]"],
     ];
     assert.deepEqual(trials.map(([name]) => name), Object.values(work));
     for (const [name, trigger, result] of trials) {
@@ -566,6 +569,7 @@ try {
   await verifyStudies(open);
   await verifyHints(open);
   await verifyIntake(open);
+  await verifyColour(open);
   assert.deepEqual(errors, []);
   console.log(
     "Verified",

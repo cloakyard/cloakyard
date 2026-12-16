@@ -368,6 +368,23 @@ the unfilled edge. The fill contrasts with the remainder at **4.70:1 in
 light and 5.78:1 in dark** in the opaque reference. Retain text, shape
 and position with transparency off.
 
+### Choosing a colour
+
+Start with a 208px [Air wheel](contract.md#colour-selection) when space
+permits. Leave at least the radius of the point outside the disc. Match
+the point to the 20px or 22px slider thumb. Its centre stays on the
+chosen hue and saturation, even at the rim. Use a light and dark
+outline so the point is visible over white, black and saturated colours.
+Separate the 24px split swatch from the editable hex value by 10px.
+
+In a short window, put the readings beside the sliders when at least
+17.5rem is available in the panel. At 27.5rem the wheel can sit in
+its own column. Leave 16px between the two columns. With larger text,
+stack the controls and allow vertical scrolling. Keep the heading and
+history buttons in reach. Use the [same 32px faces on 44px targets](#corner-actions)
+for Cancel and Apply in the sampler. Compare the
+[short layouts](../../docs/air/evidence/air-glass/colour-landscape.webp).
+
 ## Component audit
 
 Read each row alongside the [state checks](glass-coverage.md#component-checks)
