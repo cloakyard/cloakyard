@@ -27,6 +27,11 @@ consistent treatment across tools.
 
 ## One lens per surface
 
+The [component guide](glass-states.md#review-the-examples) uses this
+same panel lens. Compare the glass and solid settings on the same
+example. The material can change while the target, symbol and text
+stay in place.
+
 [![Adjust on the same laptop. The earlier white panel is on the left. On the right the ridge colours the glass behind the tabs and the lake colours the area around Preview.](../../docs/air/evidence/air-glass/liquid-compare.webp)](../../docs/air/evidence/air-glass/liquid-pan.mp4)
 
 **Start with the image.** The [phone recording](../../docs/air/evidence/air-glass/liquid-pan.mp4)

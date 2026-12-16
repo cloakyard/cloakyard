@@ -5,7 +5,8 @@
 **Follow the work through a change of state.** An empty crop tool, an
 unfinished crop and a crop being exported can use the same controls. The
 action, the next focus target and the information that must stay visible
-differ. Use this ledger with the [21 component families](glass-web.md#component-map).
+differ. Use this ledger with the [21 component families](glass-web.md#component-map)
+and [illustrated states](glass-states.md#component-guide).
 
 [Image tools](#cloakimg) · [PDF tools and utilities](#cloakpdf) · [Writing and templates](#cloakresume) · [Sites](#sites-and-recovery) · [Shared interruptions](#shared-interruptions)
 

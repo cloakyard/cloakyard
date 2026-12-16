@@ -1,0 +1,323 @@
+const $ = (sel) => document.querySelector(sel);
+const root = document.documentElement;
+const tabsList = [...document.querySelectorAll("#states button")];
+const library = $("#library"),
+  drawer = $("#drawer"),
+  demo = $("#demo"),
+  search = $("#search");
+const compact = matchMedia("(max-width: 799px), (max-width: 59rem)");
+$(".skip").onclick = (event) => {
+  event.preventDefault();
+  $("#content").focus();
+};
+const scheme = matchMedia("(prefers-color-scheme: dark)");
+
+const work = {
+  editor: ["Editor", "fields select segments switch slider navigation dialogs canvas"],
+  recovery: ["Export recovery", "buttons progress"],
+  review: ["Image review", "choices"],
+  layers: ["Layers", "lists popovers"],
+  table: ["Table", ""],
+  optics: ["Glass", ""],
+};
+const group = (i) =>
+  i < 7 ? "Controls" : i < 11 ? "Navigation & feedback" : i < 18 ? "Workspace" : "App & site";
+function el(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+function grid(title, labels, rows, parent) {
+  const box = el("div", "");
+  box.className = "metrics";
+  box.role = "region";
+  box.tabIndex = 0;
+  box.setAttribute("aria-label", title);
+  const table = el("table", "");
+  table.append(el("caption", title));
+  const head = table.createTHead().insertRow();
+  for (const label of labels) head.append(el("th", label));
+  const body = table.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    values.forEach((value, index) =>
+      row.append(el(index ? "td" : "th", value.replaceAll("`", ""))),
+    );
+  }
+  box.append(table);
+  parent.append(box);
+}
+grid(
+  "Choose the first matching profile",
+  ["Profile", "When to use it", "Example"],
+  profiles,
+  $("#dimensions"),
+);
+grid("Outer corners", ["Shape", "Radius (px)", "Use"], radii, $("#dimensions"));
+grid(
+  "One lens per surface",
+  ["Surface", "Light", "Dark", "Colour source"],
+  materials,
+  $("#materials"),
+);
+grid(
+  "Back to front within one stacking context",
+  ["CSS token", "Level", "Role"],
+  levels,
+  $("#materials"),
+);
+grid(
+  "When states overlap",
+  ["Decision", "Behaviour", "Visible evidence"],
+  priorities,
+  $("#priorities"),
+);
+grid(
+  "Visible size in CSS pixels",
+  ["Part", "Small or short", "Compact", "Touch", "Pointer"],
+  scale,
+  $("#dimensions"),
+);
+grid(
+  "Text roles at the default root size",
+  ["Role", "rem", "Weight", "Leading", "Tracking (em)", "Usage"],
+  type,
+  $("#type"),
+);
+grid("Motion", ["Token", "Duration", "Use"], timing, $("#type"));
+const index = $("#index");
+let navGroup;
+const links = components.map((c, i) => {
+  if (!i || group(i - 1) !== group(i)) {
+    navGroup = el("section", "");
+    navGroup.append(el("h2", group(i)));
+    index.append(navGroup);
+  }
+  const a = el("a", c.title);
+  a.insertAdjacentHTML("afterbegin", glyph(c.id));
+  a.href = "#" + c.id + "/1";
+  a.onclick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    drawer.close();
+    navigate(i, 0, true);
+  };
+  navGroup.append(a);
+  return a;
+});
+function filter() {
+  const words = search.value.trim().toLowerCase().split(/\s+/);
+  let count = 0;
+  links.forEach((a, i) => {
+    const c = components[i];
+    const terms = [c.title, c.family, c.id, c.shape, c.owner, ...c.examples.flat()]
+      .join(" ")
+      .toLowerCase();
+    a.hidden = !words.every((w) => terms.includes(w));
+    if (!a.hidden) count++;
+  });
+  for (const group of index.children) group.hidden = !group.querySelector("a:not([hidden])");
+  $("#no-results").hidden = count !== 0;
+}
+search.oninput = filter;
+$("#clear").onclick = () => {
+  search.value = "";
+  filter();
+  search.focus();
+};
+search.onkeydown = (e) => {
+  const first = index.querySelector("a:not([hidden])");
+  if (e.key === "Enter") first?.click();
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    first?.focus();
+  }
+  if (e.key === "Escape" && search.value) {
+    e.preventDefault();
+    $("#clear").click();
+  }
+};
+function layout() {
+  if (compact.matches) {
+    if (library.parentElement !== drawer) drawer.append(library);
+  } else {
+    drawer.close();
+    $("#shell").prepend(library);
+  }
+}
+layout();
+compact.addEventListener("change", layout);
+$("#hide-index").onclick = () => drawer.close();
+$("#browse").onclick = () => {
+  drawer.showModal();
+  search.focus();
+  search.select();
+};
+drawer.onclick = (e) => {
+  if (e.target === drawer) drawer.close();
+};
+$("#mag").innerHTML = glyph("search");
+$("#hide-index").innerHTML = glyph("close");
+$("#browse").insertAdjacentHTML("afterbegin", glyph("navigation"));
+$("#solid").innerHTML = glyph("lists");
+$("#return").insertAdjacentHTML("afterbegin", glyph("back"));
+function appearance() {
+  const dark = root.dataset.airTheme ? root.dataset.airTheme === "dark" : scheme.matches;
+  $("#mode").innerHTML = glyph(dark ? "light" : "dark");
+  $("#mode").setAttribute("aria-pressed", dark);
+}
+$("#mode").onclick = () => {
+  root.dataset.airTheme = $("#mode").getAttribute("aria-pressed") === "true" ? "light" : "dark";
+  appearance();
+};
+scheme.addEventListener("change", appearance);
+appearance();
+$("#solid").onclick = () =>
+  $("#solid").setAttribute("aria-pressed", root.toggleAttribute("data-solid"));
+
+let current = -1,
+  state = -1,
+  study;
+const path = (i, n) => "#" + components[i].id + "/" + (n + 1);
+function navigate(i, n, focus = false) {
+  if (location.hash !== path(i, n)) {
+    // Local viewers may restrict the History API. Fragment navigation still works.
+    try {
+      history.pushState(null, "", path(i, n));
+    } catch {
+      location.hash = path(i, n);
+    }
+  }
+  show(i, n);
+  if (focus) {
+    window.scrollTo(0, 0);
+    $("#name").focus({ preventScroll: true });
+  }
+}
+function route() {
+  const [key, no] = location.hash.slice(1).split("/");
+  const i = components.findIndex((c) => c.id === key);
+  show(Math.max(0, i), ["1", "2", "3"].includes(no) ? Number(no) - 1 : 0);
+}
+function show(i, n) {
+  const c = components[i];
+  const changed = i !== current;
+  if (changed) {
+    current = i;
+    window.scrollTo(0, 0);
+    links.forEach((a, k) => {
+      if (k === i) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (!compact.matches && !links[i].hidden) links[i].scrollIntoView({ block: "nearest" });
+    document.title = c.title + " · Air Glass";
+    $("#name").textContent = c.title;
+    $("#section").textContent = group(i);
+    $("#summary").textContent = c.summary;
+    $("#num").textContent = i + 1 + " / " + components.length;
+    const specs = [
+      ["Geometry", c.shape, c.measure],
+      [
+        "Typography",
+        "Type at default scale",
+        c.roles
+          .split(", ")
+          .map(
+            (role) =>
+              role +
+              " " +
+              (role === "Title"
+                ? "18–22"
+                : role === "Editable"
+                  ? "14–16"
+                  : Number(type.find((row) => row[0] === role)[1]) * 16) +
+              "px",
+          )
+          .join(" · "),
+      ],
+      ["Motion", c.move, "Keep stable · " + c.stable],
+      ["Layer", c.owner, c.overlap],
+      ["Review", c.check, ""],
+    ];
+    const rules = $("#rules");
+    rules.replaceChildren();
+    for (const [name, value, description] of specs) {
+      const block = el("div", "");
+      block.append(el("h2", name), el("p", value));
+      if (description) block.append(el("p", description));
+      rules.append(block);
+    }
+    tabsList.forEach((tab, j) => {
+      tab.textContent = c.examples[j][0];
+    });
+    study = Object.keys(work).find((k) => work[k][1].split(" ").includes(c.id));
+    $("#launch").hidden = !study;
+    if (study) {
+      $("#launch").textContent = "Try " + work[study][0].toLowerCase();
+      $("#launch").insertAdjacentHTML("beforeend", glyph("open"));
+    }
+  }
+  state = n;
+  const [label, caption] = c.examples[n];
+  tabsList.forEach((tab, j) => {
+    tab.setAttribute("aria-selected", n === j);
+    tab.tabIndex = n === j ? 0 : -1;
+  });
+  $("#states").style.setProperty("--choice", n);
+  $("#description").textContent = caption;
+  $("#case").setAttribute("aria-labelledby", tabsList[n].id);
+  const sample = frame(c.id, n);
+  $("#surface").className = "raised " + sample.kind;
+  $("#surface").innerHTML = sample.content;
+  $("#stage").dataset.scene = c.id;
+  $("#stage").dataset.frame = n;
+  $("#stage").setAttribute("aria-label", c.title + " · " + label + " preview");
+}
+tabsList.forEach((tab, i) => {
+  tab.onclick = () => navigate(current, i);
+  tab.onkeydown = (e) => {
+    const dest = { ArrowRight: (state + 1) % 3, ArrowLeft: (state + 2) % 3, Home: 0, End: 2 }[
+      e.key
+    ];
+    if (dest === undefined) return;
+    e.preventDefault();
+    navigate(current, dest);
+    tabsList[dest].focus();
+  };
+});
+for (const [name, delta] of [
+  ["previous", -1],
+  ["next", 1],
+]) {
+  const btn = $("#" + name);
+  btn.innerHTML = glyph(delta === 1 ? "forward" : "back");
+  btn.onclick = () => navigate((current + delta + components.length) % components.length, 0);
+}
+// Only start an embedded study when requested. Drop its document on return.
+function launch(id) {
+  const iframe = document.createElement("iframe");
+  iframe.setAttribute("sandbox", "allow-scripts allow-downloads");
+  iframe.title = work[id][0] + " study";
+  $("#demo-title").textContent = iframe.title;
+  iframe.srcdoc = studies[id].replaceAll("$ALPINE", artwork);
+  demo.append(iframe);
+  demo.showModal();
+}
+$("#launch").onclick = () => launch(study);
+$("#return").onclick = () => demo.close();
+demo.onclose = () => demo.querySelector("iframe")?.remove();
+const extras = el("div", "");
+extras.id = "extras";
+extras.append(el("h2", "Interactive studies"));
+for (const [id, [name]] of Object.entries(work)) {
+  const btn = el("button", name);
+  btn.insertAdjacentHTML("beforeend", glyph("open"));
+  btn.onclick = () => launch(id);
+  extras.append(btn);
+}
+$("footer").before(extras);
+root.style.setProperty("--picture", "url(" + artwork + ")");
+window.addEventListener("hashchange", route);
+route();
+if (current < 0) show(0, 0);
+refract([$("#surface")]);

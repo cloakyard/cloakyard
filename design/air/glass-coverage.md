@@ -8,6 +8,12 @@ plain background with transparency off. If the button loses its curved face,
 a field looks raised or every item in a rail has its own outline, revise it
 before adding the image.
 
+Use the [component guide](glass-states.md#component-guide) to compare
+three illustrated states per family. Repeat the check with the solid
+surface, then with keyboard focus in the corresponding study or app.
+An illustration documents the target. Only a working control can
+demonstrate input handling, cancellation and return focus.
+
 ## Glass over artwork
 
 Start with the [panel comparison](glass-rendering.md#one-lens-per-surface).

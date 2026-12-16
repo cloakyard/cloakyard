@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 45 adds the [component guide](../../design/air/glass-states.md)
+and [offline studies](../../design/air/glass-states.md#review-the-examples).
+Use the [verification record](validation.md#air-glass-component-guide) to
+distinguish the illustrated cases from tested interactions. Keep the
+shared tables as the source when adding a family or adjusting a rule.
+
 Review 44 aligns [Cancel, Apply and Close](../../design/air/glass-proportions.md#corner-actions)
 with their enclosing curves. Compare the [headers](evidence/air-glass/corner-actions.webp)
 and [focus rings](evidence/air-glass/corner-detail.webp). Repeat the

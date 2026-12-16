@@ -10,6 +10,7 @@ import {
 } from "../docs/air/evidence/air-glass/layout.mjs";
 import { roles } from "../docs/air/evidence/air-glass/typography.mjs";
 import { checkViews } from "./check-air-glass-views.mjs";
+import { guideData, rows } from "../docs/air/evidence/air-glass/guide/source.mjs";
 
 const read = (name) => readFileSync(new URL("../design/air/" + name, import.meta.url), "utf8");
 const coverage = read("glass-coverage.md");
@@ -18,34 +19,15 @@ const motion = read("glass-motion.md");
 const layers = read("glass-layers.md");
 const proportions = read("glass-proportions.md");
 
-// These tables use plain names in their first two columns, without inline pipes.
-function rows(doc, first, second) {
-  const lines = doc.split("\n");
-  const cells = (line) =>
-    line
-      .split("|")
-      .slice(1, -1)
-      .map((s) => s.trim());
-  const start = lines.findIndex((line) => {
-    const [a, b] = cells(line);
-    return a === first && b === second;
-  });
-  assert(start >= 0, "Missing Air table with headers " + first + " and " + second);
-  const result = [];
-  for (let i = start + 2; lines[i]?.startsWith("|"); i++) {
-    const values = cells(lines[i]);
-    assert(
-      values.length === cells(lines[start]).length && values.every(Boolean),
-      "Incomplete row " + lines[i],
-    );
-    result.push(values);
-  }
-  assert(result.length, "Empty " + first + " table");
-  return result;
-}
-
 const names = (table) => table.map(([name]) => name);
 const families = names(rows(read("COMPONENTS.md"), "Component", "Current reference"));
+const guide = guideData();
+assert.equal(guide.components.length, families.length);
+console.log(
+  "Air Glass guide covers",
+  guide.components.flatMap((c) => c.examples).length,
+  "component states.",
+);
 const map = rows(proposal, "Component", "Current Air reference");
 const checks = rows(coverage, "Family", "Air contract");
 assert.deepEqual(names(map), families, "Align the Air Glass map with COMPONENTS.md");

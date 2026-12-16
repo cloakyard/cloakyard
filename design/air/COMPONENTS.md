@@ -6,7 +6,8 @@ pass does not mean product adoption, cross-engine approval or user visual sign-o
 Component coverage must include custom implementations inside every editor.
 
 The [Air Glass component map](glass-web.md#component-map) follows the rows
-below in order. Use the [variant checks](glass-coverage.md#component-checks)
+below in order. Compare the [three states for each family](glass-states.md#component-guide).
+Use the [variant checks](glass-coverage.md#component-checks)
 alongside [layer ownership](glass-layers.md#component-ownership),
 [text roles](glass-web.md#typography) and [motion](glass-motion.md#component-review)
 for each family. Pair them with the [app scenarios](glass-scenarios.md)

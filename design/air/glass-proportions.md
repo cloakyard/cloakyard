@@ -2,7 +2,8 @@
 
 [Web direction](glass-web.md#shared-measurements) · [Motion](glass-motion.md#contact-and-release) · [Component checks](glass-coverage.md) · [Review record](../../docs/air/validation.md#air-glass-adaptive-sizing)
 
-**Keep the photo in view.** Compare the same 390×844 installed window
+Use the [component guide](glass-states.md) to compare each family with
+the sizes below. **Keep the photo in view.** Compare the same 390×844 installed window
 at the same scale. On the right, each value sits beside its slider. The
 Adjust panel uses 298px instead of 376px. The tools above it have a
 40px visible edge and still respond across 44px. For updated header

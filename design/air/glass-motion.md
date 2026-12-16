@@ -510,6 +510,11 @@ The table defines the intended behaviour. The examples below exercise a subset.
 
 ## Try the study
 
+The [offline component guide](glass-states.md#review-the-examples)
+includes the editor, export recovery, image review, layers, table and
+glass studies. Open a study to try a gesture. **Back to guide** closes
+the study and restores the same reference state.
+
 From the repository root, build a local HTML file with Node 24. The file
 includes the sample illustration, Air styles and presence code. Open it in
 a browser. No server, app checkout or network connection is needed to use it.

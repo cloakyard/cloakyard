@@ -7,6 +7,9 @@ Opening Export leaves the adjustment visible but inactive. Opening Format
 gives the list first use of the keyboard and the next outside tap. A phone
 sheet follows exactly the same order.
 
+When ownership changes, follow the [state rules](glass-states.md#when-states-overlap)
+to determine which controls can respond and where focus returns.
+
 ![Exploded view of the study, from the lake image through Adjust, the scrim and Export dialog to the open Format picker.](../../docs/air/evidence/air-glass/layers.webp)
 
 Try the [working example](glass-motion.md#try-the-study). Press Escape once

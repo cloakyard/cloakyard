@@ -7,7 +7,8 @@ evidence remain separate.
 See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
 **[Air Glass for web](glass-web.md)** is the family direction under review.
-Start with the [paired controls](glass-web.md#one-language-across-the-interface),
+Start with the [component guide](glass-states.md),
+[paired controls](glass-web.md#one-language-across-the-interface),
 [Close and Apply geometry](glass-proportions.md#corner-actions),
 [current panel finish](glass-rendering.md#one-lens-per-surface),
 [Glassloom comparison](glass-rendering.md#matching-glassloom-regular),
@@ -59,6 +60,7 @@ They may add domain rules; they may not maintain alternate component designs.
 | [products/](products/)                                                               | Product-specific routes, feature invariants and output exceptions                                                  |
 | [COMPONENTS.md](COMPONENTS.md)                                                       | Component refinement coverage and remaining review gates                                                           |
 | [glass-web.md](glass-web.md)                                                         | Proposed web surfaces, interaction and component rules                                                             |
+| [glass-states.md](glass-states.md)                                                   | How states combine, 63 illustrated cases and a searchable offline guide                                           |
 | [glass-layers.md](glass-layers.md)                                                   | Back-to-front order, modal boundaries, keyboard and pointer ownership across layouts                                |
 | [glass-layer-audit.md](glass-layer-audit.md)                                         | Product observations, reproduction steps and outstanding checks for all 21 families                               |
 | [glass-coverage.md](glass-coverage.md)                                               | Component checks, product variations and the review location for each Air class                                    |

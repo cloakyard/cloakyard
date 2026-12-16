@@ -1,9 +1,11 @@
 # Air Glass for web
 
-**Web design direction · Review 44 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 45 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
+
+[Component guide](glass-states.md) · [When states overlap](glass-states.md#when-states-overlap) · [Try the offline studies](glass-states.md#review-the-examples)
 
 [![The floating Adjust inspector picks up the warm ridge at the top and cool water below. The active preset, tab and actions catch the same narrow highlight.](../../docs/air/evidence/air-glass/liquid-editor.webp)](../../docs/air/evidence/air-glass/liquid-night.webp)
 
@@ -278,7 +280,7 @@ are proposed additions. Product styles continue to consume the family values.
 | Property        | Rule                                                                                                                                                                                                                                                      |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Type            | Follow the [seven text roles](#typography) across themes and input methods. Let text reflow and preserve the minimum target.                                                                                                                              |
-| Icons and space | Lucide at 1.6 stroke, 16–18px action icons. Start with 8px inside, 12px between controls, 24px between tasks and 16px button side padding. On phones use 6px beside units and 4–6px between adjustment rows.                                              |
+| Icons and space | Use 16–18px Lucide icons at 1.6 stroke. [Corner actions](glass-rendering.md#panels-and-button-faces) use 20px symbols at 2.2. Start with 8px inside, 12px between controls, 24px between tasks and 16px button side padding. On phones use 6px beside units and 4–6px between adjustment rows.                                              |
 | Corners         | Use the [corner scale](glass-proportions.md#corner-radii) for checks, rows, fields, popups, panels and dialogs. Round only the upper corners of a sheet. Leave edges attached to the viewport square.                                                     |
 | Targets         | 40px normal. Reserve 32px for dense fine-pointer controls. Provide at least 44×44px on coarse input at every width, including secondary actions. Keep 48px compact editor Cancel and Apply targets. Centre a 32px circular dismiss face in a 44px target. |
 | State colour | Use the [blue glass action](glass-rendering.md#one-lens-per-surface) for the main decision. Keep `action` with `on-action` for opaque mode, `accent` for focus and selection, `paper-accent` on white paper and semantic colours with icons or explicit text. |
@@ -398,6 +400,12 @@ off around the exact value. The label, rail and hit area stay still.
   Never make movement the only way to understand a change.
 
 ## Interaction rules
+
+Use the [state rules](glass-states.md#when-states-overlap) together.
+For example, a layer can stay selected while a different row has
+keyboard focus. A pending action can retain focus while declining
+repeat clicks. A rejected field keeps its draft while the slider
+continues to show the last valid number.
 
 | State                     | Shared response                                                                                                                                                                                      |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -601,12 +609,12 @@ contract, shared classes and product-specific variations.
 
 | Component                        | Current Air reference                                                                    | Air Glass treatment                                                                                                                                                                                                                             |
 | -------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Buttons / icon actions           | [Actions](components.html#action-study), `.air-button`, `.air-icon-button`               | One monochrome primary and a neutral secondary share the lit capsule. Keep tertiary actions quiet. Keep danger explicit and separate. Only a detached tool uses the floating outline. Give icon actions names and unfamiliar ones tooltips.     |
+| Buttons / icon actions           | [Actions](components.html#action-study), `.air-button`, `.air-icon-button`               | Give the primary action a blue glass face. On solid surfaces use the Air action pair. Keep secondary actions neutral and danger explicit. Name icon actions and explain unfamiliar ones.     |
 | Text / multiline fields          | [Fields](components.html#field-study), [compound fields](components.html#compound-study) | Recessed face, continuous 1px boundary, persistent label and one replacement focus contour. Keep clear and stepper actions inside. Reserve a 20px slot beside a precision field for its unit. Preserve caret, composition, undo and validation. |
 | Select                           | [Select](components.html#select-study), [collection picker](collections.tsx)             | A recessed trigger with a reserved chevron opens a raised option list. Keep selection, active option and hover distinct. Preserve form value, typeahead, disabled choices and nesting.                                                          |
 | Checkbox / radio                 | [Choices](components.html#choice-study), `.air-check`                                    | Use a 20 or 22px glyph, 12px gap and 44px label target. Use an accent fill and a surface tick, dot or dash for checked, radio or mixed. Keep native inputs. Group with a legend.                                                                |
 | Segmented choices                | `.air-segments`, `.air-segment`                                                          | Use equal slots, one sliding capsule and a bottom marker. Reserve drag preview for reversible presets. Preserve tab panels, radio groups and spatial grids.                                                                                     |
-| Switch                           | [Switch](components.html#reference-switch), `.air-switch-row`                            | Keep an open label row and a lit thumb in a recessed track. Neutral off, accent on. Position communicates state. Apply the thumb behaviour above.                                                                                               |
+| Switch                           | [Switch](components.html#reference-switch), `.air-switch-row`                            | Keep an open label row and a lit thumb in a recessed track. Neutral off, accent on. Position communicates state. Preserve the saved value during a drag.                                                                                               |
 | Slider / numeric entry           | [Range study](components.html#workspace), `.air-precision-value`                         | Pair the live track and thumb with a tabular value and unit. Preserve the last valid value during incomplete entry. Reset only the intended parameter or clearly labelled group.                                                                |
 | Navigation / tool rail           | `.air-page-nav`, `.air-editor-dock`, `.air-editor-shortcuts`                             | Keep attached bars flush and tabs equal in width. A detached group shares one outline and independent targets. Maintain order, active marker, labelled alternatives and access to overflow actions.                                             |
 | Dialog / sheet                   | [Export dialog](components.html#export-dialog), `.air-modal`, `.air-dismiss`             | One raised surface and shared scrim. Keep title, dismissal and completion reachable around a scrolling body. Preserve the same draft and transaction on compact sheets.                                                                         |

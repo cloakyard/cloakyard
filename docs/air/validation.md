@@ -1,5 +1,40 @@
 # Air refresh — validation evidence
 
+## Air Glass component guide
+
+Review 45 · 16 December 2026 · [Desktop](evidence/air-glass/guide-desktop.webp) ·
+[Tablet](evidence/air-glass/guide-tablet.webp) · [Phones](evidence/air-glass/guide-phone.webp)
+
+The [guide](../../design/air/glass-states.md) brings together the
+component map, measurements, text roles, motion, ownership, state rules
+and review checks. Each of the 21 families has three illustrative frames.
+The primary action is blue on glass and uses Air’s action pair on solid
+surfaces. Ordinary icons and corner symbols now have distinct size rules.
+
+The [browser check](evidence/air-glass/guide/verify.mjs) loaded the packed
+HTML on an intercepted origin in offline Linux Chromium. Direct file
+navigation was blocked by the managed browser. No external resource
+requests were observed.
+
+- **Illustrations.** The sweep visited 63 frames at 20 sizes, including
+  all 14 contract sizes, in both appearances at 100% and 200% text.
+  These 5,040 cases check state identity, targets, equal tab widths,
+  sheet edges, corner positions and horizontal overflow.
+- **Interactions.** At 390px and 1280px, checks exercised search,
+  clearing an empty result, keyboard tab changes, Back, theme and
+  material switches, reduced motion, forced colours and focus return.
+  In the six embedded studies they opened Export, closed recovery,
+  checked all items, opened a layer menu, invoked a table divider and
+  changed the glass background.
+- **Reuse.** All six standalone studies built byte for byte identically
+  before and after exposing their packer to the guide. The contract
+  check validates the family order, state names and illustration coverage.
+
+The frames are visual references. This review does not establish product
+conformance, screen reader behaviour or physical device performance.
+Safari, installed mobile apps and device testing remain open. Shipping
+Air and native controls are unchanged.
+
 ## Air Glass corner actions
 
 Review 44 · 16 December 2026 · [Header comparison](evidence/air-glass/corner-actions.webp) ·
