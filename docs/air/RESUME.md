@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 35 compares [the browser finish with Glassloom Regular](../../design/air/glass-rendering.md#matching-glassloom-regular).
+The [three floating tools](evidence/air-glass/dock.png) share a reflection
+that follows the scene colour. Use the [matched pixel checks](validation.md#air-glass-reflection)
+when changing the material. Physical device checks and approval to refresh
+Air controls remain open.
+
 Review 34 adds [drag selection to Format](evidence/air-glass/picker.mp4).
 See the [gesture rules](../../design/air/glass-motion.md#sliding-through-a-picker)
 and [scroll and focus checks](validation.md#air-glass-format-picker).

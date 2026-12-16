@@ -176,9 +176,13 @@ async function compare(theme, scale) {
   assert.equal(new Set(samples.map((s) => s.toString("base64"))).size, 5, "Five distinct splits");
   assert(samples[0].equals(samples[5]), "Return to the same background");
   await pan.fill("-20");
-  const override = await p.addStyleTag({ content: "#lens { --lens-filter:blur(4px) !important }" });
+  // Hold tone, reflection and the label veil fixed. Change only the bend.
+  const bend = p.locator("feDisplacementMap");
+  const scaleBefore = await bend.getAttribute("scale");
+  await bend.evaluate((el) => el.setAttribute("scale", "0"));
+  await frame(p);
   const delta = await checkBend(p, scale, samples[1], await capture());
-  await override.evaluate((el) => el.remove());
+  await bend.evaluate((el, n) => el.setAttribute("scale", n), scaleBefore);
   await p.locator("#theme").click();
   await p.locator('[value="lake"]').check();
   await pan.press("ArrowRight");

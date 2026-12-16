@@ -7,6 +7,7 @@ import { exportLayout, inspectionSizes, reviewSizes, sizes } from "./layout.mjs"
 import { roles, measureType } from "./typography.mjs";
 
 const [source, output] = process.argv.slice(2);
+const calibrate = process.argv.includes("--calibrate");
 assert(source && output, "Pass the Glassloom source directory and a separate output directory.");
 async function pinned(path, hash) {
   const data = await readFile(resolve(source, path));
@@ -61,7 +62,7 @@ try {
   assert.equal(typography.cases, plans.length * 2);
   assert.equal(typography.reflow, 32, "Missing translated samples");
   const { data, ...plates } = await page.evaluate(
-    async ({ glass, copy, illustration, layouts, sizes, roles, typography }) => {
+    async ({ glass, copy, illustration, layouts, sizes, roles, typography, calibrate }) => {
       const adapter =
         (await navigator.gpu?.requestAdapter({ forceFallbackAdapter: true })) ||
         (await navigator.gpu?.requestAdapter());
@@ -355,11 +356,12 @@ try {
       });
       // Only an offline, fully known image can qualify for a lighter veil.
       // Use a single mix for the whole group, including its unused slots.
-      function applyFace(ctx, mask, dark, opaque = false) {
+      function applyFace(ctx, mask, dark, opaque = false, fixed = false) {
         const { mix: ceiling, surface, ink } = palette(dark);
         const frame = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
         let percent = dark ? 50 : 40;
         const limit = Math.round(100 * ceiling);
+        if (fixed) percent = limit;
         const blend = (value, target, alpha) => Math.round(value + (target - value) * alpha);
         const sample = [0, 0, 0];
         for (let j = 0; !opaque && j < mask.length && percent < limit; j += 4) {
@@ -391,6 +393,36 @@ try {
       }
       const data = { typography },
         out = { data };
+      // The browser handles unknown content. Use its fixed Air tint rather
+      // than the per-illustration minimum, and omit all ink from the target.
+      if (calibrate) {
+        const art = new Image();
+        art.src = "data:image/webp;base64," + illustration;
+        await art.decode();
+        const boards = ["backdrops", "light", "dark"].map(() => make(W * 2, H * 2));
+        for (const [i, kind] of ["silk", "split", "grey", "lake"].entries()) {
+          if (kind === "lake") source.drawImage(art, 0, 0, W, H);
+          else scene(kind);
+          const x = (i % 2) * W,
+            y = Math.floor(i / 2) * H;
+          boards[0].drawImage(source.canvas, x, y);
+          const pixels = source.getImageData(0, 0, W, H).data;
+          for (const dark of [0, 1]) {
+            const ref = await render(pixels, { dark, finish: true, includeMask: true });
+            applyFace(ref.canvas.getContext("2d"), ref.mask, dark, false, true);
+            boards[dark + 1].drawImage(ref.canvas, x, y);
+          }
+        }
+        const error = await d.popErrorScope();
+        if (error) throw new Error(error.message);
+        d.destroy();
+        return {
+          data: {},
+          backdrops: boards[0].canvas.toDataURL(),
+          light: boards[1].canvas.toDataURL(),
+          dark: boards[2].canvas.toDataURL(),
+        };
+      }
       const { family } = typography;
       // Canvas has no font-variant-numeric. Only accept fixtures that already
       // have equal digit advances. Check again for a different host font.
@@ -1521,6 +1553,7 @@ try {
       glass,
       copy,
       illustration: illustration.toString("base64"),
+      calibrate,
       sizes,
       roles,
       typography,
@@ -1540,6 +1573,18 @@ try {
       },
     },
   );
+  if (!calibrate) verifyPlates(data);
+  await mkdir(output, { recursive: true });
+  for (const [key, uri] of Object.entries(plates)) {
+    const extension = uri.startsWith("data:image/webp;") ? ".webp" : ".png";
+    await writeFile(resolve(output, key + extension), Buffer.from(uri.split(",")[1], "base64"));
+  }
+  console.log(JSON.stringify({ chromium: browser.version(), ...data }, null, 2));
+} finally {
+  await browser.close();
+}
+
+function verifyPlates(data) {
   for (const [index, mode] of ["light", "dark"].entries()) {
     const panel = data[mode].panel;
     assert(
@@ -1575,12 +1620,4 @@ try {
       Number.isFinite(minimum) && minimum >= 4.5,
       "Insufficient ink contrast in floating tools",
     );
-  await mkdir(output, { recursive: true });
-  for (const [key, uri] of Object.entries(plates)) {
-    const extension = uri.startsWith("data:image/webp;") ? ".webp" : ".png";
-    await writeFile(resolve(output, key + extension), Buffer.from(uri.split(",")[1], "base64"));
-  }
-  console.log(JSON.stringify({ chromium: browser.version(), ...data }, null, 2));
-} finally {
-  await browser.close();
 }

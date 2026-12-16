@@ -213,8 +213,8 @@ Dark Apply goes from `#e9eef7` to `#fdffff`. These samples check the face
 colour only. Compare the reflection around the curve visually against
 the shader. Browsers without relative RGB use a simpler tint on press.
 
-For the **floating Export action** the two translucent coats share the
-response. Mix each with 4% black in light appearance or 4% white in dark
+For the **floating Export action** the backing and the inner tint share
+the response. Mix each with 4% black in light appearance or 4% white in dark
 over the same press interval. Applying the opaque button shift to both
 coats can wash out the label over bright artwork. Measure while held.
 
@@ -382,6 +382,49 @@ brightens slightly while the neutral centre stays fixed. These values identify
 this capture. Review the falloff and colour response across renderers
 before interpreting single-channel differences.
 
+## Matching Glassloom Regular
+
+Follow the cream stripe where it crosses the blue edge. In the middle column,
+a white line traces the capsule and the stripe dissolves under it. On the
+right, blue light gives way to coral. Over the lake, the ridge remains just
+visible through the centre.
+
+![Glassloom Regular with Air tint, previous web study and refined web study over the same stripe and lake in light and dark](../../docs/air/evidence/air-glass/reflection.png)
+
+The left column uses Glassloom `dev` at [`2204cd0`][regular-tone] with
+Air's [lighting and fixed tint](#compose-the-face). Both shaders match
+[the original pin][source] byte for byte. The other columns show Chromium
+rendering [review 34][before-light] and the current web study on the same
+pixels. All three use a 180 × 52px capsule at 2×. The [measurements](../../docs/air/validation.md#air-glass-reflection)
+also cover flat grey and a sharp colour split.
+
+![Previous and refined Adjust, Export and preset controls over the sky and water in both appearances](../../docs/air/evidence/air-glass/dock.png)
+
+On the phone, look at the water between **Warm** and **Cool**. Preserve
+some texture there. Keep the ink still, the blue marker on its own surface
+and the 40px glass inside the same 44px target. The 390 × 844px captures
+above show the actual editor at 3×.
+
+### How the web study draws the surface
+
+1. **Keep some detail.** Glassloom combines [fine and soft samples][regular-tone].
+   Mix 40% of the original backdrop in light mode or 20% in dark with the
+   rest softened at 5px. Bend the mixture once. This keeps the two views
+   of the ridge together as it crosses the shoulder.
+2. **Set tone before reflection.** Approximate the shader in sRGB. For
+   luminance `Y = 0.2126R + 0.7152G + 0.0722B` on a 0–1 scale, each channel
+   becomes `1.05(C − Y) + 0.60Y + 0.414` in light mode and
+   `1.14(C − Y) + 0.47Y + 0.254` in dark. The dark fit simplifies
+   Glassloom's curved response at the brightest and darkest values.
+3. **Reflect the local colour.** Follow the [surface normal][regular-rim].
+   Put the strongest reflection along the horizontal edges and let it
+   fade around each end. Keep the small halo inside the silhouette.
+   A fine outer shadow separates the sides from similar colours.
+4. **Protect the label.** Apply 60% light or 68% dark `surface` over
+   the result. Give the band between 2px and 3px about half coverage
+   before feathering by 0.8px. A fractional border alone can snap to
+   different widths. Keep the first 4px clear of ink.
+
 ## Refraction in the browser
 
 Watch the cream stripe where it meets the top edge on the right. It turns
@@ -391,7 +434,7 @@ The type, focus ring and hit area stay still.
 
 [![Previous blur and refined edge over the same curved stripe in light and dark](../../docs/air/evidence/air-glass/refraction.png)](../../docs/air/evidence/air-glass/refraction.mp4)
 
-[Watch both finishes in motion](../../docs/air/evidence/air-glass/refraction.mp4).
+[Watch the original bend comparison from review 30](../../docs/air/evidence/air-glass/refraction.mp4).
 The first half uses a 128 × 64px capsule. The second uses a 76 × 72px
 control on a sharp colour boundary. The left column keeps the previous
 8px blur. The right combines a 4px blur with the bend. Both use the same
@@ -408,8 +451,8 @@ vary rim width, highlight and halo separately against SwiftUI. At 2× in
 dark mode, halving the highlight reduced mean rim error on the compact blue
 sample from 11.50 to 8.85 levels, but raised the nine-sample mean from
 8.04 to 8.25. Increasing it by half raised the mean to 12.63. These are
-Glassloom's Chromium WebGPU results. For Air, keep the existing upper
-reflection and softer lower edge. Let the new bend carry the colour.
+Glassloom's Chromium WebGPU results. Compare several colours and aspect
+ratios before increasing the strength of the [current reflection](#matching-glassloom-regular).
 
 1. **Fit the visible face.** Measure the painted box after layout. Use half
    the shorter side, capped by its explicit corner radius. The compact
@@ -420,12 +463,11 @@ reflection and softer lower edge. Let the new bend carry the colour.
    strip. Follow the browser's rounded rectangle so the optical edge meets
    the CSS clip. Glassloom's shader has a more continuous shoulder. The
    comparison uses one Air profile across these three floating tools.
-3. **Keep the interaction separate.** The [browser example][offsets] encodes
-   only horizontal and vertical offsets in the red and green channels of a
-   small image. SVG `feDisplacementMap` filters the softened backdrop below
-   both coats. Leave the selected tile, moving thumb, icons and ink out of
-   that pass. A drag, preview change or theme switch reuses the same map.
-   No artwork pixels enter the map or the export.
+3. **Keep the interaction separate.** The [browser example][offsets] stores
+   horizontal and vertical offsets in red and green. Blue holds the strength
+   of the reflection. The selected tile, moving thumb, icons and ink stay
+   above the filter. Dragging, changing the preview or switching themes
+   reuses the same map. The map contains no artwork and stays out of exports.
 4. **Limit the cost.** Coalesce resize work to one pending animation frame.
    The study caps map resolution at 2×, 2,048 pixels on either axis and
    160,000 pixels per map. Use ordinary blur while a map loads, when it
@@ -435,19 +477,20 @@ reflection and softer lower edge. Let the new bend carry the colour.
 These limits are for the isolated example. Check the actual pixels and
 frame times on the target browser before enabling refraction. Accepting
 `url()` syntax alone does not prove that a browser displaces the backdrop.
-The [browser checks](../../docs/air/validation.md#air-glass-web-refraction)
-compare against an otherwise identical **4px** blur to isolate the bend.
+The [browser checks](../../docs/air/validation.md#air-glass-reflection)
+set the displacement scale to zero to isolate the bend while holding
+blur, reflection and tint fixed.
 
 ## Web rendering choices
 
 | Situation                                                      | Treatment                                                                                                                                              |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Detached tools above a renderer that already owns the backdrop | The measured Regular shape and Air label treatment are the visual target. Keep sampling bounded to the necessary area.                                 |
-| Floating tools in the [web study](#refraction-in-the-browser)  | Use `blur(4px)`, one displacement map and `saturate(135%)` on the group's backing. Never sample each child separately.                                 |
+| Floating tools in the [web study](#refraction-in-the-browser)  | Mix fine and soft detail, bend once and [light the group](#matching-glassloom-regular). Never sample each child separately.                               |
 | Standard DOM treatment                                         | Use `blur(8px) saturate(135%)` for floating tools and `blur(18px) saturate(120%)` for detached panels. Keep menus, fields and reading surfaces opaque. |
 | Opaque UI or uncertain support, cost or contrast               | Keep Air `surface`, `ink` and role-specific separation. The target, indicator, name, focus and behaviour stay identical.                               |
 
-In the [live study](../../docs/air/evidence/air-glass/motion/study.css),
+In the [standard blur fallback](../../docs/air/evidence/air-glass/motion/study.css),
 the toolbar has a light or dark base tint of 14% or 20%. A second coat of
 the same flat colour, inset 2px and feathered by 0.8px, adds 55% or 61%.
 The centre reaches 61.3% or 68.8% coverage. Panels use 24% then 90%, leaving
@@ -501,7 +544,18 @@ installations.
 node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-glass-review
 ```
 
-The renderer prints the measurements as JSON and writes `material.png`,
+For the [matched browser comparison](#matching-glassloom-regular), use
+the same checkout and browser. The first command writes the four input
+scenes and both Regular targets. The check saves both browser captures
+and compares the rim, face and sharpness of the colour split.
+
+```sh
+node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-regular --calibrate
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
+node docs/air/evidence/air-glass/motion/verify-finish.mjs /tmp/air-glass-motion.html /tmp/air-regular
+```
+
+The default run prints the measurements as JSON and writes `material.png`,
 `labels.png`, `split.png`, `editor.webp`, `states.png`, `family.webp`,
 `press.png`, `details.png`, `proportions.png`, `scales.png`, `export.webp`, `touch.webp`, `landscape.webp`,
 `typography.webp` and `viewports.webp`. The [responsive checks](glass-coverage.md#responsive-export-checks)
@@ -524,6 +578,9 @@ This is a browser replay of pinned Glassloom shading on synthetic content.
 Native views, live editor performance, browser parity, touch and physical
 display acceptance remain separate checks.
 
+[regular-tone]: https://github.com/cloakyard/glassloom/blob/2204cd0c5c601d1f3b1f3bd3e58b33b4077bc91a/shaders/glass.wgsl#L412-L454
+[regular-rim]: https://github.com/cloakyard/glassloom/blob/2204cd0c5c601d1f3b1f3bd3e58b33b4077bc91a/shaders/glass.wgsl#L683-L719
+[before-light]: https://github.com/cloakyard/cloakyard/tree/cbf175811ef1639de68630f2693f5cebf69310e3/docs/air/evidence/air-glass/motion
 [source]: https://github.com/cloakyard/glassloom/tree/100ba76f982ab2da50b71da8fc1da3a03aed2bfd
 [fit]: https://github.com/cloakyard/glassloom/blob/f9596cb02d3e575937eadc64a1d0f8048bb17f63/ports/web/surface.mjs#L5-L31
 [shape-test]: https://github.com/cloakyard/glassloom/blob/f9596cb02d3e575937eadc64a1d0f8048bb17f63/site/scripts/test-shapes.mjs#L33-L78

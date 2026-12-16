@@ -185,7 +185,19 @@ button.face::before {
 @supports (backdrop-filter: blur(8px)) {
   .glass::before {
     --fill: var(--tint);
-    backdrop-filter: var(--lens-filter, blur(8px)) saturate(135%);
+    backdrop-filter: var(--lens-filter, blur(8px) saturate(135%));
+  }
+  .glass:where([data-regular])::before {
+    --fill: transparent;
+    --glow: 0 0 0 0.5px light-dark(#10182814, #10182835);
+  }
+  .glass:where([data-regular])::after {
+    --veil: light-dark(rgb(255 255 255/0.6), rgb(26 29 35/0.68));
+    /* Half coverage from 2 to 3px avoids snapping a 2.5px border to 2px. */
+    padding: 1px;
+    mask:
+      linear-gradient(#0008, #0008),
+      linear-gradient(black, black) content-box;
   }
   .glass::after,
   .raised::before {

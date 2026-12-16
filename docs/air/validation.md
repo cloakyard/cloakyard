@@ -1,5 +1,55 @@
 # Air refresh — validation evidence
 
+## Air Glass reflection
+
+Review 35 · 16 December 2026 · [Matched surfaces](evidence/air-glass/reflection.png) ·
+[Phone controls](evidence/air-glass/dock.png) ·
+[Material and reproduction steps](../../design/air/glass-rendering.md#matching-glassloom-regular)
+
+The [reference renderer](evidence/air-glass/render.mjs) ran the Glassloom
+`dev` shader at [`2204cd0`](https://github.com/cloakyard/glassloom/tree/2204cd0c5c601d1f3b1f3bd3e58b33b4077bc91a)
+with Air's Regular lighting and fixed 60% light or 68% dark tint. Both
+shader hashes matched the pin and all 15 existing plates reproduced byte
+for byte. The [browser check](evidence/air-glass/motion/verify-finish.mjs)
+placed empty 180 × 52px tools over the same curved stripe, colour split,
+grey and lake at 2× in Chromium 156. The [previous study](https://github.com/cloakyard/cloakyard/tree/cbf175811ef1639de68630f2693f5cebf69310e3/docs/air/evidence/air-glass/motion)
+used the same inputs and positions.
+
+| Mean absolute difference from the reference, 0–255 | Previous | Refined |
+| ------------------------------------------------- | -------: | ------: |
+| Light rim                                         |    21.04 |    4.52 |
+| Light centre                                      |    19.04 |    0.95 |
+| Dark rim                                          |    23.71 |    6.46 |
+| Dark centre                                       |     5.67 |    1.43 |
+
+Average the absolute differences across RGB channels and pixel centres
+inside the CSS capsule. The first 4 CSS px form the rim. The remaining
+pixels form the centre. Exclude the outer shadow and foreground. Each
+region improved on every background. The regression check allows fewer
+than 10 levels at the rim and 3 in the centre **per scene**. These are
+fixture tolerances. They do not measure perceived quality or frame time.
+
+To catch detail loss in a narrow area, sample red 0.75 CSS px either
+side of the teal and cream split. The difference was 36 levels in light
+and 17 in dark on the reference. The previous browser finish gave 15 and
+12. The revised finish gave 34 and 17. The check allows a difference of
+five levels from the reference in either theme.
+
+Switching the original page to dark matched a fresh dark capture exactly.
+In the [moving split test](evidence/air-glass/motion/verify-optics.mjs),
+disabling displacement alone kept the centre identical at 1× and 2× in
+both themes. The nine simultaneous lenses stayed within 0.004 mean levels
+of the isolated sample. Solid preferences removed the filter and map.
+
+The editor retained the same toolbar heights of 36, 40, 44, 48 and 48px
+at widths of 320, 390, 820, 1280 and 1600px. Against black and white,
+minimum ink contrast reached 5.53:1 on a resting preset, 5.12:1 on held
+Export and 4.92:1 under the moving selection. The 3× phone captures use
+the study's 2× map cap. Chromium passed 868 viewport, input and text
+combinations, 62 installed layouts and touch replay in both appearances
+from 320 × 568 to 1024 × 768. Safari, Firefox, physical touch and
+delivered frame times remain unverified.
+
 ## Air Glass format picker
 
 Review 34 · 16 December 2026 · [Previous and refined](evidence/air-glass/picker.mp4) ·

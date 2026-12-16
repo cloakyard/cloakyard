@@ -408,11 +408,12 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-optics.html --op
 ```
 
 In the [optics comparison](../../docs/air/evidence/air-glass/motion/optics.html),
-move the slider slowly through **Silk**. Check the thin cream band at the
+move the slider slowly through **Silk**. Compare **Standard blur** with
+**Air Glass**. Check the thin cream band at the
 upper edge. Switch to **Lake** for fine detail, then **Split** and **Compact**
 to see the bend around a tight corner. Press the appearance button. The
-light and dark samples should turn at the same point. [Watch the comparison](../../docs/air/evidence/air-glass/refraction.mp4)
-if the browser shows the fallback.
+light and dark samples should turn at the same point. If both controls
+fall back to the same finish, see the [matched Glassloom captures](glass-rendering.md#matching-glassloom-regular).
 
 The second file opens at a simulated [JPEG failure](glass-web.md#recovering-an-export).
 Back restores Format and Quality. Choose another format or press Retry

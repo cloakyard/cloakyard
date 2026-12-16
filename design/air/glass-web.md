@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 34 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 35 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -11,7 +11,8 @@ Look at the water behind the presets. The left end picks up the blue of the
 trees and the right end catches the sunset. **Vivid** holds the same short
 blue mark as **Light** in the inspector. The numeric fields stay opaque so
 that a minus sign is as clear as the digit beside it. Compare the
-[edge in motion](glass-rendering.md#refraction-in-the-browser) in both themes.
+[web finish with Glassloom Regular](glass-rendering.md#matching-glassloom-regular)
+and watch the [edge in motion](glass-rendering.md#refraction-in-the-browser) in both themes.
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
 [Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
@@ -268,9 +269,9 @@ are proposed additions. Product styles continue to consume the family values.
 | Name           | Starting value                                                  | Use                                                                                                                                                                                                                                       |
 | -------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `glass-tint`   | 60% `surface` in light, 68% in dark for live scenes             | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content. Only [measured stills](glass-rendering.md#compose-the-face) can use less.                                                           |
-| `glass-blur`   | 4px with refraction, 8px for standard tools, 18px for panels    | Soften the backdrop once. Skip this filter when the material renderer already samples the backdrop. See [web rendering choices](glass-rendering.md#web-rendering-choices).                                                                |
+| `glass-blur`   | 5px mixed with detail, 8px for standard tools, 18px for panels | On [floating glass](glass-rendering.md#matching-glassloom-regular), retain 40% fine detail in light mode and 20% in dark. Skip the extra blur when the material renderer already samples the backdrop.                                        |
 | `glass-bend`   | Up to the end radius or 45px, whichever is smaller              | On floating tools above artwork, taper the [inward sample](glass-rendering.md#shape-and-refraction) to zero by 55% of the painted radius. Use one contour for the group.                                                                  |
-| `glass-rim`    | A narrow reflection in the colour of the face                   | Give the top edge a little more light than the bottom. Fade at the shoulders, keep a fine dark side edge and leave attached sheet edges flush.                                                                                            |
+| `glass-rim`    | A narrow reflection in the colour of the face                   | On floating glass, catch the light along both horizontal edges and fade around the ends. On opaque faces, favour the upper edge. Leave attached sheet edges flush.                                                                         |
 | `glass-inset`  | 3px compact, 4px regular                                        | Use the same inset at the ends as above and below the selected face. Leave room for focus.                                                                                                                                                |
 | `glass-radius` | Half the shorter side                                           | Standalone actions, selected segments, single-row or single-column groups and switches. A wrapping group uses the floating panel curve. Multiline actions can expand vertically, with their radius capped at half the single-line height. |
 | `glass-face`   | Equal parts `surface` and `surface-soft`                        | Base for raised surfaces. A detached dialog or panel over artwork may borrow up to 8% diffuse scene colour. Keep other reading surfaces opaque.                                                                                           |
@@ -290,7 +291,9 @@ Never bend a label, the focus indicator, nearby controls or the underlying work.
 Avoid stacked blur, glow, animated shine and permanent reflections on every key.
 
 On the [floating tools](glass-rendering.md#refraction-in-the-browser), let
-motion in the image reveal the curve of the glass. Fit the bend to the
+motion in the image reveal the curve of the glass. A pale stripe should
+turn inwards at the edge and stay faintly visible across the face.
+Keep the reflection blue over blue and warm over sunset. Fit the bend to the
 visible edge after wrapping, rotation or text enlargement. Keep it out of
 fields, menu rows, sheets, switches and individual presets. The selected
 face can glide without dragging a second copy of the image along with it.

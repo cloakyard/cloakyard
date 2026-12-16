@@ -1,4 +1,4 @@
-// Geometry only. The browser composites the real backdrop under the CSS tint.
+// The map contains only geometry. The browser composites the real backdrop.
 // A rounded CSS box uses its own outward normal, including at a wrapped corner.
 const ns = "http://www.w3.org/2000/svg";
 function svg(name, attrs) {
@@ -50,6 +50,15 @@ function offsets(width, height, radius, scale) {
       }
       pixels.data[k] = 128 - dx * normal;
       pixels.data[k + 1] = 128 - dy * normal;
+      // Blue carries Glassloom Regular's directional crest and softer halo.
+      // The sides fall away as the normal turns through a rounded end.
+      const inset = Math.max(0, radius - d);
+      if (d && inset < 12) {
+        const n2 = (dy / d) ** 2;
+        const crest = n2 * Math.min(1, 2 * (1.105 - inset));
+        const halo = 0.29 * n2 ** 2.4 * Math.exp(-inset / 2.1);
+        pixels.data[k + 2] = 255 * Math.max(crest, halo);
+      }
       pixels.data[k + 3] = 255;
     }
   }
@@ -57,10 +66,28 @@ function offsets(width, height, radius, scale) {
   return map.toDataURL();
 }
 
+// Approximate the shader's tone response with one linear fit per theme.
+// Separate chroma from luminance in sRGB before the directional reflection.
+function regular(filter, dark) {
+  const [chroma, slope, lift] = dark ? [1.14, 0.47, 0.254] : [1.05, 0.6, 0.414];
+  const luma = [0.2126, 0.7152, 0.0722].map((v) => v * (slope - chroma));
+  const rows = luma.map((_, i) => [...luma.map((v, j) => v + (i === j ? chroma : 0)), 0, lift]);
+  filter
+    .querySelector('[result="face"]')
+    .setAttribute("values", [...rows.flat(), 0, 0, 0, 1, 0].join(" "));
+  const material = filter.querySelector('[result="material"]');
+  const detail = dark ? 0.2 : 0.4;
+  material.setAttribute("k2", detail);
+  material.setAttribute("k3", 1 - detail);
+  const light = filter.querySelector('[result="lit"]');
+  light.setAttribute("k1", dark ? 0.47 : 0.37);
+  light.setAttribute("k3", dark ? 0.07 : 0);
+}
+
 export function refract(tools, { sliders = false } = {}) {
   if (
     !tools.length ||
-    !CSS.supports("backdrop-filter", "blur(4px) url(#lens)") ||
+    !CSS.supports("backdrop-filter", "url(#lens)") ||
     !window.SVGFEDisplacementMapElement ||
     !window.ResizeObserver ||
     !Image.prototype.decode
@@ -82,8 +109,21 @@ export function refract(tools, { sliders = false } = {}) {
     property: "--lens-filter",
   }));
   const thumb = { tool: document.documentElement, id: "air-thumb", property: "--thumb-filter" };
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  function isDark() {
+    const theme = document.documentElement.dataset.airTheme;
+    return theme ? theme === "dark" : system.matches;
+  }
+  function relight() {
+    for (const { filter } of layers) if (filter) regular(filter, isDark());
+  }
+  system.addEventListener("change", relight);
+  new MutationObserver(relight).observe(document.documentElement, {
+    attributeFilter: ["data-air-theme"],
+  });
   function clear(layer) {
     layer.tool.style.removeProperty(layer.property);
+    if (layer !== thumb) layer.tool.removeAttribute("data-regular");
     layer.filter?.remove();
     layer.key = layer.filter = null;
   }
@@ -146,7 +186,44 @@ export function refract(tools, { sliders = false } = {}) {
       scale: 2 * (radius ? Math.min(45, radius) : thumbBend),
     });
     layer.filter = filter;
+    if (radius) {
+      // Preserve a trace of fine detail in Regular. Both samples share
+      // one backdrop and follow the same bend, including at the ends.
+      filter.append(
+        svg("feGaussianBlur", {
+          in: "SourceGraphic",
+          result: "soft",
+          stdDeviation: 5,
+          edgeMode: "duplicate",
+        }),
+        svg("feComposite", {
+          in: "SourceGraphic",
+          in2: "soft",
+          operator: "arithmetic",
+          result: "material",
+        }),
+      );
+      bend.setAttribute("in", "material");
+    }
     filter.append(image, bend);
+    if (radius) {
+      filter.append(
+        svg("feColorMatrix", { result: "face" }),
+        svg("feColorMatrix", {
+          in: "offset",
+          result: "light",
+          values: "0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0",
+        }),
+        svg("feComposite", {
+          in: "face",
+          in2: "light",
+          operator: "arithmetic",
+          k2: 1,
+          result: "lit",
+        }),
+      );
+      regular(filter, isDark());
+    }
     defs.append(filter);
     image.setAttribute("href", url);
     // feImage does not deliver a portable load event. Warm the image cache
@@ -155,11 +232,10 @@ export function refract(tools, { sliders = false } = {}) {
     ready.src = url;
     ready.decode().then(
       () => {
-        if (layer.filter === filter)
-          tool.style.setProperty(
-            property,
-            (radius ? "blur(4px) " : "blur(0.4px) ") + "url(#" + id + ")",
-          );
+        if (layer.filter === filter) {
+          if (radius) tool.setAttribute("data-regular", "");
+          tool.style.setProperty(property, (radius ? "" : "blur(0.4px) ") + "url(#" + id + ")");
+        }
       },
       () => {
         if (layer.filter === filter) clear(layer);

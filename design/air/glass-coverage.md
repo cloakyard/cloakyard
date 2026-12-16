@@ -10,7 +10,12 @@ before adding the image.
 
 ## Glass over artwork
 
-Compare the [same controls in both finishes](glass-rendering.md#refraction-in-the-browser).
+Compare the [same controls against Glassloom Regular](glass-rendering.md#matching-glassloom-regular).
+Look for a white line crossing the blue side of the rim, a second ridge
+over the lake or a label lost against the sun. Check the light and dark
+[rim and centre measurements](../../docs/air/validation.md#air-glass-reflection)
+separately. Switch themes and compare with a fresh load in that appearance.
+
 Observe the whole strip as the selection moves. Only the selected face and
 its marker travel. Keep the background aligned and the group's tint constant.
 On a detached panel, trace the light around each shoulder. On a phone sheet,
