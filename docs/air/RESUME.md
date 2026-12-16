@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 49 brings the [component list](../../design/air/glass-web.md#browsing-a-long-list)
+into the same sheet, dialog and sidebar layouts. Compare [phone text sizes](evidence/air-glass/guide-index.webp)
+and [tablet spacing](evidence/air-glass/guide-index-tablet.webp). Repeat the
+[navigation checks](validation.md#air-glass-component-navigation) after
+changing row heights, focus handling or the available space above the
+keyboard. Production controls still await approval.
+
 Review 48 carries the [chosen appearance](../../design/air/glass-rendering.md#switching-between-glass-and-solid)
 into all six working studies. Compare the [phone sheets](evidence/air-glass/guide-finishes.webp)
 and the [earlier behaviour](evidence/air-glass/guide-appearance.webp).

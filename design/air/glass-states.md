@@ -90,9 +90,11 @@ Only verification needs Playwright and Chromium. Set `PLAYWRIGHT_MODULE`
 and `CHROME_PATH` when using an external install. The completed HTML file
 works offline. See the [test record](../../docs/air/validation.md#air-glass-component-guide).
 
-1. Open the file and search for a family, shape or state. On a phone,
-   open **Components** first. Enter opens the first match. Use the
-   previous and next arrows to move through the full set.
+1. Open the file. On narrow screens, open [**Components**](glass-web.md#browsing-a-long-list)
+   to see the current family. Tap Search to find a family, shape or state.
+   Down focuses the first match. Enter in Search opens it. Escape in a
+   populated field clears the query. Press again to dismiss the sheet.
+   Use the previous and next arrows to move through the full set.
 2. Choose a state using the tabs or arrow keys. Use Up and Down when
    they stack. The highlight follows one slot and the marker identifies
    the active state even with motion reduced. Each state has its own

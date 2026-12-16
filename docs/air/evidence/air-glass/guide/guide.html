@@ -26,25 +26,28 @@
               stroke="white"
               stroke-width="1.8"
             /></svg
-          >Air Glass<button id="hide-index" aria-label="Close index"></button>
+          >Air Glass
         </div>
-        <label class="find well"
-          ><span id="mag"></span
-          ><input
+        <div class="find well">
+          <label id="mag" for="search"></label>
+          <input
             type="search"
             aria-label="Search components"
-            placeholder="Search components"
+            placeholder="Search"
             id="search"
             autocomplete="off"
-        /></label>
-        <nav id="index" aria-label="Components"></nav>
-        <div id="no-results" hidden>
-          No components found. <button id="clear">Clear search</button>
+          />
+          <button id="clear" aria-label="Clear search" hidden></button>
         </div>
+        <nav id="index" aria-label="Components">
+          <div id="no-results" role="status" hidden>No components found.</div>
+        </nav>
       </aside>
       <div id="content" role="main" tabindex="-1">
         <div class="bar">
-          <button id="browse" aria-haspopup="dialog">Components</button>
+          <button id="browse" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
+            Components
+          </button>
           <span id="section"></span>
           <div class="tools-row">
             <button
@@ -94,7 +97,13 @@
         </footer>
       </div>
     </div>
-    <dialog id="drawer" aria-label="Component index"></dialog>
+    <dialog id="drawer" aria-label="Component index">
+      <div data-air-backdrop></div>
+      <div id="drawer-panel" data-air-surface class="raised modal solid">
+        <h2>Air Glass</h2>
+        <button id="hide-index" class="face corner" aria-label="Close index" autofocus></button>
+      </div>
+    </dialog>
     <dialog id="demo" aria-labelledby="demo-title">
       <div class="bar">
         <button id="return" autofocus>Back to guide</button><span id="demo-title"></span>

@@ -33,7 +33,7 @@ body:has(dialog[open]) {
   background: var(--air-page);
   border-right: 1px solid var(--edge);
   padding: 24px 14px 0;
-  overflow: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
 }
 .brand,
@@ -62,37 +62,64 @@ body:has(dialog[open]) {
   width: 34px;
   height: 34px;
 }
-.brand button {
-  margin-left: auto;
-}
-.brand button svg {
-  width: 20px;
-  height: 20px;
-}
 .find {
+  position: relative;
   margin: 24px 4px 12px;
   gap: 8px;
   color: var(--muted);
   flex: none;
 }
 .find input {
+  position: relative;
   width: 100%;
   font-size: var(--field);
   color: var(--air-ink);
   outline: 0;
 }
+/* Extend the native label over the transparent padding. The text and
+   clear button follow it in paint order and retain their own hits. */
+#mag::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--trim)) 0;
+}
 .find input::placeholder {
   color: var(--muted);
   opacity: 1;
 }
+.find input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.find:has(#clear:not([hidden])) {
+  padding-inline-end: var(--target);
+}
+#clear {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--target);
+  height: var(--target);
+  color: var(--muted);
+  outline-offset: -6px;
+}
+#clear svg {
+  stroke-width: 2.2;
+}
+#clear:active,
+#clear:focus-visible {
+  color: var(--accent);
+}
 #index {
+  flex: 1;
+  min-height: 0;
   overflow: auto;
   scrollbar-width: thin;
   scroll-padding: 12px 0;
   overscroll-behavior: contain;
   padding: 0 4px max(24px, env(safe-area-inset-bottom));
 }
-#index h2,
+#index h3,
 #section,
 #rules h2,
 #extras h2 {
@@ -102,26 +129,32 @@ body:has(dialog[open]) {
   letter-spacing: 0;
   line-height: 1.4;
 }
-#index h2 {
+#index h3 {
   margin: 24px 10px 7px;
 }
-#index section:first-child h2 {
+#index section:first-of-type h3 {
   margin-top: 12px;
 }
 #index a {
   min-height: var(--target);
+  align-items: start;
   gap: 12px;
-  padding: 6px 10px;
+  padding: max(6px, (var(--target) - 1lh) / 2) 14px;
   position: relative;
   border-radius: var(--glass-radius-row);
   text-decoration: none;
   color: var(--air-ink);
 }
 #index a svg {
+  margin-top: calc((1lh - 18px) / 2);
   color: var(--muted);
 }
 #index a[aria-current] {
-  background: var(--air-accent-soft);
+  background: var(--air-surface);
+  box-shadow:
+    inset 0 1px 1px light-dark(white, #ffffff35),
+    inset 0 0 0 1px light-dark(#15253810, #ffffff15),
+    0 2px 6px var(--shadow);
   color: var(--accent);
   font-weight: 500;
 }
@@ -130,10 +163,11 @@ body:has(dialog[open]) {
 }
 #index a[aria-current]::after {
   content: "";
-  height: 18px;
-  width: 3px;
+  height: var(--marker-width);
+  width: var(--marker-height);
   position: absolute;
-  left: 0;
+  top: calc((max(var(--target), 1lh + 12px) - var(--marker-width)) / 2);
+  inset-inline-start: 5px;
   background: currentColor;
   border-radius: 6px;
 }
@@ -141,10 +175,7 @@ body:has(dialog[open]) {
   outline-offset: -2px;
 }
 #no-results {
-  padding: 12px;
-}
-#clear {
-  color: var(--accent);
+  padding: 8px 12px;
 }
 #content {
   margin-left: var(--side);
@@ -195,7 +226,6 @@ body:has(dialog[open]) {
   color: var(--accent);
   box-shadow: inset 0 0 0 1px currentColor;
 }
-#hide-index,
 #browse {
   display: none;
 }
@@ -658,22 +688,66 @@ footer span {
   display: block;
 }
 #drawer {
-  width: min(88%, 22rem);
-  margin: 0;
+  top: var(--visible-top, 0px);
+  bottom: auto;
+  height: var(--visible-height, 100dvh);
+  overflow: hidden;
 }
-#drawer::backdrop {
-  background: var(--air-scrim);
+#drawer-panel {
+  background: var(--panel);
+  width: min(100% - 32px, max(360px, 22rem));
+  height: min(44rem, 100% - 32px);
+  overflow: hidden;
+  padding-bottom: var(--gutter);
+}
+#drawer-panel h2 {
+  align-content: center;
 }
 #drawer #library {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding-top: max(14px, env(safe-area-inset-top));
-  padding-left: max(10px, env(safe-area-inset-left));
+  position: static;
+  flex: 1;
+  min-height: 0;
+  width: auto;
+  margin: 0 -4px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+#drawer .brand {
+  display: none;
+}
+#drawer .find {
+  margin-block: 12px 6px;
 }
 #drawer #index {
-  flex: 1 0 auto;
-  overflow: visible;
+  padding-block: 8px;
+}
+@media (forced-colors: none) {
+  #drawer #index {
+    mask-image: linear-gradient(transparent, black 8px, black calc(100% - 8px), transparent);
+  }
+}
+@media (width <= 640px) {
+  #drawer-panel {
+    width: 100%;
+    height: min(82dvh, 100% - max(16px, var(--safe-top)));
+    max-height: none;
+    padding-bottom: max(12px, var(--safe-bottom));
+    --glow: inset 0 1px 1px var(--glint);
+  }
+}
+@media (height < 500px) {
+  #drawer .find {
+    margin-block: 4px;
+  }
+  #drawer-panel {
+    height: calc(100% - max(16px, var(--safe-top)));
+  }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  #drawer-panel {
+    background: var(--air-surface);
+  }
 }
 #demo[open] {
   background: var(--air-surface);
@@ -705,8 +779,7 @@ iframe {
     padding: max(12px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
       max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   }
-  #browse,
-  #hide-index {
+  #browse {
     display: flex;
   }
   #section {

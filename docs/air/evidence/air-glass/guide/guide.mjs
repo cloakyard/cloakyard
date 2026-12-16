@@ -3,6 +3,8 @@ const root = document.documentElement;
 const tabsList = [...document.querySelectorAll("#states button")];
 const library = $("#library"),
   drawer = $("#drawer"),
+  drawerPanel = $("#drawer-panel"),
+  browse = $("#browse"),
   demo = $("#demo"),
   search = $("#search");
 const compact = matchMedia("(max-width: 799px), (max-width: 59rem)");
@@ -96,7 +98,7 @@ let navGroup;
 const links = components.map((c, i) => {
   if (!i || group(i - 1) !== group(i)) {
     navGroup = el("section", "");
-    navGroup.append(el("h2", group(i)));
+    navGroup.append(el("h3", group(i)));
     index.append(navGroup);
   }
   const a = el("a", c.title);
@@ -105,13 +107,15 @@ const links = components.map((c, i) => {
   a.onclick = (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    drawer.close();
-    navigate(i, 0, true);
+    const select = () => navigate(i, 0, true);
+    if (drawer.open) closeIndex(select);
+    else select();
   };
   navGroup.append(a);
   return a;
 });
 function filter() {
+  $("#clear").hidden = !search.value;
   const words = search.value.trim().toLowerCase().split(/\s+/);
   let count = 0;
   links.forEach((a, i) => {
@@ -122,8 +126,11 @@ function filter() {
     a.hidden = !words.every((w) => terms.includes(w));
     if (!a.hidden) count++;
   });
-  for (const group of index.children) group.hidden = !group.querySelector("a:not([hidden])");
+  for (const group of index.querySelectorAll("section"))
+    group.hidden = !group.querySelector("a:not([hidden])");
   $("#no-results").hidden = count !== 0;
+  index.style.removeProperty("padding-bottom");
+  index.scrollTop = 0;
 }
 search.oninput = filter;
 $("#clear").onclick = () => {
@@ -132,6 +139,7 @@ $("#clear").onclick = () => {
   search.focus();
 };
 search.onkeydown = (e) => {
+  if (e.isComposing || e.keyCode === 229) return;
   const first = index.querySelector("a:not([hidden])");
   if (e.key === "Enter") first?.click();
   if (e.key === "ArrowDown") {
@@ -143,26 +151,109 @@ search.onkeydown = (e) => {
     $("#clear").click();
   }
 };
+// The dialog owns the scrim until the final frame. Move the existing
+// navigation between the sheet and sidebar so the query survives.
+let motion, afterClose;
+function finishIndex() {
+  const action = afterClose;
+  afterClose = null;
+  motion?.destroy();
+  motion = null;
+  drawer.close();
+  browse.setAttribute("aria-expanded", "false");
+  if (action) action();
+  else if (compact.matches) browse.focus({ preventScroll: true });
+}
+function closeIndex(action) {
+  if (!drawer.open || drawerPanel.inert) return;
+  afterClose = action;
+  drawerPanel.inert = true;
+  motion.update(false);
+}
+function fitIndex() {
+  if (!drawer.open) return;
+  const view = window.visualViewport;
+  // Leave pinch zoom to the browser. Follow the usable space above
+  // a software keyboard when it only resizes the visual viewport.
+  const fit = view && view.scale === 1;
+  drawer.style.setProperty("--visible-top", (fit ? view.offsetTop : 0) + "px");
+  drawer.style.setProperty("--visible-height", fit ? view.height + "px" : "100dvh");
+}
+window.visualViewport?.addEventListener("resize", fitIndex);
+window.visualViewport?.addEventListener("scroll", fitIndex);
+function revealRow(row = index.querySelector("[aria-current]:not([hidden])")) {
+  if (!row) return;
+  const bounds = index.getBoundingClientRect();
+  const selected = row.getBoundingClientRect();
+  if (selected.top >= bounds.top + 8 && selected.bottom <= bounds.bottom - 8) return;
+  // Start on a whole row or group heading, even with wrapped names.
+  const start = selected.top - Math.max(0, (bounds.height - selected.height) / 2 - 8);
+  const entries = [...index.querySelectorAll("h3, a")].filter((el) => el.getClientRects().length);
+  // Near the end, leave the unused fraction of a row below the list.
+  // Otherwise scrollTop clamps and the top fade cuts through a label.
+  const end = entries.at(-1).getBoundingClientRect().bottom - bounds.height + 16;
+  const anchor = entries.find((el) => el.getBoundingClientRect().top >= Math.min(start, end));
+  const top = anchor.getBoundingClientRect().top;
+  const scrollTop = index.scrollTop + top - bounds.top - 8;
+  index.style.paddingBottom = drawer.open && top > end ? 8 + Math.ceil(top - end) + "px" : "";
+  index.scrollTop = scrollTop;
+}
+function openIndex() {
+  drawerPanel.inert = false;
+  drawer.showModal();
+  browse.setAttribute("aria-expanded", "true");
+  fitIndex();
+  revealRow();
+  motion = createPresenceMotion(drawer, "dialog", finishIndex);
+  motion.update(true);
+}
 function layout() {
+  const focus = document.activeElement;
+  const keep = library.contains(focus);
+  const range = focus === search && [
+    search.selectionStart,
+    search.selectionEnd,
+    search.selectionDirection,
+  ];
   if (compact.matches) {
-    if (library.parentElement !== drawer) drawer.append(library);
+    drawerPanel.append(library);
+    if (keep) openIndex();
   } else {
-    drawer.close();
+    const restoring = drawer.open && !drawerPanel.inert;
+    if (drawer.open) finishIndex();
+    index.style.removeProperty("padding-bottom");
     $("#shell").prepend(library);
+    if (restoring && !keep) (index.querySelector("[aria-current]:not([hidden])") || search).focus();
+    if (!keep) revealRow();
+  }
+  if (keep) {
+    focus.focus({ preventScroll: true });
+    if (range) search.setSelectionRange(...range);
+    focus.scrollIntoView({ block: "nearest" });
   }
 }
 layout();
 compact.addEventListener("change", layout);
-$("#hide-index").onclick = () => drawer.close();
-$("#browse").onclick = () => {
-  drawer.showModal();
-  search.focus();
-  search.select();
+// Rotation can shorten the list without crossing the sidebar breakpoint.
+// Prioritise the focused result. Leave a new search at the first match.
+new ResizeObserver(() => {
+  if (!index.clientHeight) return;
+  const active = document.activeElement;
+  if (active.matches("#index a")) revealRow(active);
+  else if (!search.value && active !== search) revealRow();
+}).observe(index);
+$("#hide-index").onclick = () => closeIndex();
+browse.onclick = openIndex;
+drawer.oncancel = (event) => {
+  event.preventDefault();
+  closeIndex();
 };
-drawer.onclick = (e) => {
-  if (e.target === drawer) drawer.close();
+drawer.onkeydown = (event) => {
+  if (event.key === "Escape" && (event.repeat || event.isComposing)) event.preventDefault();
 };
+drawer.querySelector("[data-air-backdrop]").onclick = () => closeIndex();
 $("#mag").innerHTML = glyph("search");
+$("#clear").innerHTML = glyph("close");
 $("#hide-index").innerHTML = glyph("close");
 $("#browse").insertAdjacentHTML("afterbegin", glyph("navigation"));
 $("#solid").innerHTML = glyph("lists");

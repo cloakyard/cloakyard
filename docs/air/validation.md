@@ -1,5 +1,41 @@
 # Air refresh — validation evidence
 
+## Air Glass component navigation
+
+Review 49 · 16 December 2026 · [Before and after](evidence/air-glass/guide-index.webp) ·
+[Motion in both appearances](evidence/air-glass/guide-index.mp4) ·
+[Tablet](evidence/air-glass/guide-index-tablet.webp) · [Desktop](evidence/air-glass/guide-desktop.webp)
+
+At 390×844, opening Components from **Privacy & recovery** used to focus
+Search and put the current row 1,115px from the top of the window.
+The revised sheet opens on Close. The current row starts at 662px and
+ends at 706px. Its position follows the available list height. Rotating
+the open sheet to 740×360 leaves the entire row visible. At 200% text,
+check the top of **Rich writing** under Search. The remaining space goes
+below the last row so the fade clears the lettering.
+
+Run the [guide sweep](../../design/air/glass-states.md#review-the-examples)
+offline. Alongside 5,040 illustrations, the navigation checks cover 13
+window sizes from 320×320 to 1600×960, light and dark appearances, touch
+and pointer input and 100% and 200% text. Across those 104 cases, check
+the visible row, field and Clear target. For the modal also check the
+first label, centred title and 32px Close face within a 44px target.
+
+- Select part of a query backwards. Switch between the dialog and sidebar
+  and back. Keep focus, value, range and selection direction. Holding
+  Escape clears one query. A fresh press dismisses the dialog. Enter
+  during text composition leaves the list open.
+- Dismiss 96ms into the 240ms entry. The first exit frame starts within
+  half a CSS pixel of the interrupted position. The panel is inert while
+  the native dialog still blocks the page. Check reduced motion during
+  the 160ms exit and immediate scrim dismissal in forced colours.
+
+The comparison uses 390×844 Chromium captures at 2×. The clip samples
+the guide animations every 20ms with pauses for reading. These are
+offline browser checks. Safari, installed apps, physical keyboards on
+touch devices, software keyboards and screen readers still need device
+review.
+
 ## Air Glass appearance
 
 Review 48 · 16 December 2026 · [Before and after](evidence/air-glass/guide-appearance.webp) ·

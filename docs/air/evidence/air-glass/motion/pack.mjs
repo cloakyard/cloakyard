@@ -6,7 +6,7 @@ const air = "../../../../../design/air/";
 const moduleURL = (source) =>
   "data:text/javascript;base64," + Buffer.from(source).toString("base64");
 const timing = moduleURL(await read(air + "motion.mjs"));
-const presence = moduleURL((await read(air + "presence.mjs")).replace("./motion.mjs", timing));
+export const presence = moduleURL((await read(air + "presence.mjs")).replace("./motion.mjs", timing));
 export async function pack(mode = "") {
   const recovery = mode === "--recovery";
   const example = mode && !recovery ? mode.slice(2) : "study";

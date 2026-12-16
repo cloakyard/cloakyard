@@ -2,6 +2,7 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { guideData } from "./source.mjs";
+import { verifyIndex } from "./verify-index.mjs";
 import { controlScale, inspectionSizes } from "../layout.mjs";
 const html = await readFile(process.argv[2], "utf8");
 const { components } = guideData();
@@ -472,6 +473,7 @@ try {
     [1600, 960, 1],
   ])
     await checkFinish(width, height, scale);
+  await verifyIndex(open);
   assert.deepEqual(errors, []);
   console.log(
     "Verified",

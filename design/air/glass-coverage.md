@@ -34,6 +34,11 @@ demonstrate input handling, cancellation and return focus.
    fields and actions](glass-rendering.md#switching-between-glass-and-solid).
    Return to the guide and check the selected tab and focus. On a
    phone look for an unwanted line down either side of the sheet.
+5. Open [Components](glass-web.md#browsing-a-long-list) from Privacy &
+   recovery. Rotate to a short landscape window. Check the first visible
+   label and the current row. Select part of a query and widen the window
+   until the sidebar appears. Check [focus and selection](../../docs/air/validation.md#air-glass-component-navigation)
+   again on the way back.
 
 [See the measurements and scope of the checks](../../docs/air/validation.md#air-glass-control-alignment).
 

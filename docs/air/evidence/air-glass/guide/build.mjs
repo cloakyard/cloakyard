@@ -1,5 +1,5 @@
 // Assemble a self-contained reference. Reuse the studies and store the shared artwork once.
-import { pack } from "../motion/pack.mjs";
+import { pack, presence } from "../motion/pack.mjs";
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { guideData, air, read } from "./source.mjs";
@@ -20,6 +20,7 @@ const html = read("guide.html")
   )
   .replace("/* modules */", () =>
     [
+      `import { createPresenceMotion } from ${json(presence)};`,
       "const {components,type,scale,timing,profiles,radii,headers,materials,levels,priorities}=" +
         json(data) +
         "; const studies=" +

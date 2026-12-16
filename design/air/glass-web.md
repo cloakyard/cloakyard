@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 48 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 49 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -783,6 +783,33 @@ the list is open, reposition it and keep the active option in view.
   sheet with 16px clearance above and safe-area padding below. Keep the heading
   and actions outside the scrolling body. Verify a short screen, a software
   keyboard, a nested picker, long validation and a rapid dismiss and reopen.
+
+### Browsing a long list
+
+Open **Components** from **Privacy & recovery**. The current row should
+already be in view. The left edge of Close lines up with Search. Both
+stay put as the list scrolls. At 200% text the mark and icon follow the
+first line of a wrapped name.
+
+[![The previous phone drawer opens at Buttons. The revised sheet opens on Privacy and recovery at default and double text size.](../../docs/air/evidence/air-glass/guide-index.webp)](../../docs/air/evidence/air-glass/guide-index.mp4)
+
+[Watch the transition](../../docs/air/evidence/air-glass/guide-index.mp4) ·
+[Tablet dialog](../../docs/air/evidence/air-glass/guide-index-tablet.webp) ·
+[Desktop sidebar](../../docs/air/evidence/air-glass/guide-desktop.webp)
+
+- Keep one list. Give it a permanent column when the work beside it has
+  room. The guide uses a [floating dialog](#popups-menus-and-modals) up
+  to 59rem or 799px, whichever is wider, and a sheet at 640px and below.
+  The phone sheet leaves some of the work visible above it. On short
+  screens, use the available height down to the safe area.
+- Give dense text a solid backing. Let the exposed rim catch light and
+  reserve the small raised face for the current row. Leave a complete
+  first label below Search on opening. Put any spare space at the end
+  of the list. Keep the focus outline distinct from the current mark.
+- Open on Close so browsing leaves the keyboard tucked away. Start a
+  search at the first match. Show an empty result directly below the
+  field. When space changes, keep the focused result visible and carry
+  the query and text selection across layouts.
 
 ### Changing an export format
 

@@ -454,6 +454,12 @@ surface cannot receive initial focus.
   At 640px and below the modal becomes a full-width sheet. Translate it
   from its own height without scaling or fading the contents. Fade the
   scrim separately. Keep the heading and footer outside the scrolling body.
+- [Watch Components open and close](../../docs/air/evidence/air-glass/guide-index.mp4).
+  Allow 240ms in and 160ms out. On early dismissal, reverse from the
+  visible position. Stop accepting input inside the panel and keep the
+  background inert through the final frame. Move focus to the chosen
+  heading on selection or back to Components on dismissal. Settle
+  immediately with reduced motion or forced colours.
 - While a picker is open, an outside gesture belongs to that picker through
   the final click. Keep that guard even when reduced motion removes the
   list on pointer down. Check the [Export examples](glass-layer-audit.md#where-the-order-breaks). On a
