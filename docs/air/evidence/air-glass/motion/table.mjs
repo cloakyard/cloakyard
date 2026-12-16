@@ -1,4 +1,7 @@
 import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
+import { refract } from "./refraction.mjs";
+
+refract(document.querySelectorAll(".raised"));
 
 const $ = (selector) => document.querySelector(selector);
 const table = $("table"),

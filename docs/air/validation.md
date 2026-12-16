@@ -1,5 +1,59 @@
 # Air refresh — validation evidence
 
+## Air Glass liquid surfaces
+
+Review 43 · 16 December 2026 · [Phone comparison](evidence/air-glass/liquid-phone.webp) ·
+[Moving landscape](evidence/air-glass/liquid-pan.mp4) · [Neutral surface](evidence/air-glass/liquid-neutral.webp)
+
+Glassloom `dev` at [`c143c94`](https://github.com/cloakyard/glassloom/tree/c143c9452864bc1eae7c83737bdec02930db3800)
+retains the glass and copy shaders from the previous review. The 15
+original reference images reproduced byte for byte. [The new finish](../../design/air/glass-rendering.md#one-lens-per-surface)
+changes how the web study uses those references. A single lens now spans
+each eligible panel. Previously the two panel coats covered 92.4% of
+the backdrop. The new panel tints cover 50% in light and 66% in dark
+after tone mapping and diffusion. The recording uses a 390×740 viewport
+and keeps the panel at 358×298 for all four seconds, with 48 frames per
+theme at 24fps. Review 42 appears on the left and review 43 on the right.
+
+### Measured surfaces
+
+[Compare the three renderings](evidence/air-glass/liquid-bench.webp).
+The reference applies the same 40% or 58% tool tint to Glassloom Regular.
+Each cell reports mean absolute sRGB channel difference from the tinted
+reference, first in the outer 4px and then across the centre. The unit is
+one level out of 255. These figures describe tools at 180×52 CSS pixels
+and 2× scale. The larger panel uses a separate diffusion rule.
+
+| Input | Light lens | Dark lens | Light CSS | Dark CSS |
+| --- | ---: | ---: | ---: | ---: |
+| Curved stripe | 3.55 / 1.44 | 6.02 / 1.53 | 14.16 / 2.32 | 17.17 / 2.43 |
+| Sharp split | 3.36 / 0.98 | 6.62 / 2.00 | 9.71 / 1.11 | 12.97 / 2.29 |
+| Neutral grey | 5.30 / 2.01 | 5.80 / 1.28 | 9.20 / 2.79 | 9.01 / 1.15 |
+| Lake | 3.82 / 1.47 | 5.45 / 1.41 | 13.26 / 2.85 | 12.25 / 2.33 |
+
+The [label check](evidence/air-glass/motion/verify-material.mjs) samples
+up to 16×12 pixels beneath each of 18 labels on ten scenes, then samples
+pressed Cancel and Apply on white. It repeats with both themes and both
+material paths in Linux Chromium 156. The minimum in 728 readings was
+5.28:1 under Adjust on green. This is a sampled result. Recheck the
+actual background, foreground and interaction in each implementation.
+
+[The editor checks](evidence/air-glass/motion/verify.mjs) measure the
+full image before cropping the text region. A pre-render crop erased
+part of the backdrop. For example, light Mono on black at 390×844
+measured 2.74:1 with that crop and 6.39:1 in the complete image.
+The lowest pressed Export sample was 5.16:1. The original opaque button
+plate still matches at 1× and 2× with reduced transparency.
+
+The [optical checks](evidence/air-glass/motion/verify-optics.mjs)
+exercise the moving split, shared groups, thumb, resize and solid modes.
+The layout sweep covers 868 viewport, input and text combinations.
+The table and Layers studies each cover 160 layouts. The CSS path was
+exercised in Chromium. The new finish still needs verification in Safari,
+Firefox, WebKitGTK and installed mobile apps, including frame times
+on physical devices. The examples use bundled artwork. Production Air
+1.11.4 remains unchanged.
+
 ## Air Glass menu fit
 
 Review 42 · 16 December 2026 · [Before and after](evidence/air-glass/command-fit.webp) ·

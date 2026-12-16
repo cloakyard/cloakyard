@@ -4,7 +4,7 @@ import { motionMilliseconds } from "../../../../../design/air/motion.mjs";
 import { refract } from "./refraction.mjs";
 
 const $ = (selector) => document.querySelector(selector);
-refract(document.querySelectorAll(".glass"), { sliders: true });
+refract(document.querySelectorAll(".glass, .raised"), { sliders: true });
 const panel = $("#panel"),
   dock = $(".dock"),
   preview = $("#preview");

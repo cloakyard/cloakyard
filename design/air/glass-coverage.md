@@ -10,10 +10,21 @@ before adding the image.
 
 ## Glass over artwork
 
+Start with the [panel comparison](glass-rendering.md#one-lens-per-surface).
+Move a bright edge under the inspector. Follow the same colour through
+the title area, selected segment and Cancel. The values stay opaque.
+Open Export and then its format list. Check that the menu hides the
+image and the controls below it. Repeat on grey and on an attached sheet.
+
+Run the [label check](../../docs/air/evidence/air-glass/motion/verify-material.mjs)
+on the packed editor. Capture the entire composite before sampling a
+label. Include the pressed action, saturated colours, a striped scene
+and the CSS path. Record [the smallest value](../../docs/air/validation.md#air-glass-liquid-surfaces).
+
 Compare the [same controls against Glassloom Regular](glass-rendering.md#matching-glassloom-regular).
 Look for a white line crossing the blue side of the rim, a second ridge
 over the lake or a label lost against the sun. Check the light and dark
-[rim and centre measurements](../../docs/air/validation.md#air-glass-reflection)
+[rim and centre measurements](../../docs/air/validation.md#measured-surfaces)
 separately. Switch themes and compare with a fresh load in that appearance.
 
 Repeat on the [CSS finish](glass-rendering.md#glass-without-displacement).

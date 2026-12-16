@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 43 sets the [current glass finish](../../design/air/glass-rendering.md#one-lens-per-surface).
+Watch the [same pan before and after](evidence/air-glass/liquid-pan.mp4).
+Compare [Glassloom, the web lens and CSS](evidence/air-glass/liquid-bench.webp)
+and repeat the [contrast and material checks](validation.md#air-glass-liquid-surfaces)
+when adjusting tint or diffusion. Earlier examples still document behaviour
+and layout. The live study and design branch remain separate from production.
+
 Review 42 refines [layer menu fit](../../design/air/glass-proportions.md#layer-menu-fit)
 at 200% text. Compare [the same keystrokes before and after](evidence/air-glass/command-fit.mp4)
 and [Home and End in a split window](evidence/air-glass/command-scroll.webp).

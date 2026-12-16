@@ -25,6 +25,54 @@ units before display scaling. Neither value specifies a CSS opacity or blur
 radius. These three samples calibrate one family material. The user sees a
 consistent treatment across tools.
 
+## One lens per surface
+
+[![Adjust on the same laptop. The earlier white panel is on the left. On the right the ridge colours the glass behind the tabs and the lake colours the area around Preview.](../../docs/air/evidence/air-glass/liquid-compare.webp)](../../docs/air/evidence/air-glass/liquid-pan.mp4)
+
+**Start with the image.** The [phone recording](../../docs/air/evidence/air-glass/liquid-pan.mp4)
+moves the same landscape through the two finishes. Look at the top
+corners of Adjust. Fine detail turns through the rim, then diffuses
+before reaching the type. Colour flows through the entire group.
+On [flat grey](../../docs/air/evidence/air-glass/liquid-neutral.webp)
+the same lighting separates the selected tab from its track.
+
+Glassloom `dev` at [`c143c94`](https://github.com/cloakyard/glassloom/tree/c143c9452864bc1eae7c83737bdec02930db3800)
+separates [fine and diffuse samples](https://github.com/cloakyard/glassloom/blob/c143c9452864bc1eae7c83737bdec02930db3800/shaders/glass.wgsl#L412-L454)
+from the [reflection](https://github.com/cloakyard/glassloom/blob/c143c9452864bc1eae7c83737bdec02930db3800/shaders/glass.wgsl#L683-L719).
+The browser study uses its [shape rule](https://github.com/cloakyard/glassloom/blob/c143c9452864bc1eae7c83737bdec02930db3800/ports/web/surface.mjs#L5-L31)
+and adds stronger diffusion under a stack of controls. One map describes the
+outer contour. A tab, button or switch inside that contour never filters
+the image again. The travelling thumb samples only its own rail.
+
+| Surface | Light | Dark | Where the colour comes from |
+| --- | --- | --- | --- |
+| Floating tools | 40% white | 58% `#1a1d23` | Tone-mapped Regular with the original 5px soft sample. |
+| Detached panel | 50% white | 66% `#131720` | Bend the image once, then soften it at 11px. Keep 3.5% fine detail in the centre. |
+| Raised choice or Cancel | `#ffffff9e` | `#51678370` | Local fill over the group, with a fine upper reflection and contact shadow. |
+| Apply or Download | `#1556cce8` | `#95c4fff2` | Blue over the protected panel. Use `on-action` for the label. |
+| Numeric field or select | `#f3f6fb` | `#18212e` | Opaque well with a shallow inner shade. Keep the editable value still. |
+
+The percentages describe the final colour layer over a tone-mapped
+image. They cannot be used as opacity on a container or directly over
+an unfiltered picture. A supported CSS fallback uses a single 13px blur
+on a panel and the [same tone settings](#glass-without-displacement).
+Use a solid surface for sensitive content, unreadable backgrounds or
+unverified rendering.
+
+**Keep the detail at the edge.** The [web map](../../docs/air/evidence/air-glass/motion/refraction.mjs)
+stores direction in red and green. On a panel, 44% of blue carries a
+linear falloff across the outer 7px. The other 56% carries the directional
+reflection. Add 0.035 to blue and clamp to get the share of the sharp
+refracted sample. The reflection uses `max(0, 1.6 × blue − 0.6)`.
+Feather the panel tint at a 3px inset by 1.6px. Resolve the panel at
+one map pixel per CSS pixel and keep the 160,000 pixel limit. Oversized
+panels and sheets with attached edges take the CSS path.
+
+The web study keeps a pale thumb at rest in both appearances. Its edge
+and contact shadow sit over the rail. Blue travels from zero to the
+thumb. On a switch the whole track changes with the state. Preserve
+the 18px or 20px selection mark and a solid backing beneath keyboard focus.
+
 ## A clearer edge
 
 Follow the cream stripe through **Exposure**, then look at the ends of the
@@ -80,10 +128,10 @@ the work from its tools. The following sequence applies inside one control.
    outline. A control must never pick up an earlier frame of itself.
 2. Start from the active Regular surface described below. Keep the outer
    1px visible. Blend in the Air `surface` colour between 1 and 4px from
-   the edge. For changing or unknown content, use 60% in light appearance
-   and 68% in dark. Apply this blend to the backing layer alone.
+   the edge. On [verified tools](#one-lens-per-surface) use 40% in light
+   appearance and 58% in dark. Apply this blend to the backing layer alone.
 3. Keep the full bounds of the foreground at least 4px inside the contour,
-   including near curved ends. Use the solid selected tile beneath the marker
+   including near curved ends. Use a lifted tile beneath the marker
    and a solid backing beneath a focus ring. Keep supporting copy, validation,
    dense text, scrims and form fields on the opaque path.
 4. Paint foreground, interaction states and focus in ordinary UI coordinates.
@@ -104,20 +152,18 @@ alpha = themeAmount × t² × (3 − 2t)
 face = (1 − alpha) × regular + alpha × surface
 ```
 
-At the fixed 60% and 68% amounts, even black under the light treatment or
-white under the dark gives 5.53:1 or 5.26:1 respectively with 8-bit rounding. This bound
-depends on the compositing space, opaque backdrop, colours and coverage above.
-Changing any of those, adding a highlight over the face, or using secondary ink
-requires a new check. If the label crosses the fade, enlarge the surface or
-use the solid treatment.
+The earlier 60% and 68% treatments gave 5.53:1 and 5.26:1 against
+untreated black or white. That bound belongs to the original plates.
+The current finish depends on the tone response. Measure the full
+composite, then crop each label region. [Check the actual readings](../../docs/air/validation.md#air-glass-liquid-surfaces)
+and switch to a solid face if ordinary text falls below 4.5:1.
 
-For **fixed illustrations in the offline renderer**, we can preserve more
-colour. Start at 40% in light and 50% in dark. Increase by two percentage
+For **the original fixed illustrations** keep the earlier adaptive tint. Start at 40% in light and 50% in dark. Increase by two percentage
 points until every fully covered pixel meets 7:1 with `ink` or the fixed
 amount is reached. Check the final pixels again. Use one amount for the
 whole group, including gaps and unselected slots. Exposure takes 40% and
 62%. Never estimate this value from a user's content or change it when
-the selected item moves. Revert to the fixed treatment for live scenes.
+the selected item moves. Follow the current [live recipe](#one-lens-per-surface) for interactive work.
 
 ## Control sizes and contrast
 
@@ -152,8 +198,10 @@ visibility again in the actual control.
 
 ## Panels and button faces
 
-Follow the [paired examples](glass-web.md#one-language-across-the-interface)
-from the outside in. The same light catches the edge of the dialog, the close
+Use the [current panel and action colours](#one-lens-per-surface) in the
+interactive study. The following recipes reproduce the earlier fixed
+plates, including the opaque button press comparison. Follow the
+[paired examples](glass-web.md#one-language-across-the-interface) from the outside in. The same light catches the edge of the dialog, the close
 action and the selected format. The file name sits in a shallow recess.
 
 - **Panel.** Mix equal parts `surface` and `surface-soft`. The pictured
@@ -221,6 +269,9 @@ the response. Mix each with 4% black in light appearance or 4% white in dark
 over the same press interval. Applying the opaque button shift to both
 coats can wash out the label over bright artwork. Measure while held.
 
+The following bounds describe the earlier plates. Use the [measured
+live surfaces](../../docs/air/validation.md#measured-surfaces) for the new finish.
+
 | Contrast bounds outside the decorative rim  |   Light |    Dark |
 | ------------------------------------------- | ------: | ------: |
 | Required control boundary on a tinted panel |  3.40:1 |  4.18:1 |
@@ -229,9 +280,9 @@ coats can wash out the label over bright artwork. Measure while held.
 | Pressed primary label                       | 18.48:1 | 16.15:1 |
 | Pressed secondary label                     | 13.21:1 | 11.74:1 |
 
-The panel check uses the darkest possible 8% contribution in light mode
-and the brightest in dark mode. Required boundaries use `glass-line` from
-the [material values](glass-web.md#proposed-material-values). The press
+The original panel check uses the darkest possible 8% contribution in
+light mode and the brightest in dark mode. Its boundary mixes 82%
+`line-control` and 18% `ink` in sRGB. The press
 check compares the flat interior to the unchanged foreground. The bounds
 assume the stated 8-bit sRGB mixes. Check the final rendered control again
 for focus, actual text bounds and other backgrounds.
@@ -259,8 +310,8 @@ outline. Forced colours use the system highlight.
 ## Glass over a rail
 
 Use the same lifted face on a slider and a [switch](#switch-in-motion).
-At rest the slider has a solid centre and accent outline. Over 120ms
-the centre clears to 38% `surface` and the accent gives way to the
+At rest the slider has a pale centre and a fine slate outline. Over 120ms
+the centre clears to 38% `surface` and the outline gives way to the
 contrasting rim. Keep the value, label, focus ring and hit area still.
 
 Look at the zero tick in the [slider comparison](../../docs/air/evidence/air-glass/slider.mp4).
@@ -289,7 +340,7 @@ thumb. The web study uses the visible position alone for tint. At a
 given point the track looks the same in either direction.
 
 - **Position.** Measure the fraction `t` of the 18px or 20px travel
-  from Off to On. Use `t` for both thumb displacement and accent opacity.
+  from Off to On. Use `t` for both thumb displacement and the blue track opacity.
   Ease this one value over 120ms on tap and release. During a
   [drag](glass-motion.md#picking-up-a-switch), take it directly from the pointer.
 - **Lift.** A press raises the glass even at a stop. During a tap, raise
@@ -387,6 +438,17 @@ before interpreting single-channel differences.
 
 ## Matching Glassloom Regular
 
+![From left to right, Glassloom Regular with the revised tint, the web lens and the CSS fallback. Identical colour stripes and lake scenes in light and dark.](../../docs/air/evidence/air-glass/liquid-bench.webp)
+
+From left to right, compare **Glassloom Regular**, **the web lens** and
+**the CSS fallback** with the same 40% or 58% tint. Only the first two
+bend the stripe. Across all eight fixtures, the largest mean absolute
+difference between the web lens and the tinted reference is 2.01 levels
+in the centre and 6.62 at the rim on a 0–255 scale.
+[See measurements and limits](../../docs/air/validation.md#air-glass-liquid-surfaces).
+
+### Earlier comparison
+
 Follow the cream stripe where it crosses the blue edge. In the middle column,
 a white line traces the capsule and the stripe dissolves under it. On the
 right, blue light gives way to coral. Over the lake, the ridge remains just
@@ -397,7 +459,7 @@ visible through the centre.
 The left column uses Glassloom `dev` at [`2204cd0`][regular-tone] with
 Air's [lighting and fixed tint](#compose-the-face). Both shaders match
 [the original pin][source] byte for byte. The other columns show Chromium
-rendering [review 34][before-light] and the current web study on the same
+rendering [review 34][before-light] and the review 35 study on the same
 pixels. All three use a 180 × 52px capsule at 2×. The [measurements](../../docs/air/validation.md#air-glass-reflection)
 also cover flat grey and a sharp colour split.
 
@@ -417,19 +479,20 @@ above show the actual editor at 3×.
 2. **Set tone before reflection.** Approximate the shader in sRGB. For
    luminance `Y = 0.2126R + 0.7152G + 0.0722B` on a 0–1 scale, each channel
    becomes `1.05(C − Y) + 0.60Y + 0.414` in light mode and
-   `1.14(C − Y) + 0.47Y + 0.254` in dark. The dark fit simplifies
+   `1.14(C − Y) + 0.45Y + 0.275` in dark. The dark fit simplifies
    Glassloom's curved response at the brightest and darkest values.
 3. **Reflect the local colour.** Follow the [surface normal][regular-rim].
    Put the strongest reflection along the horizontal edges and let it
    fade around each end. Keep the small halo inside the silhouette.
    A fine outer shadow separates the sides from similar colours.
-4. **Protect the label.** Apply 60% light or 68% dark `surface` over
+4. **Protect the label.** Apply 40% light or 58% dark `surface` over
    the result. Give the band between 2px and 3px about half coverage
    before feathering by 0.8px. A fractional border alone can snap to
    different widths. Keep the first 4px clear of ink.
 
 ## Glass without displacement
 
+The Firefox and WebKitGTK captures below document the earlier tint.
 Keep the tint, reflection and silhouette consistent when a browser cannot
 bend the background. In the first row the stripe takes a straighter path
 through the two web samples. In the second, compare the brightness of the
@@ -452,13 +515,13 @@ on the toolbar, floating Export button and preset strip.
 
 | Appearance | Backdrop in paint order                                           | Tint at 2–3px | Total from 3px |
 | ---------- | ----------------------------------------------------------------- | ------------: | -------------: |
-| Light      | `blur(2px) contrast(42%) saturate(175%) brightness(143%)`         |           30% |            60% |
-| Dark       | `blur(2px) contrast(48%) saturate(242%) brightness(98%)`          |           34% |            68% |
+| Light      | `blur(2px) contrast(42%) saturate(175%) brightness(143%)`         |           20% |            40% |
+| Dark       | `blur(2px) contrast(45%) saturate(253%)`                          |           29% |            58% |
 
 The filters approximate the [Regular tone response](#how-the-web-study-draws-the-surface).
 Paint the two bands on the filtered backing itself. On WebKitGTK a separate
 translucent layer made the light centre too pale. A second fill inside the
-middle band adds 42.9% light or 51.5% dark over that band. Keep the base
+middle band adds 25% light or 40.845% dark over that band. Keep the base
 clip at the border box so the softened colour reaches the outside edge.
 Add a narrow upper and lower reflection and leave the first 4px free of ink.
 The same bounds, focus ring and hit area apply while a map loads, when
@@ -526,12 +589,12 @@ blur, reflection and tint fixed.
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Detached tools above a renderer that already owns the backdrop | The measured Regular shape and Air label treatment are the visual target. Keep sampling bounded to the necessary area.                                 |
 | Floating tools in the [web study](#refraction-in-the-browser)  | Mix fine and soft detail, bend once and [light the group](#matching-glassloom-regular). Never sample each child separately.                               |
-| Standard DOM treatment                                         | Use the [CSS finish](#glass-without-displacement) for floating tools and `blur(18px) saturate(120%)` for detached panels. Keep menus, fields and reading surfaces opaque. |
+| Standard DOM treatment                                         | Use the [CSS finish](#glass-without-displacement) for floating tools and a 13px blur with the same tone curve for panels. Keep menus, fields and reading surfaces opaque. |
 | Opaque UI or uncertain support, cost or contrast               | Keep Air `surface`, `ink` and role-specific separation. The target, indicator, name, focus and behaviour stay identical.                               |
 
-Detached panels use 24% then 90%, leaving
-7.6% of the scene at the centre. Feather just the flat colour by 1.4px at
-a 3px inset. A docked sheet blends down from its top edge over 6px so
+The [shared panel](#one-lens-per-surface) replaces the earlier two
+coats that left 7.6% of the scene at the centre. A docked sheet blends
+down from its top edge over 6px so
 the attached sides and bottom have no seam. Keep the menu interior opaque.
 
 Draw the solid version first. A supported filter alone cannot establish
@@ -588,6 +651,7 @@ and compares the rim, face and sharpness of the colour split.
 ```sh
 node docs/air/evidence/air-glass/render.mjs /path/to/glassloom /tmp/air-regular --calibrate
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
+node docs/air/evidence/air-glass/motion/verify-material.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/verify-finish.mjs /tmp/air-glass-motion.html /tmp/air-regular
 ```
 

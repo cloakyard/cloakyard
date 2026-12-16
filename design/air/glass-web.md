@@ -1,18 +1,26 @@
 # Air Glass for web
 
-**Web design direction · Review 42 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 43 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
-Let the image come through at the edge of a tool. Keep the centre quiet enough
-to read a value at a glance. Give the work itself the most space and colour.
+Let the colour of the work run through the controls. Keep the edges clear
+enough to catch a moving ridge and the centre soft enough to read a value.
 
-![An alpine lake at sunset with floating compare, zoom and preset controls. A floating Adjust panel shows two signed sliders, a Preview switch and Cancel and Apply.](../../docs/air/evidence/air-glass/editor.webp)
+[![The floating Adjust inspector picks up the warm ridge at the top and cool water below. The active preset, tab and actions catch the same narrow highlight.](../../docs/air/evidence/air-glass/liquid-editor.webp)](../../docs/air/evidence/air-glass/liquid-night.webp)
 
-Look at the water behind the presets. The left end picks up the blue of the
-trees and the right end catches the sunset. **Vivid** holds the same short
-blue mark as **Light** in the inspector. The numeric fields stay opaque so
-that a minus sign is as clear as the digit beside it. Compare the
-[web finish with Glassloom Regular](glass-rendering.md#matching-glassloom-regular)
-in both themes. See how the [same tools look without displacement](glass-rendering.md#glass-without-displacement).
+[Dark appearance](../../docs/air/evidence/air-glass/liquid-night.webp) ·
+[Tablet](../../docs/air/evidence/air-glass/liquid-tablet.webp) ·
+[Phone](../../docs/air/evidence/air-glass/liquid-portrait.webp) ·
+[Watch the glass move](../../docs/air/evidence/air-glass/liquid-pan.mp4)
+
+Follow the colour behind **Adjust** down to **Preview**. The entire
+inspector shares [one lens](glass-rendering.md#one-lens-per-surface).
+The selected tab and Cancel let that colour through. The two numeric
+fields keep the minus sign as sharp as the digits. Reserve the stronger
+blue for a decision or an active value. **Vivid** and **Light** keep the
+same short mark and full-size targets.
+
+The live editor above sets the material for this review. Earlier studies
+below still specify sizing, state, motion and focus.
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
 [Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Table columns](#resizing-table-columns) · [Layer rows](#layer-rows) · [Layer commands](#layer-commands) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
@@ -26,6 +34,13 @@ Native apps, KERR, brand artwork and user documents remain outside its scope.
 
 ## One language across the interface
 
+[![The same phone inspector before and after, in light and dark. The revised panel on the right carries the lake colour through its controls.](../../docs/air/evidence/air-glass/liquid-phone.webp)](../../docs/air/evidence/air-glass/liquid-pan.mp4)
+
+Compare the previous finish on the left with the current one on the
+right. The highlighted tab, thumb and confirmation button keep their
+bounds. On a plain background the curved edge, shallow wells and contact
+shadows still separate their roles. [Compare on grey](../../docs/air/evidence/air-glass/liquid-neutral.webp).
+
 ![Export options in both themes. A shallow field, lifted JPEG selection, slider, radio buttons, checkbox, switch and two actions share one surface.](../../docs/air/evidence/air-glass/family.webp)
 
 **Look at JPEG, the close button and Download.** All three catch light along
@@ -35,7 +50,7 @@ should still read as Air Glass on a plain background with blur turned off.
 | Part           | Treatment                                                                                                                                     | Apply it to                                                                                                                               |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Pressable face | A low capsule with a narrow reflection across the top, darker sides and a small contact shadow. Use a circle for a single square icon target. | Primary and secondary actions, separate icon actions and the selected segment. Quiet links and toolbar neighbours share their container.  |
-| Recess         | A shallow inner shade at the top fading over 5px into an opaque centre. One continuous boundary encloses the entire value.                    | Text, search, number and date fields, select triggers, switches and segmented tracks. A unit, clear action or chevron stays inside.       |
+| Recess         | A shallow inner shade fades over 5px into an opaque value field or a tinted track. Keep one continuous boundary around each value.                    | Text, search, number and date fields, select triggers, switches and segmented tracks. A unit, clear action or chevron stays inside.       |
 | Moving part    | A small, lit thumb on an inset track. During travel the thumb opens into a short lens. Keep the value label in place as the number updates.   | Ranges, history scrubbers and switches. A tick or dot can settle at its centre. A mixed dash stays still.                                 |
 | Raised surface | One continuous rim around the whole surface. Let the surrounding colour reach the perimeter of a detached panel. Keep menu rows quiet.        | Floating inspector, dialog, sheet, menu, popover, tooltip and notice. Use the [panel recipe](glass-rendering.md#panels-and-button-faces). |
 | Floating tools | One shared capsule picks up the image. Only the current item rises above it.                                                                  | Detached tools over imagery. A menu opened from this group gets its own solid reading surface.                                            |
@@ -69,7 +84,7 @@ pattern in the family matrix before introducing a product-specific treatment.
 
 ### Three decisions in the photo editor
 
-1. **Choose a look.** Compare and zoom share one capsule. Drag from Vivid to
+1. **Choose a look.** Appearance and Adjust share one capsule. Drag from Vivid to
    Warm in the [preset group](#one-selection-three-states) to preview a change.
    Slide out and release to keep Vivid.
 2. **Adjust the image.** Open the inspector. Exposure fills from zero while
@@ -184,7 +199,7 @@ unitless. Use the font’s kerning and automatic optical sizing where available.
 Keep sentence case and native spacing on controls. Tighten only the title,
 where the script allows it. Keep
 `ink` for decisions and values, `ink-secondary` for context and `on-action`
-on the primary face. Check small text against the [actual backing](glass-rendering.md#the-label-sets-the-limit)
+on the primary face. Use `#303847` or `#e0e7f1` for small secondary text on a glass panel. Check small text against the [actual backing](glass-rendering.md#the-label-sets-the-limit)
 in both themes, including the pressed state.
 
 ### Reading the controls
@@ -260,7 +275,7 @@ are proposed additions. Product styles continue to consume the family values.
 | Icons and space | Lucide at 1.6 stroke, 16–18px action icons. Start with 8px inside, 12px between controls, 24px between tasks and 16px button side padding. On phones use 6px beside units and 4–6px between adjustment rows.                                              |
 | Corners         | Use the [corner scale](glass-proportions.md#corner-radii) for checks, rows, fields, popups, panels and dialogs. Round only the upper corners of a sheet. Leave edges attached to the viewport square.                                                     |
 | Targets         | 40px normal. Reserve 32px for dense fine-pointer controls. Provide at least 44×44px on coarse input at every width, including secondary actions. Keep 48px compact editor Cancel and Apply targets. Centre a 32px circular dismiss face in a 44px target. |
-| State colour    | `action` with `on-action` for the dominant action. `accent` for focus, selection and active values. Use `paper-accent` on white paper in both themes. Use the existing semantic colours with an icon or explicit text.                                    |
+| State colour | Use the [blue glass action](glass-rendering.md#one-lens-per-surface) for the main decision. Keep `action` with `on-action` for opaque mode, `accent` for focus and selection, `paper-accent` on white paper and semantic colours with icons or explicit text. |
 | Selection       | Centre an 18×2px mark on compact layouts or 20×3px on larger ones. Rotate it on the leading edge of vertical rails. Options use a trailing check.                                                                                                         |
 | Depth           | Use `shadow-surface`, `shadow-menu` or `shadow-dialog` once at the corresponding elevation. Keep `line` for separation. Use `glass-line` where a boundary communicates a control.                                                                         |
 
@@ -268,15 +283,15 @@ are proposed additions. Product styles continue to consume the family values.
 
 | Name           | Starting value                                                  | Use                                                                                                                                                                                                                                       |
 | -------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `glass-tint`   | 60% `surface` in light, 68% in dark for live scenes             | On Regular, leave the first 1px clear and blend to full target opacity by 4px. Use `ink` for content. Only [measured stills](glass-rendering.md#compose-the-face) can use less.                                                           |
-| `glass-blur`   | 5px mixed with detail, 2px for CSS tools, 18px for panels      | On [floating glass](glass-rendering.md#matching-glassloom-regular), retain 40% fine detail in light mode and 20% in dark. Without displacement, use the [CSS tone and tint](glass-rendering.md#glass-without-displacement).                     |
+| `glass-tint` | 40% light, 58% dark on tone-mapped tools | Use full-strength `ink`. Keep the first 1px of the rim clear. Without a verified tone response, use the [solid treatment](glass-rendering.md#compose-the-face). |
+| `glass-blur` | Tool 5px, panel 11px. CSS fallback 2px and 13px | Retain 40% fine detail on light tools and 20% on dark. Reduce detail to 3.5% under panel content. [Check CSS separately](glass-rendering.md#glass-without-displacement). |
 | `glass-bend`   | Up to the end radius or 45px, whichever is smaller              | On floating tools above artwork, taper the [inward sample](glass-rendering.md#shape-and-refraction) to zero by 55% of the painted radius. Use one contour for the group.                                                                  |
 | `glass-rim`    | A narrow reflection in the colour of the face                   | On floating glass, catch the light along both horizontal edges and fade around the ends. On opaque faces, favour the upper edge. Leave attached sheet edges flush.                                                                         |
 | `glass-inset`  | 3px compact, 4px regular                                        | Use the same inset at the ends as above and below the selected face. Leave room for focus.                                                                                                                                                |
 | `glass-radius` | Half the shorter side                                           | Standalone actions, selected segments, single-row or single-column groups and switches. A wrapping group uses the floating panel curve. Multiline actions can expand vertically, with their radius capped at half the single-line height. |
-| `glass-face`   | Equal parts `surface` and `surface-soft`                        | Base for raised surfaces. A detached dialog or panel over artwork may borrow up to 8% diffuse scene colour. Keep other reading surfaces opaque.                                                                                           |
-| `glass-line`   | 82% `line-control` and 18% `ink` in sRGB                        | Essential boundaries, empty checks and slider tracks. A focus contour replaces the field boundary.                                                                                                                                        |
-| `glass-press`  | −20 in light, +20 in dark per 8-bit sRGB channel                | Clamp opaque faces at 0 or 255. On [floating Export](glass-rendering.md#panels-and-button-faces), mix each coat with 4% black in light or white in dark. Keep ink and focus fixed.                                                        |
+| `glass-face` | Detached panel 50% white or 66% deep slate | Share the [sampled panel](glass-rendering.md#one-lens-per-surface) across controls. Keep the menu interior, numeric fields and long reading surfaces opaque. |
+| `glass-line` | `line-control` on fields, slate on glass | Use `#526071` or `#a0adbf` on a protected panel. Preserve the opaque focus backing over the image. |
+| `glass-press` | −20 light or +20 dark in each sRGB channel | Clamp the face channels and preserve alpha. For floating Export, mix each coat with 4% black in light or white in dark. Keep ink and focus fixed. |
 | `glass-thumb`  | 20px or 22px at rest. Add 4px on press and up to 6px in travel. | Hold 4px wider under a finger and 2px wider with a mouse. Keep the value and hit area steady. Restore the resting shape on release.                                                                                                       |
 
 For a fine-pointer zoom pair, two 40px targets, an 8px gap and two 4px insets
@@ -298,9 +313,9 @@ visible edge after wrapping, rotation or text enlargement. Keep it out of
 fields, menu rows, sheets, switches and individual presets. The selected
 face can glide without dragging a second copy of the image along with it.
 
-Keep every glyph inside the fully tinted region. At the fixed 60% and 68%
-tints in 8-bit sRGB, worst-case contrast with `ink` is 5.53:1 in light mode and 5.26:1 in
-dark mode. Give the accent marker and focus ring their own opaque backing.
+Keep every glyph inside the protected centre. The [current checks](../../docs/air/validation.md#air-glass-liquid-surfaces)
+measure the label backing after tone mapping, tint and interaction.
+Give the accent marker and focus ring their own opaque backing.
 Follow the [composition recipe](glass-rendering.md#compose-the-face), then
 check the actual [control sizes](glass-rendering.md#control-sizes-and-contrast).
 If a label reaches the reflective edge, give it more room or use a solid face.
@@ -416,7 +431,7 @@ where focus and selection can diverge, keep the check on the chosen item.
 
 Each crop is 320px wide. The picture is held still to isolate the feedback.
 
-1. **Rest.** The solid tile and 18px mark identify Vivid.
+1. **Rest.** The lifted tile and 18px mark identify Vivid.
 2. **Preview.** Warm takes `surface-hover` under a mouse. Drag Vivid with a
    finger and its glass follows, keeping the original width. The mark stays
    on Vivid until release. A second mark here would imply two choices.
@@ -688,6 +703,10 @@ the preview and name still while the commands scroll. Preserve text
 size and the full touch target. See the [gesture rules](glass-motion.md#holding-a-layer).
 
 ### Popups, menus and modals
+
+[Compare Export and its open picker](../../docs/air/evidence/air-glass/liquid-export.webp).
+The dialog takes a diffuse tint. The picker has a solid centre so the
+second layer cannot repeat the image or show controls through its rows.
 
 ![An Export image dialog with JPEG checked and WebP focused. On a 320px sheet the picker has closed and focus has returned to JPEG.](../../docs/air/evidence/air-glass/export.webp)
 

@@ -14,7 +14,7 @@ function thumbOffset(x, half) {
   const reach = Math.min(Math.abs(x) / half, Math.max(0, half - Math.abs(x) - 1) / thumbBend);
   return 127.5 * (1 + Math.sign(x) * reach);
 }
-function offsets(width, height, radius, scale) {
+function offsets(width, height, radius, scale, panel) {
   const map = document.createElement("canvas");
   map.width = Math.round(width * scale);
   map.height = Math.round(height * scale);
@@ -58,6 +58,10 @@ function offsets(width, height, radius, scale) {
         const crest = n2 * Math.min(1, 2 * (1.105 - inset));
         const halo = 0.29 * n2 ** 2.4 * Math.exp(-inset / 2.1);
         pixels.data[k + 2] = 255 * Math.max(crest, halo);
+        // On a panel, reserve the lower part of blue for a narrow band
+        // of image detail. A second map or backdrop capture isn't needed.
+        if (panel)
+          pixels.data[k + 2] = 0.56 * pixels.data[k + 2] + 255 * 0.44 * Math.max(0, 1 - inset / 7);
       }
       pixels.data[k + 3] = 255;
     }
@@ -69,16 +73,18 @@ function offsets(width, height, radius, scale) {
 // Approximate the shader's tone response with one linear fit per theme.
 // Separate chroma from luminance in sRGB before the directional reflection.
 function regular(filter, dark) {
-  const [chroma, slope, lift] = dark ? [1.14, 0.47, 0.254] : [1.05, 0.6, 0.414];
+  const [chroma, slope, lift] = dark ? [1.14, 0.45, 0.275] : [1.05, 0.6, 0.414];
   const luma = [0.2126, 0.7152, 0.0722].map((v) => v * (slope - chroma));
   const rows = luma.map((_, i) => [...luma.map((v, j) => v + (i === j ? chroma : 0)), 0, lift]);
   filter
     .querySelector('[result="face"]')
     .setAttribute("values", [...rows.flat(), 0, 0, 0, 1, 0].join(" "));
   const material = filter.querySelector('[result="material"]');
-  const detail = dark ? 0.2 : 0.4;
-  material.setAttribute("k2", detail);
-  material.setAttribute("k3", 1 - detail);
+  if (!filter.hasAttribute("data-panel")) {
+    const detail = dark ? 0.2 : 0.4;
+    material.setAttribute("k2", detail);
+    material.setAttribute("k3", 1 - detail);
+  }
   const light = filter.querySelector('[result="lit"]');
   light.setAttribute("k1", dark ? 0.47 : 0.37);
   light.setAttribute("k3", dark ? 0.07 : 0);
@@ -137,7 +143,8 @@ export function refract(tools, { sliders = false } = {}) {
   }
   function paint(layer) {
     const { tool } = layer;
-    const face = getComputedStyle(tool, "::before");
+    const panel = tool.classList.contains("raised");
+    const face = getComputedStyle(tool, panel ? null : "::before");
     const w = parseFloat(face.width),
       h = parseFloat(face.height);
     const corner = face.borderTopLeftRadius;
@@ -150,7 +157,8 @@ export function refract(tools, { sliders = false } = {}) {
     )
       return clear(layer);
     const radius = Math.min(w / 2, h / 2, parseFloat(corner));
-    const scale = Math.min(devicePixelRatio, 2);
+    // Resolve large panels once per CSS pixel, within the same map budget.
+    const scale = Math.min(devicePixelRatio, panel ? 1 : 2);
     // Use the painted height, not the larger touch target. Skip unbounded
     // surfaces and enlarged groups that exceed the study's map budget.
     if (
@@ -169,9 +177,10 @@ export function refract(tools, { sliders = false } = {}) {
     if (layer.key === key) return;
     clear(layer);
     layer.key = key;
+    const panel = tool.classList.contains("raised");
     let url;
     try {
-      url = offsets(w, h, radius, scale);
+      url = offsets(w, h, radius, scale, panel);
     } catch {
       // Canvas export may be disabled by browser privacy settings.
       return;
@@ -188,39 +197,59 @@ export function refract(tools, { sliders = false } = {}) {
     const image = svg("feImage", { result: "offset", preserveAspectRatio: "none" });
     const bend = svg("feDisplacementMap", {
       in: "SourceGraphic",
+      result: "bent",
       in2: "offset",
       xChannelSelector: "R",
       yChannelSelector: "G",
       scale: 2 * (radius ? Math.min(45, radius) : thumbBend),
     });
     layer.filter = filter;
+    filter.append(image);
     if (radius) {
-      // Preserve a trace of fine detail in Regular. Both samples share
-      // one backdrop and follow the same bend, including at the ends.
+      filter.toggleAttribute("data-panel", panel);
+      // Larger surfaces soften *after* refraction. This puts the detail
+      // mask in panel coordinates so the rim samples a sharp ray.
+      if (panel) filter.append(bend);
       filter.append(
         svg("feGaussianBlur", {
-          in: "SourceGraphic",
+          in: panel ? "bent" : "SourceGraphic",
           result: "soft",
-          stdDeviation: 5,
+          stdDeviation: panel ? 11 : 5,
           edgeMode: "duplicate",
         }),
-        svg("feComposite", {
-          in: "SourceGraphic",
-          in2: "soft",
-          operator: "arithmetic",
-          result: "material",
-        }),
       );
-      bend.setAttribute("in", "material");
+      if (panel) {
+        // Preserve the sharp sample near the perimeter, then leave just
+        // 3.5% detail beneath the controls. Both rays bend together.
+        filter.append(
+          svg("feColorMatrix", {
+            in: "offset",
+            result: "edge",
+            values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 .035",
+          }),
+          svg("feComposite", { in: "bent", in2: "edge", operator: "in", result: "detail" }),
+          svg("feComposite", { in: "detail", in2: "soft", operator: "over", result: "material" }),
+        );
+      } else
+        filter.append(
+          svg("feComposite", {
+            in: "SourceGraphic",
+            in2: "soft",
+            operator: "arithmetic",
+            result: "material",
+          }),
+        );
+      if (!panel) bend.setAttribute("in", "material");
     }
-    filter.append(image, bend);
+    if (!panel) filter.append(bend);
     if (radius) {
+      const reflect = panel ? "0 0 1.6 0 -.6" : "0 0 1 0 0";
       filter.append(
         svg("feColorMatrix", { result: "face" }),
         svg("feColorMatrix", {
           in: "offset",
           result: "light",
-          values: "0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0",
+          values: [reflect, reflect, reflect, "0 0 0 1 0"].join(" "),
         }),
         svg("feComposite", {
           in: "face",

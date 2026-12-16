@@ -1,6 +1,9 @@
 // A local postcard, three editable layers and a reversible edit history.
 import { motionMilliseconds } from "../../../../../design/air/motion.mjs";
 import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
+import { refract } from "./refraction.mjs";
+
+refract(document.querySelectorAll(".raised"));
 
 const $ = (selector) => document.querySelector(selector);
 const list = $(".stack ol"),

@@ -1,4 +1,6 @@
 // This separate specimen counts actual checks. No export timer or download.
+import { refract } from "./refraction.mjs";
+refract(document.querySelectorAll(".raised"));
 const panel = document.querySelector(".review .raised");
 const all = panel.querySelector("#all");
 const checks = [...panel.querySelectorAll('fieldset input[type="checkbox"]')];

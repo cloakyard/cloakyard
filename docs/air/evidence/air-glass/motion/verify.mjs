@@ -118,16 +118,18 @@ async function checkMaterial(width, height, touch, colorScheme, css = false) {
     width: 32,
     height: 16,
   };
-  async function sample(background, clip) {
+  async function sample(background) {
     await p.locator("main").evaluate((el, value) => (el.style.background = value), background);
-    return (await p.screenshot({ clip })).toString("base64");
+    // Clipping Chromium's paint to the label can discard the source
+    // pixels sampled by the lens. Crop after the full composite instead.
+    return (await p.screenshot()).toString("base64");
   }
   const measure = async (clip) => {
-    const black = await sample("black", clip);
-    const white = await sample("white", clip);
+    const black = await sample("black");
+    const white = await sample("white");
     assert.notEqual(black, white, "Floating tools must transmit scene colour");
     return p.evaluate(
-      async ({ ink, black, white }) => {
+      async ({ ink, black, white, clip }) => {
         const luminance = (rgb) => {
           const [r, g, b] = Array.from(rgb, (v) => v / 255).map((v) =>
             v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
@@ -136,21 +138,28 @@ async function checkMaterial(width, height, touch, colorScheme, css = false) {
         };
         const text = luminance(ink) + 0.05;
         let min = Infinity;
+        const d = devicePixelRatio;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(clip.width * d);
+        canvas.height = Math.round(clip.height * d);
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        const readings = [];
         for (const data of [black, white]) {
           const img = new Image();
           img.src = "data:image/png;base64," + data;
           await img.decode();
-          const ctx = document.createElement("canvas").getContext("2d");
-          ctx.drawImage(img, 0, 0);
-          const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
+          ctx.drawImage(img, -Math.round(clip.x * d), -Math.round(clip.y * d));
+          const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          readings.push(luminance(pixels.slice(0, 3)));
           for (let i = 0; i < pixels.length; i += 4) {
             const surface = luminance(pixels.subarray(i, i + 3)) + 0.05;
             min = Math.min(min, Math.max(text / surface, surface / text));
           }
         }
+        if (Math.abs(readings[0] - readings[1]) < 0.01) throw new Error("Opaque label backing");
         return min;
       },
-      { ink, black, white },
+      { ink, black, white, clip },
     );
   };
   const minimum = await measure(clip);
@@ -236,10 +245,18 @@ async function checkMaterial(width, height, touch, colorScheme, css = false) {
 // Sample the painted face, including any accidental overlay, away from rim and text.
 async function checkPress(scale) {
   const p = await specimen(false, scale);
+  // The original fixed-colour plate remains exact in the opaque mode.
+  const session = await p.context().newCDPSession(p);
   const plate = await readFile(new URL("../press.png", import.meta.url), "base64");
   await settle(p);
   for (const colorScheme of ["light", "dark"]) {
-    await p.emulateMedia({ colorScheme });
+    await session.send("Emulation.setEmulatedMedia", {
+      features: [
+        { name: "prefers-reduced-transparency", value: "reduce" },
+        { name: "prefers-color-scheme", value: colorScheme },
+      ],
+    });
+    await settle(p);
     for (const [index, button] of ["#cancel", "#apply"].entries()) {
       const box = await p.locator(button).boundingBox();
       const x = box.x + 16,

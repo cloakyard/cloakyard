@@ -45,7 +45,7 @@
   --field: var(--air-text-body);
   --boundary: color-mix(in srgb, var(--air-line-control) 82%, var(--air-ink));
   --panel: color-mix(in srgb, var(--air-surface) 50%, var(--air-surface-soft));
-  --veil: light-dark(rgb(255 255 255/0.6), rgb(26 29 35/0.68));
+  --veil: light-dark(rgb(255 255 255/0.4), rgb(26 29 35/0.58));
   --glint: light-dark(#fffffff0, #ffffff99);
   --shadow: light-dark(#14213724, #00000040);
   --glow:
@@ -187,8 +187,8 @@ button.face::before {
    then brightness scales the result. Keep it below the label tint. */
 @supports (backdrop-filter: blur(2px)) {
   :root {
-    --soft-glass: blur(2px) contrast(42%) saturate(175%) brightness(143%);
-    --soft-dark: blur(2px) contrast(48%) saturate(242%) brightness(98%);
+    --soft-glass: contrast(42%) saturate(175%) brightness(143%);
+    --soft-dark: contrast(45%) saturate(253%);
   }
   :root[data-air-theme="dark"] {
     --soft-glass: var(--soft-dark);
@@ -201,14 +201,14 @@ button.face::before {
   .glass::before {
     --fill: transparent;
     --glow: 0 0 0 0.5px light-dark(#10182814, #10182835);
-    backdrop-filter: var(--lens-filter, var(--soft-glass));
+    backdrop-filter: var(--lens-filter, blur(2px) var(--soft-glass));
   }
   .glass:where(:not([data-regular]))::before {
     /* Keep the tint on the filtered surface. A separate translucent
        layer washes out the centre in WebKitGTK. The middle band covers
-       30/34%, then the centre brings total coverage to 60/68%. */
-    --mid: light-dark(rgb(255 255 255/0.3), rgb(26 29 35/0.34));
-    --inner: light-dark(rgb(255 255 255/0.429), rgb(26 29 35/0.515));
+       20/29%, then the centre brings total coverage to 40/58%. */
+    --mid: light-dark(rgb(255 255 255/0.2), rgb(26 29 35/0.29));
+    --inner: light-dark(rgb(255 255 255/0.25), rgb(26 29 35/0.40845));
     box-sizing: border-box;
     border: 2px solid transparent;
     padding: 1px;
@@ -314,11 +314,11 @@ button.face::before {
 .selection::before,
 button.face::before,
 svg.face {
-  --fill: var(--air-surface);
-  --crest: light-dark(#ffffffec, #ffffff3d);
+  --fill: var(--floating-face, var(--air-surface));
+  --crest: light-dark(#ffffffec, #ffffff55);
   --rim:
-    inset 0 1px 1px var(--crest), inset 0 -1px 1px light-dark(#ffffffc0, #ffffff22),
-    inset 0 0 0 1px light-dark(#24345036, #afc7f629), inset 0 0 4px light-dark(#14213736, #ffffff3d);
+    inset 0 1px 1px var(--crest), inset 0 -1px 1px light-dark(#ffffff99, #ffffff25),
+    inset 0 0 0 1px light-dark(#ffffff69, #ffffff20), inset 0 0 5px light-dark(#ffffff80, #e5f3ff22);
   --elevation: var(--rim), 0 2px 6px var(--shadow);
   background-color: var(--fill);
   background-image: linear-gradient(
@@ -331,13 +331,12 @@ svg.face {
   border-radius: var(--glass-radius-full);
 }
 button.face.primary::before {
-  --fill: var(--air-action);
-  --crest: light-dark(#e0eaff40, #ffffff80);
+  --fill: var(--glass-action, var(--air-action));
+  --crest: light-dark(#e0f4ff40, #ffffff70);
   --rim:
-    inset 0 1px 1px light-dark(#f4f7ff66, #ffffffec),
-    inset 0 -1px 1px light-dark(#f4f7ff42, #ffffffbd),
-    inset 0 0 0 1px light-dark(#151c29a0, #14213726),
-    inset 0 0 4px 1px light-dark(#bdd3fd54, #14213740);
+    inset 0 1px 1px light-dark(#ecf7ffad, #ffffffec),
+    inset 0 -1px 1px light-dark(#f4f7ff62, #ffffffad), inset 0 0 0 1px #ffffff26,
+    inset 0 0 5px 1px #cdeaff40;
 }
 button.face.primary {
   color: var(--air-on-action);
@@ -373,6 +372,17 @@ button:where(
   height: var(--marker-height);
   background: var(--air-accent);
   border-radius: var(--glass-radius-full);
+}
+/* Children pick up the parent colour without another backdrop filter. */
+@supports (backdrop-filter: blur(2px)) {
+  :root {
+    --floating-face: light-dark(#ffffff9e, #51678370);
+    --glass-action: light-dark(#1556cce8, #95c4fff2);
+    --track-wash: light-dark(#1522391f, #0710254d);
+    --waterline: light-dark(#ffffff8c, #ffffff35);
+    --resting-thumb: #f6faff;
+    --active-track: light-dark(#155ade, #276de2);
+  }
 }
 /* A moving mark may briefly cross the translucent strip on its own. */
 .glass .selection-mark::after {
@@ -437,14 +447,23 @@ button:where(
 }
 @supports (backdrop-filter: blur(8px)) {
   .raised {
-    background: color-mix(in srgb, var(--panel) 24%, transparent);
-    backdrop-filter: blur(18px) saturate(120%);
+    --panel-tint: light-dark(rgb(255 255 255 / 0.5), rgb(19 23 32 / 0.66));
+    --panel-note: light-dark(#303847, #e0e7f1);
+    --glow:
+      inset 0 1px 1px light-dark(#fffd, #fffa), inset 0 -1px 1px #ffffff66,
+      inset 0 0 0 1px #ffffff29, 0 0 0 0.5px #1221342b;
+    --panel-rule: light-dark(#2634472b, #ffffff2d);
+    --boundary: light-dark(#526071, #a0adbf);
+    background: transparent;
+    backdrop-filter: var(--lens-filter, blur(13px) var(--soft-glass));
   }
   .raised::before {
     inset: 0;
     border-width: 3px;
-    background-color: color-mix(in srgb, var(--panel) 90%, transparent);
-    filter: blur(1.4px);
+    background:
+      linear-gradient(155deg, #ffffff29, transparent 18%, transparent 78%, #ffffff0e) padding-box,
+      var(--panel-tint) padding-box;
+    filter: blur(1.6px);
   }
 }
 #panel {
@@ -488,7 +507,7 @@ h2 {
   margin-inline-start: auto;
 }
 #reset {
-  color: var(--air-ink-secondary);
+  color: var(--panel-note, var(--air-ink-secondary));
   padding: 0 8px;
   margin-right: -8px;
   min-width: min-content;
@@ -509,8 +528,11 @@ input[type="number"],
   background: linear-gradient(var(--air-line), var(--well, var(--air-surface)) 5px) border-box;
 }
 .segments::before {
-  --well: var(--air-surface-soft);
-  box-shadow: inset 0 0 0 1px var(--air-line);
+  --well: var(--track-wash, var(--air-surface-soft));
+  background: linear-gradient(var(--panel-rule, var(--air-line)), var(--well) 5px);
+  box-shadow:
+    inset 0 1px 3px #10213b1c,
+    0 1px 0 var(--waterline, var(--air-line));
 }
 .segments {
   display: flex;
@@ -567,7 +589,7 @@ small,
   font-size: var(--air-text-label);
   font-weight: 400;
   line-height: 1.5;
-  color: var(--air-ink-secondary);
+  color: var(--panel-note, var(--air-ink-secondary));
 }
 .reading,
 .reading input,
@@ -586,7 +608,8 @@ small,
 input[type="number"],
 #format {
   --trim: var(--field-inset);
-  --edge: var(--boundary);
+  --well: light-dark(#f3f6fb, #18212e);
+  --edge: var(--air-line-control);
   /* A transparent block border expands the hit area. Its inner curve loses
      the border width on that axis, so add it back before clipping the fill. */
   border-radius: var(--glass-radius-field) / calc(var(--glass-radius-field) + var(--trim));
@@ -658,13 +681,16 @@ input[type="range"]::-moz-range-thumb {
   width: 100%;
   position: relative;
   background: var(--boundary);
+  box-shadow:
+    0 1px 0 var(--waterline, transparent),
+    inset 0 1px 1px #0a1c351c;
   border-radius: var(--glass-radius-full);
 }
 .rail::before,
 .rail.signed::after {
   content: "";
   position: absolute;
-  background: var(--air-accent);
+  background: light-dark(#075be5, #58b3ff);
   height: 100%;
   border-radius: inherit;
   left: min(var(--p), var(--zero));
@@ -770,7 +796,7 @@ input[type="range"]::-moz-range-thumb {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  --track: var(--air-accent);
+  --track: var(--active-track, var(--air-accent));
   --track-line: var(--track);
   opacity: var(--switch-position);
 }
@@ -820,7 +846,11 @@ input[type="range"]::-moz-range-thumb {
 #preview .knob::before {
   --t: var(--switch-position);
   --lift: clamp(0, max(var(--thumb-lift), min(var(--t), 1 - var(--t)) * 4), 1);
-  --solid: color-mix(in srgb, var(--air-surface) calc(100% * var(--t)), var(--air-ink-secondary));
+  --solid: color-mix(
+    in srgb,
+    var(--resting-thumb, var(--air-surface)) calc(100% * var(--t)),
+    var(--air-ink-secondary)
+  );
   --rest-edge: var(--solid);
 }
 .range[data-contact] .knob::before {
@@ -828,9 +858,8 @@ input[type="range"]::-moz-range-thumb {
 }
 .rail .knob::before {
   --lift: var(--thumb-lift);
-  --solid: var(--air-surface);
-  --rest-edge: var(--air-accent);
-  border-width: 1.5px;
+  --solid: var(--resting-thumb, var(--air-surface));
+  --rest-edge: light-dark(#28427570, #06122b96);
 }
 /* A single lifted material across both controls. Only the slider samples
    a finer section of its rail. The moving switch already tints its track. */
@@ -851,14 +880,14 @@ input[type="range"]::-moz-range-thumb {
     inset 0 0 1px 0.65px var(--inner),
     inset 0 1px 2px rgb(255 255 255 / calc(0.49 * var(--lift))),
     inset 0 0 5px rgb(218 232 255 / calc(0.52 * var(--lift))),
-    0 1.5px 4px var(--shadow);
+    0 2px 4px light-dark(#0e1b3942, #07142880);
 }
 .actions {
   margin-top: 8px;
   flex-wrap: wrap;
 }
 #panel .actions {
-  box-shadow: inset 0 1px var(--air-line);
+  box-shadow: inset 0 1px var(--panel-rule, var(--air-line));
   padding-block-start: 14px;
 }
 .actions button {
@@ -1028,7 +1057,7 @@ dialog .raised {
   margin-bottom: 4px;
 }
 #message span {
-  color: var(--air-ink-secondary);
+  color: var(--panel-note, var(--air-ink-secondary));
 }
 dialog[data-export="failed"] #quality {
   visibility: hidden;
@@ -1396,10 +1425,7 @@ dialog:has(#picker:not([hidden])) > * {
   @supports (backdrop-filter: blur(8px)) {
     dialog .raised {
       --glow: inset 0 1px 1px var(--glint);
-      background: linear-gradient(
-        color-mix(in srgb, var(--panel) 24%, transparent),
-        color-mix(in srgb, var(--panel) 92.4%, transparent) 6px
-      );
+      background: linear-gradient(transparent, var(--panel-tint) 6px);
     }
     dialog .raised::before {
       content: none;
@@ -1568,7 +1594,7 @@ dialog:has(#picker:not([hidden])) > * {
 }
 .review output {
   font-size: var(--air-text-label);
-  color: var(--air-ink-secondary);
+  color: var(--panel-note, var(--air-ink-secondary));
   font-variant-numeric: tabular-nums;
 }
 .review .air-choice-group + fieldset {
@@ -1694,6 +1720,13 @@ dialog:has(#picker:not([hidden])) > * {
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --floating-face: initial;
+    --glass-action: initial;
+    --track-wash: initial;
+    --resting-thumb: initial;
+    --active-track: initial;
+  }
   .glass::after,
   .raised::before {
     content: none;

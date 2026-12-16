@@ -360,7 +360,9 @@ try {
         const { mix: ceiling, surface, ink } = palette(dark);
         const frame = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
         let percent = dark ? 50 : 40;
-        const limit = Math.round(100 * ceiling);
+        // Review 43 compares the live, fixed coat with the same coat on
+        // Glassloom Regular. Retain the original adaptive print plates.
+        const limit = fixed ? (dark ? 58 : 40) : Math.round(100 * ceiling);
         if (fixed) percent = limit;
         const blend = (value, target, alpha) => Math.round(value + (target - value) * alpha);
         const sample = [0, 0, 0];

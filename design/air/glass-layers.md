@@ -89,7 +89,9 @@ An anchored picker or submenu adds no scrim.
    space. Where a panel slides over the stage, protect its full footprint.
    Release pointer capture and clear drag feedback before opening a modal.
 4. **Inside each control.** Paint the [sampled background](glass-rendering.md#compose-the-face),
-   tint, rim, state, label or icon, then focus. Clip the material separately.
+   tint, rim, state, label or icon, then focus. Give a detached group
+   [one lens](glass-rendering.md#one-lens-per-surface). Its child controls
+   use local fills. Keep an overlying menu opaque. Clip the material separately.
    A reflection cannot take a hit or become a tab stop. Scroll the complete
    focus outline into view within its owning surface. A thumb,
    tick, badge or pressed face never needs a global level.

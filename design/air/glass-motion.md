@@ -9,6 +9,12 @@ These two moments are the tests for the rest of the family.
 
 [![The same image adjustment on a desktop and phone, with the value and thumb aligned.](../../docs/air/evidence/air-glass/motion.webp)](../../docs/air/evidence/air-glass/motion.mp4)
 
+[Watch the phone inspector over a moving image](../../docs/air/evidence/air-glass/liquid-pan.mp4).
+The [current glass](glass-rendering.md#one-lens-per-surface) responds to the
+image as it moves. Keep tab widths, labels, focus and target geometry
+fixed. Reuse the displacement map while the picture changes. A resting
+control has no idle animation.
+
 ## Timing
 
 Use the existing [Air timings](air.css) and [presence controller](presence.mjs).
