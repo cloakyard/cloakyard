@@ -96,6 +96,16 @@ assert.deepEqual(
   Object.entries(dimensions).map(([part, value]) => [part, ...scales.map((s) => String(value(s)))]),
   "Align the four control scales with the study",
 );
+const fieldRows = rows(proportions, "At default text size", "Small or short");
+for (const [index, profile] of scales.entries()) {
+  const height = profile.name === "Pointer" ? profile.normal : profile.touch;
+  const inset = (height - profile.fieldFace) / 2;
+  assert.deepEqual(
+    fieldRows.map((row) => row[index + 1]),
+    [profile.fieldFace, height, inset, 8 - inset].map((v) => v + "px"),
+    "Keep captions 8px from the painted " + profile.name + " field",
+  );
+}
 for (const s of scales) {
   assert.equal(s.choice, s.thumb, "Choices and thumbs share a diameter");
   assert.equal(s.switchHeight - s.thumb, 6, "Leave 3px around the thumb");

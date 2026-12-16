@@ -206,11 +206,13 @@ while moving and immediately after reversing.
    the ring. Keep width, height and corner radius fixed. Crossing a slot
    never activates it. On reversal, start from the visible position.
    Selecting the current value again leaves it still.
-4. **Respect layout.** Across rows, land on the new slot and settle its
+4. **Respect layout.** A single column is a vertical track. Glide along
+   its equal rows and use Up and Down for keyboard navigation. In a
+   horizontal group mirror the direction of travel and arrow keys in
+   right-to-left text. Across rows of a multi-column grid, land on the new slot and settle its
    opacity over 120ms. On resize, forced colours or reduced motion, set
    the final position immediately. Keep the highlight out of hit testing
-   and the accessibility tree. For RTL, follow the physical positions
-   of the rendered options and reverse horizontal arrow navigation.
+   and the accessibility tree.
 
 ### Between two choices
 

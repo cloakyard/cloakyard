@@ -192,6 +192,7 @@ function open(trigger, title, label, value, save) {
   $("form button[type=button]").textContent = save ? "Cancel" : "Done";
   $("form button.primary").hidden = !save;
   const field = save ? draft : $("#manual");
+  $("form label").htmlFor = field.id;
   field.value = value;
   form.inert = false;
   dialog.removeAttribute("data-air-presence");

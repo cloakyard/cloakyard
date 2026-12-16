@@ -1,7 +1,7 @@
 // Run against the self-contained --table example in local Chromium.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { inspectionSizes } from "../layout.mjs";
+import { controlScale, inspectionSizes } from "../layout.mjs";
 const { chromium } = (await import(process.env.PLAYWRIGHT_MODULE || "playwright")).default;
 const html = await readFile(process.argv[2], "utf8");
 const contract = await readFile(
@@ -117,6 +117,43 @@ async function inspect(p, scale) {
       "sticky header hides focus",
     );
   }, separator);
+  const { width, height } = p.viewportSize();
+  const profile = controlScale(
+    width,
+    height,
+    await p.evaluate(() => matchMedia("(any-pointer: coarse)").matches),
+  );
+  for (const trigger of [separator, "tbody button"]) {
+    await p
+      .locator(trigger)
+      .first()
+      .evaluate((el) => el.click());
+    const field = await p.locator("#draft").evaluate((el) => {
+      const label = el.labels[0],
+        target = el.getBoundingClientRect();
+      const trim = parseFloat(getComputedStyle(el).borderTopWidth);
+      const panel = getComputedStyle(el.form);
+      return {
+        gutter: [panel.paddingTop, panel.paddingLeft, panel.paddingRight],
+        target: target.height,
+        face: target.height - 2 * trim,
+        gap: target.top + trim - label.getBoundingClientRect().bottom,
+        focused: document.activeElement === el,
+        forced: matchMedia("(forced-colors: active)").matches,
+      };
+    });
+    assert.deepEqual(field.gutter, Array(3).fill(profile.exportGutter + "px"));
+    assert(
+      field.focused &&
+        field.target >= (profile.name === "Pointer" ? profile.normal : profile.touch),
+    );
+    if (!field.forced) {
+      assert(Math.abs(field.gap - 8) < 0.1);
+      assert(scale === 100 ? field.face === profile.fieldFace : field.face >= profile.fieldFace);
+    }
+    await p.locator("#dismiss").evaluate((el) => el.click());
+    await p.locator("dialog").waitFor({ state: "hidden" });
+  }
 }
 const widths = (p) => p.locator("th").evaluateAll((cells) => cells.map((cell) => cell.offsetWidth));
 const centre = async (el) => {
@@ -283,6 +320,11 @@ async function interactions(p, touch) {
   await activate(p.locator("#copy"));
   await modal.waitFor();
   assert.equal(await p.locator("#manual").inputValue(), await p.evaluate(() => window.tsv));
+  assert(
+    await p
+      .locator("#manual")
+      .evaluate((el) => el.labels[0]?.textContent === "Select the text and copy it."),
+  );
   await p.locator("#dismiss").click();
   await close();
   if (touch) {

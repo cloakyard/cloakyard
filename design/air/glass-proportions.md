@@ -91,6 +91,33 @@ A 252px tablet column gives each setting a row. Use actual text widths
 and writing direction. Align a choice to the first line of wrapped copy.
 At 200% text give the reading and slider their own lines as needed.
 
+### Fields in context
+
+Use the role of the value to select the field. A table column width
+is a full entry in its own dialog. Exposure is a precision value beside
+a rail. The type of data alone cannot choose the size.
+
+| At default text size | Small or short | Compact | Touch | Pointer |
+| --- | ---: | ---: | ---: | ---: |
+| Full field, visible height | 36px | 38px | 40px | 40px |
+| Full field, target height | 44px | 44px | 44px | 40px |
+| Transparent space above and below, each | 4px | 3px | 2px | 0px |
+| Gap from caption line box to target | 4px | 5px | 6px | 8px |
+
+The last two rows always add to **8px**. At 390px, put 5px below the
+caption and let the first 3px of the hit area supply the rest. Keep the
+14px visible corner round and replace the inner stroke on focus. The
+same rule applies to Rename, Format, search, table cells and column
+widths. Allow extra lines for instructions and read-only copy.
+
+On a compact inspector with at least 16rem of usable width, put the
+value beside the slider. Centre their targets on the same line.
+Below that threshold give the rail the full line and keep the value
+with its unit. A draft of 2.5 EV is out of range. With −0.6 EV as the
+last good value on a −2 to 2 rail, the thumb stays at 35% and the
+short fill ends at the central zero tick. Compare the [illustrated
+states](glass-states.md#review-the-examples) with the working editor.
+
 ## Corner radii
 
 **Measure the edge you see.** The 68×44px number input below has a
@@ -152,6 +179,12 @@ wide, Adjust has a 358px panel with a 326px tab group. Relative to the
 panel, the circles span 16–48px and 310–342px. The title sits at 179px.
 For Export the sheet spans all 390px. Close starts at 20px, directly
 above the thumbnail. The title sits at 195px.
+
+For a plain heading with no corner icons, align the title with the
+first field and match the top padding to the body gutter. Keep the
+base dialog radius and reserve no icon slots. A table cell editor on
+a phone has 20px above and beside its heading. A short window uses
+16px and a floating dialog uses 24px.
 
 ![The same phone before and after aligning the visible circles with the body.](../../docs/air/evidence/air-glass/header-spacing.webp)
 

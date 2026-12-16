@@ -52,10 +52,19 @@ const option = (label, on = false, focus = false) =>
   row(label, on ? glyph("tick") : "", (on ? "chosen " : "") + (focus ? "outlined" : ""));
 const layer = (name, selected = false, focus = false) =>
   row(name, glyph("eye"), "layer-row" + (selected ? " chosen" : "") + (focus ? " outlined" : ""));
-const check = (label, state) =>
-  `<div class="check"><span class="box ${state}">${state ? glyph(state) : ""}</span>${label}</div>`;
+const check = (label, state, reason = "") =>
+  `<div class="check${reason ? " locked" : ""}"><span class="box ${state}">${state ? glyph(state) : ""}</span><span>${label}</span>${reason ? note(reason) : ""}</div>`;
 const tabs = (names, active, mark = active) =>
-  `<div class="mini-tabs">${names.map((name, i) => `<span class="${active === i ? "lit" : ""} ${mark === i ? "marked" : ""}">${name}</span>`).join("")}</div>`;
+  `<div class="mini-tabs segments">${names.map((name, i) => `<span>${i === active ? '<i class="selection"></i>' : ""}${i === mark ? '<i class="selection-mark"></i>' : ""}${name}</span>`).join("")}</div>`;
+// Use the editor's precision entry, unit, signed rail and thumb. The
+// illustrated 2.5 draft never advances the last valid −0.6 EV setting.
+const exposure = (s) =>
+  `<div class="control">
+    <div class="row"><label>Exposure</label>
+      <span class="reading"><input type="number" readonly step="0.1" value="${s === 1 ? "2.5" : "-0.6"}" class="${s ? "focused" : ""}"><span class="unit">EV</span></span>
+    </div>
+    <div class="range"><span class="rail signed" style="--p:35%;--zero:50%"><span class="knob"></span></span></div>
+  </div>`;
 const paper = (text) => `<div class="paper">${text}</div>`;
 const list = (items) => `<div class="flat-list">${items.join("")}</div>`;
 
@@ -100,7 +109,7 @@ export function frame(id, s) {
           "<hr>" +
           check("Sailboat", s === 2 ? "" : "tick") +
           check("Mountains", s === 1 ? "tick" : "") +
-          row("Sky", note("Locked · Included")),
+          check("Sky", "tick", "Locked"),
       );
     case "segments":
       return example(
@@ -121,9 +130,9 @@ export function frame(id, s) {
     case "slider":
       return example(
         heading("Light") +
-          well("Exposure", s === 1 ? "2.5" : "−0.6", note("EV"), s > 0) +
-          '<div class="meter"><b></b></div>' +
-          (s === 1 ? error("Enter −2 to 2 EV.") : note("Range −2 to 2 EV")),
+          exposure(s) +
+          (s === 1 ? error("Enter −2 to 2&nbsp;EV.") : note("Range −2 to 2&nbsp;EV")),
+        "inspector",
       );
     case "navigation":
       return example(
@@ -159,8 +168,8 @@ export function frame(id, s) {
         heading(pick("Reading files", "Exporting files", "Export stopped")) +
           note(pick("Checking image sizes…", "3 of 5 complete", "3 files saved · 2 remaining")) +
           (s === 1 ? '<div class="bar-fill"></div>' : "") +
-          row(s === 2 ? "Resume" : "Stop", glyph(s === 2 ? "forward" : "close")),
-        "solid",
+          `<div class="actions"><button class="face ${s === 2 ? "primary" : ""}">${s === 2 ? "Resume" : "Stop"}</button></div>`,
+        "solid notice",
       );
     case "lists":
       return example(

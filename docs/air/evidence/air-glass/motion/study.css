@@ -29,6 +29,8 @@
   --action-inset: 0px;
   --number-inset: 0px;
   --field-inset: 0px;
+  /* Measure to the visible well. Its transparent target already fills part of the gap. */
+  --field-gap: calc(8px - var(--field-inset));
   --rail-height: 6px;
   --progress-height: 10px;
   --marker-width: 20px;
@@ -505,6 +507,7 @@ h2 {
   scrollbar-width: thin;
 }
 .segments::before,
+.well,
 input[type="number"],
 #format {
   background: linear-gradient(var(--air-line), var(--well, var(--air-surface)) 5px) border-box;
@@ -560,6 +563,7 @@ input[type="number"],
   row-gap: 6px;
 }
 /* Captions sit above a field. Inline settings use the same body as Preview. */
+.cap,
 #format-label {
   display: block;
   font-size: var(--air-text-label);
@@ -587,6 +591,7 @@ small,
 .unit {
   min-width: 1.5em;
 }
+.well,
 input[type="number"],
 #format {
   --trim: var(--field-inset);
@@ -605,7 +610,7 @@ input[type="number"],
   line-height: 1.5;
   padding: 3px 12px;
 }
-input[type="number"] {
+input[type="number"]:not(.well) {
   --trim: var(--number-inset);
   appearance: textfield;
   width: max(80px, 5ch + 26px);
@@ -620,6 +625,9 @@ input::-webkit-outer-spin-button {
 input[type="number"][aria-invalid="true"]:not(:focus) {
   --edge: var(--air-danger);
 }
+.well.focused,
+.well:focus-within,
+input[type="number"].focused,
 input[type="number"]:focus,
 #format:focus-visible {
   outline: none;
@@ -1036,7 +1044,7 @@ dialog[data-export="busy"] #format svg {
 }
 #format {
   width: 100%;
-  margin: 8px 0 0;
+  margin: var(--field-gap) 0 0;
   text-align: start;
 }
 #format svg {
@@ -1156,7 +1164,7 @@ dialog:has(#picker:not([hidden])) > * {
   #open {
     min-height: var(--target);
   }
-  input[type="number"] {
+  input[type="number"]:not(.well) {
     min-height: 44px;
   }
   .actions button {
@@ -1194,8 +1202,8 @@ dialog:has(#picker:not([hidden])) > * {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-dialog .raised.export,
-.raised.modal:has(.corner) {
+dialog .raised,
+.raised.modal {
   --corner-target: 44px;
   --gutter: 24px;
 }
@@ -1285,10 +1293,7 @@ button.face.corner::before {
   .file {
     margin-bottom: 12px;
   }
-  #format {
-    margin-top: 4px;
-  }
-  input[type="number"] {
+  input[type="number"]:not(.well) {
     width: max(68px, 5ch + 18px);
     padding-inline: 9px;
   }
@@ -1409,30 +1414,30 @@ button.face.corner::before {
    Text enlargement gives the range its own row again. */
 @media (width < 768px), (height < 588px) {
   @container controls (width >= 16rem) {
-    #panel .control {
+    :is(#panel, .inspector) .control {
       display: grid;
       grid-template-columns: 1fr auto;
       column-gap: 12px;
     }
-    #panel .row {
+    :is(#panel, .inspector) .row {
       display: contents;
     }
-    #panel .row label {
+    :is(#panel, .inspector) .row label {
       grid-column: 1 / -1;
     }
-    #panel .reading {
+    :is(#panel, .inspector) .reading {
       grid-column: 2;
       grid-row: 2;
       align-self: end;
     }
-    #panel .range {
+    :is(#panel, .inspector) .range {
       grid-row: 2;
     }
   }
 }
 @media (max-width: 640px) {
-  dialog .raised.export,
-  .raised.modal:has(.corner) {
+  dialog .raised,
+  .raised.modal {
     --gutter: 20px;
     --header-gap: 2px;
     --safe-action-left: var(--safe-left);
@@ -1462,8 +1467,8 @@ button.face.corner::before {
   :root {
     --gap: 12px;
   }
-  dialog .raised.export,
-  .raised.modal:has(.corner) {
+  dialog .raised,
+  .raised.modal {
     --gutter: 16px;
     --header-gap: 0px;
   }
@@ -1788,8 +1793,9 @@ button.face.corner::before {
   #picker[data-tracking] .active {
     outline-color: Highlight;
   }
+  .well,
   #format,
-  input[type="number"] {
+  input[type="number"]:not(.well) {
     /* Forced colours can paint transparent borders as solid bands. */
     border-block-width: 0;
     border-radius: var(--glass-radius-field);
@@ -1797,6 +1803,9 @@ button.face.corner::before {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
   }
+  .well.focused,
+  .well:focus-within,
+  input[type="number"].focused,
   #format:focus-visible,
   input[type="number"]:focus {
     outline: 2px solid Highlight;

@@ -14,6 +14,24 @@ surface, then with keyboard focus in the corresponding study or app.
 An illustration documents the target. Only a working control can
 demonstrate input handling, cancellation and return focus.
 
+### Check the same control in different places
+
+1. Compare the [phone examples](../../docs/air/evidence/air-glass/guide-controls.webp)
+   with the editor, table and image review. Follow the caption to the
+   visible start of each well. Verify [both heights](glass-proportions.md#fields-in-context)
+   before judging a control by its outer bounds.
+2. In the guide compare Linked, Invalid and Restored. Check that the
+   thumb and zero stay fixed during the invalid draft. In Checkboxes,
+   the locked row stays checked and in line with its siblings. In
+   Progress, three of five fills 60% without a thumb. Stop and Resume
+   occupy a separate named action.
+3. Keep a state selected, enlarge the text until the selector stacks,
+   then switch to both ends. The face should fill one slot at rest.
+   Check Up and Down in a column, both directions across a row and
+   immediate settling with motion reduced. Repeat with forced colours.
+
+[See the measurements and scope of the checks](../../docs/air/validation.md#air-glass-control-alignment).
+
 ## Glass over artwork
 
 Start with the [panel comparison](glass-rendering.md#one-lens-per-surface).

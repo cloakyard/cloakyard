@@ -1,11 +1,11 @@
 # Air Glass for web
 
-**Web design direction · Review 46 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 47 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
 
-[Component guide](glass-states.md) · [When states overlap](glass-states.md#when-states-overlap) · [Try the offline studies](glass-states.md#review-the-examples)
+[All 21 families at phone scale](../../docs/air/evidence/air-glass/guide-controls.webp) · [Component guide](glass-states.md) · [When states overlap](glass-states.md#when-states-overlap) · [Try the offline studies](glass-states.md#review-the-examples)
 
 [![The floating Adjust inspector picks up the warm ridge at the top and cool water below. The active preset, tab and actions catch the same narrow highlight.](../../docs/air/evidence/air-glass/liquid-editor.webp)](../../docs/air/evidence/air-glass/liquid-night.webp)
 
@@ -218,7 +218,8 @@ in both themes, including the pressed state.
 
 ### Reading the controls
 
-- **Labels and actions.** Leave 8px below a field caption. Centre the
+- **Labels and actions.** Leave 8px between the caption line box and
+  the [painted field edge](glass-proportions.md#fields-in-context). Centre the
   text line within the face. Measure the full label with its padding before
   placing adjacent actions. If they no longer fit, move the action group
   to a new line, keeping the reading order. Reserve room for the marker,

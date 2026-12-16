@@ -279,12 +279,31 @@ function show(i, n) {
   $("#stage").dataset.frame = n;
   $("#stage").setAttribute("aria-label", c.title + " · " + label + " preview");
 }
+const states = $("#states");
+const orientation = () => getComputedStyle(states).getPropertyValue("--axis").trim();
+new ResizeObserver(() => {
+  states.setAttribute("aria-orientation", orientation());
+  // A reflow changes the slot geometry. Don't glide across unrelated rows.
+  for (const animation of $("#pill").getAnimations())
+    if (animation.transitionProperty === "transform") animation.finish();
+}).observe(states);
 tabsList.forEach((tab, i) => {
   tab.onclick = () => navigate(current, i);
   tab.onkeydown = (e) => {
-    const dest = { ArrowRight: (state + 1) % 3, ArrowLeft: (state + 2) % 3, Home: 0, End: 2 }[
-      e.key
-    ];
+    const forward = (state + 1) % 3,
+      back = (state + 2) % 3;
+    const rtl = states.matches(":dir(rtl)");
+    const keys = {
+      ArrowRight: rtl ? back : forward,
+      ArrowLeft: rtl ? forward : back,
+      Home: 0,
+      End: 2,
+    };
+    if (orientation() === "vertical") {
+      keys.ArrowDown = forward;
+      keys.ArrowUp = back;
+    }
+    const dest = keys[e.key];
     if (dest === undefined) return;
     e.preventDefault();
     navigate(current, dest);

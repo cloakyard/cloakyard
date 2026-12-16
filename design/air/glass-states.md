@@ -11,6 +11,7 @@ or stopping the animation must still leave those answers clear.
 
 [Phone layouts](../../docs/air/evidence/air-glass/guide-phone.webp) ·
 [Tablet picker](../../docs/air/evidence/air-glass/guide-tablet.webp) ·
+[All families at phone scale](../../docs/air/evidence/air-glass/guide-controls.webp) ·
 [All component states](#component-guide) · [Build the guide](#review-the-examples)
 
 ## When states overlap
@@ -74,6 +75,8 @@ right-hand example does not imply an automatic transition.
 
 ## Review the examples
 
+[![Previous and revised phone controls. Exposure shares its line with the slider, the locked layer keeps its check and Stop has a separate button.](../../docs/air/evidence/air-glass/guide-comparison.webp)](../../docs/air/evidence/air-glass/guide-controls.webp)
+
 The [offline guide](../../docs/air/evidence/air-glass/guide/) combines
 these states with the shared component, motion, layer, type and sizing
 tables. Build it from the repository root with Node.js 24.
@@ -90,7 +93,9 @@ works offline. See the [test record](../../docs/air/validation.md#air-glass-comp
 1. Open the file and search for a family, shape or state. On a phone,
    open **Components** first. Enter opens the first match. Use the
    previous and next arrows to move through the full set.
-2. Choose a state using the tabs or arrow keys. Each has its own
+2. Choose a state using the tabs or arrow keys. Use Up and Down when
+   they stack. The highlight follows one slot and the marker identifies
+   the active state even with motion reduced. Each state has its own
    fragment, such as `#select/2`. Press Back to revisit a comparison.
    The illustrations stay still so you can inspect a transient state.
 3. Compare the same frame with **Solid surfaces** and **Dark appearance**.

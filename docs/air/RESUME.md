@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 47 brings the [guide and working studies](../../design/air/glass-states.md#review-the-examples)
+onto the same [field measurements](../../design/air/glass-proportions.md#fields-in-context).
+Compare [all 21 families at phone scale](evidence/air-glass/guide-controls.webp)
+and the [revision](evidence/air-glass/guide-comparison.webp). Repeat the
+[control checks](validation.md#air-glass-control-alignment) when changing
+spacing, markers, captions or hit areas. Production adoption still awaits approval.
+
 Review 46 aligns [header actions](../../design/air/glass-proportions.md#corner-actions)
 with the body gutters. Compare the [two layouts](evidence/air-glass/header-spacing.webp)
 and the [complete phone views](evidence/air-glass/header-phone.webp).

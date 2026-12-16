@@ -429,6 +429,15 @@ async function checkProportions(s) {
     }
     check(field.height >= target && rect("#format svg").width === s.chevron, "select");
     check(
+      Math.abs(
+        field.top +
+          parseFloat(getComputedStyle($("#format")).borderTopWidth) -
+          rect("#format-label").bottom -
+          8,
+      ) < 0.1,
+      "format caption",
+    );
+    check(
       document.activeElement === $("#picker") && menu.width >= field.width - 1,
       "picker width or focus",
     );

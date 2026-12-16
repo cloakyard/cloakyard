@@ -1,5 +1,62 @@
 # Air refresh — validation evidence
 
+## Air Glass control alignment
+
+Review 47 · 16 December 2026 · [All 21 families](evidence/air-glass/guide-controls.webp) ·
+[Before and after](evidence/air-glass/guide-comparison.webp) · [Field rules](../../design/air/glass-proportions.md#fields-in-context)
+
+The guide painted the entire 44px touch area of a phone field. The
+working editor left part of that area transparent. The guide also
+showed Exposure in a full-width text box and lost the moving selection
+when three tabs became a column. The revised guide uses the editor’s
+field, numeric entry, rail, thumb, selection and marker styles. The
+comparison uses 390×844 Chromium captures at 2× density. The board
+shows one representative state per family at the same scale.
+
+### Measured fields
+
+The [table study](evidence/air-glass/motion/table.html) uses a full
+field for both a column width and a cell value. Measurements include
+the focus stroke. The gap starts at the bottom of the caption line
+box and ends at the visible top edge of the field.
+
+| Window | Input | Field face | Target height | Caption gap |
+| --- | --- | ---: | ---: | ---: |
+| 320×320 and 536×320 | Touch | 36px | 44px | 8px |
+| 390×844 | Touch | 38px | 44px | 8px |
+| 820×1180 | Touch | 40px | 44px | 8px |
+| 1366×900 and 1600×1000 | Pointer | 40px | 40px | 8px |
+
+The table’s plain heading now has the same padding above and beside
+it. Copy fallback associates the instruction with the visible text
+area. The [table checks](evidence/air-glass/motion/verify-table.mjs)
+open both kinds of entry across 160 layouts and exercise keyboard,
+touch, pointer, cancellation, copying and forced colours.
+
+### Review coverage
+
+- The [guide checks](evidence/air-glass/guide/verify.mjs) compare
+  63 illustrations across 20 sizes, two appearances and two text
+  scales. The 5,040 cases check the active slot, field paint and
+  targets, corner curves, named footer actions, marker dimensions,
+  thumb position, switch size and the 60% fill. A second pass resized
+  open pages and changed theme and text scale between measurements.
+- The selector kept the highlight in its slot with horizontal and
+  stacked navigation. Keyboard checks included mirrored Left and
+  Right, Up and Down in a column, Home, Back, reduced motion and
+  forced colours. All six embedded examples opened offline.
+- The [editor](evidence/air-glass/motion/verify.mjs) covers 868
+  viewport, input and text-size combinations. Its 100 corner checks,
+  168 reflow cases and 56 proportion checks include the compact
+  controls and enlarged text. The [installed study](evidence/air-glass/motion/standalone.mjs)
+  covers 62 layouts with simulated inputs and safe areas.
+
+These results cover the web studies in Linux Chromium. The family
+inventory check compares the seven source trees with the existing
+141-view ledger. Product interaction tests, physical phones and
+tablets, Safari and screen reader review remain separate. Air 1.11.4
+and the shipping controls are unchanged.
+
 ## Air Glass header alignment
 
 Review 46 · 16 December 2026 · [Previous and revised](evidence/air-glass/header-spacing.webp) ·

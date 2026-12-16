@@ -215,37 +215,24 @@ table[data-moving="1"] td:nth-child(2) {
 }
 .schedule + dialog form {
   overflow: auto;
+  padding-block-start: var(--gutter);
   gap: 12px;
   overflow-wrap: anywhere;
 }
-.schedule + dialog label {
-  color: var(--air-ink-secondary);
-}
 #draft,
 #manual {
-  box-shadow: none;
   display: block;
-  box-sizing: border-box;
-  margin: 0;
+  margin: var(--field-gap) 0 0;
   width: 100%;
   min-height: var(--target);
-  font: inherit;
-  font-size: var(--field);
-  padding: 8px 12px;
-  background: var(--air-surface);
-  color: var(--air-ink);
-  border-radius: var(--glass-radius-field);
-  border: 1px solid var(--boundary);
 }
 #manual {
+  font-family: inherit;
+  border-inline: 0;
+  padding-block: 8px;
   min-height: 7em;
   white-space: pre;
   resize: vertical;
-}
-#draft:focus,
-#manual:focus {
-  outline: 2px solid var(--air-accent);
-  outline-offset: -2px;
 }
 @media (forced-colors: none) {
   #draft::selection,

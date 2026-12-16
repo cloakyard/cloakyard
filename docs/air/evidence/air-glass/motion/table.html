@@ -83,9 +83,11 @@
       <div data-air-backdrop></div>
       <form class="raised" data-air-surface>
         <h2 id="caption"></h2>
-        <label for="draft"></label>
-        <input id="draft" autofocus autocomplete="off" />
-        <textarea id="manual" aria-label="Table text for copying" readonly hidden></textarea>
+        <div>
+          <label class="cap" for="draft"></label>
+          <input class="well" id="draft" autofocus autocomplete="off" />
+          <textarea class="well" id="manual" readonly hidden></textarea>
+        </div>
         <div class="actions">
           <button class="face" type="button" id="dismiss">Cancel</button
           ><button class="face primary">Apply</button>

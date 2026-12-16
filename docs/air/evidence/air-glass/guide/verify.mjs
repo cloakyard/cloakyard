@@ -45,6 +45,97 @@ function inspect({ components, zoom, scale }) {
   };
   const rect = (node) => node.getBoundingClientRect();
   const near = (a, b) => Math.abs(a - b) < 0.6;
+  // Transparent borders and inset pseudo-elements keep the target large.
+  // Their outer boxes alone do not tell us how big the control looks.
+  const px = (node, prop, pseudo) => parseFloat(getComputedStyle(node, pseudo)[prop]);
+  const target = scale.name === "Pointer" ? scale.normal : scale.touch;
+  const face = (height, expected, what) =>
+    check(zoom === 100 ? near(height, expected) : height >= expected - 0.6, what + " " + height);
+  function controls() {
+    const all = (selector) => $("#surface").querySelectorAll(selector);
+    for (const input of all(".well, input[type=number]")) {
+      const number = input.type === "number";
+      const height = rect(input).height;
+      const trim = px(input, "borderTopWidth");
+      check(height >= (number && target === scale.normal ? scale.dense : target), "field target");
+      face(height - 2 * trim, number ? scale.numberFace : scale.fieldFace, "field face");
+      const [x, y = x] = getComputedStyle(input).borderTopLeftRadius.split(" ").map(parseFloat);
+      check(near(x, scale.field) && near(y - trim, x), "field curve");
+      check(getComputedStyle(input).backgroundClip === "padding-box", "exposed hit padding");
+      if (!number)
+        check(
+          near(rect(input).top + trim - rect(input.previousElementSibling).bottom, 8),
+          "caption gap",
+        );
+    }
+    for (const button of all(".actions button")) {
+      const h = px(button, "height", "::before");
+      face(h, scale.actionFace, "footer face");
+      check(near(h + 2 * px(button, "top", "::before"), rect(button).height), "footer centre");
+    }
+    for (const group of all(".mini-tabs")) {
+      const slot = rect(group.firstElementChild);
+      const lit = group.querySelector(".selection");
+      const marker = group.querySelector(".selection-mark");
+      for (const item of group.children)
+        check(
+          near(rect(item).width, slot.width) && near(rect(item).height, slot.height),
+          "choice slots",
+        );
+      const h = px(lit, "height", "::before");
+      face(h, scale.segment, "choice face");
+      check(near(px(lit, "width", "::before"), slot.width), "choice width");
+      check(near((slot.height - h) / 2, px(lit, "top", "::before")), "choice centre");
+      check(
+        near(slot.left - rect(group).left, scale.inset) &&
+          near(
+            px(lit, "top", "::before") + slot.top - rect(group).top - px(group, "top", "::before"),
+            scale.inset,
+          ),
+        "choice inset",
+      );
+      const mark = [px(marker, "width", "::after"), px(marker, "height", "::after")];
+      check(
+        Math.max(...mark) === scale.marker && Math.min(...mark) === scale.markerThickness,
+        "choice mark",
+      );
+    }
+    for (const box of all(".box")) {
+      const label = box.nextElementSibling;
+      check(rect(box.parentElement).height >= 44, "check target");
+      check(
+        near(rect(box).top + rect(box).height / 2, rect(label).top + px(label, "lineHeight") / 2),
+        "first check line",
+      );
+      check(rect(box).width === scale.choice && rect(box).height === scale.choice, "check size");
+      check(
+        near(rect(box.nextElementSibling).left - rect(box).right, scale.choiceGap),
+        "check gap",
+      );
+    }
+    for (const rail of all(".rail")) {
+      const track = rect(rail),
+        thumb = rect(rail.querySelector(".knob"));
+      check(track.height === scale.track && thumb.width === scale.thumb, "rail and thumb");
+      check(near(track.left - rect(rail.parentElement).left, scale.travelling / 2), "end reserve");
+      check(
+        near(thumb.left + thumb.width / 2, track.left + track.width * 0.35),
+        "last valid exposure",
+      );
+      check(near(px(rail, "height", "::after"), scale.track + 4), "zero tick");
+    }
+    for (const bar of all(".bar-fill"))
+      check(
+        rect(bar).height === scale.progress &&
+          near(px(bar, "width", "::before"), rect(bar).width * 0.6),
+        "measured progress",
+      );
+    for (const track of all(".track"))
+      check(
+        rect(track).width === scale.switchWidth && rect(track).height === scale.switchHeight,
+        "switch track",
+      );
+  }
   check(links.length === components.length, "index");
   for (const [i, component] of components.entries()) {
     links[i].click();
@@ -85,6 +176,14 @@ function inspect({ components, zoom, scale }) {
             parseFloat(getComputedStyle(close, "::before").width) === scale.cornerFace,
             "corner face",
           );
+        } else {
+          const panel = $("#surface");
+          check(
+            ["paddingTop", "paddingLeft", "paddingRight"].every(
+              (k) => px(panel, k) === scale.exportGutter,
+            ),
+            "plain title gutters",
+          );
         }
         check(
           (getComputedStyle($("#surface")).borderBottomLeftRadius === "0px") === innerWidth <= 640,
@@ -98,11 +197,16 @@ function inspect({ components, zoom, scale }) {
         );
         check(rect(t).height >= (scale.name === "Pointer" ? 40 : 44), "state target");
       }
-      if (zoom === 100 && rect($("#pill")).width)
-        check(
-          near(rect($("#pill")).height, scale.segment),
-          "state face " + rect($("#pill")).height,
-        );
+      const pill = rect($("#pill")),
+        selected = rect(tabs[j]);
+      face(pill.height, scale.segment, "state face");
+      check(
+        near(pill.left, selected.left) &&
+          near(pill.width, selected.width) &&
+          near(pill.top + pill.height / 2, selected.top + selected.height / 2),
+        "moving highlight",
+      );
+      controls();
       check(root.scrollWidth <= innerWidth + 1, "horizontal overflow");
       for (const el of document.querySelectorAll(
         "#surface,#surface *,#strip button,#rules p,.bar button",
@@ -171,6 +275,48 @@ try {
     assert.equal(await p.evaluate(() => document.activeElement.id), "three");
     await p.goBack();
     assert.equal(await p.locator("#one").getAttribute("aria-selected"), "true");
+    await p.locator("#states").evaluate((e) => (e.dir = "rtl"));
+    await p.locator("#one").press("ArrowLeft");
+    assert.equal(await p.evaluate(() => document.activeElement.id), "two");
+    assert(
+      Math.abs(
+        (await p.locator("#pill").boundingBox()).x - (await p.locator("#two").boundingBox()).x,
+      ) < 0.6,
+    );
+    await p.keyboard.press("ArrowRight");
+    assert.equal(await p.evaluate(() => document.activeElement.id), "one");
+    await p.locator("#states").evaluate((e) => e.removeAttribute("dir"));
+    if (width === 390) {
+      // Keep the same tab focused while the guide reflows at large text.
+      await p.focus("#one");
+      await p.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+      await p.waitForSelector('#states[aria-orientation="vertical"]');
+      for (const [key, id] of [
+        ["ArrowDown", "two"],
+        ["ArrowUp", "one"],
+        ["ArrowUp", "three"],
+      ]) {
+        await p.keyboard.press(key);
+        assert.equal(await p.evaluate(() => document.activeElement.id), id);
+        const pill = await p.locator("#pill").boundingBox();
+        const tab = await p.locator("#" + id).boundingBox();
+        assert(Math.abs(pill.y + pill.height / 2 - tab.y - tab.height / 2) < 0.6);
+      }
+      await p.emulateMedia({ reducedMotion: "no-preference" });
+      assert(
+        await p.evaluate(() => {
+          document.querySelector("#one").click();
+          return document
+            .querySelector("#pill")
+            .getAnimations()
+            .some((a) => a.transitionProperty === "transform");
+        }),
+        "Stacked state highlight",
+      );
+      await p.emulateMedia({ reducedMotion: "reduce" });
+      await p.evaluate(() => document.documentElement.style.removeProperty("font-size"));
+      await p.waitForSelector('#states[aria-orientation="horizontal"]');
+    }
     if (width < 800) await p.click("#browse");
     await p.fill("#search", "not-a-family");
     await p.click("#clear");
