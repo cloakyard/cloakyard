@@ -462,7 +462,6 @@ body:has(dialog[open]) {
   background: var(--panel-rule, var(--edge));
 }
 .paper,
-.drop,
 .swatch {
   padding: 14px;
   background: var(--air-page);
@@ -479,17 +478,42 @@ body:has(dialog[open]) {
   background: var(--air-accent-soft);
   color: var(--accent);
 }
-.drop {
-  border-radius: var(--glass-radius-panel);
-  border: 1px dashed var(--air-line-control);
-  text-align: center;
+#stage[data-scene="upload"] {
+  background: var(--air-surface-soft);
 }
-.drop svg {
-  margin: 4px auto 8px;
+#surface.intake {
+  background: var(--air-surface);
+  box-shadow: inset 0 0 0 1px var(--air-line-control), var(--air-shadow-surface);
 }
-.drop.over {
-  border: 2px solid var(--accent);
+#stage[data-frame="1"] #surface.intake {
+  box-shadow: inset 0 0 0 2px var(--accent), var(--air-shadow-surface);
   background: var(--air-accent-soft);
+}
+.intake-help {
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+.intake-help div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.intake-help small {
+  margin-top: 4px;
+}
+[data-frame="2"] .intake-help div {
+  color: var(--air-danger);
+}
+@container controls (width < 17rem) {
+  .intake .actions svg {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  #stage[data-frame="1"] #surface.intake {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 [data-scene="canvas"] {
   background-size: 150% auto;

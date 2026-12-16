@@ -111,7 +111,7 @@ the guide shows three states without a dedicated working example.
    label on each backing. Expand the size, type, timing, material,
    layer and state tables below the example.
 4. For live interaction, look for **Try** [beside the tabs or below the
-   caption](glass-web.md#keeping-tabs-with-their-panel). All six examples
+   caption](glass-web.md#keeping-tabs-with-their-panel). All seven examples
    are available under **Interactive studies** at the bottom. Each uses
    the guide’s [chosen appearance](glass-rendering.md#switching-between-glass-and-solid)
    and has its own controls and starting state.
@@ -137,6 +137,8 @@ Check the top of the sheet, Close, Format and Retry against the
 | Sliders · Invalid | In Adjust type 2.5 EV and try Apply. Correct the value or press Escape. | The invalid field stays reachable, the last valid preview survives and the first Escape leaves Adjust open. |
 | Menus · Trigger | In Layers, Tab to More, press Escape, then Enter. | Escape hides the hint and keeps focus on More. Enter opens the command menu without the hint. |
 | Lists · Removed | In Layers, remove Emblem, resize, then activate Undo with the keyboard. | Emblem returns to the same position with its selection mark. Focus stays on the persistent Undo button. |
+| File intake · Rejected | Drop a PDF on the photo, open Preview and press Escape. | The current photo and details survive. Focus returns to Preview with the rejection and Browse still available. |
+| File intake · Ready | Drop a second image before the first finishes opening. | Only the most recent choice may change the preview, metadata or announcement. Stop leaves the last accepted image in place. |
 | Buttons · Retry | In Export recovery retry the sample operation, then stop it. | The result from the previous attempt cannot replace the current message or commit the draft. |
 
 The illustrated list uses a temporary inline Undo action. When it

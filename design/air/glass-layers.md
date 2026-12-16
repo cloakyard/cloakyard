@@ -183,6 +183,13 @@ Use the smallest surface that owns the work. A failed image load can
 block the whole editor. A failed export still has a usable dialog. Keep
 the [recovery action](glass-web.md#recovering-an-export) there.
 
+In [File intake](glass-web.md#replacing-an-image), the whole panel owns
+the drop. Crossing its thumbnail, divider or buttons keeps the same
+highlight. A drop outside the panel leaves the guide in place. While
+Preview is open, ignore background drops and pastes. Escape closes
+Preview first. During a read, Escape stops that attempt and leaves
+the accepted file alone. A separate Escape can return to the guide.
+
 - **Input.** Suspend only controls that would invalidate the result.
   Leave the busy action focusable, block repeat activations and announce
   the phase outside the busy subtree. If the command changes between

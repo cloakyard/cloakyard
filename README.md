@@ -97,7 +97,8 @@ The production site is a small client-rendered React app. There is no router, ba
 
 [Air Glass for web](design/air/glass-web.md) is the next design direction for the family.
 Use the [component guide](design/air/glass-states.md) to compare 63 illustrated
-states or open the six working studies offline.
+states or open the seven working studies offline. In [File intake](design/air/glass-web.md#replacing-an-image),
+try replacing the sample with a local photo.
 The [component checklist](design/air/glass-coverage.md) covers shared and custom
 controls. The [app scenarios](design/air/glass-scenarios.md) cover the seven
 web products and record the views checked. The [type study](design/air/glass-web.md#typography) shows how a

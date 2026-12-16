@@ -13,6 +13,7 @@ export const work = {
   layers: "Layers",
   table: "Table",
   optics: "Glass",
+  intake: "File intake",
 };
 export function rows(doc, first, second) {
   const lines = doc.split("\n");

@@ -8,6 +8,7 @@ const moduleURL = (source) =>
 const timing = moduleURL(await read(air + "motion.mjs"));
 export const presence = moduleURL((await read(air + "presence.mjs")).replace("./motion.mjs", timing));
 export const hints = moduleURL((await read("hints.mjs")).replace(air + "presence.mjs", presence));
+const modes = ["review", "recovery", "layers", "optics", "table", "intake"];
 export async function pack(mode = "") {
   const recovery = mode === "--recovery";
   const example = mode && !recovery ? mode.slice(2) : "study";
@@ -18,7 +19,9 @@ export async function pack(mode = "") {
     .replace(air + "presence.mjs", presence);
   const tokens = await read(air + "air.css"),
     css = await read("study.css");
-  const extra = ["layers", "optics", "table"].includes(example) ? await read(example + ".css") : "";
+  const extra = ["layers", "optics", "table", "intake"].includes(example)
+    ? await read(example + ".css")
+    : "";
   const html = (await read(example === "study" ? "index.html" : example + ".html"))
     .replace("<body>", recovery ? '<body data-example="recovery">' : "<body>")
     .replace(
@@ -27,13 +30,13 @@ export async function pack(mode = "") {
     )
     .replace(/<link[^>]*air.css"[^>]*>/, () => "<style>" + tokens + "</style>")
     .replace(/<link[^>]*study.css"[^>]*>/, () => "<style>" + css + "</style>")
-    .replace(/<link[^>]*(?:layers|optics|table)\.css"[^>]*>/, () => "<style>" + extra + "</style>")
+    .replace(`<link rel="stylesheet" href="./${example}.css" />`, () => "<style>" + extra + "</style>")
     .replaceAll(
       "../alpine.webp",
       "data:image/webp;base64," + (await read("../alpine.webp", "base64")),
     )
     .replace(
-      /<script type="module" src="\.\/(?:study|review|layers|optics|table)\.mjs"><\/script>/,
+      `<script type="module" src="./${example}.mjs"></script>`,
       () => '<script type="module">' + script + "</script>",
     );
   if (html.includes("../alpine.webp") || /<link |<script [^>]*src=/.test(html))
@@ -41,16 +44,15 @@ export async function pack(mode = "") {
   return html;
 }
 if (import.meta.main) {
-  const modes = ["--review", "--recovery", "--layers", "--optics", "--table"].filter((flag) =>
-    process.argv.includes(flag),
-  );
-  if (modes.length > 1) throw new Error("Choose one study at a time");
+  const flags = process.argv.slice(3);
+  if (flags.length > 1 || flags.some((flag) => !modes.some((name) => "--" + name === flag)))
+    throw new Error("Choose one study at a time");
   if (
     !process.argv[2]?.endsWith(".html") ||
-    ["index.html", "review.html", "layers.html", "optics.html", "table.html"].some(
-      (file) => resolve(process.argv[2]) === resolve(import.meta.dirname, file),
+    ["index", ...modes].some(
+      (name) => resolve(process.argv[2]) === resolve(import.meta.dirname, name + ".html"),
     )
   )
     throw new Error("Provide an output .html file separate from the study sources");
-  await writeFile(resolve(process.argv[2]), await pack(modes[0]));
+  await writeFile(resolve(process.argv[2]), await pack(flags[0]));
 }

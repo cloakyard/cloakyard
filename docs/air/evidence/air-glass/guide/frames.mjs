@@ -15,6 +15,7 @@ export const icons = {
   progress: "M12 3a9 9 0 1 0 9 9m-9-9v9h9m-5-8 1 1m3 3v.2",
   lists: "M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5",
   upload: "M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",
+  folder: "M3 18V6a2 2 0 0 1 2-2h4l2.5 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18",
   writing: "M4 5h16M4 10h11M4 15h16M4 20h9",
   drawing: "M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4M14 20h7",
   colour: "M12 2c-2 4-8 9-8 13a8 7 0 0 0 16 0c0-4-6-9-8-13ZM8 15q0 3 3 3",
@@ -181,10 +182,11 @@ export function frame(id, s) {
       );
     case "upload":
       return example(
-        file +
-          `<div class="drop ${s === 1 ? "over" : ""}">${glyph("upload")}${s === 1 ? "Drop to replace" : "Browse images"}</div>` +
-          (s === 2 ? error("PDF unsupported. Choose JPEG or PNG.") : ""),
-        "solid",
+        picture("Alpine lake.webp", "1800 × 1200 px · 540 KB") +
+          `<div class="intake-help"><div>${s === 2 ? glyph("issue") : ""}${pick("Drop or paste one image", "Drop to replace", "PDF isn’t supported.")}</div>` +
+          note("JPEG, PNG or WebP · Up to 12 MB") +
+          `</div><div class="actions"><button class="face primary">${glyph("folder")}Browse images</button></div>`,
+        "solid intake",
       );
     case "writing":
       return example(

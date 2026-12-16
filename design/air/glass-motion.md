@@ -463,6 +463,12 @@ surface cannot receive initial focus.
   At 640px and below the modal becomes a full-width sheet. Translate it
   from its own height without scaling or fading the contents. Fade the
   scrim separately. Keep the heading and footer outside the scrolling body.
+- [Watch File intake](../../docs/air/evidence/air-glass/intake.mp4).
+  Highlight the boundary on entry and clear it on exit or drop.
+  Keep the old photo still through reading and decoding. On acceptance,
+  let only the new picture settle from 80% to full opacity over 180ms.
+  Skip that change with reduced motion or forced colours. Use the
+  full-screen fade for Preview and return focus to its button on close.
 - [Watch a hint give way to a menu](../../docs/air/evidence/air-glass/guide-hints.mp4).
   Start the 180ms entrance on keyboard focus or after 400ms of mouse
   hover. Cancel the delay on departure. Keep a narrow path across the
@@ -540,8 +546,8 @@ The table defines the intended behaviour. The examples below exercise a subset.
 ## Try the study
 
 The [offline component guide](glass-states.md#review-the-examples)
-includes the editor, export recovery, image review, layers, table and
-glass studies. Open a study to try a gesture in the [selected finish](glass-rendering.md#switching-between-glass-and-solid).
+includes the editor, export recovery, image review, layers, table, glass
+and file intake studies. Open a study to try a gesture in the [selected finish](glass-rendering.md#switching-between-glass-and-solid).
 **Back to guide** closes the study, returns focus to its opener and
 restores the same reference state.
 
@@ -556,7 +562,14 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-review.html --re
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-layers.html --layers
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-optics.html --optics
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-table.html --table
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-intake.html --intake
 ```
+
+In [File intake](../../docs/air/evidence/air-glass/motion/intake.html),
+drop a PDF on the lake and open Preview. Close it, choose a local image,
+then cancel a second selection. The chosen picture should still be there.
+Remove it and choose **Use sample** to restore the lake. Files stay in
+the open example. Closing it discards the selection.
 
 In the [optics comparison](../../docs/air/evidence/air-glass/motion/optics.html),
 move the slider slowly through **Silk**. Look at the change from **Air Glass**
@@ -632,6 +645,11 @@ node docs/air/evidence/air-glass/motion/touch.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/verify-optics.mjs /tmp/air-glass-optics.html /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/verify-focus.mjs /tmp/air-glass-motion.html
 ```
+
+The [guide verification](glass-states.md#review-the-examples) runs the
+[file checks](../../docs/air/evidence/air-glass/guide/verify-intake.mjs)
+inside the study frame. This includes the height of the guide bar and
+the Escape handoff from Preview to File intake to the guide.
 
 The [focus check](../../docs/air/evidence/air-glass/motion/verify-focus.mjs)
 samples the outline on all four sides at 2×. It pauses a keyboard change

@@ -36,7 +36,7 @@ The separate Glass study compares material and refraction across families.
 | Menus & hints | Layers | Focus More, dismiss its hint, then open and dismiss the menu. |
 | Notices & progress | Export recovery | Retry or stop the sample export. For counted progress, use Image review. |
 | Lists & layers | Layers | Reorder, hide and remove a layer. Undo the removal and check its position. |
-| File intake | Illustration | Reject a replacement file and keep the previous source. |
+| File intake | File intake | Drop a PDF, then a photo. Check the name, size and preview. Test queues and batch cancellation in the product. |
 | Rich writing | Illustration | Cancel a link edit and check the text selection and undo history. |
 | Drawing & signatures | Illustration | Undo Clear and compare the exported strokes and transparency. |
 | Colour & levels | Illustration | Enter a partial hex value and check the last valid swatch and alpha. |

@@ -456,6 +456,11 @@ function launch(id, opener) {
   demo.append(iframe);
   const events = new AbortController();
   const { signal } = events;
+  // A file dropped on the study header must not replace the guide.
+  for (const type of ["dragover", "drop"])
+    demo.addEventListener(type, (event) => {
+      if (event.dataTransfer.types.includes("Files")) event.preventDefault();
+    }, { signal });
   // Keep the live document mounted and the guide inert until the last frame.
   // Clean up this frame synchronously so a quick reopen owns a fresh one.
   const motion = createPresenceMotion(demo, "fade", () => {

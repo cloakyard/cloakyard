@@ -5,9 +5,10 @@ import { guideData } from "./source.mjs";
 import { verifyIndex } from "./verify-index.mjs";
 import { verifyStudies } from "./verify-studies.mjs";
 import { verifyHints } from "./verify-hints.mjs";
+import { verifyIntake } from "./verify-intake.mjs";
 import { controlScale, inspectionSizes } from "../layout.mjs";
 const html = await readFile(process.argv[2], "utf8");
-const { components } = guideData();
+const { components, work } = guideData();
 const { chromium } = (await import(process.env.PLAYWRIGHT_MODULE || "playwright")).default;
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH,
@@ -518,7 +519,9 @@ try {
       ["Layers", "#more", "#commands:popover-open"],
       ["Table", "[role=separator]", "dialog[open]"],
       ["Glass", "input[value=lake]", "main[data-scene=lake]"],
+      ["File intake", "#expand", "dialog[open]"],
     ];
+    assert.deepEqual(trials.map(([name]) => name), Object.values(work));
     for (const [name, trigger, result] of trials) {
       const btn = p.locator("#extras").getByRole("button", { name, exact: true });
       await btn.click();
@@ -562,11 +565,14 @@ try {
   await verifyIndex(open);
   await verifyStudies(open);
   await verifyHints(open);
+  await verifyIntake(open);
   assert.deepEqual(errors, []);
   console.log(
     "Verified",
     count,
-    "illustrations, state navigation, both appearances, solid and forced colours, six isolated studies and zero external requests.",
+    "illustrations, state navigation, both appearances, solid and forced colours,",
+    Object.keys(work).length,
+    "isolated studies and zero external requests.",
   );
 } finally {
   await browser.close();

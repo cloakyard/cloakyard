@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 52 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 53 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -667,6 +667,31 @@ contract, shared classes and product-specific variations.
 | AI / privacy / recovery          | [Reading](reading.html), [recovery](recovery.html), [file workflow](files.mjs)           | Keep disclosure, consent, download size, cache state and recovery text opaque. Preserve local data, retry and cancellation. Confirm destructive loss explicitly.                                                                                |
 | PWA / install / update           | [Update notice](update-notice.tsx), [lifecycle](pwa-updates.ts)                          | Share the notice and modal patterns. Distinguish offline, downloading and ready. Protect unsaved work and preserve defer and retry actions.                                                                                                     |
 | Landing / reading / footer       | [Reading shell](reading.html), `.air-page-header`, `.air-page-footer`                    | Keep copy, navigation, links, disclosures and skip targets clear on solid backgrounds. Confine product colours and decorative light to artwork.                                                                                                 |
+
+### Replacing an image
+
+[![On a phone, Alpine lake stays in place when a PDF is rejected. The name, dimensions and Browse action line up across both appearances.](../../docs/air/evidence/air-glass/intake.webp)](../../docs/air/evidence/air-glass/intake.mp4)
+
+**Keep the last good image in view.** [Watch a replacement](../../docs/air/evidence/air-glass/intake.mp4).
+The drop highlights the outside edge. A PDF changes one line of copy.
+Preview still opens the lake at its full aspect ratio. When the new
+photo opens successfully, the image, name, dimensions and size change
+together.
+
+Use one solid panel for the filename, instructions and Browse action.
+The photo meets its outer corners. Let **Preview** pick up the colour
+of the water with [Regular glass](glass-rendering.md#one-lens-per-surface).
+Keep the details opaque even over a bright photograph. On a wide screen
+put the image beside the details. At [200% text in a short window](../../docs/air/evidence/air-glass/intake-zoom.webp),
+give the filename more width and keep the actions outside the scrolling
+details.
+
+Offer the same checks for Browse, drop and paste. Keep rejection beside
+the accepted formats, announce the reason and let the user try again.
+Show [measured progress](glass-proportions.md#progress-and-adjustment)
+while reading. Offer Stop until decoding completes. The
+[offline study](glass-motion.md#try-the-study) accepts one JPEG, PNG or
+WebP up to 12 MB. Each product sets its own types, limits and queue rules.
 
 ### Resizing table columns
 

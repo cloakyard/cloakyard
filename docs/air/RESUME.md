@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 53 adds [File intake](../../design/air/glass-web.md#replacing-an-image).
+Try a PDF, then a photo. Compare [the two appearances](evidence/air-glass/intake.mp4)
+and [landscape at 200%](evidence/air-glass/intake-zoom.webp). Repeat the
+[file checks](validation.md#air-glass-file-intake) after changing the reader,
+preview or footer. Fourteen families now link to working examples. Seven
+still have illustrations only. Production controls still await approval.
+
 Review 52 maps [what each family demonstrates](../../design/air/glass-coverage.md#what-the-guide-demonstrates)
 to the offline guide. For [icon hints](../../design/air/glass-web.md#hints-for-icon-buttons),
 compare hover, keyboard and touch. Repeat the [coverage and hint checks](validation.md#air-glass-hints-and-example-coverage)

@@ -1,0 +1,332 @@
+/* The file target owns one opaque plane. Only Preview samples the picture. */
+main {
+  display: flex;
+  height: auto;
+  min-height: 100dvh;
+  padding: var(--top) var(--right) var(--bottom) var(--left);
+  background: var(--air-surface-soft);
+}
+#intake {
+  --available: max(220px, 100dvh - var(--top) - var(--bottom));
+  display: flex;
+  flex-direction: column;
+  max-height: var(--available);
+  margin: auto;
+  width: min(100%, 484px);
+  min-width: 0;
+  border-radius: var(--glass-radius-panel);
+  background: var(--air-surface);
+  position: relative;
+  box-shadow: var(--air-shadow-surface);
+  overflow: clip;
+}
+#intake::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--air-line-control);
+}
+#intake[data-over] {
+  background: var(--air-accent-soft);
+}
+#intake[data-over]::after {
+  box-shadow: inset 0 0 0 2px var(--air-accent);
+}
+#preview-area {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  flex: none;
+  max-height: clamp(80px, var(--available) - 14rem, 45dvh);
+  width: 100%;
+  display: grid;
+  place-items: end center;
+  background: var(--air-surface-soft);
+}
+#photo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+@keyframes show-photo {
+  from { opacity: 0.8; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  #photo[data-arrived] {
+    animation: show-photo var(--air-motion-popover) var(--air-ease-out);
+  }
+}
+#expand {
+  position: relative;
+  margin-bottom: 12px;
+  min-height: max(var(--target) + 8px, 1.4em + 16px);
+  padding: 4px 16px;
+  gap: 8px;
+}
+@media (any-pointer: coarse), (width < 768px), (height < 500px) {
+  #expand {
+    min-height: max(var(--target), 1.4em + 16px);
+  }
+}
+#details {
+  --glass-action: initial;
+  --floating-face: initial;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  max-height: var(--available);
+  padding: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  container: file / inline-size;
+}
+#facts {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 6px;
+  margin: -6px;
+}
+#facts:focus-visible {
+  outline-offset: 0;
+  border-radius: var(--glass-radius-row);
+}
+#details p {
+  margin: 0;
+}
+#source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 12px;
+  align-items: start;
+}
+#filename {
+  font-size: inherit;
+}
+#meta,
+#formats {
+  color: var(--air-ink-secondary);
+  font-size: var(--air-text-label);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+#details :is(#meta, #formats) {
+  margin-top: 4px;
+}
+#remove {
+  min-height: 44px;
+  color: var(--air-ink-secondary);
+  border-radius: var(--glass-radius-full);
+}
+#remove:active {
+  color: var(--air-ink);
+  background: var(--air-surface-hover);
+}
+#meter {
+  height: var(--progress-height);
+  display: grid;
+  align-items: center;
+  margin-block: 14px;
+}
+#meter:has([hidden])::before {
+  content: "";
+  border-top: 1px solid var(--air-line);
+}
+#source[hidden] + #meter:has([hidden]) {
+  display: none;
+}
+progress {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--air-line);
+  color: var(--air-accent);
+  border-radius: var(--glass-radius-full);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--boundary);
+}
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+progress::-webkit-progress-value {
+  background: var(--air-accent);
+  border-radius: inherit;
+}
+progress::-moz-progress-bar {
+  background: var(--air-accent);
+  border-radius: inherit;
+}
+#instructions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 400;
+}
+#instructions:has(#issue:not([hidden])) {
+  color: var(--air-danger);
+}
+#intake[data-over] #instructions {
+  color: var(--air-ink);
+}
+#intake[data-over] #instructions > * {
+  display: none;
+}
+#intake[data-over] #instructions::before {
+  content: "Drop to replace";
+}
+#intake[data-over]:has(#source[hidden]) #instructions::before {
+  content: "Drop to select";
+}
+#issue {
+  margin-top: calc((1lh - 18px) / 2);
+}
+#details .actions {
+  flex: none;
+  margin-top: 16px;
+  gap: 12px;
+}
+#details .actions button {
+  flex: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: 14px;
+}
+#intake [aria-disabled="true"] {
+  cursor: progress;
+}
+#browse[aria-disabled="true"] {
+  color: var(--air-ink-secondary);
+}
+#browse[aria-disabled="true"]::before {
+  background: var(--air-surface-soft);
+  box-shadow: inset 0 0 0 1px var(--air-line);
+}
+#details button.face:not([aria-disabled="true"]):active::before {
+  background-color: color-mix(in srgb, var(--fill) 92%, light-dark(black, white));
+  box-shadow: var(--rim), 0 1px 2px var(--shadow);
+}
+.glass:not([aria-disabled="true"]):active::after {
+  background-color: color-mix(in srgb, var(--veil) 90%, light-dark(black, white));
+}
+@container file (width < 17rem) {
+  #details .actions:has(#sample:not([hidden])) button {
+    flex-basis: 100%;
+  }
+  #browse svg {
+    display: none;
+  }
+  #stop:not([hidden]) + #browse .suffix {
+    display: none;
+  }
+}
+@container file (width < 10rem) {
+  #details .actions:has(#stop:not([hidden])) {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  #details .actions button {
+    padding-inline: 8px;
+  }
+}
+@media (width < 768px) {
+  #details {
+    padding: 20px;
+  }
+}
+@media (width <= 360px), (height < 500px) {
+  #details {
+    padding: 16px;
+  }
+  #meter {
+    margin-block: 10px;
+  }
+  #details .actions {
+    margin-top: 12px;
+  }
+}
+@media (height < 340px) {
+  #details {
+    padding-block: 12px;
+  }
+  #instructions {
+    line-height: 1.35;
+  }
+  #preview-area {
+    max-height: 68px;
+  }
+  #expand {
+    margin-bottom: 8px;
+  }
+}
+@media (width >= 961px), (width >= 536px) and (height < 500px) {
+  #intake:has(#preview-area:not([hidden])) {
+    display: grid;
+    grid-template-rows: minmax(0, auto);
+    /* Allow bigger type to borrow space without losing the preview target. */
+    --details-width: min(clamp(320px, 14rem, 426px), 100% - 192px);
+    grid-template-columns: minmax(0, 1.3fr) minmax(var(--details-width), 1fr);
+    width: min(100%, 896px);
+  }
+  #preview-area {
+    aspect-ratio: auto;
+    min-height: min(var(--available), clamp(186px, 53dvh, 360px));
+    max-height: none;
+  }
+}
+#announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  background: #101216;
+}
+#full {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+#close {
+  position: absolute;
+  inset-block-start: max(10px, var(--safe-top));
+  left: max(10px, var(--safe-left));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+#close:dir(rtl) {
+  left: auto;
+  right: max(10px, var(--safe-right));
+}
+#close::before,
+#close::after {
+  inset: 6px;
+}
+#close svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2;
+}
+@media (forced-colors: active) {
+  #intake::after {
+    border: 1px solid CanvasText;
+  }
+  #intake[data-over]::after {
+    border: 2px solid Highlight;
+  }
+  progress {
+    appearance: auto;
+  }
+}

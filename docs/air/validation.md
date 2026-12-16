@@ -1,5 +1,58 @@
 # Air refresh — validation evidence
 
+## Air Glass file intake
+
+Review 53 · 16 December 2026 · [Ready and rejected](evidence/air-glass/intake.webp) ·
+[Landscape at 200%](evidence/air-glass/intake-zoom.webp) · [Replacement recording](evidence/air-glass/intake.mp4) ·
+[Design](../../design/air/glass-web.md#replacing-an-image)
+
+At 640 × 320 with enlarged text, both Preview and Browse fell outside
+the original card. The revised layout gives details more width, keeps
+Browse in reach and scrolls the details independently. A rejection
+brings the explanation into view without moving keyboard focus.
+
+The [file checks](evidence/air-glass/guide/verify-intake.mjs) run inside
+the [offline guide](../../design/air/glass-states.md#review-the-examples).
+They cover 12 window sizes from 320 × 320 to 1600 × 960, light and
+dark, 100% and 200% text, ready and rejected. The 96 layouts include
+the guide header.
+
+- A PNG selected through Browse replaced the sample. An empty selection,
+  a PDF named as a JPEG, an undecodable JPEG and an empty file left
+  the last valid image and details intact. The same held for a two-file
+  drop and an oversized paste. The 12 MB limit belongs to this study.
+- The test paused the reader at seven bytes and checked both Stop and
+  Escape. It also held a decoded PNG until a newer JPEG had opened.
+  Releasing the older result preserved the JPEG’s dimensions and long
+  mixed-direction name. Removal returned focus to Browse. Use sample
+  restored the lake.
+- The preview kept background paste out. Escape and Close both returned
+  focus to Preview. A second Escape restored the guide opener. Forced
+  colours suppressed the preview fade.
+- Dropping on the guide bar left the study open. At 320 × 320, pasting
+  a PDF with the scrolling details focused revealed the error and
+  preserved both focus and the previous filename.
+- The recording samples the 390px standalone study every 20ms with
+  pauses for reading. It holds the decoder to show the checking phase.
+  The replacement is a JPEG crop of the bundled image.
+
+The [phone comparison](evidence/air-glass/guide-controls.webp) uses the
+current guide labels. The offline checks covered all seven studies,
+5,040 layouts of the 63 illustrated states, 104 index layouts, 144
+study headers and 224 hint layouts. Chromium made no external requests.
+[Fourteen families](../../design/air/glass-coverage.md#what-the-guide-demonstrates)
+link to a live interaction and seven have illustrations only.
+
+The source inventory matched the 141 recorded views across seven
+products. The branch uses Air 1.11.4 and the separate product checkouts
+use Air 1.9.1. Comparing those versions directly reported ten differences.
+All ten 1.11.4 documents regenerated and passed in isolation. The ten
+product documents passed against their own 1.9.1 contract.
+
+These checks use offline Chromium with simulated input. Native chooser
+dismissal, physical drag and paste, screen reader speech, Safari and
+installed PWAs still need device checks. Production Air is unchanged.
+
 ## Air Glass hints and example coverage
 
 Review 52 · 16 December 2026 · [Layers](evidence/air-glass/guide-hints.webp) ·

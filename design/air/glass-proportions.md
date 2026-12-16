@@ -350,6 +350,11 @@ name and one activation path.
   true position even when it is shorter than the end radius. Check zero,
   the first unit, halfway, one unit left and complete. Keep the count and
   the accessible value in the same unit. Announce completion once.
+- **Reading an image.** In [File intake](glass-web.md#replacing-an-image),
+  reserve the 8px or 10px track in the divider space. Use bytes read
+  and total bytes. When decoding starts, restore the divider and show
+  **Checking image…**. Give Stop the same target height as Browse.
+  Let long names wrap and keep both actions in reach.
 - **Unknown total.** Name the phase or amount received. Omit the fill,
   percentage and `aria-valuenow`. Reserve room for a measured bar only
   when a total is expected. A brief local action can keep its busy label.
