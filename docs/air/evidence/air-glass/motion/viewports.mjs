@@ -83,6 +83,15 @@ async function inspect() {
     $("#adjust").click();
     visible("#panel");
     visible("#open");
+    if (rect("#accept").width) {
+      for (const action of ["#discard", "#accept"]) {
+        visible(action);
+        hit(action);
+        separate(action, "#heading");
+        separate(action, "#reset");
+        separate(action, ".tools");
+      }
+    }
     for (const selector of [".toolbar", "#open", ".dock"]) separate("#panel", selector);
     scrollable(".tools");
     if (scale === 100 && (innerWidth >= 536 || innerHeight >= 480))
@@ -101,6 +110,10 @@ async function inspect() {
     check(document.activeElement === $("#close"), "Export lost initial focus");
     hit("#open", "dialog");
     visible("[data-air-surface]");
+    visible("#close");
+    hit("#close");
+    separate("#close", "#title");
+    separate("#close", ".options");
     visible("#download");
     hit("#download");
     scrollable(".options");

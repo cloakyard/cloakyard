@@ -1,5 +1,46 @@
 # Air refresh — validation evidence
 
+## Air Glass corner actions
+
+Review 44 · 16 December 2026 · [Header comparison](evidence/air-glass/corner-actions.webp) ·
+[Press and focus](evidence/air-glass/corner-detail.webp) · [Phone layouts](evidence/air-glass/corner-phone.webp)
+
+The previous 390×844 Adjust panel placed Cancel and Apply 32px and
+40px from their respective sides and 30px below the top. At 200% text
+they moved down to 79px. Export placed Close 42px from the end on
+that phone and 46px on the laptop.
+
+The [new geometry](../../design/air/glass-proportions.md#corner-actions)
+centres the 32px faces 24px from both edges in Adjust and 26px in
+Export. A sheet moves Close inward when a safe inset reaches the target.
+The comparison uses the same 390px browser at 2× density. The detail
+shows actual 4× captures from a phone and tablet layout.
+
+- The [corner checks](evidence/air-glass/motion/corners.mjs) covered
+  100 layouts at 100% and 200% text, including forced colours. They
+  checked the centred glyph, paint, native target and space for labels
+  in both directions. The sheet checks simulated unequal side insets.
+- The [viewport sweep](evidence/air-glass/motion/viewports.mjs) covered
+  868 input, size and text combinations. The [installed-window check](evidence/air-glass/motion/standalone.mjs)
+  covered 62 Chromium layouts with emulated safe areas and input.
+- The [keyboard review](evidence/air-glass/motion/verify-focus.mjs)
+  checked 200 outlines, sampling pixels on all four sides in 176 cases.
+  Ten pointer comparisons at 390, 820 and 1280px in both themes kept
+  target and face geometry fixed on press and restored the resting
+  colour and shadow on leave.
+- The drawing checks covered 136 Export layouts across 17 sizes. The
+  [fixed renderer](evidence/air-glass/render.mjs) replayed all 15 plates
+  with its pinned Glassloom shaders. Six illustrating Export changed
+  with the header geometry. Nine reproduced byte for byte.
+
+These are Linux Chromium checks. Safari, physical devices and installed
+mobile apps still need review. The Air 1.11.4 controls are unchanged.
+
+The sibling checkouts use Air 1.9.1, so the 1.11.4 cross-check reports
+ten version differences. All ten files pass against their own 1.9.1
+source. Generating them separately from reviews 43 and 44 produced
+identical 1.11.4 files. Neither run wrote to a product checkout.
+
 ## Air Glass liquid surfaces
 
 Review 43 · 16 December 2026 · [Phone comparison](evidence/air-glass/liquid-phone.webp) ·

@@ -8,6 +8,7 @@ See [the review record](../../docs/air/DESIGN_FREEZE.md).
 
 **[Air Glass for web](glass-web.md)** is the family direction under review.
 Start with the [paired controls](glass-web.md#one-language-across-the-interface),
+[Close and Apply geometry](glass-proportions.md#corner-actions),
 [current panel finish](glass-rendering.md#one-lens-per-surface),
 [Glassloom comparison](glass-rendering.md#matching-glassloom-regular),
 [Firefox and WebKitGTK finishes](glass-rendering.md#glass-without-displacement),

@@ -140,7 +140,6 @@ header {
 /* The native controls own the entire hit area. Only the paint moves inward. */
 .toolbar,
 .toolbar button,
-#discard,
 #open,
 .segments,
 button.face {
@@ -148,7 +147,6 @@ button.face {
 }
 .glass,
 .toolbar button,
-#discard,
 .segments,
 :is([role="tab"], [role="radio"]),
 button.face {
@@ -156,7 +154,6 @@ button.face {
 }
 .glass::before,
 .toolbar button::before,
-#discard::before,
 .segments::before,
 .selection::before,
 :is([role="tab"], [role="radio"])::before,
@@ -312,8 +309,7 @@ button.face::before {
   inset-block: var(--action-inset);
 }
 .selection::before,
-button.face::before,
-svg.face {
+button.face::before {
   --fill: var(--floating-face, var(--air-surface));
   --crest: light-dark(#ffffffec, #ffffff55);
   --rim:
@@ -343,18 +339,11 @@ button.face.primary {
 }
 /* Keyboard focus follows the same contour as the paint. The native
    button still owns the larger target, including its invisible padding. */
-button:where(.glass, .toolbar *, [role="radio"], [role="tab"], .face, #discard):focus-visible {
+button:where(.glass, .toolbar *, [role="radio"], [role="tab"], .face):focus-visible {
   outline: none;
   z-index: 1;
 }
-button:where(
-    .glass,
-    .toolbar *,
-    [role="radio"],
-    [role="tab"],
-    .face,
-    #discard
-  ):focus-visible::before {
+button:where(.glass, .toolbar *, [role="radio"], [role="tab"], .face):focus-visible::before {
   outline: 2px solid var(--focus-colour, var(--air-accent));
   outline-offset: 3px;
 }
@@ -438,7 +427,8 @@ button:where(
 .raised {
   container: controls / inline-size;
   position: absolute;
-  border-radius: var(--glass-radius-panel);
+  --corner-radius: var(--glass-radius-panel);
+  border-radius: var(--corner-radius);
   box-shadow: var(--glow), var(--air-shadow-surface);
   padding: 16px 24px 24px;
   display: flex;
@@ -495,16 +485,8 @@ h2 {
   line-height: 1.25;
   letter-spacing: -0.025em;
 }
-#panel .heading,
-.commands {
+#panel .heading {
   flex-wrap: wrap;
-}
-.commands {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  margin-inline-start: auto;
 }
 #reset {
   color: var(--panel-note, var(--air-ink-secondary));
@@ -816,12 +798,10 @@ input[type="range"]::-moz-range-thumb {
 #preview[data-drag] .track {
   transition-property: --thumb-lift;
 }
-#preview:focus-visible,
-#close:focus-visible {
+#preview:focus-visible {
   outline: 0;
 }
-#preview:focus-visible .track,
-#close:focus-visible .face {
+#preview:focus-visible .track {
   outline: 2px solid var(--air-accent);
   outline-offset: 3px;
 }
@@ -903,8 +883,7 @@ input[type="range"]::-moz-range-thumb {
   border-radius: calc(var(--cap) - var(--action-inset));
 }
 /* Tone and shadow settle on contact. Release immediately, including on leave. */
-button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::before,
-#close:is([data-down], :active:focus-visible) .face {
+button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::before {
   --elevation: var(--rim), 0 1px 2px var(--shadow);
 }
 /* Both coats respond on the floating action. Keep its label legible
@@ -914,8 +893,7 @@ button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::
   background-color: color-mix(in srgb, var(--fill) 96%, light-dark(black, white));
   transition: background-color var(--response);
 }
-button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::before,
-#close:is([data-down], :active:focus-visible) .face {
+button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::before {
   background-color: color-mix(in srgb, var(--fill) 92%, light-dark(black, white));
   @supports (color: rgb(from white max(0, r - 20) g b)) {
     background-color: light-dark(
@@ -928,19 +906,9 @@ button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::
     box-shadow var(--response);
 }
 @media (hover: hover) and (pointer: fine) {
-  button:not(
-      .glass,
-      .face,
-      #discard,
-      #format,
-      #preview,
-      #close,
-      [role="tab"],
-      [role="radio"],
-      .toolbar *
-    ):hover,
+  button:not(.glass, .face, #format, #preview, [role="tab"], [role="radio"], .toolbar *):hover,
   :is([role="radio"][aria-checked="false"], [role="tab"][aria-selected="false"]):hover::before,
-  :is(.toolbar button, #discard):hover::before,
+  .toolbar button:hover::before,
   #picker:not([data-tracking]) [role="option"]:hover {
     background: var(--air-surface-hover);
   }
@@ -953,7 +921,7 @@ button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::
   background: transparent;
 }
 #reset:is([data-down], :active:focus-visible),
-:is(.toolbar button, #discard):is([data-down], :active:focus-visible)::before {
+.toolbar button:is([data-down], :active:focus-visible)::before {
   background-color: color-mix(in srgb, var(--air-surface-hover) 94%, var(--air-ink));
 }
 dialog {
@@ -984,7 +952,7 @@ dialog .raised {
   height: max-content;
   max-height: calc(100% - 32px);
   box-shadow: var(--glow), var(--air-shadow-dialog);
-  border-radius: var(--glass-radius-dialog);
+  --corner-radius: var(--glass-radius-dialog);
 }
 @media (width > 640px) {
   dialog .raised {
@@ -992,16 +960,6 @@ dialog .raised {
     width: min(576px, 100% - var(--safe-left) - var(--safe-right) - 48px);
     max-height: calc(100% - max(16px, var(--safe-top)) - max(16px, var(--safe-bottom)));
   }
-}
-#close {
-  height: 44px;
-  width: 44px;
-  flex: none;
-}
-#close svg {
-  padding: 5px;
-  width: 32px;
-  height: 32px;
 }
 .file {
   justify-content: start;
@@ -1210,9 +1168,60 @@ dialog:has(#picker:not([hidden])) > * {
 }
 #panel[data-compact] .compact {
   display: flex;
+}
+/* The surface owns the curve. Text can reflow without moving either centre. */
+#panel[data-compact] {
+  --corner-target: 48px;
+  --corner-space: calc(var(--corner-radius) + var(--corner-target) / 2 + 4px - 16px);
+  padding-block-start: 0;
+}
+#panel[data-compact] .heading {
+  gap: 4px;
+  padding-inline: var(--corner-space);
+  margin-bottom: var(--header-gap, 6px);
+}
+#panel[data-compact] #heading {
+  margin-inline-start: 4px;
+}
+#panel[data-compact] #reset {
+  min-width: 44px;
+  padding-inline: 4px;
+  max-width: 100%;
+}
+dialog .raised.export {
+  --corner-target: 44px;
+  padding-block-start: calc(var(--corner-radius) - var(--corner-target) / 2);
+}
+.export .heading {
+  padding-inline-end: var(--corner-target);
+  margin-bottom: var(--header-gap, 12px);
+}
+#panel[data-compact] .heading,
+.export .heading {
+  min-height: var(--corner-target);
   flex: none;
-  width: 48px;
-  height: 48px;
+  overflow-wrap: anywhere;
+}
+button.face.corner {
+  --corner-offset: calc(var(--corner-radius) - var(--corner-target) / 2);
+  --corner-face: 32px;
+  position: absolute;
+  inset-block-start: var(--corner-offset);
+  inset-inline-end: max(var(--corner-offset), var(--corner-safe, 0px));
+  width: var(--corner-target);
+  height: var(--corner-target);
+}
+#discard {
+  inset-inline-start: var(--corner-offset);
+  inset-inline-end: auto;
+}
+button.face.corner::before {
+  inset: calc((var(--corner-target) - var(--corner-face)) / 2);
+}
+.corner svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2;
 }
 #panel[data-compact] .actions {
   display: none;
@@ -1228,7 +1237,6 @@ dialog:has(#picker:not([hidden])) > * {
     --marker-height: 2px;
     --marker-width: 18px;
     --action-inset: 4px;
-    --apply-inset: 6px;
     --field-inset: 3px;
     --number-inset: 5px;
     --chevron: 18px;
@@ -1242,10 +1250,7 @@ dialog:has(#picker:not([hidden])) > * {
     --move-scale: calc(26 / 20);
     --hold-scale: calc(22 / 20);
   }
-  #discard::before,
-  #accept::before {
-    inset: var(--apply-inset);
-  }
+
   #adjust {
     padding-inline: 6px 10px;
   }
@@ -1266,21 +1271,9 @@ dialog:has(#picker:not([hidden])) > * {
   .reading {
     gap: 6px;
   }
-  #panel .heading {
-    gap: 4px;
-  }
-  #heading {
-    margin-right: auto;
-  }
   #panel {
     padding: 6px 16px;
     max-height: min(60dvh, calc(100% - var(--top) - var(--bottom) - var(--target) - 24px));
-  }
-  #discard {
-    margin-left: -8px;
-  }
-  #accept {
-    margin-left: 8px;
   }
   #reset {
     margin-right: 0;
@@ -1302,7 +1295,6 @@ dialog:has(#picker:not([hidden])) > * {
     --segment-inset: 7px;
     --marker-gap: 2px;
     --action-inset: 5px;
-    --apply-inset: 8px;
     --field-inset: 4px;
     --number-inset: 6px;
   }
@@ -1342,6 +1334,7 @@ dialog:has(#picker:not([hidden])) > * {
 }
 @media (width < 768px) and (height < 568px) {
   #panel {
+    --header-gap: 4px;
     padding-block: 4px;
   }
 }
@@ -1365,6 +1358,7 @@ dialog:has(#picker:not([hidden])) > * {
     width: var(--panel-width);
     max-height: calc(100% - var(--top) - var(--bottom));
     --editor-panel-offset: translateX(12px);
+    --header-gap: 4px;
     padding: 4px 16px;
   }
   main:has(#panel:not([hidden])) header {
@@ -1412,10 +1406,17 @@ dialog:has(#picker:not([hidden])) > * {
   }
 }
 @media (max-width: 640px) {
+  dialog .export {
+    --header-gap: 4px;
+    --corner-safe: var(--safe-right);
+  }
+  dialog .export:dir(rtl) {
+    --corner-safe: var(--safe-left);
+  }
   dialog .raised {
     width: 100%;
     top: auto;
-    border-radius: var(--glass-radius-dialog) var(--glass-radius-dialog) 0 0;
+    border-radius: var(--corner-radius) var(--corner-radius) 0 0;
     padding: 8px max(20px, var(--safe-right)) max(16px, var(--safe-bottom))
       max(20px, var(--safe-left));
     max-height: calc(100% - max(16px, var(--safe-top)));
@@ -1436,6 +1437,9 @@ dialog:has(#picker:not([hidden])) > * {
   :root {
     --gap: 12px;
   }
+  dialog .export {
+    --header-gap: 2px;
+  }
   dialog .raised {
     padding: 6px 16px 12px;
   }
@@ -1451,7 +1455,8 @@ dialog:has(#picker:not([hidden])) > * {
 }
 @media (width <= 640px) and (height < 500px) {
   dialog .raised {
-    padding-inline: max(16px, var(--safe-left)) max(16px, var(--safe-right));
+    padding-left: max(16px, var(--safe-left));
+    padding-right: max(16px, var(--safe-right));
     padding-bottom: max(12px, var(--safe-bottom));
   }
 }
@@ -1526,13 +1531,18 @@ dialog:has(#picker:not([hidden])) > * {
   }
 }
 @container controls (width < 14rem) {
-  dialog .heading {
-    gap: 4px;
-    margin-inline-end: -8px;
+  #panel[data-compact] .heading {
+    padding-inline: 0;
   }
   #panel[data-compact] #heading {
     flex-basis: 100%;
-    order: -1;
+    margin-inline: var(--corner-space);
+    text-align: center;
+    align-content: center;
+    min-height: var(--corner-target);
+  }
+  #panel[data-compact] #reset {
+    margin-inline: auto;
   }
   @media (width >= 536px) and (height < 500px) {
     #panel .row {
@@ -1783,16 +1793,10 @@ dialog:has(#picker:not([hidden])) > * {
     box-sizing: border-box;
     border: 1px solid ButtonText;
   }
-  :where(.raised, svg.face),
+  :where(.raised),
   #picker {
     outline: 1px solid ButtonText;
     outline-offset: -1px;
-  }
-  #close svg {
-    forced-color-adjust: auto;
-    background: ButtonFace;
-    color: ButtonText;
-    box-shadow: none;
   }
   .rail {
     forced-color-adjust: none;

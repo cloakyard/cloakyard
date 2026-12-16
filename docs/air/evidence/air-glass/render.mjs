@@ -943,8 +943,10 @@ try {
               colors.ink,
               "left",
             );
-          await button(closeX - 16, cy - 16, 32, 32);
-          for (const s of [-1, 1]) rule(closeX - 6, cy + s * 6, closeX + 6, cy - s * 6);
+          const { dialog: closeY, cornerFace: face } = sizes;
+          await button(closeX - face / 2, closeY - face / 2, face, face);
+          for (const s of [-1, 1])
+            rule(closeX - 6, closeY + s * 6, closeX + 6, closeY - s * 6, colors.ink, 1.8);
         }
         return {
           verifyPair,
@@ -1128,7 +1130,7 @@ try {
           ctx.translate(48, 32);
           await raised(0, 0, 384, 480, "dialog");
           const left = (text, x, y, role = "label") => label(text, x, y, role, colors.ink, "left");
-          await dialogTitle("Export options", 24, 38, 338);
+          await dialogTitle("Export options", 24, sizes.dialog, 384 - sizes.dialog);
           left("File name", 24, 88);
           well(24, 106, 336, 40);
           left("Alpine lake", 38, 126, "body");
@@ -1206,7 +1208,7 @@ try {
           enlarged ? "Export\nimage" : "Export image",
           viewport.x,
           plan.titleY,
-          plan.dismiss.x + 22,
+          plan.dismiss.x + plan.dismiss.w / 2,
         );
         ctx.save();
         if (enlarged) {

@@ -326,9 +326,12 @@ Repeat in both themes.
   the gap at the curved ends and the outside edge of the scroll area.
 - On a laptop, press Apply and move outside without releasing. The contact
   shadow should recover immediately. Check that the baseline stays put.
-- On a phone, compare the 32px or 36px Apply circle in its 48px target
-  to the 32px Close face in Export. Both take the same light as their full-size counterparts.
-  The Close target remains at least 44px.
+- Compare [Cancel, Apply and Close](glass-proportions.md#corner-actions).
+  The three faces are 32px across. On a phone measure 8px of space to
+  the edge of Adjust and 10px to the edge of Export. Repeat on a tablet
+  and laptop with the centred dialog. Check the top and side insets
+  again after enlarging text, changing direction and pressing each icon.
+  Tap above the painted circle, inside the 48px or 44px target.
 
 ### Numeric entry and recovery
 

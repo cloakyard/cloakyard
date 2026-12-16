@@ -204,6 +204,12 @@ plates, including the opaque button press comparison. Follow the
 [paired examples](glass-web.md#one-language-across-the-interface) from the outside in. The same light catches the edge of the dialog, the close
 action and the selected format. The file name sits in a shallow recess.
 
+The [three corner actions](glass-proportions.md#corner-actions) share
+the same circular rim. Paint the face inside the target and centre the
+symbol over it. Leave the SVG transparent. Use a 2.2-unit round stroke
+in a 24-unit view box rendered at 20px. Keep the parent lens continuous
+beneath the buttons. [Check the rim on press and focus](../../docs/air/evidence/air-glass/corner-detail.webp).
+
 - **Panel.** Mix equal parts `surface` and `surface-soft`. The pictured
   detached panels take 8% colour from a 4 × 4 reduction of the illustration
   behind them. This soft variation carries across the panel. Use a local

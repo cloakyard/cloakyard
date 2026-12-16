@@ -47,16 +47,14 @@
       </div>
       <section id="panel" class="raised" aria-labelledby="heading" hidden>
         <div class="heading">
-          <button id="discard" class="compact" aria-label="Cancel adjustments">
+          <button id="discard" class="compact corner face" aria-label="Cancel adjustments">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" /></svg>
           </button>
           <h1 id="heading">Adjust</h1>
-          <div class="commands">
-            <button id="reset">Reset</button>
-            <button id="accept" class="compact face primary" aria-label="Apply adjustments">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6" /></svg>
-            </button>
-          </div>
+          <button id="reset">Reset</button>
+          <button id="accept" class="compact corner face primary" aria-label="Apply adjustments">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6" /></svg>
+          </button>
         </div>
         <div class="tools">
           <div class="segments" role="tablist" aria-label="Adjustment section">
@@ -80,12 +78,12 @@
     </main>
     <dialog aria-labelledby="title">
       <div data-air-backdrop></div>
-      <section class="raised" data-air-surface>
+      <section class="raised export" data-air-surface>
         <div class="heading">
           <h2 id="title"><span>Export</span><span> image</span></h2>
-          <button id="close" aria-label="Close" autofocus>
-            <svg class="face" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 6 12 12M6 18 18 6" />
+          <button id="close" class="corner face" aria-label="Close" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5l14 14M5 19 19 5" />
             </svg>
           </button>
         </div>

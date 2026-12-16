@@ -46,6 +46,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Review [layer commands](design/air/glass-web.md#layer-commands) from touch, secondary click and keyboard. Check release over Remove and reflow during text enlargement.
 - [x] Refine [menu fit at 200%](design/air/glass-proportions.md#layer-menu-fit). Keep the name visible through scrolling and verify short labels, keyboard search and changes to the source row.
 - [x] Compare the [shared glass surface](design/air/glass-rendering.md#one-lens-per-surface) with Glassloom and the CSS fallback. Check tinted panels, selected controls, pressed actions, flat grey and moving imagery in both themes.
+- [x] Align [Cancel, Apply and Close](design/air/glass-proportions.md#corner-actions) with the panel and dialog curves. Check mirrored headers, enlarged text, safe areas, press and keyboard focus.
 - [ ] Verify displacement on Safari and installed mobile browsers. Measure frame times on devices across engines. Keep the CSS or solid surface wherever displacement fails.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.

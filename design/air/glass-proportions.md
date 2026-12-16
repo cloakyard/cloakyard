@@ -5,8 +5,8 @@
 **Keep the photo in view.** Compare the same 390×844 installed window
 at the same scale. On the right, each value sits beside its slider. The
 Adjust panel uses 298px instead of 376px. The tools above it have a
-40px visible edge and still respond across 44px. The Apply check sits
-in a 36px circle with a 48px target.
+40px visible edge and still respond across 44px. For updated header
+geometry see [Corner actions](#corner-actions).
 
 ![Earlier and revised Adjust panels in a 390×844 standalone Chromium window. The new panel reveals more of the lake and mountains.](../../docs/air/evidence/air-glass/mobile-sizing.webp)
 
@@ -39,7 +39,7 @@ root. Allow surfaces and rows to grow with enlarged or translated text.
 | Field or select          |             36 |      38 |      40 |      40 |
 | Precision input          |             32 |      34 |      36 |      32 |
 | Footer action            |             38 |      40 |      44 |      40 |
-| Header Apply             |             32 |      36 |       — |       — |
+| Corner action            |             32 |      32 |      32 |      32 |
 | Title                    |             18 |      18 |      20 |      22 |
 | Select chevron box       |             18 |      18 |      20 |      20 |
 | Selection marker         |           18×2 |    18×2 |    20×3 |    20×3 |
@@ -127,6 +127,33 @@ focused, pressed or invalid field keeps the same outer silhouette.
 - **Clip once.** Derive masks and image backings from the same outline.
   Keep focus clear of clipping. Preserve original document corners,
   swatches, artwork and export dimensions.
+
+### Corner actions
+
+Centre the **×** and **✓** on the curves that contain them. With a
+32px circle, the clear space around the arc is the surface radius
+minus 16px. The top, diagonal and side gaps should look identical.
+Measure from the visible edge of the surface, excluding its shadow.
+
+| Surface | Centre from top and nearest side | Clear gap | Target | Position |
+| --- | ---: | ---: | ---: | --- |
+| Compact Adjust panel | 24px | 8px | 48×48px | Cancel at start, Apply at end |
+| Modal or bottom sheet | 26px | 10px | 44×44px | Close at end |
+
+![Earlier and revised headers on a phone. Both panel actions now follow the corners, including when the text doubles.](../../docs/air/evidence/air-glass/corner-actions.webp)
+
+- Give both symbols a 20px box, the same rounded stroke and the same
+  glass rim. Use neutral glass for Cancel or Close and blue for Apply.
+  Name each action for assistive technology. Use words for destructive
+  actions and decisions whose outcome a checkmark cannot convey.
+- Reserve the targets before wrapping the title. Move Reset to its
+  own row when needed. Keep the buttons fixed while the body scrolls.
+  Mirror start and end for right-to-left text. Keep the whole target
+  inside the safe area if a cutout reaches the sheet.
+- Leave a 3px gap and a 2px focus ring around the painted circle.
+  The ring clears the panel edge by 3px and the dialog edge by 5px.
+  Press changes the tone and shadow while the centre stays fixed.
+  On a square full-screen header follow the safe toolbar gutters.
 
 ### Table grips
 

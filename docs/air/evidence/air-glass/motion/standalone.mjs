@@ -138,6 +138,11 @@ async function inspect(app) {
           const action = s.applyFace ? "#accept" : "#apply";
           fit(action);
           edge(action);
+          if (s.applyFace) {
+            fit("#discard");
+            edge("#discard");
+            check(face("#discard") === s.cornerFace, "cancel face");
+          }
           check(face(action) === (s.applyFace ?? s.actionFace), "apply");
           check($(".tools").scrollHeight <= $(".tools").clientHeight + 1, "Preview below fold");
           const checkLabel = (sel) => {
@@ -164,6 +169,15 @@ async function inspect(app) {
             fit(sel);
             edge(sel);
           }
+          check(face("#close") === s.cornerFace, "close face");
+          const surface = rect("[data-air-surface]");
+          const close = rect("#close");
+          check(
+            close.top + close.height / 2 - surface.top === s.dialog &&
+              surface.right - close.right + close.width / 2 ===
+                Math.max(s.dialog, (width <= 640 ? i.right : 0) + close.width / 2),
+            "close centre",
+          );
           checkLabel("#download");
           check($(".options").scrollHeight <= $(".options").clientHeight + 1, "Export below fold");
           $("#format").click();

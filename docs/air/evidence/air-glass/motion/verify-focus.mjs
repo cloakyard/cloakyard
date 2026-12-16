@@ -137,7 +137,7 @@ async function review(width, height, touch, colorScheme, scale = 100, forced = f
     assert.equal(face.colour, face.expectedColour, name);
     assert.deepEqual(face.ring, ["solid", "2px", "3px"], name);
     if (scale === 100) assert.equal(face.bottom - face.top, expectedHeight, name);
-    if (["#theme", "#accept", "#discard"].includes(selector))
+    if (["#theme", "#accept", "#discard", "#close"].includes(selector))
       assert.equal(face.right - face.left, face.bottom - face.top, name);
     outlines++;
     if (forced) return;
@@ -200,6 +200,7 @@ async function review(width, height, touch, colorScheme, scale = 100, forced = f
     }
   }
   await p.locator("#open").press("Enter");
+  await check("#close", sizes.cornerFace, true);
   await check("#back", sizes.actionFace);
   await check("#download", sizes.actionFace);
   await p.close();

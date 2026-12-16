@@ -623,6 +623,10 @@ The first check compares the inspector, sheet, dialog and picker to the
 [type roles](glass-web.md#typography) and [control scale](glass-proportions.md#the-scale).
 The [corner checks](../../docs/air/evidence/air-glass/motion/corners.mjs)
 measure the painted radii and compare each tab and preset with its highlight.
+For [corner actions](glass-proportions.md#corner-actions), check the
+centres of the symbol, face and target against the panel curve. During a
+press let only the face colour and shadow change. Move the pointer away
+and check that the resting light returns without triggering the action.
 The motion check pauses an active transition, reverses it and verifies the
 starting position of the return trip. It also measures the three thumb widths during contact, switch end positions,
 visible rail and input bounds, and the picker as text doubles in place.

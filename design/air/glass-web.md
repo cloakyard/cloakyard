@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 43 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 44 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -9,7 +9,7 @@ enough to catch a moving ridge and the centre soft enough to read a value.
 
 [Dark appearance](../../docs/air/evidence/air-glass/liquid-night.webp) ·
 [Tablet](../../docs/air/evidence/air-glass/liquid-tablet.webp) ·
-[Phone](../../docs/air/evidence/air-glass/liquid-portrait.webp) ·
+[Phone](../../docs/air/evidence/air-glass/corner-phone.webp) ·
 [Watch the glass move](../../docs/air/evidence/air-glass/liquid-pan.mp4)
 
 Follow the colour behind **Adjust** down to **Preview**. The entire
@@ -19,8 +19,14 @@ fields keep the minus sign as sharp as the digits. Reserve the stronger
 blue for a decision or an active value. **Vivid** and **Light** keep the
 same short mark and full-size targets.
 
-The live editor above sets the material for this review. Earlier studies
-below still specify sizing, state, motion and focus.
+**Follow the curve around × and ✓.** Each 32px button shares a centre
+with the corner that holds it. This leaves 8px of glass around Cancel
+and Apply in Adjust and 10px around Close in Export. The buttons stay
+put at double text size. See [corner actions](glass-proportions.md#corner-actions)
+for the geometry used in the live study. Earlier material comparisons
+preserve their original headers.
+
+[![A close look at Cancel, Apply and Close at rest, pressed and focused. Each circle follows its panel corner.](../../docs/air/evidence/air-glass/corner-detail.webp)](../../docs/air/evidence/air-glass/corner-actions.webp)
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
 [Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Table columns](#resizing-table-columns) · [Layer rows](#layer-rows) · [Layer commands](#layer-commands) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
@@ -412,8 +418,8 @@ Follow the space between **Vivid** and its blue ring. On this phone the
 glass is 34px high and the button responds across 44px. The ring starts
 3px beyond the glass on every side. Its outer height is 44px. On a smaller
 phone the same ring around a 30px face is 40px high. Both still have a
-44px touch target. Apply and Cancel share one circle size inside their
-48px targets.
+44px touch target. Apply and Cancel share a [32px circle](glass-proportions.md#corner-actions)
+inside their 48px targets. Close uses the same circle in a 44px target.
 
 Keep the ring clear of the reflection and give it a solid backing over
 artwork. Where it meets a toolbar divider, hide the line while the ring
@@ -549,8 +555,8 @@ Compare [the same actions on phone, tablet and laptop](glass-coverage.md#control
 
 - **Buttons** activate once on a valid click. Leaving cancels the pressed
   appearance. Re-entry can restore it. Press alone never starts a destructive
-  action. Carry the same pressed face onto compact Apply and the circular
-  Close button. Keep native Enter and Space behaviour. Escape cancels a
+  action. Carry the same pressed face onto compact Cancel, Apply and
+  Close. Keep native Enter and Space behaviour. Escape cancels a
   held press, including the click that its release would produce.
 - **Discrete presets** may preview only when the operation is reversible.
   Track the enabled choice under the pointer, including reversals. Release on
@@ -740,7 +746,9 @@ the list is open, reposition it and keep the active option in view.
   on keyboard focus. Allow Escape and pointer travel to the hint. Put required
   instructions and actions in the interface itself.
 - **Modal.** Use the existing top layer or accessible primitive, named title,
-  44px dismiss action, 24px padding and `scrim`. Use 20px inline padding on sheets and 16px on short screens. Prefer 576px width, up to
+  [corner Close action](glass-proportions.md#corner-actions) and `scrim`.
+  Use 24px body gutters, 20px on sheets and 16px on short screens.
+  Prefer 576px width, up to
   1040px for a wide review. Keep the background inert. Contain focus, start
   on a safe target and return to the opener or a persistent recovery control.
   A menu handing off to a dialog releases focus first. Keep the parent draft

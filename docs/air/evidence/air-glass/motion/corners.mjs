@@ -50,6 +50,40 @@ async function inspect(s) {
       expect(y * scale - offset, target, selector + " y" + index);
     }
   }
+  function cornerAction(selector, radius, target, start = false, safe = 0) {
+    const button = $(selector);
+    const surface = button.closest(".raised").getBoundingClientRect();
+    const hit = button.getBoundingClientRect();
+    const face = getComputedStyle(button, "::before");
+    const icon = button.querySelector("svg").getBoundingClientRect();
+    const x = hit.left + hit.width / 2,
+      y = hit.top + hit.height / 2;
+    const left = start !== button.matches(":dir(rtl)");
+    expect(
+      left ? x - surface.left : surface.right - x,
+      Math.max(radius, safe + target / 2),
+      selector + " side",
+    );
+    expect(y - surface.top, radius, selector + " top");
+    for (const axis of ["width", "height"]) {
+      expect(hit[axis], target, selector + " target " + axis);
+      expect(parseFloat(face[axis]), s.cornerFace, selector + " face " + axis);
+    }
+    for (const edge of ["top", "left", "right", "bottom"])
+      expect(parseFloat(face[edge]), (target - s.cornerFace) / 2, selector + " " + edge);
+    expect(icon.x + icon.width / 2, x, selector + " glyph x");
+    expect(icon.y + icon.height / 2, y, selector + " glyph y");
+    for (const label of button.closest(".heading").querySelectorAll("h1, h2, #reset")) {
+      const text = label.getBoundingClientRect();
+      if (text.top < hit.bottom && text.bottom > hit.top)
+        expect(
+          Number(text.left < hit.right && text.right > hit.left),
+          0,
+          selector + " overlaps " + label.id,
+        );
+    }
+    corners(selector, "full", "::before");
+  }
   function group(selector) {
     const group = $(selector);
     const highlight = group.querySelector(".selection");
@@ -94,7 +128,15 @@ async function inspect(s) {
     group(".segments");
     corners(".segments .selection", "full", "::before");
     corners("#panel", s.panel);
-    corners(s.applyFace ? "#accept" : "#apply", "full", "::before");
+    if (s.applyFace) {
+      const heading = $("#panel .heading");
+      for (const dir of ["ltr", "rtl"]) {
+        heading.dir = dir;
+        cornerAction("#discard", s.panel, s.compactAction, true);
+        cornerAction("#accept", s.panel, s.compactAction);
+      }
+      heading.removeAttribute("dir");
+    } else corners("#apply", "full", "::before");
     const number = "#levels input[type=number]";
     corners(number, s.field);
     $(number).focus();
@@ -110,7 +152,19 @@ async function inspect(s) {
     $("#adjust").click();
     $("#open").click();
     corners("[data-air-surface]", innerWidth <= 640 ? [s.dialog, s.dialog, 0, 0] : s.dialog);
-    corners("#close svg", "full");
+    const modal = $("[data-air-surface]");
+    for (const dir of ["ltr", "rtl"]) {
+      modal.dir = dir;
+      cornerAction("#close", s.dialog, s.touch);
+      if (innerWidth <= 640) {
+        modal.style.setProperty("--safe-left", "44px");
+        modal.style.setProperty("--safe-right", "22px");
+        cornerAction("#close", s.dialog, s.touch, false, dir === "rtl" ? 44 : 22);
+        modal.style.removeProperty("--safe-left");
+        modal.style.removeProperty("--safe-right");
+      }
+    }
+    modal.removeAttribute("dir");
     corners("#thumb", s.row);
     corners("#quality input[type=number]", s.field);
     corners("#download", "full", "::before");

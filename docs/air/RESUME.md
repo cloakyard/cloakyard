@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 44 aligns [Cancel, Apply and Close](../../design/air/glass-proportions.md#corner-actions)
+with their enclosing curves. Compare the [headers](evidence/air-glass/corner-actions.webp)
+and [focus rings](evidence/air-glass/corner-detail.webp). Repeat the
+[corner checks](validation.md#air-glass-corner-actions) after changing
+modal or inspector geometry. Production adoption still awaits approval.
+
 Review 43 sets the [current glass finish](../../design/air/glass-rendering.md#one-lens-per-surface).
 Watch the [same pan before and after](evidence/air-glass/liquid-pan.mp4).
 Compare [Glassloom, the web lens and CSS](evidence/air-glass/liquid-bench.webp)

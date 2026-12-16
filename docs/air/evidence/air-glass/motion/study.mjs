@@ -241,9 +241,7 @@ window.addEventListener("pagehide", cancelGesture);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) cancelGesture();
 });
-for (const button of document.querySelectorAll(
-  "button.face, #close, #open, #discard, #reset, .toolbar button",
-)) {
+for (const button of document.querySelectorAll("button.face, #open, #reset, .toolbar button")) {
   // Escape can cancel a press without suppressing the browser's later click.
   let cancelled = false;
   button.addEventListener(

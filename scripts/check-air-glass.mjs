@@ -81,7 +81,7 @@ const dimensions = {
   "Field or select": (s) => s.fieldFace,
   "Precision input": (s) => s.numberFace,
   "Footer action": (s) => s.actionFace,
-  "Header Apply": (s) => s.applyFace ?? "—",
+  "Corner action": (s) => s.cornerFace,
   Title: (s) => s.title,
   "Select chevron box": (s) => s.chevron,
   "Selection marker": (s) => [s.marker, s.markerThickness].join("×"),
@@ -273,7 +273,13 @@ for (const [width, height] of profiles) {
         bottom(download) + frame.y <= height - (extra.keyboard ?? inset?.bottom ?? 0),
         "Footer occluded",
       );
-      check(dismiss.w >= 44 && dismiss.h >= 44, "Dismiss target too small");
+      check(dismiss.w === 44 && dismiss.h === 44, "Incorrect dismiss target");
+      const safeEnd = needsSheet ? (inset?.right ?? 0) : 0;
+      check(
+        dismiss.y + dismiss.h / 2 === radii.dialog &&
+          frame.w - dismiss.x - dismiss.w / 2 === Math.max(radii.dialog, safeEnd + dismiss.w / 2),
+        "Dismiss action misses its corner or safe inset",
+      );
       const body = [plan.format, plan.quality, plan.slider, plan.metadata, plan.toggle];
       const fixed = [dismiss, cancel, download];
       for (const r of [...fixed, ...body]) {
