@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 36 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 37 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -15,7 +15,7 @@ that a minus sign is as clear as the digit beside it. Compare the
 in both themes. See how the [same tools look without displacement](glass-rendering.md#glass-without-displacement).
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
-[Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
+[Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [App scenarios](glass-scenarios.md) · [Glassloom study](glass-rendering.md)
 
 This proposal covers the Cloakyard web family, including product sites, installed
@@ -383,10 +383,31 @@ off around the exact value. The label, rail and hit area stay still.
 | Keyboard focus            | Show a 2px `accent` outline with a 3px gap around the visible face or switch track. Give it a solid `surface` backing over imagery. Inset the ring on menu rows. Replace field borders in place.     |
 | Pointer press             | Change a button’s tone in place over 120ms or lift a thumb. Never scale a label or its outline.                                                                                                      |
 | Preview                   | A reversible candidate can change the image or the thumb position. Preserve the committed marker, form value, accessible selection and history until a discrete choice commits.                      |
-| Selected                  | Commit immediately. Move the one equal-width highlight and mark together. Keep the mark visible when focus moves. Focus, pointer hover and the current selection may be on different items.          |
+| Selected                  | Commit immediately. Slide one equal-width highlight. With keyboard focus, place the mark on the new choice at once. On a tap, let it travel with the highlight.                                       |
 | Unavailable and read-only | Disable activation and remove press feedback. Give a reason where needed. Preserve visible focus for a focusable unavailable action. Read-only values remain legible and selectable.                 |
 | Busy and complete         | Reserve the longest translated label. Block duplicate execution, keep the label readable and announce real progress or the result outside the busy subtree. Ignore stale completions.                |
 | Empty, error and recovery | Keep the field, draft or selection in place. State what happened and provide the next available action. Pair invalid fields with associated error text. Keep recovery reachable at large text sizes. |
+
+### Keyboard focus
+
+[![At 390px in light and dark, compare the toolbar, Vivid and Apply. The refined ring follows each painted curve and leaves a constant gap.](../../docs/air/evidence/air-glass/keyboard.png)](../../docs/air/evidence/air-glass/keyboard.mp4)
+
+Follow the space between **Vivid** and its blue ring. On this phone the
+glass is 34px high and the button responds across 44px. The ring starts
+3px beyond the glass on every side. Its outer height is 44px. On a smaller
+phone the same ring around a 30px face is 40px high. Both still have a
+44px touch target. Apply and Cancel share one circle size inside their
+48px targets.
+
+Keep the ring clear of the reflection and give it a solid backing over
+artwork. Where it meets a toolbar divider, hide the line while the ring
+is present and keep the space it occupied. Use system colours for focus
+and separation in forced colours.
+
+[Watch the arrow keys change presets](../../docs/air/evidence/air-glass/keyboard.mp4).
+The ring and short mark land on the new choice together. The glass slides
+under them. Tab away and the mark stays with the selected value. In a menu
+where focus and selection can diverge, keep the check on the chosen item.
 
 ### One selection, three states
 
@@ -427,7 +448,7 @@ and [tab bars](https://developer.apple.com/design/human-interface-guidelines/tab
 
 Use the same capsule for a selected tile on a dock or segmented control.
 Centre the mark under the label with [2–4px clear below it](glass-proportions.md#the-scale).
-Draw focus last and leave enough room for the outline outside the target.
+Draw focus last and leave enough room outside the painted face for the ring.
 
 ### Six choices on a phone
 

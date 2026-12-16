@@ -18,6 +18,7 @@ Start with the [paired controls](glass-web.md#one-language-across-the-interface)
 [sliding between choices](glass-motion.md#between-two-choices),
 [adaptive control sizes](glass-proportions.md), [corner radii](glass-proportions.md#corner-radii),
 [animated tabs and presets](glass-motion.md#switching-tabs-and-presets),
+[keyboard focus](glass-web.md#keyboard-focus),
 [motion inside controls](glass-motion.md#feedback-inside-a-control),
 [reordering and Undo](glass-motion.md#following-an-item-through-an-edit),
 [installed windows](glass-proportions.md#installed-windows),

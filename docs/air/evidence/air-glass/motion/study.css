@@ -140,6 +140,7 @@ header {
 /* The native controls own the entire hit area. Only the paint moves inward. */
 .toolbar,
 .toolbar button,
+#discard,
 #open,
 .segments,
 button.face {
@@ -147,6 +148,7 @@ button.face {
 }
 .glass,
 .toolbar button,
+#discard,
 .segments,
 :is([role="tab"], [role="radio"]),
 button.face {
@@ -154,6 +156,7 @@ button.face {
 }
 .glass::before,
 .toolbar button::before,
+#discard::before,
 .segments::before,
 .selection::before,
 :is([role="tab"], [role="radio"])::before,
@@ -252,6 +255,13 @@ button.face::before {
   width: 1px;
   background: var(--air-line-control);
 }
+/* The ring takes the divider's place in the 4px gap. Keep both slots still. */
+.toolbar:has(:focus-visible) .divider {
+  visibility: hidden;
+}
+.toolbar #theme::before {
+  inset-inline: var(--segment-inset);
+}
 #adjust {
   padding: 0 12px;
 }
@@ -332,9 +342,24 @@ button.face.primary::before {
 button.face.primary {
   color: var(--air-on-action);
 }
-.glass :focus-visible,
-.glass:focus-visible {
+/* Keyboard focus follows the same contour as the paint. The native
+   button still owns the larger target, including its invisible padding. */
+button:where(.glass, .toolbar *, [role="radio"], [role="tab"], .face, #discard):focus-visible {
+  outline: none;
   z-index: 1;
+}
+button:where(
+    .glass,
+    .toolbar *,
+    [role="radio"],
+    [role="tab"],
+    .face,
+    #discard
+  ):focus-visible::before {
+  outline: 2px solid var(--focus-colour, var(--air-accent));
+  outline-offset: 3px;
+}
+:is(.toolbar button, .dock button, button.glass):focus-visible::before {
   box-shadow:
     var(--elevation),
     0 0 0 6px var(--air-surface);
@@ -877,6 +902,7 @@ button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::
   button:not(
       .glass,
       .face,
+      #discard,
       #format,
       #preview,
       #close,
@@ -885,7 +911,7 @@ button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::
       .toolbar *
     ):hover,
   :is([role="radio"][aria-checked="false"], [role="tab"][aria-selected="false"]):hover::before,
-  .toolbar button:hover::before,
+  :is(.toolbar button, #discard):hover::before,
   #picker:not([data-tracking]) [role="option"]:hover {
     background: var(--air-surface-hover);
   }
@@ -897,9 +923,8 @@ button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::
   )::before {
   background: transparent;
 }
-#discard:is([data-down], :active:focus-visible),
 #reset:is([data-down], :active:focus-visible),
-.toolbar button:is([data-down], :active:focus-visible)::before {
+:is(.toolbar button, #discard):is([data-down], :active:focus-visible)::before {
   background-color: color-mix(in srgb, var(--air-surface-hover) 94%, var(--air-ink));
 }
 dialog {
@@ -1150,10 +1175,6 @@ dialog:has(#picker:not([hidden])) > * {
   .actions button {
     --action-min: 48px;
   }
-  button.face:focus-visible,
-  :is([role="tab"], [role="radio"]):focus-visible {
-    outline-offset: 1px;
-  }
 }
 .compact {
   display: none;
@@ -1192,6 +1213,7 @@ dialog:has(#picker:not([hidden])) > * {
     --move-scale: calc(26 / 20);
     --hold-scale: calc(22 / 20);
   }
+  #discard::before,
   #accept::before {
     inset: var(--apply-inset);
   }
@@ -1692,6 +1714,19 @@ dialog:has(#picker:not([hidden])) > * {
   }
 }
 @media (forced-colors: active) {
+  :root {
+    --focus-colour: Highlight;
+  }
+  /* The contrast band is decorative. Use only system colours here and
+     leave the button, label and selection in the user's palette. */
+  :is(.toolbar button, .dock button, .segments button, button.glass):focus-visible::before {
+    forced-color-adjust: none;
+    background: transparent;
+    box-shadow: 0 0 0 6px Canvas;
+  }
+  button.glass:focus-visible::before {
+    background: ButtonFace;
+  }
   #picker[data-tracking] .active {
     outline-color: Highlight;
   }
@@ -1711,7 +1746,11 @@ dialog:has(#picker:not([hidden])) > * {
   }
   /* Draw inside the existing bounds. A border takes the short inspector
      below its 16rem layout threshold and moves the switch when toggled. */
-  :where(.glass, .raised, .face, .segments, .selection),
+  :is(.glass, .segments, .selection, button.face)::before {
+    box-sizing: border-box;
+    border: 1px solid ButtonText;
+  }
+  :where(.raised, svg.face),
   #picker {
     outline: 1px solid ButtonText;
     outline-offset: -1px;

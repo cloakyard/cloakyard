@@ -22,8 +22,9 @@ Compare the actual window against the screenshot. Some capture methods
 omit backdrop effects. Suppress map loading and check pressed Export,
 moving presets and the return to solid colours at the same bounds.
 
-Observe the whole strip as the selection moves. Only the selected face and
-its marker travel. Keep the background aligned and the group's tint constant.
+Observe the whole strip as the selection moves. On a tap the selected face
+and its marker travel together. With keyboard focus, the marker lands
+immediately. Keep the background aligned and the group's tint constant.
 On a detached panel, trace the light around each shoulder. On a phone sheet,
 check that it stops before the side and bottom edges. Open the format menu
 and look for a second image or colour behind its options.
@@ -241,7 +242,22 @@ with a pointer, touch and keyboard. Check both directions.
 
 ### Control edges and focus
 
-Start with [the tablet at 100% text](glass-web.md#press-drag-and-release).
+Compare [the phone controls](glass-web.md#keyboard-focus) with Tab and
+the arrow keys. Repeat at 200% text and in both system colour palettes.
+
+- Check all four sides of the ring. At 320px the 30px preset needs 3px
+  of clear space before the 2px stroke. Test a tap in the remaining
+  target above the ring. The preset should still respond.
+- Step through the toolbar. Keep each icon and the adjacent label still.
+  Restore the divider when focus leaves the pair.
+- Change Light to Color, then reverse. The short mark should stay whole
+  inside the new ring even as the glass moves. Repeat with Home and End
+  on the preset strip. Keep the last row aligned when the labels wrap.
+- In forced colours, check that the group, selected face and keyboard
+  ring remain distinguishable. Look for a second border around the hit
+  area, particularly above and below a compact face.
+
+Continue with [the tablet at 100% text](glass-web.md#press-drag-and-release).
 Use an 820×1180 viewport at 2× density to reproduce the crops. Tab to Preview,
 toggle it off and on, then tab through Cancel and hold Space on Apply.
 Repeat in both themes.
@@ -330,7 +346,10 @@ to hold a request long enough to interrupt it.
 In the [interactive study](glass-motion.md#verification), edit Exposure and
 focus Apply. Narrow the window from 768px to 767px. The tick should receive
 focus and the value should remain uncommitted. Widen again and repeat with
-Cancel. Test the same handoff when the height crosses 500px.
+Cancel. Test the same handoff when the height crosses 500px. Inspect the
+ring as soon as the new layout appears and again after it settles.
+Keep the keyboard still between samples. Check both the focused element
+and the ring around its new face.
 
 | Space available   | What to check                                                                                                                                                                                                          |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

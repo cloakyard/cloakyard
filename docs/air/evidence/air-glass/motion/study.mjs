@@ -365,6 +365,11 @@ function choices(group, initial, commit, tryLook) {
     place(animate);
   }
   choose(initial);
+  // When a keyboard ring arrives, keep the mark inside it. Only the
+  // glass travels beneath the ring, including on rapid reversals.
+  group.addEventListener("focusin", (event) => {
+    if (event.target.matches(":focus-visible")) markFlight?.cancel();
+  });
   group.addEventListener("keydown", (e) => {
     const forward = getComputedStyle(group).direction === "rtl" ? -1 : 1;
     const to = {

@@ -194,11 +194,12 @@ while moving and immediately after reversing.
    glass directly between the two end slots. Starting elsewhere gives
    ordinary candidate feedback. On release settle from the visible
    position. On cancellation return to the original slot.
-3. **Slide the glass.** On a tap or key press, move the face and mark
-   together over 180ms using Air’s ease-out curve. Keep width, height and corner
-   radius fixed. Crossing a slot never activates it. If the user reverses
-   direction, sample the visible position and head to the new target from
-   there. Selecting the current value again leaves it still.
+3. **Slide the glass.** Move the face over 180ms using Air’s ease-out
+   curve. On a tap, the mark travels with it. With [keyboard focus](glass-web.md#keyboard-focus),
+   put the mark under the selected label immediately so it never crosses
+   the ring. Keep width, height and corner radius fixed. Crossing a slot
+   never activates it. On reversal, start from the visible position.
+   Selecting the current value again leaves it still.
 4. **Respect layout.** Across rows, land on the new slot and settle its
    opacity over 120ms. On resize, forced colours or reduced motion, set
    the final position immediately. Keep the highlight out of hit testing
@@ -375,7 +376,7 @@ The table defines the intended behaviour. The examples below exercise a subset.
 | Text / multiline fields          | Show input, composition, focus and correction immediately.                            | Caret, selection, suffix and scroll.               |
 | Select                           | Slide a highlight through a short list. Fold the chevron on open and close.           | Checked value while focus moves.                   |
 | Checkbox / radio                 | Settle the new tick or dot in place. Clear immediately. Keep the dash still.          | Boundary, label and row height.                    |
-| Segmented choices                | Slide one fixed-width face and mark on commit. Retarget in place.                     | Labels, slot widths and hit areas.                 |
+| Segmented choices                | Slide one fixed-width face. With keyboard focus, land the mark immediately.           | Labels, slot widths and hit areas.                 |
 | Switch                           | Match the tint to the thumb on tap. Follow a drag. Restore a failed change.           | Track bounds, label and confirmed state on drag.   |
 | Slider / numeric entry           | Follow input directly. On Reset, return the fill and thumb together.                  | Zero tick, numeric baseline and undo boundary.     |
 | Navigation / tool rail           | Reveal the dock as a unit. Slide the equal-width highlight between peer tabs.         | Existing rail, document and selected tool.         |
@@ -468,7 +469,12 @@ node docs/air/evidence/air-glass/motion/feedback.mjs /tmp/air-glass-motion.html 
 node docs/air/evidence/air-glass/motion/verify-layers.mjs /tmp/air-glass-layers.html
 node docs/air/evidence/air-glass/motion/touch.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/verify-optics.mjs /tmp/air-glass-optics.html /tmp/air-glass-motion.html
+node docs/air/evidence/air-glass/motion/verify-focus.mjs /tmp/air-glass-motion.html
 ```
+
+The [focus check](../../docs/air/evidence/air-glass/motion/verify-focus.mjs)
+samples the outline on all four sides at 2×. It pauses a keyboard change
+33ms into the slide and checks that the mark already sits inside the ring.
 
 The [second check](../../docs/air/evidence/air-glass/motion/feedback.mjs)
 pauses the switch, chevron, signed rails, marks and progress fill between

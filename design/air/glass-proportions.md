@@ -61,7 +61,14 @@ footer. On Pointer use 40px, with 32px reserved for dense precision work.
 Keep a 44px row for labelled switches, checkboxes and radios everywhere.
 Let the native element own the full rectangle and paint its face inside.
 Hit areas never overlap. Test the outermost pixel, the visible edge, the
-icon and the label. Draw focus around the whole target.
+icon and the label.
+
+**[Keyboard focus](glass-web.md#keyboard-focus).** Measure outwards from
+the visible face. Leave 3px clear, then draw a 2px ring. For a selected
+segment the outside heights are 40, 44, 46 and 50px across the four
+profiles. Give the quiet Cancel icon the same circle as Header Apply.
+Use the same inset on both axes for an icon in a square button.
+Keep the native target and the label in place when the ring appears.
 
 **Alignment.** Leave 3px around the switch thumb, with 18px or 20px of
 centre travel. [Measure from the visible centre](glass-motion.md#picking-up-a-switch)
@@ -127,6 +134,12 @@ focused, pressed or invalid field keeps the same outer silhouette.
 44pt hit area. [Android’s touch target guidance](https://support.google.com/accessibility/android/answer/7101858?hl=en)
 shows how a smaller icon can have a 48dp target. The web proposal borrows
 that separation. Its CSS measurements are specific to Air Glass.
+
+Glassloom’s [button in a touch target](https://github.com/cloakyard/glassloom/blob/d3445a5557946ecc8e1b2acab9dc9bcc4d1055dc/crates/glassloom/src/button.rs#L552-L568)
+centres a face inside a larger area for direct taps. On the web, use
+one native button for touch, pointer and keyboard. Inset the visible
+face, press feedback and focus ring together. This keeps one accessible
+name and one activation path.
 
 - Keep the same scale in a browser and in standalone mode at the same
   window size. Use the space recovered from browser chrome for the work.

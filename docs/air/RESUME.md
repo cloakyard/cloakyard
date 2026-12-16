@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 37 fits [keyboard focus](../../design/air/glass-web.md#keyboard-focus)
+to each painted face. [Watch the arrow keys](evidence/air-glass/keyboard.mp4)
+move the mark immediately as the glass slides. Keep the full touch targets
+and repeat the [focus checks](validation.md#air-glass-keyboard-focus)
+when changing control sizes. Production Air still awaits approval.
+
 Review 36 brings the [CSS finish](../../design/air/glass-rendering.md#glass-without-displacement)
 closer to Regular. Compare [Firefox and WebKitGTK](evidence/air-glass/engines.png)
 and the [measured results](validation.md#air-glass-browser-finishes).

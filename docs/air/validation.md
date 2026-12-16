@@ -1,5 +1,50 @@
 # Air refresh — validation evidence
 
+## Air Glass keyboard focus
+
+Review 37 · 16 December 2026 · [Phone comparison](evidence/air-glass/keyboard.png) ·
+[Keyboard motion](evidence/air-glass/keyboard.mp4) ·
+[Design rule](../../design/air/glass-web.md#keyboard-focus)
+
+Glassloom `dev` at [`d3445a5`](https://github.com/cloakyard/glassloom/tree/d3445a5557946ecc8e1b2acab9dc9bcc4d1055dc)
+added a [larger tap area around a button](../../design/air/glass-proportions.md#installed-windows).
+The glass shader and copy pass stayed unchanged. All 15 pinned reference
+plates reproduced byte for byte in Chromium 156.0.8078.79.
+
+At 320px the previous 2px ring around Vivid left 8px above and below the
+30px face and 1px at its ends. It surrounded the full 44px target. The
+revised ring leaves 3px on all sides. At 390px the Apply ring measures
+46px across a 36px face inside its 48px target. The phone comparison uses
+the same artwork and 390 × 844 viewport at 2× in both columns.
+
+The [offline check](evidence/air-glass/motion/verify-focus.mjs) inspected
+11 focus positions in Chromium in each appearance. It covered 320 × 568,
+390 × 844, 844 × 390, 820 × 1180, 1280 × 800 and 1600 × 960 at default
+text size. We repeated 390 × 844 at 200% text and separately in forced
+colours. Eight further samples followed Apply across a resize.
+All 184 checks kept the target stable during focus and used a single 2px
+focus outline at a 3px offset. The 162 ordinary-colour captures showed four
+consecutive accent samples at each midpoint at 2×, with one device pixel
+of tolerance on the starting position. The 22 forced-colour cases used
+the system Highlight colour. We inspected the system borders separately.
+
+Following [Glassloom’s toolbar comparison](https://github.com/cloakyard/glassloom/blob/d3445a5557946ecc8e1b2acab9dc9bcc4d1055dc/evidence/interaction/adaptive-toolbar/focus/README.md),
+we sampled Apply after two animation frames and again 300ms later without
+refocusing. The ring moved to the header tick at 767px and back to the
+footer at 768px. At 320px, touch one pixel inside the top edge activated
+Cancel and Apply separately without leaving a keyboard ring.
+
+At 33ms into a keyboard change from Vivid to Warm, the 390px example
+put the mark and focus on the same slot while the face still had 22.8px
+to travel. The earlier mark crossed the ring. The film samples five
+keyboard changes at 60 frames per second, including End and Home.
+The study retains the pointer and touch motion on release.
+
+The layout sweep covered 868 viewport, input and text combinations,
+100 corner layouts and 62 installed Chromium layouts. The phone and
+tablet results use browser emulation. Physical keyboards on mobile
+devices, Safari and delivered frame times remain open.
+
 ## Air Glass browser finishes
 
 Review 36 · 16 December 2026 · [Matched surfaces](evidence/air-glass/engines.png) ·

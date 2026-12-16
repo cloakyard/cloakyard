@@ -87,7 +87,10 @@ the work from its tools. The following sequence applies inside one control.
    and a solid backing beneath a focus ring. Keep supporting copy, validation,
    dense text, scrims and form fields on the opaque path.
 4. Paint foreground, interaction states and focus in ordinary UI coordinates.
-   Clip the material independently of the focus outline. On scroll, move
+   Clip the material independently of the [focus outline](glass-web.md#keyboard-focus).
+   Use the button’s painted inset and corner curve for the ring. Over
+   artwork, extend the solid backing 6px past the face to leave a 1px
+   edge beyond the accent. Keep the ring out of the lens. On scroll, move
    only the backdrop detail through the shape. A press can affect the local
    highlight while the other labels remain in place.
 
