@@ -7,36 +7,39 @@ const moduleURL = (source) =>
   "data:text/javascript;base64," + Buffer.from(source).toString("base64");
 const timing = moduleURL(await read(air + "motion.mjs"));
 const presence = moduleURL((await read(air + "presence.mjs")).replace("./motion.mjs", timing));
-const modes = ["--review", "--recovery", "--layers"].filter((flag) => process.argv.includes(flag));
+const modes = ["--review", "--recovery", "--layers", "--optics"].filter((flag) =>
+  process.argv.includes(flag),
+);
 if (modes.length > 1) throw new Error("Choose one study at a time");
 const recovery = modes[0] === "--recovery";
 const example = modes.length && !recovery ? modes[0].slice(2) : "study";
 const script = (await read(example + ".mjs"))
+  .replace("./refraction.mjs", moduleURL(await read("refraction.mjs")))
   .replace(air + "motion.mjs", timing)
   .replace(air + "presence.mjs", presence);
 const tokens = await read(air + "air.css"),
   css = await read("study.css");
-const extra = example === "layers" ? await read("layers.css") : "";
+const extra = ["layers", "optics"].includes(example) ? await read(example + ".css") : "";
 const html = (await read(example === "study" ? "index.html" : example + ".html"))
   .replace("<body>", recovery ? '<body data-example="recovery">' : "<body>")
   .replace(
     "Air Glass · Motion study",
     recovery ? "Air Glass · Recovery example" : "Air Glass · Motion study",
   )
+  .replace(/<link[^>]*air.css"[^>]*>/, () => "<style>" + tokens + "</style>")
+  .replace(/<link[^>]*study.css"[^>]*>/, () => "<style>" + css + "</style>")
+  .replace(/<link[^>]*(?:layers|optics)\.css"[^>]*>/, () => "<style>" + extra + "</style>")
   .replaceAll(
     "../alpine.webp",
     "data:image/webp;base64," + (await read("../alpine.webp", "base64")),
   )
-  .replace(/<link[^>]*air.css"[^>]*>/, () => "<style>" + tokens + "</style>")
-  .replace(/<link[^>]*study.css"[^>]*>/, () => "<style>" + css + "</style>")
-  .replace(/<link[^>]*layers.css"[^>]*>/, () => "<style>" + extra + "</style>")
   .replace(
-    /<script type="module" src="\.\/(?:study|review|layers).mjs"><\/script>/,
+    /<script type="module" src="\.\/(?:study|review|layers|optics)\.mjs"><\/script>/,
     () => '<script type="module">' + script + "</script>",
   );
 if (
   !process.argv[2]?.endsWith(".html") ||
-  ["index.html", "review.html", "layers.html"].some(
+  ["index.html", "review.html", "layers.html", "optics.html"].some(
     (file) => resolve(process.argv[2]) === resolve(import.meta.dirname, file),
   )
 )

@@ -1,8 +1,10 @@
 // An isolated interaction study. Only the bundled sample image is used.
 import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
 import { motionMilliseconds } from "../../../../../design/air/motion.mjs";
+import { refract } from "./refraction.mjs";
 
 const $ = (selector) => document.querySelector(selector);
+refract(document.querySelectorAll(".glass"));
 const panel = $("#panel"),
   dock = $(".dock"),
   preview = $("#preview");
@@ -178,6 +180,16 @@ function contact(element, start, { capture = true, lift = false } = {}) {
     }
     const owner = { end, element, horizontal: false };
     gesture = owner;
+    // A second finger can turn a drag into a browser gesture. Restore
+    // the draft immediately, even before the browser sends pointercancel.
+    if (touch)
+      window.addEventListener(
+        "pointerdown",
+        (e) => {
+          if (e.pointerType === "touch" && e.pointerId !== id) end(false);
+        },
+        { capture: true, signal: controller.signal },
+      );
     let previous = event,
       travel = 0;
     on("pointermove", (e) => {
@@ -212,6 +224,7 @@ function contact(element, start, { capture = true, lift = false } = {}) {
   });
 }
 window.addEventListener("blur", cancelGesture);
+window.addEventListener("pagehide", cancelGesture);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) cancelGesture();
 });

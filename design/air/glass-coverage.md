@@ -10,12 +10,26 @@ before adding the image.
 
 ## Glass over artwork
 
-Compare the [same controls in both finishes](glass-rendering.md#a-clearer-edge).
+Compare the [same controls in both finishes](glass-rendering.md#refraction-in-the-browser).
 Observe the whole strip as the selection moves. Only the selected face and
 its marker travel. Keep the background aligned and the group's tint constant.
 On a detached panel, trace the light around each shoulder. On a phone sheet,
 check that it stops before the side and bottom edges. Open the format menu
 and look for a second image or colour behind its options.
+
+Move a sharp colour boundary across a floating control. Check the rim
+against a sample with the same blur and no displacement. The rim should
+pick up the opposite colour while the central label stays in place.
+Repeat after rotating the device, wrapping the group and restoring its
+original width. The [optics check](../../docs/air/evidence/air-glass/motion/verify-optics.mjs)
+also exercises the bounded blur fallback and restores refraction after a
+change to system contrast or transparency.
+
+Repeat with [nine tools on the same surface](../../docs/air/validation.md#air-glass-web-refraction).
+Compare the compact blue and cream sample to the single control at the
+same offset. Movement in the two upper rows must leave the three lower
+controls unchanged. On a touchscreen, place a second finger while dragging
+Exposure and check the value and preview before lifting either finger.
 
 The [browser checks](../../docs/air/evidence/air-glass/motion/verify.mjs)
 replace the scene with black and white at 375 × 812, 820 × 1180, 1280 × 800

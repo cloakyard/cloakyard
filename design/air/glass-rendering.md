@@ -1,6 +1,6 @@
 # How Air Glass catches light
 
-[Air Glass for web](glass-web.md) · Material reference for review · 15 December 2026
+[Air Glass for web](glass-web.md) · Material reference for review · 16 December 2026
 
 Look at the cream stripe where it meets the top of the capsule. It turns
 inwards, then straightens under the label. The rim picks up the blue on one
@@ -37,7 +37,8 @@ solid face. The highlight follows the outside curve of the strip once.
 The left column shows [review 27][previous]. The upper pairs enlarge the
 shader samples equally. The lower pairs show the interactive CSS study at
 390 × 660 and 2×. Compare the silhouette and local colour between the two
-techniques. Only the shader bends the stripe.
+techniques. In that comparison, only the shader bends the stripe. The
+[new web study](#refraction-in-the-browser) adds a bend to the live controls.
 
 For this review we pinned Glassloom's `dev` revision [`100ba76`][source].
 Its [web parameters][web] separate the width of the rim from the strength
@@ -302,13 +303,70 @@ brightens slightly while the neutral centre stays fixed. These values identify
 this capture. Review the falloff and colour response across renderers
 before interpreting single-channel differences.
 
+## Refraction in the browser
+
+Watch the cream stripe where it meets the top edge on the right. It turns
+towards the centre, straightens under **100%** and turns again on the way
+out. Move the background in the [offline study](glass-motion.md#try-the-study).
+The type, focus ring and hit area stay still.
+
+[![Previous blur and refined edge over the same curved stripe in light and dark](../../docs/air/evidence/air-glass/refraction.png)](../../docs/air/evidence/air-glass/refraction.mp4)
+
+[Watch both finishes in motion](../../docs/air/evidence/air-glass/refraction.mp4).
+The first half uses a 128 × 64px capsule. The second uses a 76 × 72px
+control on a sharp colour boundary. The left column keeps the previous
+8px blur. The right combines a 4px blur with the bend. Both use the same
+two coats, edge reflections, shadow and foreground.
+
+Glassloom's [web port at `f9596cb`][fit] on `dev` fits each default lens to
+the current short axis. Its [shape checks][shape-test] revisit the original
+size and move the image behind one lens and a group of nine. The glass shader and copy
+pass still match [the earlier pin][source]. All 15 reference images reproduced
+byte for byte. This review changes how we approximate that material on the web.
+
+**Preserve the quiet highlight.** Glassloom's [lighting measurements][lighting]
+vary rim width, highlight and halo separately against SwiftUI. At 2× in
+dark mode, halving the highlight reduced mean rim error on the compact blue
+sample from 11.50 to 8.85 levels, but raised the nine-sample mean from
+8.04 to 8.25. Increasing it by half raised the mean to 12.63. These are
+Glassloom's Chromium WebGPU results. For Air, keep the existing upper
+reflection and softer lower edge. Let the new bend carry the colour.
+
+1. **Fit the visible face.** Measure the painted box after layout. Use half
+   the shorter side, capped by its explicit corner radius. The compact
+   282 × 36px strip takes an 18px end inside a 44px target. A wrapped strip
+   takes the 24px panel corner. Refit when the layout changes.
+2. **Bend the backdrop once.** Use the [Regular capsule curve](#shape-and-refraction)
+   on the outside shape of the toolbar, floating Export action and preset
+   strip. Follow the browser's rounded rectangle so the optical edge meets
+   the CSS clip. Glassloom's shader has a more continuous shoulder. The
+   comparison uses one Air profile across these three floating tools.
+3. **Keep the interaction separate.** The [browser example][offsets] encodes
+   only horizontal and vertical offsets in the red and green channels of a
+   small image. SVG `feDisplacementMap` filters the softened backdrop below
+   both coats. Leave the selected tile, moving thumb, icons and ink out of
+   that pass. A drag, preview change or theme switch reuses the same map.
+   No artwork pixels enter the map or the export.
+4. **Limit the cost.** Coalesce resize work to one pending animation frame.
+   The study caps map resolution at 2×, 2,048 pixels on either axis and
+   160,000 pixels per map. Use ordinary blur while a map loads, when it
+   exceeds those limits or if the browser cannot build it. Solid preferences
+   remove both the filter and the map. There is no idle animation.
+
+These limits are for the isolated example. Check the actual pixels and
+frame times on the target browser before enabling refraction. Accepting
+`url()` syntax alone does not prove that a browser displaces the backdrop.
+The [browser checks](../../docs/air/validation.md#air-glass-web-refraction)
+compare against an otherwise identical **4px** blur to isolate the bend.
+
 ## Web rendering choices
 
-| Situation                                                      | Treatment                                                                                                                                                                        |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Detached tools above a renderer that already owns the backdrop | The measured Regular shape and Air label treatment are the visual target. Keep sampling bounded to the necessary area.                                                           |
-| Ordinary DOM tools above visual content                        | Soften the backdrop once using `blur(8px) saturate(135%)` for floating tools or `blur(18px) saturate(120%)` for raised panels. Keep the label and focus ring outside the filter. |
-| Opaque UI or uncertain support, cost or contrast               | Keep Air `surface`, `ink` and role-specific separation. The target, indicator, name, focus and behaviour stay identical.                                                         |
+| Situation                                                      | Treatment                                                                                                                                              |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Detached tools above a renderer that already owns the backdrop | The measured Regular shape and Air label treatment are the visual target. Keep sampling bounded to the necessary area.                                 |
+| Floating tools in the [web study](#refraction-in-the-browser)  | Use `blur(4px)`, one displacement map and `saturate(135%)` on the group's backing. Never sample each child separately.                                 |
+| Standard DOM treatment                                         | Use `blur(8px) saturate(135%)` for floating tools and `blur(18px) saturate(120%)` for detached panels. Keep menus, fields and reading surfaces opaque. |
+| Opaque UI or uncertain support, cost or contrast               | Keep Air `surface`, `ink` and role-specific separation. The target, indicator, name, focus and behaviour stay identical.                               |
 
 In the [live study](../../docs/air/evidence/air-glass/motion/study.css),
 the toolbar has a light or dark base tint of 14% or 20%. A second coat of
@@ -388,6 +446,10 @@ Native views, live editor performance, browser parity, touch and physical
 display acceptance remain separate checks.
 
 [source]: https://github.com/cloakyard/glassloom/tree/100ba76f982ab2da50b71da8fc1da3a03aed2bfd
+[fit]: https://github.com/cloakyard/glassloom/blob/f9596cb02d3e575937eadc64a1d0f8048bb17f63/ports/web/surface.mjs#L5-L31
+[shape-test]: https://github.com/cloakyard/glassloom/blob/f9596cb02d3e575937eadc64a1d0f8048bb17f63/site/scripts/test-shapes.mjs#L33-L78
+[lighting]: https://github.com/cloakyard/glassloom/blob/f9596cb02d3e575937eadc64a1d0f8048bb17f63/evidence/web/shapes.json
+[offsets]: ../../docs/air/evidence/air-glass/motion/refraction.mjs
 [previous]: https://github.com/cloakyard/cloakyard/tree/9eb15037fe7ea9493c8da0535730c49eed220f77/docs/air/evidence/air-glass
 [web]: https://github.com/cloakyard/glassloom/blob/100ba76f982ab2da50b71da8fc1da3a03aed2bfd/ports/web/glass.mjs#L3-L46
 [rust]: https://github.com/cloakyard/glassloom/blob/100ba76f982ab2da50b71da8fc1da3a03aed2bfd/crates/glassloom/src/lib.rs#L445-L459

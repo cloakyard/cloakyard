@@ -1,5 +1,68 @@
 # Air refresh — validation evidence
 
+## Air Glass web refraction
+
+Review 30 · 16 December 2026 · [Comparison](evidence/air-glass/refraction.mp4) ·
+[Web rendering notes](../../design/air/glass-rendering.md#refraction-in-the-browser) ·
+[Build and replay](../../design/air/glass-motion.md#try-the-study)
+
+Compared Glassloom [`dev` at `f9596cb`](https://github.com/cloakyard/glassloom/tree/f9596cb02d3e575937eadc64a1d0f8048bb17f63)
+with `100ba76`. Both shader digests match. The offline renderer reproduced
+all 15 reference images byte for byte using the development sources. The
+[10-second recording](evidence/air-glass/refraction.mp4) shows the browser
+study at 2×, sampled at 24 fps with both appearances over the same moving
+background. Playback rate describes the recording only.
+
+The [new check](evidence/air-glass/motion/verify-optics.mjs) captured the
+packed study in Chromium at 1× and 2× in both themes. It compared 128 × 64,
+64 × 88 and 128 × 64 again, then moved a boundary between `#1f5c75` and
+`#e9dfcf` behind a 76 × 72 control. The six offsets were −40, −20, 0,
++20, +40 and −40 CSS pixels. Each sequence restored its first capture
+exactly. All five distinct positions produced different images.
+
+Repeated each position with the editor's glass on Glassloom's
+[520 × 352 layout](https://github.com/cloakyard/glassloom/blob/f9596cb02d3e575937eadc64a1d0f8048bb17f63/site/src/pages/showcase/shapes.astro#L17-L27).
+The compact crop on the nine-control board differed from the isolated
+crop by less than 0.01 of an 8-bit level on average in every comparison.
+The three stationary controls underneath stayed pixel-identical. These
+checks compare Air with itself. The separate [lighting measurements](../../design/air/glass-rendering.md#refraction-in-the-browser)
+come from Glassloom's comparison with SwiftUI.
+
+To isolate the bend, compare the −20px frame to the same 4px blur with
+displacement removed. In the band from y = 26 to 46, the largest increase
+in the red channel in the first 12px shows the cream reaching the blue
+edge. Over the central 28px, compare all three colour channels.
+
+| Measured change in 8-bit levels | Light 1× | Light 2× | Dark 1× | Dark 2× |
+| --- | ---: | ---: | ---: | ---: |
+| Left edge, maximum red increase | 139 | 164 | 125 | 152 |
+| Centre, maximum absolute change | 0 | 0 | 0 | 0 |
+
+At 320 × 568 and 2×, the 36px preset face kept its 44px target. At 150%
+text the wrapped strip took the 24px panel corner. At 200% the three-row
+group exceeded the study budget and fell back to 8px blur. Restoring
+ordinary text restored the original lens. Blocked canvas export also
+kept the blur. Increased contrast, reduced transparency and forced colours
+removed the maps and filters. The presets still accepted a tap after
+restoring these preferences. There were no external requests.
+
+Inspected light and dark editor and comparison layouts at 320 × 568,
+390 × 844, 740 × 360, 820 × 1180, 1280 × 800 and 1600 × 960. Checked
+the comparison slider, choice alignment and horizontal fit at ordinary
+and doubled text. The editor's minimum contrast on black and white was
+5.73:1 light and 5.36:1 dark beneath the unselected preset, 5.26:1 and
+4.86:1 beneath pressed Export. The touch test now waits for the page to
+finish processing cancellation before checking the restored value.
+
+The [touch replay](evidence/air-glass/motion/touch.mjs) dragged Exposure
+from 0 to +1 EV and added a second finger before release. The draft and
+image returned to their starting state immediately and stayed there on
+release at 320 × 568, 390 × 844, 768 × 1024 and 1024 × 768 in both themes.
+The installed Chromium check covered 62 layouts and hit areas.
+
+This evidence covers the isolated studies. Safari, Firefox, device frame
+times and physical iOS and Android use still need verification.
+
 ## Air Glass touch interactions
 
 Review 29 pairs [an 11.5-second replay](evidence/air-glass/touch.mp4)

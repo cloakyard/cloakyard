@@ -91,6 +91,12 @@ vertical scroll and a two-finger pinch available. Only a recognised
 one-finger edit may consume horizontal movement. After a flick the next
 tap must reach its own target.
 
+**Cancel on the second finger.** Follow Glassloom's [web contact handling](https://github.com/cloakyard/glassloom/blob/f9596cb02d3e575937eadc64a1d0f8048bb17f63/ports/web/contact.mjs).
+If another finger lands during a drag, restore the value, preview and
+resting glass immediately. Leave both contacts available to the browser.
+Lifting either finger must not commit the cancelled edit. A fresh touch or
+keyboard action starts from the restored value.
+
 **Keep the grab point.** Touching the edge of a thumb preserves the
 starting value. Map horizontal distance from that contact onto the rail,
 then apply the native step and bounds. A tap elsewhere on the rail seeks
@@ -278,7 +284,15 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-recovery.html --recovery
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-review.html --review
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-layers.html --layers
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-optics.html --optics
 ```
+
+In the [optics comparison](../../docs/air/evidence/air-glass/motion/optics.html),
+move the slider slowly through **Silk**. Check the thin cream band at the
+upper edge. Switch to **Lake** for fine detail, then **Split** and **Compact**
+to see the bend around a tight corner. Press the appearance button. The
+light and dark samples should turn at the same point. [Watch the comparison](../../docs/air/evidence/air-glass/refraction.mp4)
+if the browser shows the fallback.
 
 The second file opens at a simulated [JPEG failure](glass-web.md#recovering-an-export).
 Back restores Format and Quality. Choose another format or press Retry
@@ -315,7 +329,7 @@ history and artwork exist only in the example. It has no drag or export.
   slider and image hold their last usable value. Use Escape to recover.
 
 The [source](../../docs/air/evidence/air-glass/motion/index.html) is a
-standalone design example. It uses the [CSS approximation](glass-rendering.md#web-rendering-choices)
+standalone design example. It uses [CSS with optional SVG refraction](glass-rendering.md#refraction-in-the-browser)
 and a simplified export form. Use the pinned Glassloom plates for optical
 comparison. The [film](../../docs/air/evidence/air-glass/motion.mp4) samples
 scripted browser interactions at 60 frames per second. It shows timing and
@@ -331,6 +345,7 @@ node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/feedback.mjs /tmp/air-glass-motion.html /tmp/air-glass-review.html
 node docs/air/evidence/air-glass/motion/verify-layers.mjs /tmp/air-glass-layers.html
 node docs/air/evidence/air-glass/motion/touch.mjs /tmp/air-glass-motion.html
+node docs/air/evidence/air-glass/motion/verify-optics.mjs /tmp/air-glass-optics.html /tmp/air-glass-motion.html
 ```
 
 The [second check](../../docs/air/evidence/air-glass/motion/feedback.mjs)

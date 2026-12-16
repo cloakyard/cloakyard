@@ -152,6 +152,23 @@ async function run(width, height, colorScheme) {
   await cancel();
   assert.equal(await value(), "0");
   assert.equal(await image(), adjustedImage);
+  // Keep the first contact down while adding another. Chromium can defer
+  // pointercancel until pinch zoom actually starts.
+  await down(center, line);
+  await move(center + offset, line);
+  assert.equal(await value(), "1");
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [
+      { id: 0, x: center + offset, y: line },
+      { id: 1, x: center - offset, y: line },
+    ],
+  });
+  await page.waitForSelector(".range[data-contact]", { state: "detached", timeout: 2500 });
+  assert.equal(await value(), "0", "A second finger cancels the uncommitted edit");
+  assert.equal(await image(), adjustedImage);
+  await release();
+  assert.equal(await value(), "0");
   await down(center + offset, line);
   assert.equal(await value(), "0", "An undecided pan must not seek the rail");
   await release();

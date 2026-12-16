@@ -185,7 +185,7 @@ button.face::before {
 @supports (backdrop-filter: blur(8px)) {
   .glass::before {
     --fill: var(--tint);
-    backdrop-filter: blur(8px) saturate(135%);
+    backdrop-filter: var(--lens-filter, blur(8px)) saturate(135%);
   }
   .glass::after,
   .raised::before {

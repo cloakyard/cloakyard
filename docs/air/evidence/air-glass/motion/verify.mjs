@@ -1167,6 +1167,9 @@ try {
   });
   await touch("touchStart", ...(await point(phone, track)));
   await touch("touchMove", ...(await point(phone, track, 0.75)));
+  // CDP may acknowledge the compositor before pointermove or pointercancel
+  // reaches the page. Observe contact first, then assert the exact values.
+  await phone.waitForSelector(".range:is([data-contact=move],[data-contact=hold])");
   const opaque = await phone.locator(track + " .knob").evaluate((el) => {
     const thumb = getComputedStyle(el, "::before");
     const panel = getComputedStyle(document.querySelector("#panel"));
@@ -1175,6 +1178,7 @@ try {
   assert(opaque, "Reduced transparency keeps the travelling thumb opaque");
   assert.equal(await phone.inputValue("#Exposure"), "1");
   await touch("touchCancel");
+  await phone.waitForSelector(".range[data-contact]", { state: "detached" });
   assert.equal(await phone.inputValue("#Exposure"), "0");
   await phone.tap("#discard");
   await phone.emulateMedia({ forcedColors: "active", reducedMotion: "no-preference" });

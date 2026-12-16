@@ -1,6 +1,6 @@
 # Air refresh — current handoff
 
-## Start here in a new conversation — saved 2026-12-15
+## Start here in a new conversation — saved 2026-12-16
 
 This section is the current entry point. The dated checkpoints below preserve the
 implementation history and evidence. Older “Next” suggestions are historical;
@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 30 brings [refraction to the web study](../../design/air/glass-rendering.md#refraction-in-the-browser).
+Glassloom `dev` at `f9596cb` adds checks for independent lighting, nine
+lenses and interrupted touch. [Watch the comparison](evidence/air-glass/refraction.mp4)
+or build the [optics example and editor](../../design/air/glass-motion.md#try-the-study).
+Check the [results](validation.md#air-glass-web-refraction) before extending
+this experiment to other browsers. The production controls still await approval.
+
 Review 29 compares [touch on phone and tablet](evidence/air-glass/touch.mp4)
 with [Glassloom's simulator and Rust evidence](../../design/air/glass-motion.md#touch-compared-with-glassloom)
 at `51a415b`. Try dragging Vivid, touching the edge of Exposure and moving
@@ -21,7 +28,7 @@ before physical-device testing. The study remains separate from production.
 Review 28 compares [the previous and refined glass](evidence/air-glass/finish.png).
 Use Glassloom `100ba76` for the offline plates. The [composition rules](../../design/air/glass-rendering.md#compose-the-face)
 reserve lighter tints for measured illustrations. The [live examples](../../design/air/glass-motion.md#try-the-study)
-share a fixed CSS treatment. Earlier films show interaction timing with the
+keep their fixed tint over the backdrop. Earlier films show interaction timing with the
 previous finish. See the [material checks](validation.md#air-glass-for-web--material-review).
 
 Review 27 follows [one layer through a move, removal and Undo](evidence/air-glass/stack.mp4).
