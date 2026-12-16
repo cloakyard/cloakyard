@@ -40,6 +40,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Match the [floating tools to Glassloom Regular](design/air/glass-rendering.md#matching-glassloom-regular). Compare the reflection and centre on four identical backgrounds in light and dark and check label contrast in motion.
 - [x] Compare the [CSS finish](design/air/glass-rendering.md#glass-without-displacement) on Firefox ESR and WebKitGTK against the same Regular targets. Check the actual composited windows in both themes.
 - [x] Align [keyboard focus](design/air/glass-web.md#keyboard-focus) with the visible glass. Check circular actions, touch targets, system colours and the selection mark during keyboard travel.
+- [x] Refine [layer rows](design/air/glass-web.md#layer-rows) and test the preview, visibility action, enlarged labels and a keyboard reorder during a touch.
 - [ ] Verify displacement on Safari and installed mobile browsers. Measure frame times on devices across engines. Keep the CSS or solid surface wherever displacement fails.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.

@@ -259,6 +259,11 @@ The [Layers example](glass-motion.md#following-an-item-through-an-edit)
 shows how to follow an item through a move, removal and Undo. Check the
 same interaction with the original app’s controls and data before adoption.
 
+Try holding an action while its list changes. Sort a table, filter a
+result or reorder a layer from the keyboard. Even if the browser reuses
+the same visible slot, a release must never act on a different item.
+Check the [two targets in a layer row](glass-web.md#layer-rows) separately.
+
 - **CloakIMG.** In Move, hide a layer and reorder two overlapping objects.
   Preserve object identity through the change. An eye stroke belongs to
   the list. It must never fade pixels into the exported image.

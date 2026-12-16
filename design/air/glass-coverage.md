@@ -227,7 +227,12 @@ on the [packed editor](glass-motion.md#verification). Compare the
 Try the [Layers example](glass-motion.md#following-an-item-through-an-edit)
 with a pointer, touch and keyboard. Check both directions.
 
-- Move Emblem to the front. The selected radio travels with the label,
+- Hold the eye beside Lettering. With Emblem selected, activate Up on the
+  keyboard. [Release over the new first row](glass-web.md#layer-rows).
+  Both layers stay visible. Repeat on a preview and reverse the order.
+  A fresh tap on the preview selects its layer. A tap one pixel inside
+  either end of the eye target toggles only visibility.
+- Move Emblem to the front. The selected mark travels with the label,
   the eye remains independently operable and the document updates once.
   Undo during the move. The row must turn from its current position.
 - Hide Emblem, remove it and undo. Confirm its previous order and hidden
@@ -238,7 +243,10 @@ with a pointer, touch and keyboard. Check both directions.
 - At 320×320 and 535×320 with enlarged text, keep the artwork visible
   above the scrolling list. At 536×320 place it alongside the inspector.
   Keep history and move actions outside the scroll region. Give each row
-  label and eye a separate target at least 44px high.
+  label and eye a separate target at least 44px high. At 320×320 check
+  [two full rows at 200% text](glass-proportions.md#layer-row-sizes).
+  Scroll from the eye, then use the arrow keys. Keep the whole focused
+  row in view without changing visibility.
 
 ### Control edges and focus
 

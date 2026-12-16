@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 38 gives [layer rows](../../design/air/glass-web.md#layer-rows)
+artwork previews and separate full-height selection and visibility
+targets. [Watch a touch interrupted by a reorder](evidence/air-glass/rows.mp4)
+and repeat the [row checks](validation.md#air-glass-layer-rows) when
+changing density or gesture handling. The change is confined to the study.
+
 Review 37 fits [keyboard focus](../../design/air/glass-web.md#keyboard-focus)
 to each painted face. [Watch the arrow keys](evidence/air-glass/keyboard.mp4)
 move the mark immediately as the glass slides. Keep the full touch targets

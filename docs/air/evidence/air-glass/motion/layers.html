@@ -13,28 +13,40 @@
       <img class="art" src="../alpine.webp" alt="An alpine lake at sunset" />
       <div class="canvas">
         <svg class="cover" viewBox="0 0 480 225" role="img" aria-label="Alpine postcard">
-          <g id="paper" transform="rotate(-5 240 112)">
+          <g id="paper">
             <path
+              id="paper-art"
+              transform="rotate(-5 240 112)"
               fill="#fff5dc"
               d="M34 60l30 2 55-2 97 2 43-2 76 1 94-3-2 29 3 37-3 38-55-1-92 2-106-2-97 1-42-1 2-33-2-32 2-22Z"
             />
           </g>
-          <g id="emblem" transform="translate(383 60) rotate(12)">
-            <circle r="58" fill="#d6542d" />
-            <circle r="51" stroke="#fff5dc" stroke-width="1.6" stroke-dasharray="1 5" fill="none" />
-            <circle cx="9" cy="-15" r="8" fill="#fff5dc" />
-            <g
-              fill="none"
-              stroke="#fff5dc"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M-35 13 -12-19 4 4 16-10 35 13Z M-22-5 -14-4 -11-8 -3-5 M-18 22h36" />
+          <g id="emblem" transform="translate(383 60)">
+            <g id="emblem-art" transform="rotate(12)">
+              <circle r="58" fill="#d6542d" />
+              <circle
+                r="51"
+                stroke="#fff5dc"
+                stroke-width="1.6"
+                stroke-dasharray="1 5"
+                fill="none"
+              />
+              <circle cx="9" cy="-15" r="8" fill="#fff5dc" />
+              <g
+                fill="none"
+                stroke="#fff5dc"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M-35 13 -12-19 4 4 16-10 35 13Z M-22-5 -14-4 -11-8 -3-5 M-18 22h36" />
+              </g>
             </g>
           </g>
-          <g id="lettering" transform="rotate(-5 240 112)">
+          <g id="lettering">
             <text
+              id="lettering-art"
+              transform="rotate(-5 240 112)"
               x="224"
               y="145"
               text-anchor="middle"
@@ -87,9 +99,11 @@
     </main>
     <template id="item">
       <li>
-        <label class="air-check-label"
-          ><input class="air-check" type="radio" name="layer" /><span></span
-        ></label>
+        <label>
+          <input type="radio" name="layer" />
+          <svg class="sample" aria-hidden="true"><use /></svg>
+          <span></span>
+        </label>
         <button class="eye">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z" />

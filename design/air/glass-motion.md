@@ -296,11 +296,25 @@ visible. A running timer cannot tell how much work has finished.
 
 ### Following an item through an edit
 
-[Watch the 6.5-second Layers study](../../docs/air/evidence/air-glass/stack.mp4).
+[Watch the original 6.5-second Layers study](../../docs/air/evidence/air-glass/stack.mp4).
 Follow the orange emblem as it passes in front of the lettering and behind
 the paper. The postcard changes on the command. In the inspector the same
 selected row travels to its new position. The person tapping Down twice
 can keep their thumb in one place.
+
+**Keep a tap with its original action.** [Compare the updated rows](glass-web.md#layer-rows)
+and [watch a reorder during a tap](../../docs/air/evidence/air-glass/rows.mp4).
+Glassloom records the [initial row and bounds](https://github.com/cloakyard/glassloom/blob/8b115fbf0703c8d7d61d334f7b81f5c3df8fa746/crates/glassloom/src/collection/tap.rs)
+while the platform decides whether the gesture is a tap or a scroll.
+On the web let the label, radio and visibility button handle their native
+clicks. Check the action and its bounds again at release. Discard a
+follow-up click after reordering, scrolling or a change of target. Keep
+keyboard and assistive activation independent of that touch.
+
+On a fresh tap, show the new selection immediately. Let the short vertical
+mark grow from 72% to full length in place over 120ms. Remove the old mark
+at once. Use the final length for keyboard input, reduced motion and
+forced colours. Moving the layer carries the mark with it.
 
 1. **Move a neighbour.** Commit the new order, keep the selected item’s
    identity and announce its new position immediately. Measure the visible
@@ -484,7 +498,9 @@ and [review layout](glass-coverage.md#control-motion-checks) at two text sizes.
 The [Layers check](../../docs/air/evidence/air-glass/motion/verify-layers.mjs)
 compares document and list order during a move, reverses a moving row and
 eye stroke, removes and restores hidden artwork, and checks [history and
-target placement](glass-coverage.md#reordering-and-recovery).
+target placement](glass-coverage.md#reordering-and-recovery). It holds a
+finger over the eye and the preview during keyboard moves, tests the top
+and bottom of the eye and scrolls the list at 200% text.
 
 The first check compares the inspector, sheet, dialog and picker to the
 [type roles](glass-web.md#typography) and [control scale](glass-proportions.md#the-scale).

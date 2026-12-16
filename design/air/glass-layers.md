@@ -99,6 +99,9 @@ above its neighbour inside the scrolling list. Keep the row’s controls
 with their label. Clip the travel at the list boundary so the moving
 surface cannot cover the stationary commands. An inline removal message
 uses the space the item left. The editor’s document order changes separately.
+Keep a [layer preview](glass-web.md#layer-rows) with its own label, even
+if its canvas content is hidden. Discard a pending tap when the action
+moves away from the finger. Never give it to a newly exposed row.
 
 ## When layers change
 

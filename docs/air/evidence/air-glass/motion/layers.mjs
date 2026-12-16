@@ -25,8 +25,63 @@ window.addEventListener("resize", settle);
 document.addEventListener("visibilitychange", settle);
 const stack = $(".stack");
 stack.addEventListener("scroll", settle);
+
+// A browser can dispatch the compatibility click to the row now under
+// the finger. Validate the original action without capturing the pointer
+// or generating our own click. Leave native scrolling and radios intact.
+const rowAction = (target) => target?.closest(".stack label, .stack .eye");
+let contact;
+function cancelTap() {
+  if (contact) contact.cancelled = true;
+}
+function stillHere(action) {
+  if (contact.cancelled || !action || contact.action !== action) return false;
+  const box = action.getBoundingClientRect();
+  return ["left", "top", "width", "height"].every((key) => box[key] === contact.box[key]);
+}
+document.addEventListener(
+  "pointerdown",
+  (event) => {
+    if (!event.isPrimary) return cancelTap();
+    contact = null;
+    if (event.pointerType === "mouse") return;
+    const action = rowAction(event.target);
+    contact = { id: event.pointerId, action, box: action?.getBoundingClientRect() };
+  },
+  true,
+);
+document.addEventListener(
+  "pointerup",
+  (event) => {
+    if (contact?.id !== event.pointerId || !contact.action) return;
+    const hit = document.elementFromPoint(event.clientX, event.clientY);
+    if (!stillHere(rowAction(hit))) cancelTap();
+  },
+  true,
+);
+document.addEventListener("pointercancel", cancelTap, true);
+stack.addEventListener("scroll", cancelTap);
+window.addEventListener("blur", cancelTap);
+document.addEventListener(
+  "click",
+  (event) => {
+    // Keyboard, assistive and programmatic activation have no direct tap.
+    if (!contact || !event.detail) return;
+    const action = rowAction(event.target);
+    const stale = (contact.action || action) && !stillHere(action);
+    contact = null;
+    if (!stale) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  },
+  true,
+);
+
 list.addEventListener("focusin", (event) => {
-  if (event.target.matches(":focus-visible")) settle();
+  if (!event.target.matches(":focus-visible")) return;
+  settle();
+  // The browser may reveal only the radio's narrow blue mark.
+  keepVisible(event.target.closest("li"));
 });
 function keepVisible(row) {
   if (!row || stack.scrollHeight <= stack.clientHeight) return;
@@ -82,6 +137,7 @@ function render(message = "") {
     eye.title = (visible ? "Hide " : "Show ") + name(id);
   }
   if (paintedOrder !== order) {
+    cancelTap();
     for (const id of order) cover.prepend(document.getElementById(id));
     paintedOrder = order;
     keepVisible(rows.get(selected));
@@ -183,11 +239,21 @@ function edit(command) {
 for (const button of document.querySelectorAll(".heading button,.order button")) {
   button.onclick = () => edit(button.id);
 }
+// Frame each detail independently of its position on the postcard.
+// The references point inside the visibility groups so hidden layers
+// remain identifiable in the list.
+const crops = {
+  lettering: "10 -30 432 294",
+  emblem: "-106 -74 212 148",
+  paper: "4 -42 462 308",
+};
 for (const id of state.order) {
   const row = $("#item").content.firstElementChild.cloneNode(true);
   const input = row.querySelector("input"),
     eye = row.querySelector("button");
   input.value = id;
+  row.querySelector(".sample").setAttribute("viewBox", crops[id]);
+  row.querySelector("use").setAttribute("href", "#" + id + "-art");
   row.querySelector("span").textContent = name(id);
   input.oninput = () => {
     list.toggleAttribute("data-edited", true);

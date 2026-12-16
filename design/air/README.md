@@ -21,6 +21,7 @@ Start with the [paired controls](glass-web.md#one-language-across-the-interface)
 [keyboard focus](glass-web.md#keyboard-focus),
 [motion inside controls](glass-motion.md#feedback-inside-a-control),
 [reordering and Undo](glass-motion.md#following-an-item-through-an-edit),
+[layer previews and touch targets](glass-web.md#layer-rows),
 [installed windows](glass-proportions.md#installed-windows),
 [layer order](glass-layers.md), [motion study](glass-motion.md),
 [type roles and enlargement](glass-web.md#typography),

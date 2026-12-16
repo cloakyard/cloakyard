@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 37 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 38 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -15,7 +15,7 @@ that a minus sign is as clear as the digit beside it. Compare the
 in both themes. See how the [same tools look without displacement](glass-rendering.md#glass-without-displacement).
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
-[Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
+[Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Layer rows](#layer-rows) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [App scenarios](glass-scenarios.md) · [Glassloom study](glass-rendering.md)
 
 This proposal covers the Cloakyard web family, including product sites, installed
@@ -600,6 +600,30 @@ contract, shared classes and product-specific variations.
 | AI / privacy / recovery          | [Reading](reading.html), [recovery](recovery.html), [file workflow](files.mjs)           | Keep disclosure, consent, download size, cache state and recovery text opaque. Preserve local data, retry and cancellation. Confirm destructive loss explicitly.                                                                                |
 | PWA / install / update           | [Update notice](update-notice.tsx), [lifecycle](pwa-updates.ts)                          | Share the notice and modal patterns. Distinguish offline, downloading and ready. Protect unsaved work and preserve defer and retry actions.                                                                                                     |
 | Landing / reading / footer       | [Reading shell](reading.html), `.air-page-header`, `.air-page-footer`                    | Keep copy, navigation, links, disclosures and skip targets clear on solid backgrounds. Confine product colours and decorative light to artwork.                                                                                                 |
+
+### Layer rows
+
+[![Layers on a 390px phone in both themes. On the right each name has a miniature of its artwork. A short mark and a quiet rim identify Emblem.](../../docs/air/evidence/air-glass/rows.webp)](../../docs/air/evidence/air-glass/rows.mp4)
+
+**Recognise the layer before touching it.** Show the actual lettering,
+shape or image beside its name. Keep the preview visible when the layer
+is hidden. The eye tells you whether it appears on the canvas.
+
+Use the [preset mark](#one-selection-three-states) vertically at the
+leading edge of the selected row. Give that row a quiet, opaque face
+with a fine inner rim. Keep the other rows open. The inspector supplies
+the glass for the whole group. Leave artwork colours alone.
+
+The preview, name and space after it select the layer. The trailing 44px
+control toggles visibility independently. Both targets span the full row
+height. Inset keyboard focus around the active target. Keep the selected
+mark in place when focus moves to an eye.
+
+[Watch a tap interrupted by a reorder](../../docs/air/evidence/air-glass/rows.mp4).
+Hold the eye beside Lettering and use the keyboard to move Emblem up.
+Release over Emblem. Both layers should stay visible. A fresh tap on
+Emblem's eye hides only Emblem. Apply the same rule to actions in
+[changing lists and tables](glass-scenarios.md#moving-items).
 
 ### Popups, menus and modals
 

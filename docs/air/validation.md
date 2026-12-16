@@ -1,5 +1,43 @@
 # Air refresh — validation evidence
 
+## Air Glass layer rows
+
+Review 38 · 16 December 2026 · [Phone comparison](evidence/air-glass/rows.webp) ·
+[200% text](evidence/air-glass/rows-zoom.webp) · [Interrupted tap](evidence/air-glass/rows.mp4)
+
+Glassloom `dev` at [`8b115fb`](https://github.com/cloakyard/glassloom/tree/8b115fbf0703c8d7d61d334f7b81f5c3df8fa746)
+keeps [row spacing](https://github.com/cloakyard/glassloom/blob/8b115fbf0703c8d7d61d334f7b81f5c3df8fa746/crates/glassloom/src/collection.rs)
+stable when the input device changes. Its direct touch path checks the
+original action and bounds. The [web adaptation](../../design/air/glass-motion.md#following-an-item-through-an-edit)
+keeps the browser's own click and scroll handling. Both shader sources
+matched the pin and all 15 reference plates reproduced byte for byte.
+
+| Window in CSS px | Row before | Row after | Panel before | Panel after |
+| ---------------- | ---------: | --------: | -----------: | ----------: |
+| 320×568 touch    |         48 |        44 |          260 |         248 |
+| 390×844 touch    |         48 |        48 |          260 |         260 |
+| 820×1180 touch   |         52 |        48 |          292 |         280 |
+| 1280×800 pointer |         52 |        44 |          292 |         268 |
+| 1600×960 pointer |         52 |        44 |          292 |         268 |
+
+The table measures heights at default text size. At 320×320 with 200%
+text, the earlier panel clipped Lettering above Emblem. The new view
+fits two complete 44px rows. The visibility button occupies the trailing
+44px of each row for its full height. The native radio's label covers
+the remaining width, including the preview.
+
+In the 390×615 recording, Emblem starts selected. Hold the eye beside
+Lettering, press Up with the keyboard and release. Chromium delivered the
+old click to Emblem, hiding it. The revised example keeps both layers
+visible and preserves the new order. The blue circle shows the contact.
+
+The [browser checks](evidence/air-glass/motion/verify-layers.mjs) passed
+160 layouts at 100% and 200% text, with mouse and touch in both themes.
+The touch replay also covered a resize, reversal over a preview, taps
+near the eye's upper and lower edges, list scrolling and keyboard focus.
+We used Linux Chromium with emulated mobile viewports. Safari, physical
+touch hardware and product adoption remain open.
+
 ## Air Glass keyboard focus
 
 Review 37 · 16 December 2026 · [Phone comparison](evidence/air-glass/keyboard.png) ·

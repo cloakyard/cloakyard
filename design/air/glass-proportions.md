@@ -128,6 +128,24 @@ focused, pressed or invalid field keeps the same outer silhouette.
   Keep focus clear of clipping. Preserve original document corners,
   swatches, artwork and export dimensions.
 
+### Layer row sizes
+
+Use the [same four profiles](#the-scale) for the [Layers inspector](glass-web.md#layer-rows).
+Keep the height stable when switching between a finger and a mouse.
+
+| Layer detail       | Small or short | Compact | Touch | Pointer |
+| ------------------ | -------------: | ------: | ----: | ------: |
+| Minimum row height |             44 |      48 |    48 |      44 |
+| Layer preview      |          40×28 |   44×30 | 44×30 |   40×28 |
+| Visibility target  |          44×44 |   44×48 | 44×48 |   44×44 |
+
+Leave 12px between the preview and name. Let a long name wrap and grow
+both targets together. Use the 10px row curve for the selection and
+preview. Leave the visibility icon at 18px. At 320×320 a short gap above
+the panel preserves the postcard and two complete rows at 200% text.
+
+![A 320px split at 200% text. The earlier view cuts through Lettering. The revised view shows both Lettering and Emblem above the fixed actions.](../../docs/air/evidence/air-glass/rows-zoom.webp)
+
 ## Installed windows
 
 [Apple’s interface tips](https://developer.apple.com/design/tips/) give a
@@ -197,7 +215,7 @@ repeated parts wherever the control appears.
 | Dialog / sheet                   | Form inside it          | Dialog with flush attached edges | Preserve field widths where possible. Stack competing settings before shrinking them. Leave one whole row between fixed actions and heading.   |
 | Popover / context menu / tooltip | Trigger                 | Popup and Row                    | Use full option rows with aligned icons, checks and shortcuts. A tooltip sizes to its text and supplies no competing target.                   |
 | Notices / toast / progress       | Field and slider        | Popup and Full round             | Use the 8 or 10px measured bar, a stable count and normal actions. Keep Retry or Stop separate from the readout.                               |
-| Lists / layers / history         | Check and icon rows     | Row                              | Keep thumbnails independent of check, visibility and reorder targets. A history scrubber uses the slider scale.                                |
+| Lists / layers / history         | Check and icon rows     | Row                              | Let previews share the name’s target. Keep visibility and reorder controls independent. A history scrubber uses the slider scale.               |
 | Upload / drop zone               | Browse button and queue | Panel                            | Keep Browse at normal size and the per-file bar at 8 or 10px. Let filenames wrap before narrowing Cancel.                                      |
 | Rich writing                     | Editor toolbar          | Field and Full round             | Group style pickers with normal triggers and pressed actions. Keep document fonts and text selection handles independent.                      |
 | Signature / drawing              | Stroke settings         | Panel and Full round             | Apply the slider scale to thickness. Show a stroke sample at the true width. Keep Undo and Clear reachable beside the drawing.                 |
