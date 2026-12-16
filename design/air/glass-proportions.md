@@ -151,14 +151,21 @@ Keep the height stable when switching between a finger and a mouse.
 | ------------------ | -------------: | ------: | ----: | ------: |
 | Minimum row height |             44 |      48 |    48 |      44 |
 | Layer preview      |          40×28 |   44×30 | 44×30 |   40×28 |
+| Reorder target     |          44×44 |   44×48 | 44×48 |   44×44 |
 | Visibility target  |          44×44 |   44×48 | 44×48 |   44×44 |
 
-Leave 12px between the preview and name. Let a long name wrap and grow
-both targets together. Use the 10px row curve for the selection and
-preview. Leave the visibility icon at 18px. At 320×320 a short gap above
-the panel preserves the postcard and two complete rows at 200% text.
+Leave 12px between the preview and name. Let long names wrap and grow
+all targets together. Use the 10px row curve for the selection and
+preview. Keep the 18px eye at the trailing edge. Centre two columns of
+three dots in the 44px immediately before it. A 30px disc appears under
+the dots on contact. Keep the eye in place when the grip disappears.
 
-![A 320px split at 200% text. The earlier view cuts through Lettering. The revised view shows both Lettering and Emblem above the fixed actions.](../../docs/air/evidence/air-glass/rows-zoom.webp)
+In a panel narrower than 10rem inside its padding, use a 32×24px
+preview and a 6px gap to preserve room for the name. Below 12rem, let
+the position temporarily replace the title. At 320×320 with 200% text,
+the postcard and two complete rows remain visible.
+
+![At 200% text in a 320px split, Lettering reaches the third slot. Escape restores the first two rows. The history and move controls stay fixed.](../../docs/air/evidence/air-glass/reorder-zoom.webp)
 
 ## Installed windows
 

@@ -103,6 +103,13 @@ Keep a [layer preview](glass-web.md#layer-rows) with its own label, even
 if its canvas content is hidden. Discard a pending tap when the action
 moves away from the finger. Never give it to a newly exposed row.
 
+**Lifting by the grip.** Within the list, paint resting rows first,
+then the selected row, then the [lifted row](glass-motion.md#dragging-a-layer).
+Give the lifted face an opaque backing through the end of its travel.
+Keep the position in the fixed heading. Clip the shadow and movement
+at the scroll boundary. Never duplicate a focus target or move artwork
+on the canvas during this preview.
+
 **Resizing a table.** Isolate the table scroller. Paint the
 [column guide](glass-web.md#resizing-table-columns) inside the cells,
 below the sticky header. Keep the grip above both adjacent headings.

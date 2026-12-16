@@ -324,7 +324,8 @@ forced colours. Moving the layer carries the mark with it.
 2. **Reverse.** A second command starts from the visible positions. Undo
    can reverse the move while it is happening. Never visit an intermediate
    selection or enter it into history. While dragging, keep the dragged
-   item attached to the pointer. Apply the row transition only on commit.
+   item attached to the pointer. Ease its neighbours into the available
+   space. On release, settle only the remaining distance.
 3. **Hide and show.** Change the artwork and accessible state at once.
    Draw or retract the slash through the eye in 120ms. Keep the eye’s
    position fixed. Hiding a layer preserves its place and selection.
@@ -340,6 +341,34 @@ row, reduced motion or forced colours. Use an immediate update for search,
 long jumps or a move across a wrapped grid. Avoid sweeping across unrelated
 items. The [app examples](glass-scenarios.md#moving-items) retain their
 own rules for Apply, history and deletion.
+
+### Dragging a layer
+
+The [Glassloom web example](https://github.com/cloakyard/glassloom/blob/17acbac08bf06cc27a69453a3cbe8842f9a29359/ports/web/table-input.mjs)
+keeps capture through scrolling and marks a gap in the list. In the
+[Air Glass inspector](glass-web.md#layer-rows), the actual row fills
+that gap. Keep its name, artwork and visibility together. Selection
+can stay on a different row throughout the move.
+
+1. **Lift.** Reserve vertical movement on the [grip](glass-proportions.md#layer-row-sizes)
+   alone. Preserve the offset between the finger and the grip. Wait for
+   10 CSS pixels of travel on touch or 4 with a mouse or pen. A horizontal
+   start cancels. A stationary tap selects once, even when the browser
+   supplies a delayed click.
+2. **Make room.** Move the row directly. When its leading edge crosses a
+   neighbour’s midpoint, slide that neighbour aside over 180ms. Reverse
+   from the visible position. Give the proposed place in the heading,
+   clear of the hand. Reduced motion and system colours use immediate
+   placement.
+3. **Reach the edge.** In a scrolling list, holding within 24px of an
+   edge scrolls progressively faster, up to 500 CSS pixels per second.
+   Recheck the slot even when the finger is still. Stop at either limit,
+   outside the list or when the hand moves back to the centre.
+4. **Release.** Commit a changed position once. Announce the layer name,
+   position and total. Leave the selected layer and each eye unchanged.
+   Release outside, Escape, a second contact, loss of capture or resize
+   restores the original order and scroll offset. Returning to the original
+   slot leaves Undo and Redo untouched.
 
 ### Moving a column divider
 
@@ -425,7 +454,7 @@ The table defines the intended behaviour. The examples below exercise a subset.
 | Dialog / sheet                   | Reverse during entry, resize and close a nested layer.                                | Draft, focus ownership, scroll and safe insets.    |
 | Popover / context menu / tooltip | Reveal from the anchor. Hover hints wait 400ms. Keyboard hints appear immediately.    | Trigger and command order.                         |
 | Notices / toast / progress       | Reveal once. Ease confirmed increases. Correct a smaller count immediately.           | Real progress, recovery action and announcements.  |
-| Lists / layers / history         | Follow the hand on drag. Slide displaced rows on commit. Reverse on Undo.             | Item identity, command positions and focus.        |
+| Lists / layers / history         | Follow the hand. Make room during drag and settle on release. Reverse on Undo.       | Item identity, command positions and focus.        |
 | Upload / drop zone               | Show the drop target immediately. A confirmed completion may settle once.             | File identity, cancellation and truthful progress. |
 | Rich writing                     | Reveal the formatting popup at the selection.                                         | Text runs, caret, composition and line breaks.     |
 | Signature / drawing              | Follow the pen sample immediately. Use contact feedback on tools only.                | Stroke geometry, pressure and output.              |
@@ -474,7 +503,9 @@ The [Layers example](../../docs/air/evidence/air-glass/motion/layers.html)
 uses a local postcard. Press Down, then Undo while Emblem moves. Toggle
 its eye, remove it and undo the removal. It should return hidden in the
 same slot. This study uses buttons and native radios. Its three layers,
-history and artwork exist only in the example. It has no drag or export.
+history and artwork exist only in the example. Drag Lettering down by
+its grip with Emblem selected. Release and Undo. Try the same move at
+200% text in a short window and press Escape while the list scrolls.
 
 The [table example](../../docs/air/evidence/air-glass/motion/table.html)
 uses a fictional ferry timetable. Drag a divider, then tap it to set
@@ -536,7 +567,9 @@ compares document and list order during a move, reverses a moving row and
 eye stroke, removes and restores hidden artwork, and checks [history and
 target placement](glass-coverage.md#reordering-and-recovery). It holds a
 finger over the eye and the preview during keyboard moves, tests the top
-and bottom of the eye and scrolls the list at 200% text.
+and bottom of the eye and scrolls the list at 200% text. It also drags
+an unselected row, holds at both scroll limits, cancels with another
+finger and checks Undo after a drop.
 
 The first check compares the inspector, sheet, dialog and picker to the
 [type roles](glass-web.md#typography) and [control scale](glass-proportions.md#the-scale).

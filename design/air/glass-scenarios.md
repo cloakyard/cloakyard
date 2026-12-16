@@ -268,9 +268,12 @@ same interaction with the original app’s controls and data before adoption.
 Try holding an action while its list changes. Sort a table, filter a
 result or reorder a layer from the keyboard. Even if the browser reuses
 the same visible slot, a release must never act on a different item.
-Check the [two targets in a layer row](glass-web.md#layer-rows) separately.
+Check [selection, the grip and the eye](glass-web.md#layer-rows) separately.
 
 - **CloakIMG.** In Move, hide a layer and reorder two overlapping objects.
+  [Drag an unselected layer](glass-motion.md#dragging-a-layer) through a
+  scroll boundary. Cancel and check the original order, selection and
+  scroll position. Repeat with Raise and Lower in the complete list.
   Preserve object identity through the change. An eye stroke belongs to
   the list. It must never fade pixels into the exported image.
 - **CloakPDF.** In Organize, move adjacent pages with a command. Keep a

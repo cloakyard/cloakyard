@@ -5,6 +5,9 @@ shared floating surface. Check the signed slider at zero, a cancelled preset
 preview and a nested export picker. Keep the colour wheel, mask, histogram,
 guides and output pixels free of UI effects. Compare the same crop before and
 after changing appearance.
+Review [direct layer moves](../glass-motion.md#dragging-a-layer) alongside
+Raise and Lower. Keep selection, visibility and the original artwork intact
+through a cancelled drag.
 
 - Scope: landing/start/import, full editor/canvas, every tool and panel, layers,
   history/scrubber/compare, batch, file properties/privacy audit, AI flows, export,

@@ -240,6 +240,13 @@ on the [packed editor](glass-motion.md#verification). Compare the
 Try the [Layers example](glass-motion.md#following-an-item-through-an-edit)
 with a pointer, touch and keyboard. Check both directions.
 
+- [Drag Lettering](glass-motion.md#dragging-a-layer) by the grip. Keep
+  Emblem selected. Return to the start, then drop outside the list.
+  Neither attempt should add to history. A fresh grip tap selects once.
+- Hold at the bottom of the list without moving the finger. The final
+  slot must come into reach. Press Escape and check the original scroll
+  offset. Repeat at the top and with a second finger. Complete one move
+  and Undo it. Verify the artwork changes once per command.
 - Hold the eye beside Lettering. With Emblem selected, activate Up on the
   keyboard. [Release over the new first row](glass-web.md#layer-rows).
   Both layers stay visible. Repeat on a preview and reverse the order.

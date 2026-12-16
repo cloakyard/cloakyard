@@ -1,5 +1,32 @@
 # Air refresh — validation evidence
 
+## Air Glass layer reordering
+
+Review 40 · 16 December 2026 · [Lift and release](evidence/air-glass/reorder.webp) ·
+[Recording](evidence/air-glass/reorder.mp4) · [200% text](evidence/air-glass/reorder-zoom.webp)
+
+Glassloom `dev` at [`17acbac`](https://github.com/cloakyard/glassloom/tree/17acbac08bf06cc27a69453a3cbe8842f9a29359)
+uses a [dedicated grip](https://github.com/cloakyard/glassloom/blob/17acbac08bf06cc27a69453a3cbe8842f9a29359/docs/integration.md)
+for moving a row. Its web port keeps scrolling under a stationary
+contact and restores the scroll offset on cancellation. The glass and
+copy shaders match review 39. The [Air Glass adaptation](../../design/air/glass-motion.md#dragging-a-layer)
+shows the actual row moving within the inspector. The postcard changes
+only on release. The study covers one layer at a time.
+
+The [Chromium checks](evidence/air-glass/motion/verify-layers.mjs) passed
+160 layouts across 20 window sizes, both themes, touch and mouse, and
+100% and 200% text. A 44px grip and an independent 44px eye fit beside
+the layer name. At 320×320 and 200% text, the scroll window measured
+91px for three 44px rows. Holding 3px from an edge reached the other
+end. Escape restored both starting offsets, 0 and 41px.
+
+The replay also covered reversing through the original slot, release
+outside, a second contact, a cancelled pointer, a fresh tap, moving
+an unselected layer, one-step Undo, reduced motion and forced colours.
+The 390×588 recording samples a scripted touch sequence at 60 frames
+per second. It illustrates motion and document order. Physical touch,
+Safari, screen reader output and device frame times remain unverified.
+
 ## Air Glass table widths
 
 Review 39 · 16 December 2026 · [Touch preview and exact entry](evidence/air-glass/table.webp) ·

@@ -185,6 +185,7 @@ async function checkLayout(page, width, height, scale) {
       const rect = (s) => row.querySelector(s).getBoundingClientRect();
       const box = row.getBoundingClientRect(),
         label = rect("label"),
+        grip = rect(".grip"),
         eye = rect(".eye");
       if (
         box.height < minimum ||
@@ -192,22 +193,27 @@ async function checkLayout(page, width, height, scale) {
         label.height !== box.height ||
         eye.height !== box.height ||
         eye.width !== 44 ||
+        grip.width !== 44 ||
+        grip.height !== box.height ||
+        grip.right !== eye.left ||
         label.left !== box.left ||
         label.right !== eye.left ||
         eye.right !== box.right
       )
         issues.push("overlap or gap at " + row.textContent.trim());
       const image = rect(".sample");
+      const small =
+        stack.clientWidth < 10 * parseFloat(getComputedStyle(document.documentElement).fontSize);
       if (
-        image.width !== (roomy ? 44 : 40) ||
+        image.width !== (small ? 32 : roomy ? 44 : 40) ||
         image.right > rect("span").left ||
-        rect("span").right > eye.left
+        rect("span").right > grip.left
       )
         issues.push("thumbnail or label overlaps");
     }
     if (innerWidth === 320 && innerHeight === 320 && stack.clientHeight < 2 * minimum)
       issues.push("clipped second row");
-    for (const el of document.querySelectorAll("button,label")) {
+    for (const el of document.querySelectorAll("button,label,.grip")) {
       el.scrollIntoView({ block: "nearest" });
       const { x, y, width, height } = el.getBoundingClientRect();
       if (
@@ -311,8 +317,201 @@ async function checkContacts(colorScheme) {
   await page.close();
 }
 
+// Use real pointer capture. The source can scroll out of its original slot
+// while the finger holds still at the edge of the clipping rectangle.
+async function checkDrag(touch, colorScheme) {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: touch,
+    hasTouch: touch,
+    colorScheme,
+    offline: true,
+    reducedMotion: "reduce",
+  });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.setDefaultTimeout(4500);
+  await page.setContent(html);
+  await page.waitForSelector(".grip");
+  await nextFrame(page);
+  const session = await page.context().newCDPSession(page);
+  const send = (type, ...touchPoints) =>
+    session.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const grip = page.locator(".grip").first();
+  const order = () =>
+    page.evaluate(() => [
+      [...document.querySelectorAll("ol input")].map((e) => e.value).join(),
+      [...document.querySelector(".cover").children]
+        .reverse()
+        .map((e) => e.id)
+        .join(),
+      document.querySelector("input:checked").value,
+      document.querySelectorAll('.eye[aria-pressed="false"]').length,
+    ]);
+  const initial = await order();
+  const position = () => page.locator("#position:visible").textContent();
+  let x, y;
+  async function press(el = grip) {
+    const r = await el.boundingBox();
+    x = r.x + r.width / 2;
+    y = r.y + r.height / 2;
+    if (touch) await send("touchStart", { x, y });
+    else {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+    }
+  }
+  async function move(dy, dx = 0) {
+    if (touch) await send("touchMove", { x: x + dx, y: y + dy });
+    else await page.mouse.move(x + dx, y + dy);
+    await nextFrame(page);
+  }
+  async function release() {
+    if (touch) await send("touchEnd");
+    else await page.mouse.up();
+    await nextFrame(page);
+    assert.equal(await page.locator("[data-held],[data-lifted],#position:visible").count(), 0);
+  }
+  const same = async () => {
+    assert.deepEqual(await order(), initial);
+    assert.equal(await page.getAttribute("#undo", "aria-disabled"), "true");
+  };
+  await press();
+  await move(2, 26);
+  await release();
+  await same();
+  await press();
+  await move(53);
+  assert.equal(await position(), "2 of 3");
+  assert.equal((await grip.boundingBox()).y, y - 24 + 53);
+  await same();
+  await move(90);
+  assert.equal(await position(), "3 of 3");
+  await move(14);
+  assert.equal(await position(), "1 of 3");
+  await release();
+  await same();
+  await press();
+  await move(60);
+  await move(65, 120);
+  await release();
+  await same();
+  if (touch) {
+    await press();
+    await move(70);
+    await send("touchStart", { x, y: y + 70, id: 0 }, { x: 20, y: 80, id: 1 });
+    await release();
+    await same();
+    await press();
+    await move(66);
+    await send("touchCancel");
+    await same();
+  }
+  await press();
+  await move(96);
+  await release();
+  assert.deepEqual(await order(), [
+    "emblem,paper,lettering",
+    "emblem,paper,lettering",
+    "emblem",
+    0,
+  ]);
+  assert.match(await page.textContent(".announcement"), /Lettering moved to position 3 of 3/);
+  await page.click("#undo");
+  await same();
+  await page.click("#redo");
+  await press(page.locator(".grip").last());
+  await move(-96);
+  await release();
+  assert.deepEqual(await order(), initial);
+  await page.click("#undo");
+  await page.click("#undo");
+  await same();
+  // A fresh grip tap activates its original radio, even after a drag.
+  if (touch) await grip.tap();
+  else await grip.click();
+  assert.equal(await page.inputValue("input:checked"), "lettering");
+  await page.locator("input:checked").press("ArrowDown");
+  await same();
+  // The label under the grip travels immediately. Only the displaced
+  // neighbour eases out. Dropping an unselected item keeps the selection.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await nextFrame(page);
+  await press();
+  await move(31);
+  assert.equal((await grip.boundingBox()).y, y - 24 + 31);
+  assert.equal(await position(), "2 of 3");
+  await same();
+  await release();
+  assert.deepEqual(await order(), [
+    "emblem,lettering,paper",
+    "emblem,lettering,paper",
+    "emblem",
+    0,
+  ]);
+  await page.waitForSelector("[data-landing]", { state: "detached" });
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.click("#undo");
+  await press();
+  await move(50);
+  assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  await page.keyboard.press("Escape");
+  await release();
+  await same();
+  await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "none" });
+  await page.setViewportSize({ width: 320, height: 320 });
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  await nextFrame(page);
+  const stack = page.locator(".stack");
+  const clip = await stack.boundingBox();
+  const scroll = () => stack.evaluate((el) => el.scrollTop);
+  const end = await stack.evaluate((el) => el.scrollHeight - el.clientHeight);
+  assert.ok(end >= 40);
+  for (const cancel of [true, false]) {
+    await press();
+    await move(clip.y + clip.height - y - 3);
+    await page.waitForFunction(() => {
+      const s = document.querySelector(".stack");
+      return s.scrollTop + s.clientHeight >= s.scrollHeight;
+    });
+    assert.equal(await position(), "3 of 3");
+    assert.equal(await scroll(), end);
+    const counter = await page.locator("#position").boundingBox();
+    const undo = await page.locator("#undo").boundingBox();
+    assert.ok(counter.x + counter.width <= undo.x);
+    await same();
+    if (cancel) await page.keyboard.press("Escape");
+    await release();
+    if (cancel) {
+      await same();
+      assert.equal(await scroll(), 0);
+    } else {
+      assert.equal((await order())[0], "emblem,paper,lettering");
+      // Hold at the other edge, then restore a nonzero scroll position.
+      await press(page.locator(".grip").last());
+      await move(clip.y + 3 - y);
+      await page.waitForFunction(() => document.querySelector(".stack").scrollTop === 0);
+      assert.equal(await position(), "1 of 3");
+      await page.keyboard.press("Escape");
+      await release();
+      assert.equal(await scroll(), end);
+      await page.click("#undo");
+      await same();
+    }
+  }
+  await page.click("#remove");
+  await page.click("#remove");
+  assert.equal(await page.locator(".grip:visible").count(), 0);
+  await page.click("#undo");
+  assert.equal(await page.locator(".grip:visible").count(), 2);
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
 try {
   let count = 0;
+  await checkDrag(true, "light");
+  await checkDrag(false, "dark");
   for (const colorScheme of ["light", "dark"]) await checkContacts(colorScheme);
   for (const hasTouch of [true, false])
     for (const colorScheme of ["light", "dark"]) {

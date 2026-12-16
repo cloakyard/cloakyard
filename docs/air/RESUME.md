@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 40 adds [direct layer moves](../../design/air/glass-motion.md#dragging-a-layer).
+Compare the [recording](evidence/air-glass/reorder.mp4) and the
+[200% split](evidence/air-glass/reorder-zoom.webp). Repeat the
+[edge checks](validation.md#air-glass-layer-reordering) after changing
+row size or capture. The grip remains a study pending product approval.
+
 Review 39 adds a [table study](../../design/air/glass-web.md#resizing-table-columns).
 [Watch the divider](evidence/air-glass/table.mp4) and repeat the
 [table checks](validation.md#air-glass-table-widths) after changes to

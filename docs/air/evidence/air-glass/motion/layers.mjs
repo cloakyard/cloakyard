@@ -16,7 +16,13 @@ const instant = matchMedia("(prefers-reduced-motion: reduce), (forced-colors: ac
 // Only rows and the inline acknowledgement move. The actions, focus
 // outlines and live artwork are independent of the animation timeline.
 const effects = new Set();
+let landing;
+function clearLanding() {
+  if (landing) delete landing.dataset.landing;
+  landing = null;
+}
 function settle() {
+  clearLanding();
   for (const effect of effects) effect.cancel();
   effects.clear();
 }
@@ -27,8 +33,7 @@ const stack = $(".stack");
 stack.addEventListener("scroll", settle);
 
 // A browser can dispatch the compatibility click to the row now under
-// the finger. Validate the original action without capturing the pointer
-// or generating our own click. Leave native scrolling and radios intact.
+// the finger. Keep native scrolling and radio activation outside a drag.
 const rowAction = (target) => target?.closest(".stack label, .stack .eye");
 let contact;
 function cancelTap() {
@@ -42,11 +47,16 @@ function stillHere(action) {
 document.addEventListener(
   "pointerdown",
   (event) => {
-    if (!event.isPrimary) return cancelTap();
+    if (drag || !event.isPrimary) {
+      cancelDrag();
+      return cancelTap();
+    }
     contact = null;
-    if (event.pointerType === "mouse") return;
+    const grip = event.target.closest(".grip");
+    if (event.pointerType === "mouse" && !grip) return;
     const action = rowAction(event.target);
     contact = { id: event.pointerId, action, box: action?.getBoundingClientRect() };
+    if (grip) beginDrag(event, grip);
   },
   true,
 );
@@ -77,6 +87,148 @@ document.addEventListener(
   true,
 );
 
+// A grip tap selects through its radio. Only the grip reserves vertical travel.
+// Move the painted rows until release, leaving both reading orders alone.
+let drag;
+const readout = $("#position");
+function beginDrag(e, grip) {
+  const source = grip.closest("li");
+  if (list.children.length < 2 || e.button !== 0) return;
+  e.preventDefault();
+  settle();
+  const items = [...list.children].map((row) => ({
+    row,
+    top: row.offsetTop,
+    height: row.offsetHeight,
+  }));
+  const from = items.findIndex((item) => item.row === source);
+  drag = {
+    id: e.pointerId,
+    grip,
+    items,
+    from,
+    startX: e.clientX,
+    startY: e.clientY,
+    top: stack.scrollTop,
+    scroll: stack.scrollTop,
+    maxScroll: stack.scrollHeight - stack.clientHeight,
+    threshold: e.pointerType === "touch" ? 10 : 4,
+  };
+  source.dataset.held = "";
+  grip.setPointerCapture(e.pointerId);
+}
+function previewDrag() {
+  const { items, from, x, y } = drag;
+  const box = stack.getBoundingClientRect();
+  const source = items[from];
+  const inside = x >= box.left && x < box.right && y >= box.top && y < box.bottom;
+  const delta = y - drag.startY + stack.scrollTop - drag.top;
+  const offset = inside
+    ? Math.max(-source.top, Math.min(list.offsetHeight - source.height - source.top, delta))
+    : 0;
+  const leading = source.top + offset;
+  let to = from;
+  for (const [i, item] of items.entries()) {
+    if (i === from) continue;
+    const middle = item.top + item.height / 2;
+    const crossed = i < from ? leading < middle : leading + source.height > middle;
+    const shift = crossed ? (i < from ? source.height : -source.height) : 0;
+    if (crossed) to += i < from ? -1 : 1;
+    item.row.style.setProperty("--offset", shift + "px");
+  }
+  readout.hidden = !inside;
+  if (inside && drag.to !== to) readout.textContent = to + 1 + " of " + items.length;
+  drag.to = inside ? to : null;
+  source.row.style.setProperty("--offset", offset + "px");
+  // Speed ramps up in the last 24px. Stop requesting frames at a limit.
+  const speed = inside ? Math.max(0, 24 - (box.bottom - y)) - Math.max(0, 24 - (y - box.top)) : 0;
+  const max = drag.maxScroll;
+  drag.speed =
+    (speed < 0 && stack.scrollTop > 0) || (speed > 0 && stack.scrollTop < max) ? speed / 48 : 0;
+  if (drag.speed && !drag.frame) {
+    drag.time = performance.now();
+    drag.frame = requestAnimationFrame(scrollEdge);
+  }
+}
+function scrollEdge(now) {
+  drag.frame = null;
+  if (!drag.speed) return;
+  const distance = drag.speed * Math.max(0, Math.min(50, now - drag.time));
+  drag.scroll = Math.min(drag.maxScroll, Math.max(0, drag.scroll + distance));
+  stack.scrollTop = drag.scroll;
+  previewDrag();
+}
+function trackDrag(e) {
+  if (e.pointerId !== drag?.id) return;
+  if (!drag.active) {
+    const dx = Math.abs(e.clientX - drag.startX),
+      dy = Math.abs(e.clientY - drag.startY);
+    if (Math.hypot(dx, dy) < drag.threshold) return;
+    if (dx > dy) return cancelDrag();
+    cancelTap();
+    drag.active = true;
+    drag.items[drag.from].row.dataset.lifted = "";
+    list.dataset.ordering = "";
+  }
+  drag.x = e.clientX;
+  drag.y = e.clientY;
+  previewDrag();
+}
+function finishDrag(save) {
+  if (!drag) return;
+  const { grip, id, items, from, to, frame, top, active } = drag;
+  drag = null;
+  // A browser may suppress the label click after a captured touch.
+  // Resolve a stationary grip tap once, using the original radio. Discard
+  // any delayed compatibility click, including one aimed at another row.
+  const tap = save && !active && contact?.id === id && stillHere(grip.closest("label"));
+  cancelTap();
+  cancelAnimationFrame(frame);
+  if (grip.hasPointerCapture(id)) grip.releasePointerCapture(id);
+  const source = items[from].row;
+  const drop = save && active && to !== null;
+  const before = drop && !instant.matches ? positions() : null;
+  readout.hidden = true;
+  delete source.dataset.held;
+  delete source.dataset.lifted;
+  delete list.dataset.ordering;
+  for (const { row } of items) row.style.removeProperty("--offset");
+  if (tap) source.querySelector("input").click();
+  else if (drop && from !== to) moveRow(from, to, { target: source, before });
+  else if (active) {
+    const scrolled = stack.scrollTop !== top;
+    stack.scrollTop = top;
+    if (before && !scrolled) render("", { before, target: source });
+  }
+}
+function cancelDrag() {
+  finishDrag(false);
+}
+stack.addEventListener("pointermove", trackDrag);
+stack.addEventListener("pointerup", (e) => {
+  trackDrag(e);
+  if (e.pointerId === drag?.id) finishDrag(true);
+});
+for (const type of ["pointercancel", "lostpointercapture"])
+  stack.addEventListener(type, (e) => {
+    if (e.pointerId === drag?.id) cancelDrag();
+  });
+stack.addEventListener("contextmenu", (e) => {
+  if (drag) e.preventDefault();
+});
+document.addEventListener(
+  "keydown",
+  (e) => {
+    if (!drag) return;
+    cancelDrag();
+    if (e.key === "Escape") e.preventDefault();
+  },
+  true,
+);
+document.addEventListener("visibilitychange", cancelDrag);
+window.addEventListener("resize", cancelDrag);
+window.addEventListener("blur", cancelDrag);
+
 list.addEventListener("focusin", (event) => {
   if (!event.target.matches(":focus-visible")) return;
   settle();
@@ -88,6 +240,7 @@ function keepVisible(row) {
   row.scrollIntoView({ block: "nearest", behavior: "instant" });
 }
 new ResizeObserver(() => {
+  cancelDrag();
   settle();
   keepVisible(list.querySelector("li:focus-within") ?? rows.get(state.selected));
 }).observe(stack);
@@ -101,7 +254,10 @@ function play(element, frames, token) {
     easing: style.getPropertyValue("--air-ease-out").trim(),
   });
   effects.add(effect);
-  effect.onfinish = () => effects.delete(effect);
+  effect.onfinish = () => {
+    effects.delete(effect);
+    if (!effects.size) clearLanding();
+  };
 }
 
 // A returning row or a removal message may share space with the moving
@@ -112,13 +268,17 @@ function reveal(element, crossing) {
   else play(element, [{ opacity: 0.65 }, { opacity: 1 }], "press");
 }
 
-function render(message = "") {
+function positions() {
+  return new Map([...list.children].map((row) => [row, row.getBoundingClientRect().top]));
+}
+function render(message = "", preview) {
+  cancelDrag();
   const { order, hidden, selected } = state;
-  const animate = message && !document.hidden && !instant.matches && list.animate;
+  const animate = (message || preview) && !document.hidden && !instant.matches && list.animate;
   const scroll = stack.scrollTop;
   // Sample visible positions first so a second command can turn a move around.
-  const before = new Map();
-  if (animate) for (const row of list.children) before.set(row, row.getBoundingClientRect().top);
+  const before = animate && (preview?.before ?? positions());
+  const focused = list.contains(document.activeElement) ? document.activeElement : null;
   settle();
   for (const [id, row] of rows) {
     const position = order.indexOf(id);
@@ -137,10 +297,12 @@ function render(message = "") {
     eye.title = (visible ? "Hide " : "Show ") + name(id);
   }
   if (paintedOrder !== order) {
+    if (focused?.isConnected && document.activeElement !== focused)
+      focused.focus({ preventScroll: true });
     cancelTap();
     for (const id of order) cover.prepend(document.getElementById(id));
     paintedOrder = order;
-    keepVisible(rows.get(selected));
+    keepVisible(preview?.target ?? rows.get(selected));
   }
   const shown = order.filter((id) => !hidden.includes(id));
   cover.setAttribute(
@@ -192,15 +354,26 @@ function render(message = "") {
       "popover",
     );
   }
+  if (preview && effects.size) {
+    landing = preview.target;
+    landing.dataset.landing = "";
+  }
   for (const row of list.children) if (!before.has(row)) reveal(row, crossing);
   if (changed && !notice.hidden) reveal(notice, crossing);
 }
 
-function commit(next, message, reverse) {
+function commit(next, message, reverse, preview) {
   past.push({ before: state, after: next, message, reverse });
   future.length = 0;
   state = next;
-  render(message);
+  render(message, preview);
+}
+function moveRow(from, to, preview) {
+  const order = [...state.order];
+  const [id] = order.splice(from, 1);
+  order.splice(to, 0, id);
+  const position = (n) => name(id) + " moved to position " + (n + 1) + " of " + order.length + ".";
+  commit({ ...state, order }, position(to), position(from), preview);
 }
 function edit(command) {
   if (document.getElementById(command).getAttribute("aria-disabled") === "true") return;
@@ -213,10 +386,10 @@ function edit(command) {
     return;
   }
   const { selected } = state;
-  const order = [...state.order];
-  const from = order.indexOf(selected);
-  order.splice(from, 1);
+  const from = state.order.indexOf(selected);
   if (command === "remove") {
+    const order = [...state.order];
+    order.splice(from, 1);
     commit(
       {
         ...state,
@@ -230,11 +403,7 @@ function edit(command) {
     $("#undo").focus({ preventScroll: true });
     return;
   }
-  const to = from + (command === "up" ? -1 : 1);
-  order.splice(to, 0, selected);
-  const position = (n) =>
-    name(selected) + " moved to position " + (n + 1) + " of " + order.length + ".";
-  commit({ ...state, order }, position(to), position(from));
+  moveRow(from, from + (command === "up" ? -1 : 1));
 }
 for (const button of document.querySelectorAll(".heading button,.order button")) {
   button.onclick = () => edit(button.id);

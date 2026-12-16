@@ -42,6 +42,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Align [keyboard focus](design/air/glass-web.md#keyboard-focus) with the visible glass. Check circular actions, touch targets, system colours and the selection mark during keyboard travel.
 - [x] Refine [layer rows](design/air/glass-web.md#layer-rows) and test the preview, visibility action, enlarged labels and a keyboard reorder during a touch.
 - [x] Study [table widths](design/air/glass-web.md#resizing-table-columns) with touch, pointer, keyboard and exact entry. Keep data intact when resizing and scrolling.
+- [x] Refine [direct layer moves](design/air/glass-motion.md#dragging-a-layer). Test edge scrolling, cancellation, selection and Undo with touch and mouse.
 - [ ] Verify displacement on Safari and installed mobile browsers. Measure frame times on devices across engines. Keep the CSS or solid surface wherever displacement fails.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.

@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 39 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 40 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -369,8 +369,9 @@ off around the exact value. The label, rail and hit area stay still.
   or confirmed progress increase 180ms along its rail. Follow the
   [interruption rules](glass-motion.md#feedback-inside-a-control) on new input.
 - **Reordering.** After Up or Down, [follow the selected row](glass-motion.md#following-an-item-through-an-edit)
-  into place over 180ms. Keep the commands within reach. Undo can reverse
-  a move at any point. Change the document and reading order immediately.
+  into place over 180ms. During a [direct drag](glass-motion.md#dragging-a-layer),
+  let the neighbours make room. Update document and reading order together
+  on release. Undo can reverse a move at any point.
 - **Stillness.** At rest, stop. Under reduced motion or forced colours,
   use the final shape immediately, including during an interrupted gesture.
   Never make movement the only way to understand a change.
@@ -627,7 +628,7 @@ the capture region, extraction boundaries, corrections and copied data intact.
 
 ### Layer rows
 
-[![Layers on a 390px phone in both themes. On the right each name has a miniature of its artwork. A short mark and a quiet rim identify Emblem.](../../docs/air/evidence/air-glass/rows.webp)](../../docs/air/evidence/air-glass/rows.mp4)
+[![On a 390px phone, the lifted Emblem reaches the first slot. On release the orange seal covers the edge of the lettering.](../../docs/air/evidence/air-glass/reorder.webp)](../../docs/air/evidence/air-glass/reorder.mp4)
 
 **Recognise the layer before touching it.** Show the actual lettering,
 shape or image beside its name. Keep the preview visible when the layer
@@ -638,10 +639,21 @@ leading edge of the selected row. Give that row a quiet, opaque face
 with a fine inner rim. Keep the other rows open. The inspector supplies
 the glass for the whole group. Leave artwork colours alone.
 
-The preview, name and space after it select the layer. The trailing 44px
-control toggles visibility independently. Both targets span the full row
-height. Inset keyboard focus around the active target. Keep the selected
-mark in place when focus moves to an eye.
+**Give the finger a place to lift.** Put a quiet six-dot grip just before
+the eye. Tap anywhere on the label, including the grip, to select. Drag
+only from the grip to reorder. The eye always controls visibility.
+Each action has the [full height of the row](glass-proportions.md#layer-row-sizes).
+Leave the rest of the row available for scrolling.
+
+[Watch Lettering move away and back](../../docs/air/evidence/air-glass/reorder.mp4).
+The blue mark stays with Emblem. The lifted row gets a little more
+shadow and its grip lights up. Show the proposed position above the hand.
+When Emblem reaches the first slot, look at the last letter on the
+postcard. The seal covers it only after release.
+
+Keep Up and Down available for the same move without dragging. Inset
+keyboard focus around the active target. Keep the selected mark in place
+when focus moves to an eye. Hide the grip on the last remaining row.
 
 [Watch a tap interrupted by a reorder](../../docs/air/evidence/air-glass/rows.mp4).
 Hold the eye beside Lettering and use the keyboard to move Emblem up.
