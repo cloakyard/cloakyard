@@ -1,5 +1,60 @@
 # Air refresh — validation evidence
 
+## Air Glass appearance
+
+Review 48 · 16 December 2026 · [Before and after](evidence/air-glass/guide-appearance.webp) ·
+[Glass and solid](evidence/air-glass/guide-finishes.webp) · [Rendering rules](../../design/air/glass-rendering.md#switching-between-glass-and-solid)
+
+On a light system, choosing dark appearance and solid surfaces in the
+guide used to open a light, transparent example. All six examples now
+start in the requested appearance. Explicit settings travel with the
+study when it opens. Automatic appearance still follows the system.
+The guide and the study keep separate controls and documents.
+
+### What to compare
+
+The phone plates use 390×844 Chromium windows at 2× with the same
+bundled image. The upper row of the first plate shows Framing checked,
+with the mixed parent and one third of the bar filled. The lower row
+shows the recovery example with keyboard focus on Close. Compare the
+gutter, title, thumbnail and Retry button. Only the exposed top of
+the attached sheet catches the light. Detached dialogs keep their rim.
+
+The [guide checks](evidence/air-glass/guide/verify.mjs) compare computed
+ink, theme button state, backdrop filters and allocated maps in the
+embedded document with the requested settings. They also check the
+sheet edge, return focus, selected tab and the size of the example
+after changing its finish. The privacy illustration stays opaque
+when the rest of the guide switches back to glass.
+
+- Reviewed Image review and Export recovery in both finishes and
+  appearances at 320×568, 390×844, 740×360, 820×1180, 1366×900 and
+  1600×960. The 48 combinations include narrow portrait and short
+  landscape layouts.
+- At the same six sizes, kept each of the 63 illustrations open at
+  100% and 200% text. Switched from light glass to light solid, dark
+  solid, dark glass and back. Across 3,024 changes, the illustrated
+  elements and selector buttons retained their exact CSS bounds.
+- Refreshed [all 21 families](evidence/air-glass/guide-controls.webp).
+  The eight opaque cases pictured used no filters or displacement maps.
+  The others used the panel lens or the CSS finish.
+- Checked 728 label samples over ten backgrounds and pressed actions
+  with the [editor test](evidence/air-glass/motion/verify-material.mjs).
+  The lowest contrast was 5.28:1. The [optical checks](evidence/air-glass/motion/verify-optics.mjs)
+  preserved the centre of the moving split at 1× and 2× in both themes.
+- Repeated the table and layer studies across 160 layouts each,
+  including keyboard, touch, cancellation and recovery.
+
+### Density mismatch
+
+In one emulated 2× phone the sandbox reported 1×. Both the displaced
+filter and plain CSS blur covered only the top left quarter of Image
+review. With matching scales the panel rendered across its full area.
+The study now compares the two ratios at launch and uses the opaque
+finish for a mismatched instance. Repeated with matching 1×, 2× and
+3× scales and the original mismatch. The check concerns these Linux
+Chromium examples. Physical iOS, Android and mobile Safari remain open.
+
 ## Air Glass control alignment
 
 Review 47 · 16 December 2026 · [All 21 families](evidence/air-glass/guide-controls.webp) ·

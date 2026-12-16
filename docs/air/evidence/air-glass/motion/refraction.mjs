@@ -91,6 +91,13 @@ function regular(filter, dark) {
 }
 
 export function refract(tools, { sliders = false } = {}) {
+  // A sandbox can report a different raster scale from its host. Even
+  // plain CSS blur may cover only part of the panel. Compare at launch,
+  // before painting a filter, and keep this study opaque on disagreement.
+  const page = document.documentElement;
+  const hostScale = Number(page.dataset.hostScale);
+  if (hostScale && Math.abs(hostScale - devicePixelRatio) > 0.001)
+    page.setAttribute("data-solid", "");
   // In the WebKitGTK and Firefox fixtures url() parses and computes, but
   // the backdrop passes through unchanged. Keep this study's enhancement
   // limited to the engine verified by the moving split. Local files and
@@ -110,6 +117,7 @@ export function refract(tools, { sliders = false } = {}) {
   const solid = matchMedia(
     "(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)",
   );
+  const opaque = () => solid.matches || page.hasAttribute("data-solid");
   const root = svg("svg", {
     "aria-hidden": true,
     style: "position:absolute;inset:0;width:0;height:0;pointer-events:none",
@@ -143,6 +151,7 @@ export function refract(tools, { sliders = false } = {}) {
   }
   function paint(layer) {
     const { tool } = layer;
+    if (opaque() || tool.classList.contains("solid")) return clear(layer);
     const panel = tool.classList.contains("raised");
     const face = getComputedStyle(tool, panel ? null : "::before");
     const w = parseFloat(face.width),
@@ -162,7 +171,6 @@ export function refract(tools, { sliders = false } = {}) {
     // Use the painted height, not the larger touch target. Skip unbounded
     // surfaces and enlarged groups that exceed the study's map budget.
     if (
-      solid.matches ||
       !tool.getClientRects().length ||
       !(radius >= 1) ||
       Math.round(w * scale) * Math.round(h * scale) > 160000 ||
@@ -288,13 +296,18 @@ export function refract(tools, { sliders = false } = {}) {
       frame = 0;
       for (const layer of layers) paint(layer);
       if (sliders) {
-        if (solid.matches) clear(thumb);
+        if (opaque()) clear(thumb);
         else install(thumb, 28, 22, 0, Math.min(devicePixelRatio, 2));
       }
     });
   }
   const observer = new ResizeObserver(refresh);
   for (const tool of tools) observer.observe(tool, { box: "border-box" });
+  // A solid illustration or the Solid toggle can change the material
+  // without resizing the panel. Release the previous lens in either case.
+  const material = new MutationObserver(refresh);
+  material.observe(page, { attributeFilter: ["data-solid"] });
+  for (const tool of tools) material.observe(tool, { attributeFilter: ["class"] });
   solid.addEventListener("change", refresh);
   window.addEventListener("resize", refresh);
   window.addEventListener("pageshow", refresh);

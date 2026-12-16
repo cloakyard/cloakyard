@@ -222,6 +222,76 @@ function inspect({ components, zoom, scale }) {
   }
   return issues;
 }
+
+// Compare what the renderer actually uses, including the painted pseudo
+// elements. A root theme attribute alone doesn't prove agreement.
+async function checkStudy(study, p, solid) {
+  const host = await p.evaluate(() => ({
+    ink: getComputedStyle(document.body).color,
+    dark: document.querySelector("#mode").ariaPressed,
+    scale: devicePixelRatio,
+  }));
+  const actual = await study.locator("body").evaluate(async (body) => {
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const surfaces = [...document.querySelectorAll(".raised, .glass")].filter(
+      (el) => el.getClientRects().length,
+    );
+    return {
+      ink: getComputedStyle(body).color,
+      dark: document.querySelector("#theme")?.ariaPressed,
+      scale: devicePixelRatio,
+      filters: surfaces.map(
+        (el) => getComputedStyle(el, el.matches(".glass") ? "::before" : null).backdropFilter,
+      ),
+      maps: document.querySelectorAll("feImage").length,
+    };
+  });
+  assert.equal(actual.ink, host.ink);
+  if (actual.dark !== undefined) assert.equal(actual.dark, host.dark);
+  assert(actual.filters.length > 0);
+  if (solid || Math.abs(actual.scale - host.scale) > 0.001) {
+    assert(
+      actual.filters.every((f) => f === "none"),
+      "Unfiltered opaque surfaces",
+    );
+    assert.equal(actual.maps, 0, "No displacement maps behind a solid surface");
+  } else
+    assert(
+      actual.filters.every((f) => f !== "none"),
+      "Glass at matching scale",
+    );
+}
+
+async function checkFinish(width, height, deviceScaleFactor) {
+  const p = await open(width, height, "dark", { deviceScaleFactor });
+  await p.click("#mode");
+  await p.locator("#surface[data-regular]").waitFor();
+  const box = await p.locator("#surface").boundingBox();
+  for (const solid of [true, false]) {
+    await p.click("#solid");
+    await p.locator("#surface[data-regular]").waitFor({ state: solid ? "detached" : "attached" });
+    assert.deepEqual(await p.locator("#surface").boundingBox(), box);
+    await p.click("#launch");
+    const study = p.frameLocator("#demo iframe");
+    await checkStudy(study, p, solid);
+    await study.locator("#theme").click();
+    assert.equal(await study.locator("#theme").getAttribute("aria-pressed"), "true");
+    await p.click("#return");
+    await p.locator("#demo iframe").waitFor({ state: "detached" });
+    assert.equal(await p.locator("#mode").getAttribute("aria-pressed"), "false");
+    assert.equal(await p.locator("#two").getAttribute("aria-selected"), "true");
+    assert.equal(await p.evaluate(() => document.activeElement.id), "launch");
+  }
+  // A privacy panel always stays opaque, even after returning to glass.
+  await p.evaluate(() => document.querySelector('#index [href="#privacy/1"]').click());
+  await p.locator("#surface.solid").waitFor();
+  await p.locator("feImage").waitFor({ state: "detached" });
+  assert.equal(
+    await p.locator("#surface").evaluate((el) => getComputedStyle(el).backdropFilter),
+    "none",
+  );
+  await p.close();
+}
 try {
   const contract = await readFile(
     new URL("../../../../../design/air/contract.md", import.meta.url),
@@ -369,8 +439,21 @@ try {
       const btn = p.locator("#extras").getByRole("button", { name, exact: true });
       await btn.click();
       const study = p.frameLocator("#demo iframe");
+      await checkStudy(study, p, true);
       await study.locator(trigger).first().click();
       await study.locator(result).first().waitFor({ state: "attached" });
+      if (name === "Editor") {
+        const sheet = study.locator("dialog[open] .raised");
+        assert.deepEqual(
+          await sheet.evaluate((el) => {
+            const style = getComputedStyle(el);
+            const insetCount = style.boxShadow.match(/inset/g)?.length ?? 0;
+            return [style.backdropFilter, style.backgroundImage, insetCount];
+          }),
+          ["none", "none", width <= 640 ? 1 : 2],
+          "Solid sheets light the exposed edge and detached dialogs keep their rim",
+        );
+      }
       await p.click("#return");
       await p.locator("#demo iframe").waitFor({ state: "detached" });
       assert(await btn.evaluate((b) => b === document.activeElement));
@@ -382,6 +465,13 @@ try {
     }
     await p.close();
   }
+  for (const [width, height, scale] of [
+    [390, 844, 2],
+    [820, 1180, 1],
+    [1366, 900, 1],
+    [1600, 960, 1],
+  ])
+    await checkFinish(width, height, scale);
   assert.deepEqual(errors, []);
   console.log(
     "Verified",

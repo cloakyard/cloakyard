@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 47 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 48 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -75,6 +75,17 @@ original size, metadata included and Preview on. The checkbox describes
 what the download will contain. The switch changes what the user sees now.
 Keep those meanings when the controls move into a sheet. The pictured
 values illustrate a draft. Preserve each product’s privacy defaults.
+
+**Keep the chosen appearance as the task opens.** Compare the curve
+above Close and follow its left edge down to the photo. Glass and solid
+share the same geometry. On a phone, the light stops where the sheet
+meets the screen. A detached panel catches light all the way around.
+
+[![Export recovery at phone scale. Glass and solid share the same field, focus contour and footer in light and dark appearances.](../../docs/air/evidence/air-glass/guide-finishes.webp)](glass-rendering.md#switching-between-glass-and-solid)
+
+[Before and after opening a study](../../docs/air/evidence/air-glass/guide-appearance.webp) ·
+[Try both finishes](glass-states.md#review-the-examples) ·
+[Appearance checks](../../docs/air/validation.md#air-glass-appearance)
 
 Give each tab or segment an equal share of its group. Leave 4px between targets.
 Use [the window’s control scale](glass-proportions.md#the-scale) for both.

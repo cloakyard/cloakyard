@@ -324,7 +324,16 @@ function launch(id) {
   iframe.setAttribute("sandbox", "allow-scripts allow-downloads");
   iframe.title = work[id][0] + " study";
   $("#demo-title").textContent = iframe.title;
-  iframe.srcdoc = studies[id].replaceAll("$ALPINE", artwork);
+  // Give the first paint the guide's explicit choices. Leave automatic
+  // appearance to the system and keep each example's changes local.
+  const page = studies[id].replaceAll("$ALPINE", artwork);
+  const theme = root.dataset.airTheme;
+  const settings = [
+    `data-host-scale="${devicePixelRatio}"`,
+    theme ? `data-air-theme="${theme === "dark" ? "dark" : "light"}"` : "",
+    root.hasAttribute("data-solid") ? "data-solid" : "",
+  ].filter(Boolean);
+  iframe.srcdoc = page.replace("<html ", `<html ${settings.join(" ")} `);
   demo.append(iframe);
   demo.showModal();
 }

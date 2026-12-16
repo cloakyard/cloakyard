@@ -78,6 +78,33 @@ and contact shadow sit over the rail. Blue travels from zero to the
 thumb. On a switch the whole track changes with the state. Preserve
 the 18px or 20px selection mark and a solid backing beneath keyboard focus.
 
+## Switching between glass and solid
+
+Carry the selected appearance into the next surface before drawing its
+controls. In the [guide](glass-states.md#review-the-examples), select
+dark appearance on a light system, then open Image review. The sky should
+keep its colour. Only the panel and controls change.
+
+[![The earlier study opened light. The revised image review and export sheet open in the selected dark appearance with either a glass or a solid backing.](../../docs/air/evidence/air-glass/guide-appearance.webp)](../../docs/air/evidence/air-glass/guide-finishes.webp)
+
+- **Solid panel.** Mix `surface` and `surface-soft` equally. Use
+  `surface` for the raised secondary button and `action` with
+  `on-action` for the decision. The tonal step separates the button
+  from the panel even when the picture is completely hidden.
+- **Edge.** Keep a 1px upper reflection, a quiet inset line and a
+  half-pixel outer shadow on a detached panel. A sheet attached to the
+  screen keeps just the upper reflection. Preserve the focus outline,
+  gutter and target when changing the finish.
+- **System preferences.** Reduced transparency and increased contrast
+  take precedence. Use the full `surface` colour and a clear boundary
+  immediately. Respect the system palette in forced colours. Reduced
+  motion alone keeps the chosen finish.
+- **Sampling.** Release unused maps on a solid surface. Compare the
+  embedded study’s pixel ratio with its host at launch. If they differ,
+  use the solid finish for that instance. In the [Chromium check](../../docs/air/validation.md#air-glass-appearance)
+  a plain backdrop blur also stopped partway across the panel. When
+  the ratios agree, use the usual shape, engine and map limits.
+
 ## A clearer edge
 
 Follow the cream stripe through **Exposure**, then look at the ends of the

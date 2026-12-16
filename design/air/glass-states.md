@@ -104,8 +104,16 @@ works offline. See the [test record](../../docs/air/validation.md#air-glass-comp
    layer and state tables below the example.
 4. For live interaction use **Try** where present, or choose one of
    **Interactive studies** at the bottom. Each opens a separate example
-   with its own controls and starting state. **Back to guide** returns
-   to the illustrated case. The examples use bundled artwork.
+   with its own controls and starting state. It opens in the guide’s
+   [chosen appearance](glass-rendering.md#switching-between-glass-and-solid).
+   A theme change inside a study stays local. **Back to guide** returns
+   focus to the opener and preserves the illustrated case. The examples
+   use bundled artwork.
+
+To compare the finishes, open **Export recovery** twice with dark
+appearance selected. Turn on **Solid surfaces** for the second visit.
+Check the top of the sheet, Close, Format and Retry against the
+[phone comparison](../../docs/air/evidence/air-glass/guide-finishes.webp).
 
 ### Reviews that cross components
 

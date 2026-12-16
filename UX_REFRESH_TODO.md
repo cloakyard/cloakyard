@@ -51,6 +51,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [ ] Verify displacement on Safari and installed mobile browsers. Measure frame times on devices across engines. Keep the CSS or solid surface wherever displacement fails.
 - [x] Align [sheet actions and titles](design/air/glass-proportions.md#corner-actions) with the content gutters. Check the same layout with one or two actions, unequal safe areas and 200% text.
 - [x] Compare [all 21 families at phone scale](docs/air/evidence/air-glass/guide-controls.webp) and check [control alignment](docs/air/validation.md#air-glass-control-alignment) across viewports. Measure visible field heights, touch areas, stacked selection and plain title gutters.
+- [x] Carry the selected [appearance and finish](design/air/glass-rendering.md#switching-between-glass-and-solid) into all six studies. Check the attached sheet edge, focus return and [density fallback](docs/air/validation.md#air-glass-appearance).
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.

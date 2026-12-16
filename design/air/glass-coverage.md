@@ -29,6 +29,11 @@ demonstrate input handling, cancellation and return focus.
    then switch to both ends. The face should fill one slot at rest.
    Check Up and Down in a column, both directions across a row and
    immediate settling with motion reduced. Repeat with forced colours.
+4. Choose the opposite appearance to the system. Open each working
+   example, then repeat with **Solid surfaces**. Compare [the same
+   fields and actions](glass-rendering.md#switching-between-glass-and-solid).
+   Return to the guide and check the selected tab and focus. On a
+   phone look for an unwanted line down either side of the sheet.
 
 [See the measurements and scope of the checks](../../docs/air/validation.md#air-glass-control-alignment).
 

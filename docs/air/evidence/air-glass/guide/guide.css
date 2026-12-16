@@ -237,22 +237,6 @@ body:has(dialog[open]) {
 .modal h2 {
   align-content: center;
 }
-#surface:where(.solid),
-:root[data-solid] #surface {
-  background: var(--air-surface);
-  backdrop-filter: none;
-  --floating-face: initial;
-  --glass-action: initial;
-  --panel-note: var(--muted);
-  --glow: inset 0 0 0 1px var(--edge);
-}
-#surface.solid::before,
-[data-solid] #surface::before {
-  content: none;
-}
-#surface.solid {
-  backdrop-filter: none;
-}
 #surface.resumed .corner::before {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

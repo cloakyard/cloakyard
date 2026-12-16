@@ -1720,6 +1720,50 @@ button.face.corner::before {
     transition: none !important;
   }
 }
+/* One opaque finish for reading surfaces, explicit Solid and fallbacks.
+   A neutral step separates the panel from the raised button. The thin
+   reflection is local paint and never samples the picture. */
+:root[data-solid],
+.raised.solid {
+  --floating-face: initial;
+  --glass-action: initial;
+  --track-wash: initial;
+  --resting-thumb: initial;
+  --active-track: initial;
+}
+:where([data-solid]) .glass::after,
+:where([data-solid]) .raised::before,
+:where(.raised).solid::before {
+  content: none;
+}
+:where([data-solid]) .glass::before,
+:where([data-solid]) .raised,
+:where(.raised).solid {
+  --panel-note: var(--air-ink-secondary);
+  --panel-rule: var(--air-line);
+  --glow:
+    inset 0 1px 1px light-dark(white, #ffffff38), inset 0 0 0 1px light-dark(#2334521f, #ffffff17),
+    0 0 0 0.5px #10182833;
+  background: var(--panel);
+  backdrop-filter: none;
+}
+@media (max-width: 640px) {
+  :where([data-solid]) dialog .raised {
+    /* The panel meets the window on three sides. Only light the top. */
+    background: var(--panel);
+    --glow: inset 0 1px 1px var(--glint);
+  }
+}
+[data-solid] .knob::before {
+  background: var(--solid);
+  transform: none;
+}
+[data-solid] [data-lifted] .selection::before {
+  --fill: var(--air-surface);
+}
+[data-solid] .selection:not(.selection-mark)::after {
+  content: none;
+}
 @media (prefers-reduced-motion: reduce),
   (prefers-reduced-transparency: reduce),
   (prefers-contrast: more),

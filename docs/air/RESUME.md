@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 48 carries the [chosen appearance](../../design/air/glass-rendering.md#switching-between-glass-and-solid)
+into all six working studies. Compare the [phone sheets](evidence/air-glass/guide-finishes.webp)
+and the [earlier behaviour](evidence/air-glass/guide-appearance.webp).
+Repeat the [appearance checks](validation.md#air-glass-appearance) when
+changing material, display density or the way a study opens. Production
+adoption still awaits approval.
+
 Review 47 brings the [guide and working studies](../../design/air/glass-states.md#review-the-examples)
 onto the same [field measurements](../../design/air/glass-proportions.md#fields-in-context).
 Compare [all 21 families at phone scale](evidence/air-glass/guide-controls.webp)

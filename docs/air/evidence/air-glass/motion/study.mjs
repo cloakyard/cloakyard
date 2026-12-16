@@ -109,15 +109,15 @@ compact.addEventListener("change", layout);
 const theme = $("#theme");
 const darkScheme = matchMedia("(prefers-color-scheme: dark)");
 function syncTheme() {
-  if (!document.documentElement.dataset.airTheme)
-    theme.setAttribute("aria-pressed", darkScheme.matches);
+  const override = document.documentElement.dataset.airTheme;
+  theme.setAttribute("aria-pressed", override ? override === "dark" : darkScheme.matches);
 }
 syncTheme();
 darkScheme.addEventListener("change", syncTheme);
 theme.onclick = () => {
   const dark = theme.getAttribute("aria-pressed") !== "true";
   document.documentElement.dataset.airTheme = dark ? "dark" : "light";
-  theme.setAttribute("aria-pressed", dark);
+  syncTheme();
 };
 
 // One contact owns the draft. A capture lost after release cannot undo it.
