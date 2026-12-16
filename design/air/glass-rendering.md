@@ -213,7 +213,10 @@ The [three corner actions](glass-proportions.md#corner-actions) share
 the same circular rim. Paint the face inside the target and centre the
 symbol over it. Leave the SVG transparent. Use a 2.2-unit round stroke
 in a 24-unit view box rendered at 20px. Keep the parent lens continuous
-beneath the buttons. [Check the rim on press and focus](../../docs/air/evidence/air-glass/corner-detail.webp).
+beneath the buttons. Derive the outer curve from the body gutter plus
+the 16px face radius. Use that same curve for the rim and displacement.
+Compare the [current spacing](../../docs/air/evidence/air-glass/header-spacing.webp)
+and the [earlier press and focus detail](../../docs/air/evidence/air-glass/corner-detail.webp).
 
 - **Panel.** Mix equal parts `surface` and `surface-soft`. The pictured
   detached panels take 8% colour from a 4 × 4 reduction of the illustration

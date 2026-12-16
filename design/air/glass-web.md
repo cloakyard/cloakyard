@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 45 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 46 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -11,7 +11,7 @@ enough to catch a moving ridge and the centre soft enough to read a value.
 
 [Dark appearance](../../docs/air/evidence/air-glass/liquid-night.webp) ·
 [Tablet](../../docs/air/evidence/air-glass/liquid-tablet.webp) ·
-[Phone](../../docs/air/evidence/air-glass/corner-phone.webp) ·
+[Phone](../../docs/air/evidence/air-glass/header-phone.webp) ·
 [Watch the glass move](../../docs/air/evidence/air-glass/liquid-pan.mp4)
 
 Follow the colour behind **Adjust** down to **Preview**. The entire
@@ -21,14 +21,20 @@ fields keep the minus sign as sharp as the digits. Reserve the stronger
 blue for a decision or an active value. **Vivid** and **Light** keep the
 same short mark and full-size targets.
 
-**Follow the curve around × and ✓.** Each 32px button shares a centre
-with the corner that holds it. This leaves 8px of glass around Cancel
-and Apply in Adjust and 10px around Close in Export. The buttons stay
-put at double text size. See [corner actions](glass-proportions.md#corner-actions)
-for the geometry used in the live study. Earlier material comparisons
-preserve their original headers.
+**Follow the edge of × down the page.** It lines up with the tabs
+in Adjust and the thumbnail in Export. Both titles sit over the centre
+of the content. The 32px circles have 16px of space around them in
+compact Adjust, 20px in a phone sheet and 24px in a floating dialog.
+Short windows use 16px. Each curve follows the visible face. Reset
+sits beside Preview in compact Adjust.
 
-[![A close look at Cancel, Apply and Close at rest, pressed and focused. Each circle follows its panel corner.](../../docs/air/evidence/air-glass/corner-detail.webp)](../../docs/air/evidence/air-glass/corner-actions.webp)
+[![Previous and revised phone headers. The buttons move in to meet the edges of the content and both titles are centred.](../../docs/air/evidence/air-glass/header-spacing.webp)](../../docs/air/evidence/air-glass/header-phone.webp)
+
+[Corner measurements](glass-proportions.md#corner-actions) ·
+[What we take from iOS](glass-proportions.md#what-we-take-from-ios) ·
+[Layout checks](../../docs/air/validation.md#air-glass-header-alignment)
+
+Earlier interaction and material comparisons preserve their original headers.
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
 [Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Table columns](#resizing-table-columns) · [Layer rows](#layer-rows) · [Layer commands](#layer-commands) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
@@ -114,7 +120,7 @@ or shared runtime is required.
 **Size the visible controls for the window and the targets for the hand.**
 Use [four control scales](glass-proportions.md#the-scale) across the family.
 In a 390×844 installed window, moving the values beside the sliders gives
-78px back to the photo. In standalone mode the extra height belongs to the
+76px back to the photo with the current header. In standalone mode the extra height belongs to the
 work. Keep tool positions clear of system gestures, respect safe insets and
 omit redundant install UI. [Review installed windows](glass-proportions.md#installed-windows).
 
@@ -250,8 +256,8 @@ and end of the form. The filename, quality and choices stay intact.
 ![Two 536×320 landscape views at 200% text. All five presets fit along the bottom. With Adjust open, the title gets its own line and the value stays with EV.](../../docs/air/evidence/air-glass/reflow.webp)
 
 In short landscape, keep the editor within the visible viewport as text
-grows. The presets stay in reach. When Adjust opens, its title can take a
-line of its own. If a reading needs another line, keep the number and unit
+grows. The presets stay in reach. When Adjust opens, keep the title
+between Cancel and Apply. If a reading needs another line, keep the number and unit
 together. Scroll only the settings between the fixed controls. On a tablet
 with room beside the image, widen the inspector before stacking rows.
 
@@ -754,7 +760,7 @@ the list is open, reposition it and keep the active option in view.
   on keyboard focus. Allow Escape and pointer travel to the hint. Put required
   instructions and actions in the interface itself.
 - **Modal.** Use the existing top layer or accessible primitive, named title,
-  [corner Close action](glass-proportions.md#corner-actions) and `scrim`.
+  [leading Close action](glass-proportions.md#corner-actions) and `scrim`.
   Use 24px body gutters, 20px on sheets and 16px on short screens.
   Prefer 576px width, up to
   1040px for a wide review. Keep the background inert. Contain focus, start

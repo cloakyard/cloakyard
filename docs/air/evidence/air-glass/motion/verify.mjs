@@ -808,11 +808,17 @@ async function checkResize(p) {
     ["discard", 768, 720, "cancel"],
     ["cancel", 768, 499, "discard"],
     ["accept", 768, 500, "apply"],
+    ["reset", 390, 844, "reset"],
+    ["reset", 820, 1180, "reset"],
   ]) {
     await p.focus("#" + button);
     await resize(width, height);
     assert.equal(await p.evaluate(() => document.activeElement.id), next);
     assert.equal(await p.inputValue("#Exposure"), draft);
+    if (button === "reset") {
+      const parent = width < 768 ? ".utilities" : ".heading";
+      assert(await p.isVisible("#panel " + parent + " #reset"));
+    }
   }
   for (const [width, height] of [
     [320, 480],

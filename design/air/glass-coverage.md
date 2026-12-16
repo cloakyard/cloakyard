@@ -333,10 +333,12 @@ Repeat in both themes.
 - On a laptop, press Apply and move outside without releasing. The contact
   shadow should recover immediately. Check that the baseline stays put.
 - Compare [Cancel, Apply and Close](glass-proportions.md#corner-actions).
-  The three faces are 32px across. On a phone measure 8px of space to
-  the edge of Adjust and 10px to the edge of Export. Repeat on a tablet
-  and laptop with the centred dialog. Check the top and side insets
-  again after enlarging text, changing direction and pressing each icon.
+  Check the edges of the 32px faces against the tab strip and file
+  preview. Expect 16px of clear space in compact Adjust, 20px on a
+  phone sheet, 24px on a floating dialog and 16px on short screens.
+  The title stays centred over the body with one or two actions. Check
+  the first line against the symbols at double text size. Repeat with
+  right-to-left text, unequal safe insets and each icon pressed.
   Tap above the painted circle, inside the 48px or 44px target.
 
 ### Numeric entry and recovery
@@ -422,8 +424,8 @@ and the ring around its new face.
 
 | Space available   | What to check                                                                                                                                                                                                          |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Short landscape   | From 536px wide, keep the side panel and Export visible together. Check both sides of 1024px. At 536×320 with 44px on the left, 22px on the right and 21px below, the 284px panel must show Preview and both readings. |
-| Bottom panel      | Reserve at least 40% of the editor for the image. Check 290px at 320×568 and 298px at 390×844. Keep the value beside the slider when the label fits above both. In shorter windows scroll within the settings.         |
+| Short landscape   | From 536px wide, keep the side panel and Export visible together. Check both sides of 1024px. At 536×320 with 44px on the left, 22px on the right and 21px below, the 286px panel must show Preview and both readings. |
+| Bottom panel      | Reserve at least 40% of the editor for the image. Check 292px at 320×568 and 300px at 390×844. Keep the value beside the slider when the label fits above both. In shorter windows scroll within the settings.         |
 | Tablet and laptop | Below 588px high, allow for the 464px touch panel, header and safe insets. Tighten the gaps and pair each field with its track. At 200% text, wrap the presets before they reach the inspector.                        |
 | Enlarged fields   | Resize with Contrast, Preview or Quality focused. Reveal the group when it fits and the individual field otherwise. In the 320×320 sheet, short action labels can share a line while longer ones can stack.            |
 

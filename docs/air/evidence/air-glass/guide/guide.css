@@ -228,20 +228,21 @@ body:has(dialog[open]) {
   position: relative;
   isolation: isolate;
   gap: 14px;
-  padding: 22px 24px 24px;
+  padding-bottom: 24px;
   width: 100%;
   font-variant-numeric: tabular-nums;
 }
-#surface.modal {
+#surface:not(:has(.corner)) {
+  padding: 22px 24px 24px;
+}
+#surface.modal:not(:has(.corner)) {
   --corner-radius: var(--glass-radius-dialog);
-  --corner-target: 44px;
-  padding-top: 4px;
+}
+#surface.modal {
   gap: 12px;
 }
 .modal h2 {
   align-content: center;
-  min-height: 44px;
-  padding-right: 38px;
 }
 #surface:where(.solid),
 :root[data-solid] #surface {
@@ -781,8 +782,11 @@ iframe {
     padding: 24px 14px;
   }
   #surface {
-    padding: 18px 16px;
+    padding-bottom: 18px;
     gap: 10px;
+  }
+  #surface:not(:has(.corner)) {
+    padding: 18px 16px;
   }
   #surface.modal {
     gap: 10px;
@@ -863,6 +867,8 @@ iframe {
   #surface.modal {
     border-radius: var(--corner-radius) var(--corner-radius) 0 0;
     box-shadow: inset 0 1px 1px var(--glint);
+  }
+  #surface.modal:not(:has(.corner)) {
     padding-inline: 20px;
   }
   #surface.modal::before {

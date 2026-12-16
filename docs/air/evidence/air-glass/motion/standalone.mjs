@@ -173,9 +173,8 @@ async function inspect(app) {
           const surface = rect("[data-air-surface]");
           const close = rect("#close");
           check(
-            close.top + close.height / 2 - surface.top === s.dialog &&
-              surface.right - close.right + close.width / 2 ===
-                Math.max(s.dialog, (width <= 640 ? i.right : 0) + close.width / 2),
+            close.top + close.height / 2 - surface.top === s.exportGutter + s.cornerFace / 2 &&
+              close.left + (close.width - s.cornerFace) / 2 === rect("#thumb").left,
             "close centre",
           );
           checkLabel("#download");

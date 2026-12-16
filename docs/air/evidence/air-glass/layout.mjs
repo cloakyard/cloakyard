@@ -16,7 +16,6 @@ export const radii = Object.freeze({
   check: 5,
   row: 10,
   field: 14,
-  row: 10,
   popup: 18,
   panel: 24,
   dialog: 26,
@@ -57,10 +56,15 @@ export const sizes = {
 // A narrow split window and a landscape phone use the compact editor.
 export function controlScale(width, height, coarse) {
   const short = height < 500;
+  const base = {
+    ...sizes,
+    exportGutter: short ? 16 : width <= 640 ? 20 : 24,
+    panelGutter: 16,
+  };
   if (width >= 768 && !short) {
-    if (!coarse) return { ...sizes, name: "Pointer" };
+    if (!coarse) return { ...base, name: "Pointer" };
     return {
-      ...sizes,
+      ...base,
       name: "Touch",
       title: 20,
       bar: 44,
@@ -72,7 +76,7 @@ export function controlScale(width, height, coarse) {
   }
   const tight = width <= 360 || short;
   return {
-    ...sizes,
+    ...base,
     name: tight ? "Small or short" : "Compact",
     title: 18,
     bar: tight ? 36 : 40,
@@ -112,22 +116,34 @@ export function exportLayout(
   const short = height < 500;
   const available = width - left - right;
   const w = sheet ? width : Math.min(576, available - 48);
-  const pad = short ? 16 : sheet ? 20 : 24;
-  const start = sheet ? Math.max(pad, left) : pad;
-  const end = w - (sheet ? Math.max(pad, right) : pad);
+  const scale = controlScale(width, height, coarse);
+  const pad = scale.exportGutter;
+  const halo = (sizes.touch - sizes.cornerFace) / 2;
+  const radius = pad + sizes.cornerFace / 2;
+  const start = sheet ? Math.max(pad, left + halo) : pad;
+  const end = w - (sheet ? Math.max(pad, right + halo) : pad);
   const span = end - start;
   const columns = !large && (!sheet || (short && span >= 400));
   const gap = short ? 16 : 24;
   const fieldWidth = columns ? Math.floor((span - gap) / 2) : span;
   const fieldX = end - fieldWidth;
-  const scale = controlScale(width, height, coarse);
   const touchSize = scale.name !== "Pointer";
   const target = touchSize ? sizes.touch : sizes.normal;
   const unitHeight = large ? 64 : target;
   const valueHeight = large ? 64 : touchSize ? sizes.touch : sizes.dense;
   const constrained = viewHeight < 240;
   // Leave two title lines next to the dismiss target at double text size.
-  const header = large ? (span < 352 ? 134 : 88) : constrained ? 52 : short ? 56 : sheet ? 64 : 76;
+  const header = large
+    ? span < 352
+      ? 134
+      : 88
+    : constrained
+      ? radius + sizes.touch / 2
+      : short
+        ? 56
+        : sheet
+          ? 68
+          : 76;
   const actionHeight = large ? 64 : touchSize ? sizes.compactAction : sizes.normal;
   const stacked = large && span < 416;
   const footer =
@@ -172,13 +188,8 @@ export function exportLayout(
     stacked,
     target,
     frame: rect(x, y, w, h + (sheet && !keyboard ? bottom : 0)),
-    titleY: large ? header / 2 : sizes.dialog,
-    dismiss: rect(
-      w - Math.max(sizes.dialog + sizes.touch / 2, sheet ? right + sizes.touch : 0),
-      sizes.dialog - sizes.touch / 2,
-      sizes.touch,
-      sizes.touch,
-    ),
+    radius,
+    dismiss: rect(start - halo, pad - halo, sizes.touch, sizes.touch),
     viewport: rect(start, header, span, viewportHeight),
     bodyHeight,
     preview: rect(start, header, previewWidth, previewHeight),

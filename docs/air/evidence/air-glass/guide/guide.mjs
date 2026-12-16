@@ -55,6 +55,12 @@ grid(
 );
 grid("Outer corners", ["Shape", "Radius (px)", "Use"], radii, $("#dimensions"));
 grid(
+  "Circular header actions · first matching row",
+  ["Surface", "Gutter", "Radius", "Target", "Actions"],
+  headers,
+  $("#dimensions"),
+);
+grid(
   "One lens per surface",
   ["Surface", "Light", "Dark", "Colour source"],
   materials,

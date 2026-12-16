@@ -54,7 +54,8 @@ export function measureType({ roles, plans }) {
       }
       if (width === 320 && !large && coarse)
         report.presets.push({ stack, warm: fit("Warm", "action", 42, 20) });
-      fit("Export image", "title", dismiss.x - viewport.x - 12, viewport.y - 12, true);
+      const reserved = dismiss.x + dismiss.w - viewport.x + 4;
+      fit("Export image", "title", viewport.w - 2 * reserved, viewport.y - 12, true);
       const infoWidth = plan.inline ? preview.w : format.w - preview.w - 12;
       const nameHeight = (large ? 32 : 16) * roles.body.size * roles.body.leading;
       fit("Alpine lake", "body", infoWidth, nameHeight, false);

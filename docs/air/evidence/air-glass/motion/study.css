@@ -1169,51 +1169,75 @@ dialog:has(#picker:not([hidden])) > * {
 #panel[data-compact] .compact {
   display: flex;
 }
-/* The surface owns the curve. Text can reflow without moving either centre. */
+/* Align the visible circles to the content. Keep their extra hit area
+   inside the safe inset and reserve equal space either side of the title. */
 #panel[data-compact] {
   --corner-target: 48px;
-  --corner-space: calc(var(--corner-radius) + var(--corner-target) / 2 + 4px - 16px);
-  padding-block-start: 0;
+  --gutter: 16px;
 }
-#panel[data-compact] .heading {
-  gap: 4px;
-  padding-inline: var(--corner-space);
-  margin-bottom: var(--header-gap, 6px);
+#panel[data-compact] .utilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
 }
-#panel[data-compact] #heading {
-  margin-inline-start: 4px;
+#panel[data-compact] #preview {
+  width: auto;
+  max-width: 100%;
+  margin-inline-start: auto;
 }
 #panel[data-compact] #reset {
   min-width: 44px;
-  padding-inline: 4px;
+  padding-inline: 0;
+  justify-content: start;
   max-width: 100%;
-}
-dialog .raised.export {
-  --corner-target: 44px;
-  padding-block-start: calc(var(--corner-radius) - var(--corner-target) / 2);
-}
-.export .heading {
-  padding-inline-end: var(--corner-target);
-  margin-bottom: var(--header-gap, 12px);
-}
-#panel[data-compact] .heading,
-.export .heading {
-  min-height: var(--corner-target);
-  flex: none;
   overflow-wrap: anywhere;
 }
-button.face.corner {
-  --corner-offset: calc(var(--corner-radius) - var(--corner-target) / 2);
+dialog .raised.export,
+.raised.modal:has(.corner) {
+  --corner-target: 44px;
+  --gutter: 24px;
+}
+#panel[data-compact],
+dialog .raised.export,
+.raised.modal:has(.corner) {
   --corner-face: 32px;
+  --halo: calc((var(--corner-target) - var(--corner-face)) / 2);
+  --corner-radius: calc(var(--gutter) + var(--corner-face) / 2);
+  --corner-space: calc(var(--corner-face) + var(--halo) + 4px);
+  padding-block-start: calc(var(--gutter) - var(--halo));
+  padding-left: max(var(--gutter), var(--safe-action-left, 0px) + var(--halo));
+  padding-right: max(var(--gutter), var(--safe-action-right, 0px) + var(--halo));
+}
+#panel[data-compact] .heading,
+.export .heading,
+.raised.modal:has(.corner) h2 {
+  /* Keep the first line on the icon axis as the text grows. */
+  margin-block-start: min(0px, (var(--corner-target) - var(--title) * 1.25) / 2);
+  min-height: var(--corner-target);
+  flex: none;
+  justify-content: center;
+  text-align: center;
+  padding-inline: var(--corner-space);
+  overflow-wrap: anywhere;
+}
+.export .heading {
+  margin-bottom: var(--header-gap, 6px);
+}
+button.face.corner {
   position: absolute;
-  inset-block-start: var(--corner-offset);
-  inset-inline-end: max(var(--corner-offset), var(--corner-safe, 0px));
+  inset-block-start: calc(var(--gutter) - var(--halo));
+  inset-inline-start: max(var(--gutter) - var(--halo), var(--safe-action-left, 0px));
   width: var(--corner-target);
   height: var(--corner-target);
 }
-#discard {
-  inset-inline-start: var(--corner-offset);
-  inset-inline-end: auto;
+button.face.corner:dir(rtl) {
+  inset-inline-start: max(var(--gutter) - var(--halo), var(--safe-action-right, 0px));
+}
+#accept {
+  inset-inline-start: auto;
+  inset-inline-end: calc(var(--gutter) - var(--halo));
 }
 button.face.corner::before {
   inset: calc((var(--corner-target) - var(--corner-face)) / 2);
@@ -1334,7 +1358,6 @@ button.face.corner::before {
 }
 @media (width < 768px) and (height < 568px) {
   #panel {
-    --header-gap: 4px;
     padding-block: 4px;
   }
 }
@@ -1358,7 +1381,6 @@ button.face.corner::before {
     width: var(--panel-width);
     max-height: calc(100% - var(--top) - var(--bottom));
     --editor-panel-offset: translateX(12px);
-    --header-gap: 4px;
     padding: 4px 16px;
   }
   main:has(#panel:not([hidden])) header {
@@ -1370,6 +1392,9 @@ button.face.corner::before {
   }
   #panel .tools {
     padding-block-start: 2px;
+  }
+  #panel .control {
+    margin-top: 3px;
   }
 }
 @media (width >= 768px) and (500px <= height < 588px) {
@@ -1406,12 +1431,12 @@ button.face.corner::before {
   }
 }
 @media (max-width: 640px) {
-  dialog .export {
-    --header-gap: 4px;
-    --corner-safe: var(--safe-right);
-  }
-  dialog .export:dir(rtl) {
-    --corner-safe: var(--safe-left);
+  dialog .raised.export,
+  .raised.modal:has(.corner) {
+    --gutter: 20px;
+    --header-gap: 2px;
+    --safe-action-left: var(--safe-left);
+    --safe-action-right: var(--safe-right);
   }
   dialog .raised {
     width: 100%;
@@ -1437,8 +1462,10 @@ button.face.corner::before {
   :root {
     --gap: 12px;
   }
-  dialog .export {
-    --header-gap: 2px;
+  dialog .raised.export,
+  .raised.modal:has(.corner) {
+    --gutter: 16px;
+    --header-gap: 0px;
   }
   dialog .raised {
     padding: 6px 16px 12px;
@@ -1498,6 +1525,7 @@ button.face.corner::before {
     @media (max-height: 499px) {
       .options {
         column-gap: 16px;
+        padding-bottom: 4px;
       }
       .file img {
         max-width: 168px;
@@ -1531,19 +1559,6 @@ button.face.corner::before {
   }
 }
 @container controls (width < 14rem) {
-  #panel[data-compact] .heading {
-    padding-inline: 0;
-  }
-  #panel[data-compact] #heading {
-    flex-basis: 100%;
-    margin-inline: var(--corner-space);
-    text-align: center;
-    align-content: center;
-    min-height: var(--corner-target);
-  }
-  #panel[data-compact] #reset {
-    margin-inline: auto;
-  }
   @media (width >= 536px) and (height < 500px) {
     #panel .row {
       row-gap: 4px;

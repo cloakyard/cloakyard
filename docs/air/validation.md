@@ -1,5 +1,53 @@
 # Air refresh — validation evidence
 
+## Air Glass header alignment
+
+Review 46 · 16 December 2026 · [Previous and revised](evidence/air-glass/header-spacing.webp) ·
+[Full phone layouts](evidence/air-glass/header-phone.webp) · [Enlarged text](evidence/air-glass/typography.webp)
+
+The previous circles shared the corner centres but extended past the
+body by 8px in Adjust and 10px on the Export sheet. The new [header
+rule](../../design/air/glass-proportions.md#corner-actions) uses the
+gutter to place each face and derive the exposed corner. Close leads,
+the first title line sits level with the symbols and the body supplies
+the centre line. Compact Adjust puts Reset beside Preview.
+
+| Window | Surface | Face inset | Centre from top | Body alignment |
+| --- | --- | ---: | ---: | --- |
+| 390×844 | Adjust | 16px | 32px | Both ends of the tab strip |
+| 390×844 | Export | 20px | 36px | Thumbnail |
+| 536×320 | Export with a 44px left safe area | 50px left, 16px top | 32px | Thumbnail with the full target clear of the cutout |
+| 820×1180 and 1280×800 | Export | 24px | 40px | Outer edge of the preview column |
+
+The comparison uses the same 390×844 browser at 2× density. At normal
+text, Adjust grew from 298 to 300px. In the 536×320 safe area test,
+the first revision put 2px of the form below the fold. Reducing bottom
+padding in the short two-column body restored the full row. The touch
+targets remain 48px in compact Adjust and 44px in Export.
+
+- The [corner checks](evidence/air-glass/motion/corners.mjs) passed 100
+  layouts. They compare actual body bounds, title centre, first line,
+  glyph, face, hit area and curve, including mirrored and asymmetric
+  layouts. The [editor](evidence/air-glass/motion/verify.mjs) passed
+  168 text cases, 56 control checks and 868 viewport, input and scale
+  combinations. Reset kept focus and the draft across compact and wide
+  layouts for touch and pointer.
+- The [installed study](evidence/air-glass/motion/standalone.mjs) passed
+  62 Chromium layouts. The [focus check](evidence/air-glass/motion/verify-focus.mjs)
+  checked 200 outlines with 176 captures. The [component guide](#air-glass-component-guide)
+  passed all 5,040 illustrations and its six embedded studies.
+- The layout check covered 136 cases at 17 sizes. Replaying the pinned
+  Glassloom shaders changed the six reference plates showing Export.
+  The other nine reproduced byte for byte.
+
+The [iOS comparison](../../design/air/glass-proportions.md#what-we-take-from-ios)
+used published copies of Apple’s [Sheets guidance](https://github.com/realmaitreal/Human-Interface-Guidelines/blob/main/Components/Presentation/Sheets.md)
+and WWDC25 transcripts for [the design system](https://github.com/akash-sisodia/WWDC-Transcripts-2000-2026/blob/main/wwdc2025/356.en.txt)
+and [Landmarks](https://github.com/akash-sisodia/WWDC-Transcripts-2000-2026/blob/main/wwdc2025/323.en.txt).
+Direct access to Apple’s site was unavailable. The measurements are
+from the web study in Linux Chromium. Physical iOS devices, Safari
+and installed mobile apps still need review. Shipping Air is unchanged.
+
 ## Air Glass component guide
 
 Review 45 · 16 December 2026 · [Desktop](evidence/air-glass/guide-desktop.webp) ·
@@ -45,7 +93,7 @@ The previous 390×844 Adjust panel placed Cancel and Apply 32px and
 they moved down to 79px. Export placed Close 42px from the end on
 that phone and 46px on the laptop.
 
-The [new geometry](../../design/air/glass-proportions.md#corner-actions)
+The geometry at this checkpoint, superseded by [review 46](#air-glass-header-alignment),
 centres the 32px faces 24px from both edges in Adjust and 26px in
 Export. A sheet moves Close inward when a safe inset reaches the target.
 The comparison uses the same 390px browser at 2× density. The detail

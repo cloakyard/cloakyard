@@ -49,6 +49,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Align [Cancel, Apply and Close](design/air/glass-proportions.md#corner-actions) with the panel and dialog curves. Check mirrored headers, enlarged text, safe areas, press and keyboard focus.
 - [x] Compare [63 states across the 21 component families](design/air/glass-states.md). Check the offline guide at both text sizes and open each of its six working studies.
 - [ ] Verify displacement on Safari and installed mobile browsers. Measure frame times on devices across engines. Keep the CSS or solid surface wherever displacement fails.
+- [x] Align [sheet actions and titles](design/air/glass-proportions.md#corner-actions) with the content gutters. Check the same layout with one or two actions, unequal safe areas and 200% text.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.

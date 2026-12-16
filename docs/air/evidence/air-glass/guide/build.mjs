@@ -20,7 +20,7 @@ const html = read("guide.html")
   )
   .replace("/* modules */", () =>
     [
-      "const {components,type,scale,timing,profiles,radii,materials,levels,priorities}=" +
+      "const {components,type,scale,timing,profiles,radii,headers,materials,levels,priorities}=" +
         json(data) +
         "; const studies=" +
         json(studies) +

@@ -744,17 +744,16 @@ try {
           await button(x + w - half, lastY, half, h, true, held === "primary");
           label(verb, x + w - half / 2, lastY + h / 2, "action", colors["on-action"]);
         }
-        async function raised(x, y, w, h, role) {
+        async function raised(
+          x,
+          y,
+          w,
+          h,
+          role,
+          radius = role === "menu" ? sizes.popup : sizes[role],
+        ) {
           // Contact and diffuse shadows from the Air elevation table.
-          const draw = await edge(
-            x,
-            y,
-            w,
-            h,
-            role === "menu" ? sizes.popup : sizes[role],
-            panel,
-            role,
-          );
+          const draw = await edge(x, y, w, h, radius, panel, role);
           const shadows = {
             panel: [
               [2, 6, "#18223404", "#00000012"],
@@ -935,18 +934,11 @@ try {
           const lines = name.split("\n");
           const lineHeight = sizes.title * textScale * roles.title.leading;
           for (const [i, line] of lines.entries())
-            label(
-              line,
-              x,
-              cy + (i - (lines.length - 1) / 2) * lineHeight,
-              "title",
-              colors.ink,
-              "left",
-            );
-          const { dialog: closeY, cornerFace: face } = sizes;
-          await button(closeX - face / 2, closeY - face / 2, face, face);
+            label(line, x, cy + i * lineHeight, "title", colors.ink, "center");
+          const { cornerFace: face } = sizes;
+          await button(closeX - face / 2, cy - face / 2, face, face);
           for (const s of [-1, 1])
-            rule(closeX - 6, closeY + s * 6, closeX + 6, closeY - s * 6, colors.ink, 1.8);
+            rule(closeX - 6, cy + s * 6, closeX + 6, cy - s * 6, colors.ink, 1.8);
         }
         return {
           verifyPair,
@@ -1128,9 +1120,10 @@ try {
           ctx.drawImage(art, -168, 0, 816, 544);
           box(0, 0, 480, 544, 0, colors.scrim);
           ctx.translate(48, 32);
-          await raised(0, 0, 384, 480, "dialog");
+          const radius = 24 + sizes.cornerFace / 2;
+          await raised(0, 0, 384, 480, "dialog", radius);
           const left = (text, x, y, role = "label") => label(text, x, y, role, colors.ink, "left");
-          await dialogTitle("Export options", 24, sizes.dialog, 384 - sizes.dialog);
+          await dialogTitle("Export options", 192, radius, radius);
           left("File name", 24, 88);
           well(24, 106, 336, 40);
           left("Alpine lake", 38, 126, "body");
@@ -1203,11 +1196,18 @@ try {
         );
         box(0, 0, width, height, 0, colors.scrim);
         ctx.translate(frame.x, frame.y);
-        await raised(0, 0, frame.w, frame.h + (plan.sheet ? sizes.dialog : 0), "dialog");
+        await raised(
+          0,
+          0,
+          frame.w,
+          frame.h + (plan.sheet ? plan.radius : 0),
+          "dialog",
+          plan.radius,
+        );
         await dialogTitle(
           enlarged ? "Export\nimage" : "Export image",
-          viewport.x,
-          plan.titleY,
+          viewport.x + viewport.w / 2,
+          plan.radius,
           plan.dismiss.x + plan.dismiss.w / 2,
         );
         ctx.save();

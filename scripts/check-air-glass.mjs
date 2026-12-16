@@ -56,6 +56,22 @@ const scales = [
   controlScale(768, 1024, true),
   controlScale(1280, 720, false),
 ];
+const compact = scales[1];
+const headerSizes = [
+  [compact.panelGutter, compact.compactAction],
+  [controlScale(568, 320, true).exportGutter, compact.touch],
+  [compact.exportGutter, compact.touch],
+  [scales[3].exportGutter, scales[3].touch],
+];
+assert.deepEqual(
+  guide.headers.map((row) => row.slice(1, 4)),
+  headerSizes.map(([gutter, hit]) => [
+    `${gutter}px`,
+    `${gutter + compact.cornerFace / 2}px`,
+    `${hit}×${hit}px`,
+  ]),
+  "Match the header table to the study and renderer",
+);
 const dimensions = {
   "Tool group": (s) => s.bar,
   "Selected face": (s) => s.segment,
@@ -256,11 +272,14 @@ for (const [width, height] of profiles) {
         "Footer occluded",
       );
       check(dismiss.w === 44 && dismiss.h === 44, "Incorrect dismiss target");
-      const safeEnd = needsSheet ? (inset?.right ?? 0) : 0;
+      const gutter = height < 500 ? 16 : needsSheet ? 20 : 24;
+      const halo = (dismiss.w - plan.scale.cornerFace) / 2;
       check(
-        dismiss.y + dismiss.h / 2 === radii.dialog &&
-          frame.w - dismiss.x - dismiss.w / 2 === Math.max(radii.dialog, safeEnd + dismiss.w / 2),
-        "Dismiss action misses its corner or safe inset",
+        plan.radius === gutter + plan.scale.cornerFace / 2 &&
+          dismiss.y + dismiss.h / 2 === plan.radius &&
+          dismiss.x === Math.max(gutter - halo, needsSheet ? (inset?.left ?? 0) : 0) &&
+          dismiss.x + halo === viewport.x,
+        "Dismiss action misses its corner, body or safe inset",
       );
       const body = [plan.format, plan.quality, plan.slider, plan.metadata, plan.toggle];
       const fixed = [dismiss, cancel, download];

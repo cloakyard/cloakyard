@@ -50,7 +50,8 @@ async function inspect(s) {
       expect(y * scale - offset, target, selector + " y" + index);
     }
   }
-  function cornerAction(selector, radius, target, start = false, safe = 0) {
+  function cornerAction(selector, gutter, target, start = false, safe = 0) {
+    const radius = gutter + s.cornerFace / 2;
     const button = $(selector);
     const surface = button.closest(".raised").getBoundingClientRect();
     const hit = button.getBoundingClientRect();
@@ -65,6 +66,19 @@ async function inspect(s) {
       selector + " side",
     );
     expect(y - surface.top, radius, selector + " top");
+    // Check real content, so changes to the body can't silently break the header.
+    const dialog = selector === "#close";
+    const body = $(dialog ? ".export .file" : ".segments").getBoundingClientRect();
+    const fields = dialog ? $("#settings").getBoundingClientRect() : body;
+    const title = $(dialog ? "#title" : "#heading").getBoundingClientRect();
+    expect(left ? x - body.left : body.right - x, s.cornerFace / 2, selector + " body");
+    expect(
+      (title.left + title.right) / 2,
+      (Math.min(body.left, fields.left) + Math.max(body.right, fields.right)) / 2,
+      selector + " title",
+    );
+    const line = parseFloat(getComputedStyle($(dialog ? "#title" : "#heading")).lineHeight);
+    expect(title.top + line / 2, y, selector + " first line");
     for (const axis of ["width", "height"]) {
       expect(hit[axis], target, selector + " target " + axis);
       expect(parseFloat(face[axis]), s.cornerFace, selector + " face " + axis);
@@ -127,13 +141,13 @@ async function inspect(s) {
     await wait();
     group(".segments");
     corners(".segments .selection", "full", "::before");
-    corners("#panel", s.panel);
+    corners("#panel", s.applyFace ? s.panelGutter + s.cornerFace / 2 : s.panel);
     if (s.applyFace) {
       const heading = $("#panel .heading");
       for (const dir of ["ltr", "rtl"]) {
         heading.dir = dir;
-        cornerAction("#discard", s.panel, s.compactAction, true);
-        cornerAction("#accept", s.panel, s.compactAction);
+        cornerAction("#discard", s.panelGutter, s.compactAction, true);
+        cornerAction("#accept", s.panelGutter, s.compactAction);
       }
       heading.removeAttribute("dir");
     } else corners("#apply", "full", "::before");
@@ -151,15 +165,16 @@ async function inspect(s) {
     $("#preview").click();
     $("#adjust").click();
     $("#open").click();
-    corners("[data-air-surface]", innerWidth <= 640 ? [s.dialog, s.dialog, 0, 0] : s.dialog);
+    const radius = s.exportGutter + s.cornerFace / 2;
+    corners("[data-air-surface]", innerWidth <= 640 ? [radius, radius, 0, 0] : radius);
     const modal = $("[data-air-surface]");
     for (const dir of ["ltr", "rtl"]) {
       modal.dir = dir;
-      cornerAction("#close", s.dialog, s.touch);
+      cornerAction("#close", s.exportGutter, s.touch, true);
       if (innerWidth <= 640) {
         modal.style.setProperty("--safe-left", "44px");
         modal.style.setProperty("--safe-right", "22px");
-        cornerAction("#close", s.dialog, s.touch, false, dir === "rtl" ? 44 : 22);
+        cornerAction("#close", s.exportGutter, s.touch, true, dir === "rtl" ? 22 : 44);
         modal.style.removeProperty("--safe-left");
         modal.style.removeProperty("--safe-right");
       }

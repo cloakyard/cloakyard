@@ -629,7 +629,9 @@ The first check compares the inspector, sheet, dialog and picker to the
 The [corner checks](../../docs/air/evidence/air-glass/motion/corners.mjs)
 measure the painted radii and compare each tab and preset with its highlight.
 For [corner actions](glass-proportions.md#corner-actions), check the
-centres of the symbol, face and target against the panel curve. During a
+centres of the symbol, face and target against the panel curve. Check
+that the first title line stays level with the symbols as the text
+grows. Keep Reset focused when it moves beside Preview. During a
 press let only the face colour and shadow change. Move the pointer away
 and check that the resting light returns without triggering the action.
 The motion check pauses an active transition, reverses it and verifies the

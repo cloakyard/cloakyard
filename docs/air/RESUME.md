@@ -12,17 +12,21 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 46 aligns [header actions](../../design/air/glass-proportions.md#corner-actions)
+with the body gutters. Compare the [two layouts](evidence/air-glass/header-spacing.webp)
+and the [complete phone views](evidence/air-glass/header-phone.webp).
+Repeat the [alignment checks](validation.md#air-glass-header-alignment)
+when changing padding, radii, action order or title size. Use these
+measurements for new work. Production adoption still awaits approval.
+
 Review 45 adds the [component guide](../../design/air/glass-states.md)
 and [offline studies](../../design/air/glass-states.md#review-the-examples).
 Use the [verification record](validation.md#air-glass-component-guide) to
 distinguish the illustrated cases from tested interactions. Keep the
 shared tables as the source when adding a family or adjusting a rule.
 
-Review 44 aligns [Cancel, Apply and Close](../../design/air/glass-proportions.md#corner-actions)
-with their enclosing curves. Compare the [headers](evidence/air-glass/corner-actions.webp)
-and [focus rings](evidence/air-glass/corner-detail.webp). Repeat the
-[corner checks](validation.md#air-glass-corner-actions) after changing
-modal or inspector geometry. Production adoption still awaits approval.
+Review 44 records the [earlier corner placement](validation.md#air-glass-corner-actions)
+and [focus rings](evidence/air-glass/corner-detail.webp).
 
 Review 43 sets the [current glass finish](../../design/air/glass-rendering.md#one-lens-per-surface).
 Watch the [same pan before and after](evidence/air-glass/liquid-pan.mp4).

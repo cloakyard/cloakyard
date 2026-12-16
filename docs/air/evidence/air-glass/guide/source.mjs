@@ -98,6 +98,7 @@ export function guideData() {
     scale: table("glass-proportions", "Small or short", "Visible part"),
     profiles: table("glass-proportions", "When to use it", "Profile"),
     radii: table("glass-proportions", "Radius (px)", "Shape"),
+    headers: table("glass-proportions", "Gutter", "Surface"),
     materials: table("glass-rendering", "Light", "Surface"),
     levels: table("glass-layers", "Level", "CSS token"),
     priorities: table("glass-states", "Behaviour", "Decision"),

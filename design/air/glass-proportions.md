@@ -5,9 +5,10 @@
 Use the [component guide](glass-states.md) to compare each family with
 the sizes below. **Keep the photo in view.** Compare the same 390×844 installed window
 at the same scale. On the right, each value sits beside its slider. The
-Adjust panel uses 298px instead of 376px. The tools above it have a
-40px visible edge and still respond across 44px. For updated header
-geometry see [Corner actions](#corner-actions).
+earlier compact panel used 298px. The [current layout](#corner-actions)
+uses 300px, leaving 76px more of the image visible than the original
+376px panel. The tools above it have a 40px visible edge and respond
+across 44px.
 
 ![Earlier and revised Adjust panels in a 390×844 standalone Chromium window. The new panel reveals more of the lake and mountains.](../../docs/air/evidence/air-glass/mobile-sizing.webp)
 
@@ -99,7 +100,7 @@ on both axes. Its touch area and baseline are unchanged.
 
 ![The same phone field and tabs in light and dark, enlarged. The refined number field has round corners and the selected tab has a matching inset on all sides.](../../docs/air/evidence/air-glass/corners.png)
 
-Use one set of outer radii for all [four sizes](#the-scale), appearances
+Use these base radii across all [four sizes](#the-scale), appearances
 and states. Limit the radius to half the shorter painted dimension. A
 focused, pressed or invalid field keeps the same outer silhouette.
 
@@ -109,11 +110,13 @@ focused, pressed or invalid field keeps the same outer silhouette.
 | Row    |          10 | List highlight, chip, option and thumbnail frame.            |
 | Field  |          14 | Text, search, select, numeric, date and multiline wells.     |
 | Popup  |          18 | Menu, tooltip, popover or compact notice.                    |
-| Panel  |          24 | Detached inspector, card, drop zone and wrapped group.       |
-| Dialog |          26 | Floating modal or the two exposed corners of a bottom sheet. |
+| Panel  |          24 | Plain inspector, card, drop zone and wrapped group.       |
+| Dialog |          26 | Modal or sheet without circular header actions. |
 
 - **Flush edges.** Keep attached rails and full-bleed surfaces square.
-  A bottom sheet reads `26, 26, 0, 0` clockwise from the top left.
+  A bottom sheet reads `R, R, 0, 0` clockwise from the top left.
+  For a [header with circular actions](#corner-actions), derive the
+  exposed radius from the body gutter and the face instead.
   A full-screen dialog is square on every side.
 - **Full rounds.** Cap a standalone button, selected tab, single-line
   strip, slider rail, switch or progress track at half its short side.
@@ -131,30 +134,68 @@ focused, pressed or invalid field keeps the same outer silhouette.
 
 ### Corner actions
 
-Centre the **×** and **✓** on the curves that contain them. With a
-32px circle, the clear space around the arc is the surface radius
-minus 16px. The top, diagonal and side gaps should look identical.
-Measure from the visible edge of the surface, excluding its shadow.
+**Line the glass up with the content.** Drop a vertical line from the
+outer edge of ×. It should touch the first tab group or thumbnail.
+The far side of ✓ should meet the opposite edge of the group. Centre
+the title over the body, including when Close is the only icon. The
+first line shares the horizontal centre of both symbols.
 
-| Surface | Centre from top and nearest side | Clear gap | Target | Position |
+| Surface | Gutter | Radius | Target | Actions |
 | --- | ---: | ---: | ---: | --- |
-| Compact Adjust panel | 24px | 8px | 48×48px | Cancel at start, Apply at end |
-| Modal or bottom sheet | 26px | 10px | 44×44px | Close at end |
+| Compact Adjust | 16px | 32px | 48×48px | Cancel at start, Apply at end |
+| Export below 500px high | 16px | 32px | 44×44px | Close at start |
+| Export sheet up to 640px wide | 20px | 36px | 44×44px | Close at start |
+| Floating Export | 24px | 40px | 44×44px | Close at start |
 
-![Earlier and revised headers on a phone. Both panel actions now follow the corners, including when the text doubles.](../../docs/air/evidence/air-glass/corner-actions.webp)
+Use the first matching row. These are CSS pixels for web. At 390px
+wide, Adjust has a 358px panel with a 326px tab group. Relative to the
+panel, the circles span 16–48px and 310–342px. The title sits at 179px.
+For Export the sheet spans all 390px. Close starts at 20px, directly
+above the thumbnail. The title sits at 195px.
 
-- Give both symbols a 20px box, the same rounded stroke and the same
-  glass rim. Use neutral glass for Cancel or Close and blue for Apply.
-  Name each action for assistive technology. Use words for destructive
-  actions and decisions whose outcome a checkmark cannot convey.
-- Reserve the targets before wrapping the title. Move Reset to its
-  own row when needed. Keep the buttons fixed while the body scrolls.
-  Mirror start and end for right-to-left text. Keep the whole target
-  inside the safe area if a cutout reaches the sheet.
-- Leave a 3px gap and a 2px focus ring around the painted circle.
-  The ring clears the panel edge by 3px and the dialog edge by 5px.
-  Press changes the tone and shadow while the centre stays fixed.
-  On a square full-screen header follow the safe toolbar gutters.
+![The same phone before and after aligning the visible circles with the body.](../../docs/air/evidence/air-glass/header-spacing.webp)
+
+- **Shape.** Start with the body gutter. Add half the 32px face to get
+  the outer radius and the button centre from the top and nearest side.
+  The gap stays even around the arc. Measure from the painted edges.
+  Subtract half the target to position its invisible bounds. Give each
+  glyph a 20px box and the [same rim and stroke](glass-rendering.md#panels-and-button-faces).
+- **Title.** Reserve the same width at each end, even with one action.
+  Inside each gutter, allow the face, the extra 6px or 8px of hit area
+  and 4px clearance. Let longer titles wrap downwards. Keep the symbols
+  fixed. Put Reset beside Preview in compact Adjust. Let the pair wrap
+  in reading order. With labelled footer actions, keep the plain
+  inspector heading and Reset together.
+- **Safe area.** Mirror start and end for right-to-left text. On an
+  attached sheet use the larger of the gutter and each side’s safe
+  inset plus 6px. Shift that body edge and its action together. Centre
+  the title between the adjusted edges. Keep the top gap and curve fixed.
+  Floating surfaces already sit inside the safe area. Apply it once.
+- **Focus.** Leave 3px clear around the painted circle, then a 2px
+  focus ring. That leaves at least 11px of glass to the surface edge.
+  Keep the whole target reachable during scroll and enlargement. On
+  press change the tone and shadow without displacing the symbol.
+  Name each action for assistive technology.
+
+#### What we take from iOS
+
+Apple’s [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)
+guidance places Cancel at the leading edge of a single-view sheet and
+Done at the trailing edge when present. In [Get to know the new design
+system](https://developer.apple.com/videos/play/wwdc2025/356/), Apple
+shows how shapes nest around a common centre and describes a separate
+tinted checkmark for Done. In Air Glass, use neutral × and blue ✓ for
+a reversible adjustment. Keep **Download** named below the Export
+settings. A tick would leave the file operation unclear. Use explicit
+verbs for destructive decisions.
+
+In Apple’s [Landmarks example](https://developer.apple.com/videos/play/wwdc2025/323/),
+the collection sheet floats inset at partial height and becomes opaque
+as it expands to the screen edges. Adapt that distinction to the web.
+Let the small Adjust panel float over the artwork. Keep an attached
+Export sheet continuous through the bottom safe area. Square the
+attached corners and use a solid surface for full-screen reading.
+The centred title, spacing and radii here are Air Glass decisions.
 
 ### Table grips
 
@@ -250,9 +291,9 @@ name and one activation path.
 - Let the background reach the edges. Keep controls clear of all four
   safe insets. At each edge use the larger of the gutter and the inset.
   Avoid duplicate status bars, home indicators and install prompts.
-- Anchor Adjust above the bottom inset. At 320×568 the panel uses 290px.
+- Anchor Adjust above the bottom inset. At 320×568 the panel uses 292px.
   Below 500px high, move it beside the image when at least 536px wide.
-  At 536×320 it uses 284px of height. In tighter spaces scroll the settings
+  At 536×320 it uses 286px of height. In tighter spaces scroll the settings
   with completion actions in reach. Preserve the draft, focus and selected
   item during rotation, split view changes and keyboard appearance.
 - Validate the [installed window](../../docs/air/evidence/air-glass/motion/standalone.mjs)
@@ -297,7 +338,7 @@ repeated parts wherever the control appears.
 | Switch                           | Checkbox row            | Full round                       | Keep the label baseline and 12px minimum gap. Hold the track fixed through off, drag, on and reversal.                                         |
 | Slider / numeric entry           | Precision input         | Full round and Field             | Centre the rail in a 40 or 44px target. Keep the thumb, signed origin and unit clear at both limits.                                           |
 | Navigation / tool rail           | Segmented choices       | Flush or Full round              | Share the selection mark and icon scale across tabs, tools and bottom navigation. Keep overflow controls reachable.                            |
-| Dialog / sheet                   | Form inside it          | Dialog with flush attached edges | Preserve field widths where possible. Stack competing settings before shrinking them. Leave one whole row between fixed actions and heading.   |
+| Dialog / sheet                   | Form inside it          | Dialog with flush attached edges | Align the circle edges with the fields and centre the title over both columns. Leave one whole row between fixed actions and heading.   |
 | Popover / context menu / tooltip | Trigger                 | Popup and Row                    | Use full option rows with aligned icons, checks and shortcuts. A tooltip sizes to its text and supplies no competing target.                   |
 | Notices / toast / progress       | Field and slider        | Popup and Full round             | Use the 8 or 10px measured bar, a stable count and normal actions. Keep Retry or Stop separate from the readout.                               |
 | Lists / layers / history         | Check and icon rows     | Row                              | Let previews share the name’s target. Keep visibility and reorder controls independent. A history scrubber uses the slider scale.               |

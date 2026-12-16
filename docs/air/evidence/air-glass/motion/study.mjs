@@ -61,6 +61,13 @@ function layout() {
   const small = compact.matches;
   // Change the visible controls and transfer focus in the same layout pass.
   panel.toggleAttribute("data-compact", small);
+  // Keep one Reset and its keyboard order in the visible layout.
+  const reset = $("#reset");
+  const before = $(small ? "#preview" : "#accept");
+  if (reset.nextElementSibling !== before) {
+    before.before(reset);
+    if (focused === reset) reset.focus();
+  }
   $("#adjust").setAttribute("aria-expanded", adjusting);
   showPanel(adjusting);
   showDock(!small || !adjusting);
@@ -83,7 +90,9 @@ function adjust(open, apply = false) {
   if (open) {
     setPreview(true);
     syncLevels();
-    $("#reset").focus({ preventScroll: true });
+    $(compact.matches ? '.segments [aria-selected="true"]' : "#reset").focus({
+      preventScroll: true,
+    });
   }
   render();
 }
