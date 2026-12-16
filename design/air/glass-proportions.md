@@ -169,19 +169,39 @@ the postcard and two complete rows remain visible.
 
 ### Layer menu fit
 
-![Two views of the same 536×320 landscape phone. The menu fits beside Layers at default size. At 200% text it moves below the addressed row and scrolls to show the last focused command.](../../docs/air/evidence/air-glass/commands-zoom.webp)
+[![Two 536×320 windows at 200% text. Above, scrolling to Remove hides the target name. Below, Emblem and all four commands fit beside the inspector.](../../docs/air/evidence/air-glass/command-fit.webp)](../../docs/air/evidence/air-glass/command-fit.mp4)
+
+[Watch the same keys in both menus](../../docs/air/evidence/air-glass/command-fit.mp4).
+The earlier menu above loses the name when focus reaches Remove.
+The revised menu below keeps Emblem visible in both places. The text
+size is identical.
 
 Use the [command menu](glass-web.md#layer-commands) at 18rem where
 it fits. Keep the 18px outer radius, 8px padding and 10px row corners.
 The 32×24px preview identifies the layer without taking an action slot.
 Keep actions at least 44px tall on touch and 40px on a wide fine pointer.
 
-Allow 8px beside the inspector and at least 16px at the viewport edges.
-In this example, 12.5rem beside the panel is enough for the short labels.
-If that space is unavailable, clear the whole panel above when possible.
-Otherwise place the menu on the roomier side of the row or More button.
-Measure again when text grows, even if the window has stayed the same
-size. Keep the active command and its entire focus ring visible.
+Allow 8px beside the inspector and at least 16px inside the viewport.
+Respect larger safe insets. In the study, the three names and their
+previews fit in a column at least 184px wide at 200% text. Check the
+actual names and translations before using that width in a product.
+Centre a taller menu vertically on the inspector within the safe area.
+
+Below 10rem of menu width, use **To front**, **To back**, **Hide** or
+**Show**, and **Remove**. Keep the full accessible names. When the space
+beside or above the inspector is less than 10rem tall, reduce vertical
+padding from 8px to 6px. At 320×568 this lets the whole menu sit above
+the inspector with the same enlarged type.
+
+![A 320×320 split window at 200% text. Home shows the two order commands and End shows Hide and Remove. Emblem stays in the same place.](../../docs/air/evidence/air-glass/command-scroll.webp)
+
+When neither position fits, use the roomier side of the row or More
+button. Separate the fixed heading from the scrolling actions with a
+hairline. If less than 4rem of height remains, use 4px vertical padding
+and retain the minimum hit area. Remeasure on text enlargement and
+window changes. Keep the active command and its entire inset focus
+ring visible. Draw the system colour outline inside the menu so it
+leaves the same width for names.
 
 ## Installed windows
 

@@ -390,11 +390,22 @@ on the name or thumbnail. Leave scrolling and pinch zoom available.
   Shift+F10 on the row to open the same menu. From More, use Enter,
   Space or an arrow. Preserve typeahead, arrows, Home and End. Tell
   unavailable commands apart with explanatory text.
+- **Search.** Match both the [short label](glass-proportions.md#layer-menu-fit)
+  and the full accessible name. Typing “To back” or “Send to back”
+  moves focus to the same action. A space within the search continues
+  the phrase. Space alone runs the focused command.
 - **Close.** Escape and outside taps dismiss without editing. Restore
   focus to the source. Tab dismisses and continues navigation. Keep
   the area underneath protected through the 160ms exit. If the layer
   is removed, focus Undo. Reduced motion and forced colours settle
   immediately.
+
+Glassloom’s [web row menu](https://github.com/cloakyard/glassloom/blob/83fa57977fc97868a07fbcea7384c2116bd3c670/ports/web/row-input.mjs)
+checks whether the row actually moved when a scroll event arrives
+after opening. Air Glass lets a visible source follow a resize. If the
+row centre leaves the list, close the menu. Check the layer identity
+again before activation. A replaced row or a list that moved under
+the finger must never receive the original press.
 
 ### Moving a column divider
 

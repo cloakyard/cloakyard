@@ -1,5 +1,46 @@
 # Air refresh — validation evidence
 
+## Air Glass menu fit
+
+Review 42 · 16 December 2026 · [Before and after](evidence/air-glass/command-fit.webp) ·
+[Keyboard comparison](evidence/air-glass/command-fit.mp4) · [Split window](evidence/air-glass/command-scroll.webp)
+
+Glassloom `dev` at [`83fa579`](https://github.com/cloakyard/glassloom/tree/83fa57977fc97868a07fbcea7384c2116bd3c670)
+fits [row menus](https://github.com/cloakyard/glassloom/blob/83fa57977fc97868a07fbcea7384c2116bd3c670/ports/web/layout.css)
+within the dynamic viewport and checks the anchor on a delayed scroll.
+The [web proposal](../../design/air/glass-proportions.md#layer-menu-fit)
+keeps Air’s 16px minimum edge clearance and fixes the preview and layer
+name above the commands. The glass and copy shaders matched review 41.
+All 15 reference images reproduced byte for byte.
+
+At 536×320 with 200% text, the earlier 504×116px menu hid the name
+when focus reached Remove. The revised 212×277px menu shows the name
+and all four commands beside the inspector. At 320×568 the menu fits
+above it. At 320×320 the Emblem menu gives the commands a 109px scroll
+area below the 51px heading. The full names remain available for
+keyboard search and in the accessibility tree.
+
+With simulated safe areas of 44px on each side and 21px below, the
+568×320 window leaves a 184px column. The system colour border initially
+wrapped the last letter of Lettering onto a second line. An inset
+outline preserves the whole name and all four actions. At 536×320
+with the same insets the menu moves below Emblem. The focused action
+fits inside a single scrolling row.
+
+The [browser checks](evidence/air-glass/motion/verify-layers.mjs) opened
+More and all three row menus in 160 layouts in Linux Chromium 156.
+The matrix covers 20 window sizes, both themes, mouse and touch, and
+100% and 200% text. The checks follow focus through every command.
+The replay also covers a scroll during a press, a delayed scroll after
+opening, loss of the source row, a replaced identifier and Space within
+and outside a search. Typing “To back” initially ran the first move at
+the space. The corrected search leaves history untouched.
+
+The 60fps comparison samples the same scripted keys in both studies,
+with review 41 above review 42. It does not measure device frame times.
+Safari, physical touch and screen reader announcements remain unverified.
+Production Air 1.11.4 is unchanged.
+
 ## Air Glass layer commands
 
 Review 41 · 16 December 2026 · [Context and selection](evidence/air-glass/commands.webp) ·

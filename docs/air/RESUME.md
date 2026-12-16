@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 42 refines [layer menu fit](../../design/air/glass-proportions.md#layer-menu-fit)
+at 200% text. Compare [the same keystrokes before and after](evidence/air-glass/command-fit.mp4)
+and [Home and End in a split window](evidence/air-glass/command-scroll.webp).
+Repeat the [menu checks](validation.md#air-glass-menu-fit) when changing
+labels, scrolling or focus. Production controls still await approval.
+
 Review 41 adds [layer commands](../../design/air/glass-web.md#layer-commands)
 to the inspector study. Compare [release over Remove](evidence/air-glass/commands.mp4)
 with the [landscape window](evidence/air-glass/commands-zoom.webp).

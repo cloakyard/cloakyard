@@ -113,26 +113,28 @@
     <div id="commands" popover="manual">
       <div id="layer-menu" role="menu" aria-labelledby="layer-name" data-air-surface>
         <div id="layer-name" role="presentation"></div>
-        <button role="menuitem" tabindex="-1" data-command="front">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 4h16M12 20V8m-6 6 6-6 6 6" />
-          </svg>
-          Bring to front
-        </button>
-        <button role="menuitem" tabindex="-1" data-command="back">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 20h16M12 4v12m-6-6 6 6 6-6" />
-          </svg>
-          Send to back
-        </button>
-        <button role="menuitem" tabindex="-1" data-command="visibility"></button>
-        <div role="separator"></div>
-        <button role="menuitem" tabindex="-1" data-command="remove">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
-          </svg>
-          Remove layer
-        </button>
+        <div id="command-items" role="presentation">
+          <button role="menuitem" tabindex="-1" data-command="front">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h16M12 20V8m-6 6 6-6 6 6" />
+            </svg>
+            <span>Bring to front</span>
+          </button>
+          <button role="menuitem" tabindex="-1" data-command="back">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20h16M12 4v12m-6-6 6 6 6-6" />
+            </svg>
+            <span>Send to back</span>
+          </button>
+          <button role="menuitem" tabindex="-1" data-command="visibility"></button>
+          <div role="separator"></div>
+          <button role="menuitem" tabindex="-1" data-command="remove">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+            </svg>
+            <span>Remove layer</span>
+          </button>
+        </div>
       </div>
     </div>
     <template id="item">

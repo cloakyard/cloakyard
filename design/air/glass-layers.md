@@ -123,6 +123,12 @@ postcard visible without a dimmer. Hold a transparent pointer target
 behind the menu until dismissal finishes. A tap over an underlying
 command dismisses the menu once. Require another tap to run that command.
 
+Within the menu, keep the [layer name and preview](glass-proportions.md#layer-menu-fit)
+above the scrolling list of actions. Give the list its own scroll area
+and contain travel at both ends. Moving through commands leaves the
+underlying inspector in place. If the source row scrolls out of reach,
+dismiss the menu and focus More without scrolling the row back.
+
 ## When layers change
 
 - **Opening.** Close unrelated hints, menus and drag previews first. Make

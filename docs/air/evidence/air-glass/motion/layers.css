@@ -318,17 +318,26 @@
 }
 #layer-menu {
   position: absolute;
+  display: flex;
+  flex-direction: column;
   width: 18rem;
   padding: calc(var(--glass-radius-popup) - var(--glass-radius-row));
   background: linear-gradient(var(--panel), var(--air-surface));
   border-radius: var(--glass-radius-popup);
   box-shadow: var(--glow), var(--air-shadow-menu);
-  overscroll-behavior: contain;
-  overflow: auto;
   overflow-wrap: anywhere;
-  scrollbar-width: thin;
   user-select: none;
   transform-origin: right top;
+}
+#command-items {
+  position: relative;
+  min-height: 0;
+  overscroll-behavior: contain;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#layer-menu[data-overflow] #layer-name {
+  box-shadow: inset 0 -1px var(--air-line);
 }
 #layer-menu[data-placement="above"] {
   transform-origin: right bottom;
@@ -346,6 +355,7 @@
   padding: 8px 12px;
 }
 #layer-name {
+  flex: none;
   font-size: var(--air-text-label);
   color: var(--air-ink-secondary);
   font-weight: 500;
@@ -363,6 +373,19 @@
 }
 #layer-menu button:focus-visible {
   outline: 2px solid var(--air-accent);
+}
+/* Keep the heading and four touch actions in a short landscape window.
+   The small profile removes padding, never text size or hit area. */
+#layer-menu[data-compact] :is(#layer-name, button) {
+  padding-block: 6px;
+}
+/* In a single-row scroll area, leave room for both edges of the ring. */
+#layer-menu[data-tight] :is(#layer-name, button) {
+  padding-block: 4px;
+}
+#layer-menu[data-short] :is(#layer-name, button) {
+  gap: 8px;
+  padding-inline: 8px;
 }
 #layer-menu button:is(:focus-visible, :active):not([aria-disabled="true"]) {
   background: var(--air-surface-hover);
@@ -389,13 +412,21 @@
   background: var(--air-line);
   margin: 4px 12px;
 }
+#layer-menu[data-compact] [role="separator"] {
+  margin-block: 2px;
+}
 #layer-menu [data-command="remove"] {
   color: var(--air-danger);
 }
 @media (forced-colors: active) {
   #layer-menu {
     background: Canvas;
-    border: 1px solid CanvasText;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  #layer-menu [role="separator"],
+  #layer-menu[data-overflow] #layer-name {
+    border-bottom: 1px solid CanvasText;
   }
   #layer-menu button[aria-disabled="true"] {
     color: GrayText;

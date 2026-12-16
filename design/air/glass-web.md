@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 41 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 42 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -676,11 +676,16 @@ The menu stays open. Only a fresh tap can run a command. Hide Lettering
 and press Undo. Check the word on the postcard and the independent eye
 in the list. The selected layer stays the same throughout.
 
-Use a solid centre, the popup rim and a single divider above removal.
+Use a solid centre, the popup rim and a divider above removal.
 Replace unavailable moves with their reason, such as **Already at front**.
 Leave the rows quiet on touch. When a keyboard takes over, show the
-inset focus ring on the active command. See the [gesture rules](glass-motion.md#holding-a-layer)
-and [short window comparison](glass-proportions.md#layer-menu-fit).
+inset focus ring on the active command.
+
+**Keep the target in sight all the way to Remove.** In the
+[landscape comparison](glass-proportions.md#layer-menu-fit), the menu
+fits beside Layers even at 200% text. In a smaller split window, keep
+the preview and name still while the commands scroll. Preserve text
+size and the full touch target. See the [gesture rules](glass-motion.md#holding-a-layer).
 
 ### Popups, menus and modals
 

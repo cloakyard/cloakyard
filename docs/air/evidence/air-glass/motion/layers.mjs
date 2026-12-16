@@ -482,6 +482,7 @@ for (const id of state.order) {
 // rows. Hold the layer ID separately from the current selection.
 const overlay = $("#commands"),
   menu = $("#layer-menu"),
+  commands = $("#command-items"),
   more = $("#more");
 const items = [...menu.querySelectorAll("[role=menuitem]")];
 let context,
@@ -495,6 +496,7 @@ const popup = createPresenceMotion(overlay, "popover", () => {
 
 function placeMenu() {
   if (!context || menu.inert) return;
+  context.scroll = stack.scrollTop;
   const box = context.anchor.getBoundingClientRect();
   const style = getComputedStyle(overlay);
   const left = parseFloat(style.paddingLeft),
@@ -503,37 +505,57 @@ function placeMenu() {
   const bottom = overlay.clientHeight - parseFloat(style.paddingBottom);
   const panel = $(".layers .raised").getBoundingClientRect();
   const sideWidth = panel.left - 8 - left;
-  const beside =
-    sideWidth >= 12.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  // Leave space for the 32px preview and the longest layer name at 200%.
+  const beside = sideWidth >= Math.max(184, 5.75 * rem);
   menu.style.maxWidth = (beside ? sideWidth : right - left) + "px";
   const width = menu.offsetWidth;
+  const short = width < 10 * rem;
+  menu.toggleAttribute("data-short", short);
+  for (const item of items) {
+    const text = short ? item.dataset.short : item.getAttribute("aria-label");
+    const label = item.querySelector("span");
+    if (label.textContent !== text) label.textContent = text;
+  }
+  // Tighten the padding before letting the menu cover the inspector.
+  const abovePanel = panel.top - top - 8;
+  menu.toggleAttribute("data-compact", (beside ? bottom - top : abovePanel) < 10 * rem);
+  // Only the commands scroll. The header always identifies their target.
+  const natural = menu.offsetHeight - commands.clientHeight + commands.scrollHeight;
   // Clear the whole panel when space allows. Otherwise keep at least
   // the addressed row in view and scroll only the menu.
-  const clear = panel.top - top - 8 >= menu.scrollHeight;
+  const clear = abovePanel >= natural;
   const edge = clear ? panel.top : box.top;
   const above = edge - 8 - top,
     below = bottom - box.bottom - 8;
-  const up = above >= menu.scrollHeight || above > below;
+  const up = above >= natural || above > below;
   const space = beside ? bottom - top : Math.max(above, below);
+  menu.toggleAttribute("data-tight", space < 4 * rem);
   menu.style.maxHeight = space + "px";
   menu.dataset.placement = beside ? "beside" : up ? "above" : "below";
   const x = beside
     ? Math.max(left, panel.left - width - 8)
     : Math.max(left, Math.min(right - width, (clear ? panel.right : box.right) - width));
+  // A tall menu balances on the inspector instead of hugging a screen edge.
+  const height = menu.offsetHeight;
+  const sideTop = height > panel.height ? (panel.top + panel.bottom - height) / 2 : box.top;
   const y = beside
-    ? Math.min(bottom - menu.offsetHeight, Math.max(top, box.top))
+    ? Math.min(bottom - height, Math.max(top, sideTop))
     : up
-      ? edge - menu.offsetHeight - 8
+      ? edge - height - 8
       : box.bottom + 8;
   menu.style.left = x + "px";
   menu.style.top = y + "px";
+  menu.toggleAttribute("data-overflow", commands.scrollHeight > commands.clientHeight);
   if (menu.contains(document.activeElement)) revealCommand(document.activeElement);
 }
 function revealCommand(item) {
-  const start = item.offsetTop - 8,
-    end = start + item.offsetHeight + 16;
-  if (menu.scrollTop > start) menu.scrollTop = start;
-  else if (menu.scrollTop + menu.clientHeight < end) menu.scrollTop = end - menu.clientHeight;
+  // Offsets and clientHeight round independently at large text sizes.
+  const start = item.offsetTop - 1,
+    end = item.offsetTop + item.offsetHeight + 2;
+  if (commands.scrollTop > start) commands.scrollTop = start;
+  else if (commands.scrollTop + commands.clientHeight < end)
+    commands.scrollTop = end - commands.clientHeight;
 }
 function focusCommand(item) {
   item.focus({ preventScroll: true });
@@ -555,28 +577,47 @@ function openCommands(trigger, { last = false, touch = false } = {}) {
   const icon = row.querySelector(".eye svg").cloneNode(true);
   if (hidden) icon.querySelector(".slash").remove();
   else icon.querySelector("circle").remove();
-  items[2].replaceChildren(icon, hidden ? "Show layer" : "Hide layer");
-  for (const [button, blocked, normal, reason] of [
-    [items[0], index === 0, "Bring to front", "Already at front"],
-    [items[1], index === state.order.length - 1, "Send to back", "Already at back"],
-  ]) {
-    button.setAttribute("aria-disabled", blocked);
-    button.lastChild.textContent = blocked ? reason : normal;
+  items[2].replaceChildren(icon, document.createElement("span"));
+  const front = index === 0,
+    back = index === state.order.length - 1;
+  const visibility = hidden ? "Show" : "Hide";
+  const labels = [
+    front ? ["Already at front", "At front", true] : ["Bring to front", "To front"],
+    back ? ["Already at back", "At back", true] : ["Send to back", "To back"],
+    [visibility + " layer", visibility],
+    ["Remove layer", "Remove"],
+  ];
+  for (const [i, [full, short, disabled = false]] of labels.entries()) {
+    items[i].setAttribute("aria-label", full);
+    items[i].dataset.short = short;
+    items[i].setAttribute("aria-disabled", disabled);
   }
   if (trigger === more) more.setAttribute("aria-expanded", "true");
   menu.inert = false;
   menu.toggleAttribute("data-touch", touch);
   overlay.showPopover();
-  menu.scrollTop = 0;
+  commands.scrollTop = 0;
   placeMenu();
   popup.update(true);
   focusCommand(last ? items.at(-1) : items.find((item) => item.ariaDisabled !== "true"));
+}
+function hasTarget() {
+  const { id, trigger } = context;
+  const row = rows.get(id);
+  if (!row?.isConnected || row.querySelector("input")?.value !== id || !state.order.includes(id))
+    return false;
+  if (trigger === more) return state.selected === id;
+  if (!row.contains(trigger)) return false;
+  const box = row.getBoundingClientRect(),
+    view = stack.getBoundingClientRect();
+  const centre = box.top + box.height / 2;
+  return box.height > 0 && centre >= view.top && centre <= view.bottom;
 }
 function dismissCommands() {
   if (!context || menu.inert) return;
   menu.inert = true;
   more.setAttribute("aria-expanded", "false");
-  context.trigger.focus({ preventScroll: true });
+  (hasTarget() ? context.trigger : more).focus({ preventScroll: true });
   popup.update(false);
 }
 more.onclick = (e) => openCommands(more, { touch: e.pointerType === "touch" });
@@ -620,10 +661,16 @@ menu.onkeydown = (e) => {
     Home: 0,
     End: items.length - 1,
   }[e.key];
-  if (e.key.length === 1 && e.key !== " ") {
-    prefix = (e.timeStamp - prefixAt > 600 ? "" : prefix) + e.key.toLowerCase();
+  if (next !== undefined || e.timeStamp - prefixAt > 600) prefix = "";
+  // Space in “To back” continues a search. Space on its own activates.
+  if (e.key.length === 1 && (e.key !== " " || prefix)) {
+    prefix += e.key.toLowerCase();
     prefixAt = e.timeStamp;
-    next = items.findIndex((item) => item.textContent.trim().toLowerCase().startsWith(prefix));
+    next = items.findIndex((item) =>
+      [item.textContent, item.getAttribute("aria-label")].some((text) =>
+        text.trim().toLowerCase().startsWith(prefix),
+      ),
+    );
   }
   if (next === undefined) return;
   e.preventDefault();
@@ -632,15 +679,19 @@ menu.onkeydown = (e) => {
 // Lifting the finger that opened a menu can generate a click on the
 // surface below it. A pointer command always needs its own fresh press.
 overlay.onpointerdown = (e) => {
-  pressTarget = e.button === 0 && e.isPrimary ? (e.target.closest("button") ?? overlay) : null;
+  pressTarget =
+    e.button === 0 && e.isPrimary
+      ? { target: e.target.closest("button") ?? overlay, scroll: commands.scrollTop }
+      : null;
 };
 overlay.onpointercancel = () => (pressTarget = null);
 overlay.onclick = (e) => {
   const button = e.target.closest("button");
-  const fresh = pressTarget === (button ?? overlay);
+  const fresh =
+    pressTarget?.target === (button ?? overlay) && pressTarget.scroll === commands.scrollTop;
   pressTarget = null;
-  if (menu.inert || (e.detail && !fresh)) return;
-  if (e.target === overlay) return dismissCommands();
+  if (!context || menu.inert || (e.detail && !fresh)) return;
+  if (e.target === overlay || !hasTarget()) return dismissCommands();
   if (!button || button.ariaDisabled === "true") return;
   const { id } = context;
   const from = state.order.indexOf(id);
@@ -652,7 +703,13 @@ overlay.onclick = (e) => {
   else moveRow(from, command === "front" ? 0 : state.order.length - 1);
 };
 window.addEventListener("resize", placeMenu);
-stack.addEventListener("scroll", placeMenu);
+stack.addEventListener("scroll", () => {
+  // Revealing the source before opening can deliver a late scroll event.
+  if (!context || menu.inert || context.trigger === more || context.scroll === stack.scrollTop)
+    return;
+  if (!hasTarget()) return dismissCommands();
+  placeMenu();
+});
 // A text-only zoom can change the menu without resizing the panel.
 const menuLayout = new ResizeObserver(placeMenu);
 for (const el of [$(".layers .raised"), menu, $("#layer-name")]) menuLayout.observe(el);

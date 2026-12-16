@@ -278,9 +278,16 @@ with a pointer, touch and keyboard. Check both directions.
 - Compare right-click, Shift+F10 and More. Check typeahead, Home and
   End, Tab, Escape during opening and an outside tap over another action.
   Remove an unselected layer and check focus on Undo.
-- At 536×320 enlarge text with the menu open. Move focus to Remove and
-  narrow the window to 320px. Keep the command visible without activating
-  it. Verify keyboard and touch feedback independently.
+- At 536×320 enlarge text to 200% with the menu open. Check
+  [all four commands](glass-proportions.md#layer-menu-fit) beside the
+  inspector. Type “To back” and “Send to back” separately. Both move
+  focus without changing order.
+- Narrow the window to 320×320. Step through every command and check
+  the whole ring. The preview, name and inspector must stay still.
+  Verify that scrolling during a press cannot run Remove.
+- Open a menu just as its row scrolls into view. Keep it open through
+  the delayed scroll event. Scroll the row away or replace its identity
+  before activation. Check focus on More and an unchanged history.
 
 ### Control edges and focus
 

@@ -276,6 +276,9 @@ Check [selection, the grip and the eye](glass-web.md#layer-rows) separately.
   scroll position. Repeat with Raise and Lower in the complete list.
   Open [commands on an unselected layer](glass-web.md#layer-commands)
   and check the name and preview. Compare More on the selected layer.
+  At [200% text](glass-proportions.md#layer-menu-fit), move focus to
+  Remove in a split window. Verify that the name remains visible and
+  scrolling the command list leaves the artwork and inspector still.
   Preserve object identity through the change. An eye stroke belongs to
   the list. It must never fade pixels into the exported image.
 - **CloakPDF.** In Organize, move adjacent pages with a command. Keep a

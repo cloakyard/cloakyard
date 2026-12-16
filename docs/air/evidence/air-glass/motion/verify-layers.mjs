@@ -232,17 +232,22 @@ async function checkLayout(page, width, height, scale) {
           issues.push("offscreen after " + id);
       }
     }
-    // Check both anchors while the browser still has this layout.
+    // Check More and each row, including both unavailable moves.
     const more = document.querySelector("#more"),
       menu = document.querySelector("#layer-menu");
-    const row = stack.querySelector("input:checked");
-    for (const source of [more, row]) {
+    const commands = document.querySelector("#command-items");
+    const heading = document.querySelector("#layer-name");
+    for (const source of [more, ...stack.querySelectorAll("input")]) {
       if (source === more) more.click();
-      else
+      else {
+        source.closest("li").scrollIntoView({ block: "nearest" });
         source.dispatchEvent(
           new KeyboardEvent("keydown", { bubbles: true, key: "F10", shiftKey: true }),
         );
+      }
       const box = menu.getBoundingClientRect();
+      const head = heading.getBoundingClientRect();
+      const view = commands.getBoundingClientRect();
       const anchor = (source === more ? more : source.closest("li")).getBoundingClientRect();
       const button = menu.querySelector("button");
       if (
@@ -251,7 +256,11 @@ async function checkLayout(page, width, height, scale) {
         box.top < 15 ||
         box.right > innerWidth - 15 ||
         box.bottom > innerHeight - 15 ||
-        menu.scrollWidth > menu.clientWidth
+        menu.scrollWidth > menu.clientWidth ||
+        commands.scrollWidth > commands.clientWidth ||
+        head.top < box.top ||
+        head.bottom > view.top + 1 ||
+        view.bottom > box.bottom
       )
         issues.push("menu clipped");
       if (Math.max(anchor.top - box.bottom, box.top - anchor.bottom, anchor.left - box.right) < 7)
@@ -260,11 +269,12 @@ async function checkLayout(page, width, height, scale) {
         if (item.offsetHeight < parseFloat(getComputedStyle(item).getPropertyValue("--target")))
           issues.push("small command");
       }
-      for (const key of ["End", "Home"]) {
+      for (const key of ["Home", "ArrowDown", "ArrowDown", "End", "Home"]) {
         document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
         const active = document.activeElement.getBoundingClientRect();
-        if (active.bottom > box.bottom + 1 || active.top < box.top - 1)
+        if (active.bottom > view.bottom + 1 || active.top < view.top - 1)
           issues.push("focus clipped " + key);
+        if (heading.getBoundingClientRect().top !== head.top) issues.push("layer heading moved");
       }
       button.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       if (document.activeElement !== source) issues.push("focus lost");
@@ -678,9 +688,66 @@ async function checkCommands() {
   await nextFrame(page);
   const box = await menu.boundingBox();
   assert.ok(box.x >= 16 && box.x + box.width <= 520);
+  assert.equal(await menu.getAttribute("data-placement"), "beside");
+  const panel = await page.locator(".layers .raised").boundingBox();
+  assert.ok(Math.abs(box.y + box.height / 2 - panel.y - panel.height / 2) < 1);
+  const commands = page.locator("#command-items");
+  assert.ok(await commands.evaluate((el) => el.scrollHeight === el.clientHeight));
+  const back = page.getByRole("menuitem", { name: "Send to back" });
+  assert.equal(await back.innerText(), "To back");
+  await page.keyboard.type("to back");
+  assert.equal(await page.getAttribute(":focus", "data-command"), "back");
+  await page.keyboard.press("Home");
+  await page.keyboard.type("send");
+  assert.equal(await page.getAttribute(":focus", "data-command"), "back");
   await page.keyboard.press("End");
+  // Simulate landscape cutouts, then narrow the window past the side fit.
+  await page.evaluate(() => {
+    const style = document.documentElement.style;
+    style.setProperty("--safe-left", "44px");
+    style.setProperty("--safe-right", "44px");
+    style.setProperty("--safe-bottom", "21px");
+  });
+  for (const width of [568, 536]) {
+    await page.setViewportSize({ width, height: 320 });
+    await nextFrame(page);
+    const inset = await menu.boundingBox();
+    assert.ok(
+      inset.x >= 44 && inset.x + inset.width <= width - 44 && inset.y + inset.height <= 300,
+    );
+    if (width === 568) {
+      assert.equal(await menu.getAttribute("data-placement"), "beside");
+      assert.ok(await commands.evaluate((el) => el.scrollHeight === el.clientHeight));
+      await page.keyboard.press("Escape");
+      await page.emulateMedia({ forcedColors: "active" });
+      await first.locator("input").press("Shift+F10");
+      await nextFrame(page);
+      assert.equal(await page.textContent("#layer-name"), "Lettering");
+      assert.ok(await commands.evaluate((el) => el.scrollHeight === el.clientHeight));
+      await page.keyboard.press("Escape");
+      await page.emulateMedia({ forcedColors: "none" });
+      await page.locator("input:checked").press("Shift+F10");
+    }
+    for (const key of ["Home", "ArrowDown", "ArrowDown", "End"]) {
+      await page.keyboard.press(key);
+      assert.ok(
+        await commands.evaluate((el) => {
+          const view = el.getBoundingClientRect(),
+            active = document.activeElement.getBoundingClientRect();
+          return (
+            active.height >= 44 && active.top >= view.top - 1 && active.bottom <= view.bottom + 1
+          );
+        }),
+      );
+    }
+  }
+  await page.evaluate(() => {
+    for (const edge of ["left", "right", "bottom"])
+      document.documentElement.style.removeProperty("--safe-" + edge);
+  });
   await page.setViewportSize({ width: 320, height: 320 });
   await nextFrame(page);
+  assert.ok(await commands.evaluate((el) => el.scrollTop > 0));
   assert.ok(
     await remove.evaluate((el) => {
       const m = el.parentElement.getBoundingClientRect(),
@@ -688,7 +755,61 @@ async function checkCommands() {
       return el === document.activeElement && r.top >= m.top && r.bottom <= m.bottom + 1;
     }),
   );
+  // A scroll between pointerdown and click invalidates the press.
+  await remove.evaluate((el) => {
+    el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, isPrimary: true }));
+    el.parentElement.scrollTop = 0;
+    el.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+  });
+  await unchanged();
+  assert.ok(await menu.isVisible());
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await nextFrame(page);
+  assert.equal(await back.innerText(), "Send to back");
+  assert.equal(await page.getAttribute(":focus", "data-command"), "remove");
   await page.keyboard.press("Escape");
+  await closed();
+  await page.setViewportSize({ width: 320, height: 320 });
+  await nextFrame(page);
+  // A queued scroll from revealing Paper is harmless. Scrolling the
+  // source away after opening must close the menu without a jump back.
+  await page.evaluate(() => {
+    const row = document.querySelector("li:last-child");
+    row.scrollIntoView({ block: "end" });
+    row
+      .querySelector("input")
+      .dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "F10", shiftKey: true }));
+  });
+  await nextFrame(page);
+  assert.ok(await menu.isVisible());
+  assert.equal(await page.textContent("#layer-name"), "Paper");
+  await page.keyboard.press("End");
+  await page.keyboard.type("to f");
+  assert.equal(await page.getAttribute(":focus", "data-command"), "front");
+  await page.evaluate(() => (document.querySelector(".stack").scrollTop = 0));
+  await closed();
+  assert.equal(await page.getAttribute(":focus", "id"), "more");
+  await unchanged();
+  // Even a keyboard activation must recheck the row identity.
+  await first.locator("input").press("Shift+F10");
+  await menu.waitFor();
+  await remove.evaluate((el) => {
+    const input = document.querySelector("li:first-child input");
+    const value = input.value;
+    input.value = "replacement";
+    el.click();
+    input.value = value;
+  });
+  await closed();
+  assert.equal(await page.getAttribute(":focus", "id"), "more");
+  await unchanged();
+  // Space outside typeahead still activates the focused item.
+  await more.press("ArrowDown");
+  await page.keyboard.press("Space");
+  await closed();
+  assert.equal(await page.inputValue("li:first-child input"), "emblem");
+  await page.click("#undo");
+  await unchanged();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => (document.documentElement.style.fontSize = "100%"));
