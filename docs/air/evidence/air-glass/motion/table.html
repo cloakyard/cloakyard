@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Air Glass · Table review</title>
+    <link rel="stylesheet" href="../../../../../design/air/air.css" />
+    <link rel="stylesheet" href="./study.css" />
+    <link rel="stylesheet" href="./table.css" />
+  </head>
+  <body>
+    <main class="schedule">
+      <img class="art" src="../alpine.webp" alt="" />
+      <section class="raised" aria-labelledby="name">
+        <div class="heading">
+          <div class="topic">
+            <h1 id="name">Lake timetable</h1>
+            <div id="measure" aria-hidden="true" hidden></div>
+          </div>
+          <button
+            id="reset-widths"
+            aria-label="Reset column widths"
+            title="Reset column widths"
+            aria-disabled="true"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" />
+            </svg>
+          </button>
+          <button class="face primary" id="copy" aria-label="Copy table">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="3" />
+              <path d="M15 4V3H5a2 2 0 0 0-2 2v10h1" />
+            </svg>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m4 12 5 5L20 6" />
+            </svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <div class="viewport" role="region" aria-label="Captured table" tabindex="0">
+          <table aria-labelledby="name">
+            <colgroup>
+              <col />
+              <col />
+              <col />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">
+                  Pier
+                  <div
+                    role="separator"
+                    tabindex="0"
+                    aria-orientation="vertical"
+                    aria-label="Pier width"
+                    aria-describedby="hint"
+                    aria-haspopup="dialog"
+                  ></div>
+                </th>
+                <th scope="col">
+                  Arrive
+                  <div
+                    role="separator"
+                    tabindex="0"
+                    aria-orientation="vertical"
+                    aria-label="Arrival column width"
+                    aria-describedby="hint"
+                    aria-haspopup="dialog"
+                  ></div>
+                </th>
+                <th scope="col">Leave</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="hint">Drag a divider or tap it to set a width.</p>
+        <div role="status" class="announcement"></div>
+      </section>
+    </main>
+    <dialog aria-labelledby="caption">
+      <div data-air-backdrop></div>
+      <form class="raised" data-air-surface>
+        <h2 id="caption"></h2>
+        <label for="draft"></label>
+        <input id="draft" autofocus autocomplete="off" />
+        <textarea id="manual" aria-label="Table text for copying" readonly hidden></textarea>
+        <div class="actions">
+          <button class="face" type="button" id="dismiss">Cancel</button
+          ><button class="face primary">Apply</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./table.mjs"></script>
+  </body>
+</html>

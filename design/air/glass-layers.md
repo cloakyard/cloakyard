@@ -103,6 +103,13 @@ Keep a [layer preview](glass-web.md#layer-rows) with its own label, even
 if its canvas content is hidden. Discard a pending tap when the action
 moves away from the finger. Never give it to a newly exposed row.
 
+**Resizing a table.** Isolate the table scroller. Paint the
+[column guide](glass-web.md#resizing-table-columns) inside the cells,
+below the sticky header. Keep the grip above both adjacent headings.
+Reserve the header height when scrolling to a focused cell. The live
+width occupies the panel title’s space so the table stays still. The
+exact entry sheet owns modal focus above the whole panel.
+
 ## When layers change
 
 - **Opening.** Close unrelated hints, menus and drag previews first. Make

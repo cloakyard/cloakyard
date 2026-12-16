@@ -128,6 +128,20 @@ focused, pressed or invalid field keeps the same outer silhouette.
   Keep focus clear of clipping. Preserve original document corners,
   swatches, artwork and export dimensions.
 
+### Table grips
+
+Centre a 12×24px full-round grip on each adjustable header edge.
+On a fine pointer widen it to 16px on hover. On press widen it to
+18px, keeping the central 2×12px stroke fixed. Use a 2px guide during
+[horizontal movement](glass-motion.md#moving-a-column-divider).
+
+Reserve the full header height and 44px of width for each grip on
+touch, narrow or short windows. The wide pointer layout uses 40px.
+Keep neighbouring targets separate. If the headings, values and
+targets cannot fit, scroll the table within its 14px frame. Let
+enlarged text grow the header and rows together. Keep the rest of
+the panel within the window.
+
 ### Layer row sizes
 
 Use the [same four profiles](#the-scale) for the [Layers inspector](glass-web.md#layer-rows).

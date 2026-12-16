@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 39 adds a [table study](../../design/air/glass-web.md#resizing-table-columns).
+[Watch the divider](evidence/air-glass/table.mp4) and repeat the
+[table checks](validation.md#air-glass-table-widths) after changes to
+gesture handling or sizing. Display widths stay local to the example.
+Production Air and CloakPDF still await approval.
+
 Review 38 gives [layer rows](../../design/air/glass-web.md#layer-rows)
 artwork previews and separate full-height selection and visibility
 targets. [Watch a touch interrupted by a reorder](evidence/air-glass/rows.mp4)

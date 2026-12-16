@@ -4,6 +4,8 @@
 Keep page controls clear of the reading area. Place redaction warnings,
 password fields and the export summary on solid surfaces. Verify that a
 floating tool cannot obscure a selection handle or alter the exported page.
+When reviewing a captured table, check the proposed [display widths](../glass-web.md#resizing-table-columns)
+independently of extraction boundaries and corrected values.
 
 - Scope: landing, all standalone utilities, persistent editor, every tool panel,
   overview/thumbnails, canvas overlays, command palette, export, privacy, AI model

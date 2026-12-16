@@ -1,0 +1,326 @@
+/* The panel owns the backdrop. One opaque plane holds all the data. */
+.schedule {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: var(--top) var(--right) var(--bottom) var(--left);
+  place-items: center end;
+}
+.schedule .art {
+  inset: 0;
+}
+.schedule .raised {
+  position: relative;
+  width: min(100%, 540px);
+  max-height: 100%;
+  min-height: 0;
+  padding: 16px 20px;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.schedule .heading {
+  gap: 6px;
+  flex-shrink: 0;
+}
+.topic {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-inline-start: 4px;
+}
+.topic:has(#measure:not([hidden])) h1 {
+  opacity: 0;
+}
+#measure {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--title);
+  font-weight: 500;
+}
+#reset-widths[aria-disabled="true"] {
+  color: var(--air-ink-muted);
+  opacity: 0.6;
+  cursor: default;
+  background: none;
+}
+#copy {
+  padding-inline: 14px;
+  gap: 6px;
+}
+#copy:not([data-copied]) .tick,
+#copy[data-copied] svg:first-child {
+  display: none;
+}
+#hint {
+  font-size: var(--air-text-label);
+  line-height: 1.4;
+  margin: 0;
+  color: var(--air-ink-secondary);
+}
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.viewport {
+  --head: max(var(--target), 1.4em + 12px);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-start: var(--head);
+  border-radius: var(--glass-radius-field);
+  background: var(--air-surface);
+  border: 1px solid var(--air-line);
+  scrollbar-width: thin;
+  isolation: isolate;
+}
+.schedule table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.schedule :is(th, td) {
+  padding: 0;
+  text-align: center;
+}
+.schedule th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: var(--head);
+  font-weight: 500;
+  color: var(--air-ink-secondary);
+  background: var(--air-surface-soft);
+  box-shadow: inset 0 -1px var(--air-line);
+}
+.schedule th:first-child {
+  text-align: left;
+  padding-inline-start: 12px;
+}
+.schedule td {
+  position: relative;
+}
+.schedule tbody tr + tr td {
+  background-image: linear-gradient(var(--air-line), var(--air-line));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+.schedule td button {
+  width: 100%;
+  font-weight: 400;
+  border-radius: var(--glass-radius-row);
+  padding: 6px 8px;
+  line-height: 1.4;
+}
+.schedule td:first-child button {
+  justify-content: flex-start;
+  text-align: start;
+  padding-inline-start: 12px;
+}
+.schedule td button span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.schedule td button[data-corrected] span {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+.schedule td button:empty::before {
+  content: "—";
+  color: var(--air-ink-secondary);
+}
+.schedule td button:focus-visible,
+.viewport:focus-visible {
+  outline-offset: -2px;
+}
+.schedule td button:active {
+  background: var(--air-surface-hover);
+}
+/* Let the handle overlap both headers without covering their text.
+   Its hit box is stable throughout a drag. */
+.schedule th:has([role="separator"]) {
+  z-index: 2;
+}
+.schedule th:first-child {
+  z-index: 3;
+}
+[role="separator"] {
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: translateX(50%);
+  height: 100%;
+  width: var(--target);
+  cursor: col-resize;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  display: grid;
+  place-items: center;
+}
+[role="separator"]::before,
+[role="separator"]::after {
+  content: "";
+  position: absolute;
+  border-radius: var(--glass-radius-full);
+}
+[role="separator"]::before {
+  width: 12px;
+  height: 24px;
+  background: var(--air-surface);
+  box-shadow:
+    inset 0 1px 1px var(--glint),
+    inset 0 0 0 1px var(--air-line-control),
+    inset 0 0 4px light-dark(#14213719, #ffffff32),
+    0 1px 3px var(--shadow);
+  transition:
+    width var(--response),
+    background-color var(--response);
+}
+[role="separator"]::after {
+  width: 2px;
+  height: 12px;
+  background: var(--air-ink-secondary);
+}
+[role="separator"]:focus-visible {
+  outline: none;
+}
+[role="separator"]:focus-visible:not([data-held])::before {
+  outline: 2px solid var(--air-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  [role="separator"]:hover::before {
+    width: 16px;
+  }
+}
+[role="separator"][data-held]::before {
+  width: 18px;
+  background: var(--air-accent);
+}
+[role="separator"][data-held]::after {
+  background: var(--air-surface);
+}
+table[data-moving="0"] td:first-child,
+table[data-moving="1"] td:nth-child(2) {
+  box-shadow: inset -2px 0 var(--air-accent);
+  background-color: color-mix(in srgb, var(--air-accent) 6%, var(--air-surface));
+}
+.schedule + dialog form {
+  overflow: auto;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.schedule + dialog label {
+  color: var(--air-ink-secondary);
+}
+#draft,
+#manual {
+  box-shadow: none;
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  min-height: var(--target);
+  font: inherit;
+  font-size: var(--field);
+  padding: 8px 12px;
+  background: var(--air-surface);
+  color: var(--air-ink);
+  border-radius: var(--glass-radius-field);
+  border: 1px solid var(--boundary);
+}
+#manual {
+  min-height: 7em;
+  white-space: pre;
+  resize: vertical;
+}
+#draft:focus,
+#manual:focus {
+  outline: 2px solid var(--air-accent);
+  outline-offset: -2px;
+}
+@media (forced-colors: none) {
+  #draft::selection,
+  #manual::selection {
+    color: var(--air-surface);
+    background: var(--air-accent);
+  }
+}
+@media (width > 640px) {
+  .schedule + dialog form {
+    width: min(360px, 100% - var(--safe-left) - var(--safe-right) - 48px);
+  }
+}
+@media (width < 768px), (height < 500px) {
+  .schedule {
+    place-items: end center;
+  }
+  .schedule .raised {
+    padding: 10px 12px 14px;
+    gap: 8px;
+  }
+  #hint {
+    padding-inline: 4px;
+  }
+}
+@media (height < 500px) {
+  .schedule {
+    place-items: center;
+  }
+  #hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@container controls (width < 15rem) {
+  #name,
+  #measure {
+    font-size: 1rem;
+  }
+}
+@container controls (width < 20rem) {
+  #copy span {
+    display: none;
+  }
+  #copy {
+    width: var(--target);
+    padding: 0;
+  }
+  #copy::before {
+    inset: var(--action-inset);
+  }
+}
+@media (forced-colors: active) {
+  [role="separator"]::before {
+    border: 1px solid ButtonText;
+  }
+  [role="separator"]::after {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  [role="separator"]:focus-visible::before,
+  [role="separator"][data-held]::before {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+  table[data-moving="0"] td:first-child,
+  table[data-moving="1"] td:nth-child(2) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+  #reset-widths[aria-disabled="true"] {
+    color: GrayText;
+    opacity: 1;
+  }
+}

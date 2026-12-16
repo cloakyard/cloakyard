@@ -222,6 +222,19 @@ on the [packed editor](glass-motion.md#verification). Compare the
   committed photo and value throughout that drag.
 - Slide off Export before releasing. Check that the dialog stays closed.
 
+### Table review
+
+- Start a [divider drag](glass-motion.md#moving-a-column-divider) off
+  centre. Reverse, return to the original width and release. Expect no
+  change. Repeat with Escape, a second finger and a vertical swipe.
+  Keep scrolling available and the editor closed.
+- Tap a divider and enter a width. Narrow the window until the draft is
+  outside the range. Widen it again. Check the range, draft and focus
+  throughout. Apply once, then repeat from the keyboard and cancel.
+- At 200% text, navigate to the final cell and back. Keep the focused cell
+  clear of the sticky header. Correct one value, reset widths and compare
+  clipboard and manual copies, including the trailing empty cell.
+
 ### Reordering and recovery
 
 Try the [Layers example](glass-motion.md#following-an-item-through-an-edit)

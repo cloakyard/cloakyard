@@ -341,6 +341,34 @@ long jumps or a move across a wrapped grid. Avoid sweeping across unrelated
 items. The [app examples](glass-scenarios.md#moving-items) retain their
 own rules for Apply, history and deletion.
 
+### Moving a column divider
+
+[Glassloom’s table gestures](https://github.com/cloakyard/glassloom/blob/00276c8540506cfcd2fa3e2c21447dce17c05ae9/crates/glassloom/src/table/gesture.rs)
+start from the original pair of widths. Its [touch guidance](https://github.com/cloakyard/glassloom/blob/00276c8540506cfcd2fa3e2c21447dce17c05ae9/docs/integration.md)
+allows up to 12pt on each side of a divider, bounded by half the adjacent
+column. Air Glass uses a [larger target](glass-proportions.md#table-grips)
+in the header, leaving the body free for scrolling and cell actions.
+
+1. **Press.** Capture one primary pointer. Grow the grip across its centre
+   over the press interval. Keep the edge and hit area fixed. A tap opens
+   exact entry on click so the release cannot also dismiss the sheet.
+2. **Move.** In the [web example](glass-web.md#resizing-table-columns),
+   wait for 4 CSS pixels of travel. Give vertical movement to scrolling
+   and leave pinch zoom available. For horizontal movement, add the distance
+   from the original press to the starting width. Clamp both columns at
+   their minimum. Reversing direction must track the same path. Update the
+   guide, header, cells and readout together without easing.
+3. **Release.** Commit once if the pair changed. Escape, a second touch,
+   lost capture, scrolling, window changes or replacement data discard
+   the preview. Suppress any trailing click. Reduced motion and forced
+   colours give immediate feedback throughout.
+
+Focus the separator and press Left or Right for one pixel, Shift with
+an arrow for ten, or Home and End for the limits. Enter or Space opens
+the same editor as a tap. Show the permitted range beside the field.
+Refresh that range on resize. Leave an invalid draft editable and
+return focus to the grip after Apply or Cancel.
+
 ### Opening and interruption
 
 Follow the [layer order](glass-layers.md#when-layers-change) for the full
@@ -420,6 +448,7 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-recovery.html --
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-review.html --review
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-layers.html --layers
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-optics.html --optics
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-table.html --table
 ```
 
 In the [optics comparison](../../docs/air/evidence/air-glass/motion/optics.html),
@@ -446,6 +475,12 @@ uses a local postcard. Press Down, then Undo while Emblem moves. Toggle
 its eye, remove it and undo the removal. It should return hidden in the
 same slot. This study uses buttons and native radios. Its three layers,
 history and artwork exist only in the example. It has no drag or export.
+
+The [table example](../../docs/air/evidence/air-glass/motion/table.html)
+uses a fictional ferry timetable. Drag a divider, then tap it to set
+a precise width. Use the arrow keys to reach an empty cell and enter a
+time. Reset column widths and copy the table. The correction should
+remain, and the other empty cell should copy as an empty field.
 
 - **Desktop.** Drag Exposure past zero, reverse, then press Escape while
   holding. Watch the [decimal point and unit](glass-web.md#reading-the-controls)
@@ -481,6 +516,7 @@ The same `CHROME_PATH` and `PLAYWRIGHT_MODULE` overrides as the plate renderer a
 node docs/air/evidence/air-glass/motion/verify.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/feedback.mjs /tmp/air-glass-motion.html /tmp/air-glass-review.html
 node docs/air/evidence/air-glass/motion/verify-layers.mjs /tmp/air-glass-layers.html
+node docs/air/evidence/air-glass/motion/verify-table.mjs /tmp/air-glass-table.html
 node docs/air/evidence/air-glass/motion/touch.mjs /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/verify-optics.mjs /tmp/air-glass-optics.html /tmp/air-glass-motion.html
 node docs/air/evidence/air-glass/motion/verify-focus.mjs /tmp/air-glass-motion.html

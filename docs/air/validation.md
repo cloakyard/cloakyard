@@ -1,5 +1,40 @@
 # Air refresh — validation evidence
 
+## Air Glass table widths
+
+Review 39 · 16 December 2026 · [Touch preview and exact entry](evidence/air-glass/table.webp) ·
+[Recording](evidence/air-glass/table.mp4) · [Design rule](../../design/air/glass-web.md#resizing-table-columns)
+
+Glassloom `dev` at [`00276c8`](https://github.com/cloakyard/glassloom/tree/00276c8540506cfcd2fa3e2c21447dce17c05ae9)
+previews two widths during contact and reports a changed pair once on
+release. The [web study](../../design/air/glass-motion.md#moving-a-column-divider)
+uses a fictional timetable and a separate exact entry sheet. This is a
+display adjustment only. Both shader files matched the reference pin
+and all 15 optical plates reproduced byte for byte.
+
+| Default layout | Pier | Arrive | Leave | Grip target |
+| -------------- | ---: | -----: | ----: | ----------: |
+| 320×568 touch  |  103 |     79 |    80 |       44×44 |
+| 390×844 touch  |  138 |     97 |    97 |       44×44 |
+| 820×1180 touch |  221 |    138 |   139 |       44×44 |
+| 1280×800 mouse |  221 |    138 |   139 |       40×40 |
+
+Measurements are in CSS pixels at default text size. In the 390×588
+recording, Pier narrows from 138 to 105, then grows to 156. Leave stays
+at 97. The sheet sets Pier to 120. The recording samples scripted input
+and sheet motion at 60 frames per second. Selected text uses surface on
+accent, giving 5.94:1 in light and 8.92:1 in dark with the Air tokens.
+
+The [browser checks](evidence/air-glass/motion/verify-table.mjs) passed
+160 layouts in Linux Chromium 156. They cover 20 window sizes, both
+themes, touch and mouse, and 100% and 200% text. The checks exercise
+scrolling beneath sticky headers, off-centre drags, a second finger,
+cancellation, keyboard limits, invalid drafts through a window resize,
+cell corrections and copying with a simulated clipboard and manual fallback.
+The study also passed a forced-colour layout check with each input.
+On-screen keyboards, Safari and assistive technology announcements
+still need checks on physical devices.
+
 ## Air Glass layer rows
 
 Review 38 · 16 December 2026 · [Phone comparison](evidence/air-glass/rows.webp) ·

@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 38 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 39 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -15,7 +15,7 @@ that a minus sign is as clear as the digit beside it. Compare the
 in both themes. See how the [same tools look without displacement](glass-rendering.md#glass-without-displacement).
 
 [Design changes](#what-would-change-in-air) · [Typography](#typography) · [Control proportions](glass-proportions.md) · [Corners](glass-proportions.md#corner-radii) · [Measurements](#shared-measurements) ·
-[Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Layer rows](#layer-rows) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
+[Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Table columns](#resizing-table-columns) · [Layer rows](#layer-rows) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [App scenarios](glass-scenarios.md) · [Glassloom study](glass-rendering.md)
 
 This proposal covers the Cloakyard web family, including product sites, installed
@@ -600,6 +600,30 @@ contract, shared classes and product-specific variations.
 | AI / privacy / recovery          | [Reading](reading.html), [recovery](recovery.html), [file workflow](files.mjs)           | Keep disclosure, consent, download size, cache state and recovery text opaque. Preserve local data, retry and cancellation. Confirm destructive loss explicitly.                                                                                |
 | PWA / install / update           | [Update notice](update-notice.tsx), [lifecycle](pwa-updates.ts)                          | Share the notice and modal patterns. Distinguish offline, downloading and ready. Protect unsaved work and preserve defer and retry actions.                                                                                                     |
 | Landing / reading / footer       | [Reading shell](reading.html), `.air-page-header`, `.air-page-footer`                    | Keep copy, navigation, links, disclosures and skip targets clear on solid backgrounds. Confine product colours and decorative light to artwork.                                                                                                 |
+
+### Resizing table columns
+
+[![A 390px phone in two themes. On the left a single blue guide follows the Pier divider at 105px. On the right a tap opens the width sheet.](../../docs/air/evidence/air-glass/table.webp)](../../docs/air/evidence/air-glass/table.mp4)
+
+**Keep the numbers easy to compare.** Give the panel one glass rim.
+Set the table on a solid surface with quiet horizontal rules and tabular
+figures. A pair of small grips in the header shows which edges can move.
+Leave the body clear of vertical lines until someone moves a divider.
+
+[Watch the first divider](../../docs/air/evidence/air-glass/table.mp4).
+The grip widens under the finger. One fine guide runs down the column
+and the title gives way to a live width above the hand. The adjacent
+column takes up the difference. The other times stay exactly where they
+were. On release, the title returns and the guide disappears.
+
+Tap the grip to enter a number. Use a bottom sheet on a phone and a
+centred dialog in a wider window. Keep the draft if a keyboard or split
+view changes the available space. Use the [same bounds](glass-motion.md#moving-a-column-divider)
+for touch, pointer, keyboard and exact entry.
+
+In [CloakPDF](glass-scenarios.md#actions-inside-a-pdf-tool), keep this
+adjustment local to the review table. Changing a display width must leave
+the capture region, extraction boundaries, corrections and copied data intact.
 
 ### Layer rows
 

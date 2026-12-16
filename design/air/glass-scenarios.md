@@ -150,6 +150,12 @@ Search exposes three more entry points. Test them through the compact picker
 and desktop palette. Searching again from the same tool must retain the original
 Cancel checkpoint.
 
+For **Capture a table**, try the proposed [display width controls](glass-web.md#resizing-table-columns)
+after a correction. Compare copied text before and after the resize.
+Keep **Adjust columns** separate. That command changes the extraction
+boundaries across pages. Resetting display widths must preserve those
+boundaries and every correction.
+
 | PDF search action | Control to examine                     | Scenario and expected result                                                                                                                                        |
 | ----------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Capture a table   | Region, editable grid and continuation | Edit a cell, move across row boundaries and continue on another page. Keep focus and headers aligned during horizontal scroll. Preserve empty cells in copied data. |
