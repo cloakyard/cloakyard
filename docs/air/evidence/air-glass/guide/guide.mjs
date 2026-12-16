@@ -18,14 +18,7 @@ $(".skip").onclick = (event) => {
 };
 const scheme = matchMedia("(prefers-color-scheme: dark)");
 
-const work = {
-  editor: ["Editor", "fields select segments switch slider navigation dialogs canvas"],
-  recovery: ["Export recovery", "buttons progress"],
-  review: ["Image review", "choices", "Alpine lake"],
-  layers: ["Layers", "lists popovers", "Alpine postcard"],
-  table: ["Table", ""],
-  optics: ["Glass", ""],
-};
+const artworkNames = { review: "Alpine lake", layers: "Alpine postcard" };
 const group = (i) =>
   i < 7 ? "Controls" : i < 11 ? "Navigation & feedback" : i < 18 ? "Workspace" : "App & site";
 function el(tag, text) {
@@ -319,6 +312,8 @@ function show(i, n) {
     $("#section").textContent = group(i);
     $("#summary").textContent = c.summary;
     $("#num").textContent = i + 1 + " / " + components.length;
+    $("#previous").dataset.hint = components.at(i - 1).title;
+    $("#next").dataset.hint = components[(i + 1) % components.length].title;
     const specs = [
       ["Geometry", c.shape, c.measure],
       [
@@ -341,7 +336,8 @@ function show(i, n) {
       ],
       ["Motion", c.move, "Keep stable · " + c.stable],
       ["Layer", c.owner, c.overlap],
-      ["Review", c.check, ""],
+      [c.study ? "Try in " + work[c.study] : "Illustration only", c.task, ""],
+      ["Product review", c.check, ""],
     ];
     const rules = $("#rules");
     rules.replaceChildren();
@@ -354,10 +350,10 @@ function show(i, n) {
     labels.forEach((label, j) => {
       label.textContent = c.examples[j][0];
     });
-    study = Object.keys(work).find((k) => work[k][1].split(" ").includes(c.id));
+    study = c.study;
     trial.hidden = !study;
     if (study) {
-      trial.textContent = "Try " + work[study][0].toLowerCase();
+      trial.textContent = "Try " + work[study].toLowerCase();
       trial.insertAdjacentHTML("beforeend", glyph("open"));
     }
   }
@@ -444,9 +440,9 @@ function launch(id, opener) {
   if (demo.open) return;
   const iframe = document.createElement("iframe");
   iframe.setAttribute("sandbox", "allow-scripts allow-downloads");
-  iframe.title = work[id][0] + " study";
+  iframe.title = work[id] + " study";
   // Where the panel already names the task, identify its artwork in the bar.
-  $("#demo-title").textContent = work[id][2] ?? work[id][0];
+  $("#demo-title").textContent = artworkNames[id] ?? work[id];
   // Give the first paint the guide's explicit choices. Leave automatic
   // appearance to the system and keep each example's changes local.
   const page = studies[id].replaceAll("$ALPINE", artwork);
@@ -495,7 +491,7 @@ trial.onclick = () => launch(study, trial);
 const extras = el("div", "");
 extras.id = "extras";
 extras.append(el("h2", "Interactive studies"));
-for (const [id, [name]] of Object.entries(work)) {
+for (const [id, name] of Object.entries(work)) {
   const btn = el("button", name);
   btn.insertAdjacentHTML("beforeend", glyph("open"));
   btn.onclick = () => launch(id, btn);

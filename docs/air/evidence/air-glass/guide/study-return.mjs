@@ -8,7 +8,8 @@ window.addEventListener("keydown", (event) => {
     return;
   }
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (document.querySelector('dialog[open], [data-air-presence="closing"]')) return;
+  const modal = 'dialog[open], [data-air-presence="closing"]:not([role=tooltip])';
+  if (document.querySelector(modal)) return;
   event.preventDefault();
   // The guide can run from a local file. Send no document or input data.
   parent.postMessage("air-guide:return", "*");

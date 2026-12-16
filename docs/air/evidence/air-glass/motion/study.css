@@ -1,4 +1,48 @@
 /* Offline CSS material approximation. Nothing here ships with Air. */
+.hint-space {
+  position: fixed;
+  inset: max(16px, var(--safe-top)) max(16px, var(--safe-right))
+    max(16px, var(--safe-bottom)) max(16px, var(--safe-left));
+  pointer-events: none;
+  z-index: var(--air-z-popover);
+}
+.hint-space .air-tooltip {
+  position: absolute;
+  pointer-events: auto;
+  overflow: visible;
+  max-inline-size: min(18rem, 100%);
+  max-block-size: none;
+  border: 0;
+  border-radius: var(--glass-radius-popup);
+  background: linear-gradient(var(--panel), var(--air-surface));
+  box-shadow: var(--glow), var(--air-shadow-menu);
+  font-family: inherit;
+  text-wrap: balance;
+  transition: none;
+}
+/* A narrow bridge crosses the gap without blocking neighbouring targets. */
+.hint-space .air-tooltip::after {
+  content: "";
+  position: absolute;
+  left: clamp(0px, var(--anchor) - 20px, 100% - 40px);
+  bottom: 100%;
+  width: 40px;
+  height: var(--bridge);
+}
+.hint-space [data-placement="above"]::after {
+  top: 100%;
+  bottom: auto;
+}
+.hint-space [aria-hidden] {
+  pointer-events: none;
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  .hint-space .air-tooltip {
+    background: var(--air-surface);
+    box-shadow: none;
+    outline: 1px solid currentColor;
+  }
+}
 * {
   box-sizing: border-box;
 }

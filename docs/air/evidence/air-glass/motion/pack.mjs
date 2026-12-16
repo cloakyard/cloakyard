@@ -7,10 +7,12 @@ const moduleURL = (source) =>
   "data:text/javascript;base64," + Buffer.from(source).toString("base64");
 const timing = moduleURL(await read(air + "motion.mjs"));
 export const presence = moduleURL((await read(air + "presence.mjs")).replace("./motion.mjs", timing));
+export const hints = moduleURL((await read("hints.mjs")).replace(air + "presence.mjs", presence));
 export async function pack(mode = "") {
   const recovery = mode === "--recovery";
   const example = mode && !recovery ? mode.slice(2) : "study";
   const script = (await read(example + ".mjs"))
+    .replace("./hints.mjs", hints)
     .replace("./refraction.mjs", moduleURL(await read("refraction.mjs")))
     .replace(air + "motion.mjs", timing)
     .replace(air + "presence.mjs", presence);

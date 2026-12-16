@@ -1,5 +1,5 @@
 // Assemble a self-contained reference. Reuse the studies and store the shared artwork once.
-import { pack, presence } from "../motion/pack.mjs";
+import { pack, presence, hints } from "../motion/pack.mjs";
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { guideData, air, read } from "./source.mjs";
@@ -10,7 +10,7 @@ const data = guideData();
 const art = "data:image/webp;base64," + read("../alpine.webp", "base64");
 const studies = {};
 const returnKey = read("study-return.mjs");
-for (const mode of ["editor", "recovery", "layers", "review", "table", "optics"]) {
+for (const mode of Object.keys(data.work)) {
   const page = await pack(mode === "editor" ? "" : "--" + mode);
   studies[mode] = page
     .replace("</body>", () => `<script type="module">${returnKey}</script></body>`)
@@ -24,7 +24,8 @@ const html = read("guide.html")
   .replace("/* modules */", () =>
     [
       `import { createPresenceMotion } from ${json(presence)};`,
-      "const {components,type,scale,timing,profiles,radii,headers,materials,levels,priorities}=" +
+      `import ${json(hints)};`,
+      "const {work,components,type,scale,timing,profiles,radii,headers,materials,levels,priorities}=" +
         json(data) +
         "; const studies=" +
         json(studies) +

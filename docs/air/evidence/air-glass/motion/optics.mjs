@@ -1,4 +1,5 @@
 import { refract } from "./refraction.mjs";
+import "./hints.mjs";
 
 const main = document.querySelector("main");
 const theme = document.querySelector("#theme");

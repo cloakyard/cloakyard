@@ -1,5 +1,6 @@
 import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
 import { refract } from "./refraction.mjs";
+import "./hints.mjs";
 
 refract(document.querySelectorAll(".raised"));
 

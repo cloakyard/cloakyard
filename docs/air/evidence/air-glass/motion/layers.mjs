@@ -2,6 +2,7 @@
 import { motionMilliseconds } from "../../../../../design/air/motion.mjs";
 import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
 import { refract } from "./refraction.mjs";
+import "./hints.mjs";
 
 refract(document.querySelectorAll(".raised"));
 
@@ -332,7 +333,7 @@ function render(message = "", preview) {
     if (list.children[index] !== row) list.insertBefore(row, list.children[index] ?? null);
     row.querySelector("input").checked = id === selected;
     eye.setAttribute("aria-pressed", visible);
-    eye.title = (visible ? "Hide " : "Show ") + name(id);
+    eye.dataset.hint = (visible ? "Hide " : "Show ") + name(id);
   }
   if (paintedOrder !== order) {
     if (focused?.isConnected && document.activeElement !== focused)
@@ -359,6 +360,8 @@ function render(message = "", preview) {
     document.getElementById(id).setAttribute("aria-disabled", disabled);
   }
   const label = selected ? " " + name(selected) : "";
+  $("#undo").dataset.hint = past.at(-1)?.undo ?? "Nothing to undo";
+  $("#redo").dataset.hint = future.at(-1)?.redo ?? "Nothing to redo";
   for (const [id, action] of [
     ["up", "Move" + label + " up"],
     ["down", "Move" + label + " down"],
@@ -367,7 +370,15 @@ function render(message = "", preview) {
   ]) {
     const button = document.getElementById(id);
     button.setAttribute("aria-label", action);
-    button.title = action;
+    button.dataset.hint = selected ? action : "No layers left";
+    if (id === "more" && selected) {
+      const toggle = hidden.includes(selected) ? "show" : "hide";
+      button.dataset.hint = "Reorder, " + toggle + " or remove" + label;
+    } else if (selected && id === "up") {
+      button.dataset.hint = index ? "Move above " + name(order[index - 1]) : "Already at the front";
+    } else if (selected && id === "down") {
+      button.dataset.hint = order[index + 1] ? "Move below " + name(order[index + 1]) : "Already at the back";
+    }
   }
   const removed = [...rows.keys()].filter((id) => !order.includes(id));
   const text = !removed.length
@@ -402,8 +413,8 @@ function render(message = "", preview) {
   if (changed && !notice.hidden) reveal(notice, crossing);
 }
 
-function commit(next, message, reverse, preview) {
-  past.push({ before: state, after: next, message, reverse });
+function commit(next, message, reverse, hints, preview) {
+  past.push({ before: state, after: next, message, reverse, ...hints });
   future.length = 0;
   state = next;
   render(message, preview);
@@ -413,7 +424,14 @@ function moveRow(from, to, preview) {
   const [id] = order.splice(from, 1);
   order.splice(to, 0, id);
   const position = (n) => name(id) + " moved to position " + (n + 1) + " of " + order.length + ".";
-  commit({ ...state, order }, position(to), position(from), preview);
+  const move = (n) => "Move " + name(id) + " to position " + (n + 1);
+  commit(
+    { ...state, order },
+    position(to),
+    position(from),
+    { undo: move(from), redo: move(to) },
+    preview,
+  );
 }
 function edit(command, selected = state.selected) {
   if (document.getElementById(command).getAttribute("aria-disabled") === "true") return;
@@ -441,6 +459,7 @@ function edit(command, selected = state.selected) {
       },
       name(selected) + " removed. Undo available.",
       name(selected) + " restored at position " + (from + 1) + " of " + state.order.length + ".",
+      { undo: "Restore " + name(selected), redo: "Remove " + name(selected) },
     );
     $("#undo").focus({ preventScroll: true });
     return;
@@ -476,7 +495,11 @@ for (const id of state.order) {
     const show = state.hidden.includes(id);
     const hidden = show ? state.hidden.filter((key) => key !== id) : [...state.hidden, id];
     const visibility = (shown) => name(id) + (shown ? " shown." : " hidden.");
-    commit({ ...state, hidden }, visibility(show), visibility(!show));
+    const change = (shown) => (shown ? "Show " : "Hide ") + name(id);
+    commit({ ...state, hidden }, visibility(show), visibility(!show), {
+      undo: change(!show),
+      redo: change(show),
+    });
   };
   rows.set(id, row);
 }

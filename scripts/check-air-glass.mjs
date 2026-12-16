@@ -23,10 +23,15 @@ const names = (table) => table.map(([name]) => name);
 const families = names(rows(read("COMPONENTS.md"), "Component", "Current reference"));
 const guide = guideData();
 assert.equal(guide.components.length, families.length);
+const linked = guide.components.filter((c) => c.study).length;
 console.log(
   "Air Glass guide covers",
   guide.components.flatMap((c) => c.examples).length,
   "component states.",
+  linked,
+  "families link to a working example and",
+  families.length - linked,
+  "have illustrations only.",
 );
 const map = rows(proposal, "Component", "Current Air reference");
 const checks = rows(coverage, "Family", "Air contract");

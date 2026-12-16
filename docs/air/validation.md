@@ -1,5 +1,41 @@
 # Air refresh — validation evidence
 
+## Air Glass hints and example coverage
+
+Review 52 · 16 December 2026 · [Layers](evidence/air-glass/guide-hints.webp) ·
+[Enlarged text](evidence/air-glass/guide-hints-zoom.webp) · [Keyboard sequence](evidence/air-glass/guide-hints.mp4) ·
+[Hint design](../../design/air/glass-web.md#hints-for-icon-buttons)
+
+The [coverage table](../../design/air/glass-coverage.md#what-the-guide-demonstrates)
+now supplies each family’s study link and task. The build checks the
+names against the illustrated families and the study list. Of 21 families,
+13 link to a related interaction. Eight have illustrations only. The
+seven product inventories still match the 141 recorded views. That
+comparison checks source coverage. Product behaviour needs separate tests.
+
+The [offline guide](../../design/air/glass-states.md#review-the-examples)
+passed 5,040 illustrated layouts, 104 component index layouts, 144
+study headers and all six studies. The [hint checks](evidence/air-glass/guide/verify-hints.mjs)
+cover four guide controls and three Layers controls at eight window
+sizes, in each appearance at 100% and 200% text, for 224 layouts.
+
+- The hover test advanced a controlled clock to 399ms, then 400ms.
+  It held the pointer in the gap and over the hint for 600ms each.
+  Leaving early cancelled the pending hint. Escape preserved the
+  button’s existing description.
+- A single tap opened More. Keyboard focus exposed its hint without a
+  delay. Escape hid only the hint. Returning from the menu kept it closed.
+  With forced colours, Tab exposed an outlined hint without animation.
+- Removing Emblem changed the Undo hint to **Restore Emblem**.
+  Undo restored the selection and kept focus on the toolbar button.
+  Redo then described the removal. The recording samples the standalone
+  study at 20ms intervals with reading pauses. The enlarged comparison
+  shows the solid fallback in the embedded study.
+
+These results cover Chromium with simulated input. Safari, physical
+touch devices, installed mobile PWAs and screen reader announcements
+remain open. Production Air controls are unchanged.
+
 ## Air Glass study navigation
 
 Review 51 · 16 December 2026 · [Phone comparison](evidence/air-glass/guide-study.webp) ·

@@ -55,6 +55,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Check [component navigation](docs/air/validation.md#air-glass-component-navigation) across the sheet, dialog and sidebar. Keep the current row in view after rotation and preserve the query, focus and text selection when the layout changes.
 - [x] Fit [guide tabs](design/air/glass-web.md#keeping-tabs-with-their-panel) to their labels. Check [tap and keyboard markers](docs/air/validation.md#air-glass-state-tabs), history focus and the study action before and after resizing.
 - [x] Align [study navigation](design/air/glass-web.md#returning-from-a-full-screen-study) with the work. Check [focus return, interrupted motion and enlarged recovery text](docs/air/validation.md#air-glass-study-navigation) in the offline guide.
+- [x] Map [working examples and illustration-only families](design/air/glass-coverage.md#what-the-guide-demonstrates). Check [icon hints](docs/air/validation.md#air-glass-hints-and-example-coverage) for timing, placement, menu handoff and focus during Undo.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.
 - [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.

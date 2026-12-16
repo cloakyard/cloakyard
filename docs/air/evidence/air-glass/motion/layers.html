@@ -65,12 +65,12 @@
         <div class="heading">
           <h1 id="heading">Layers</h1>
           <span id="position" aria-hidden="true" hidden></span>
-          <button id="undo" aria-label="Undo" title="Undo" aria-disabled="true">
+          <button id="undo" aria-label="Undo" aria-disabled="true">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3" />
             </svg>
           </button>
-          <button id="redo" aria-label="Redo" title="Redo" aria-disabled="true">
+          <button id="redo" aria-label="Redo" aria-disabled="true">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="m15 4 6 6-6 6m6-6H10a6 6 0 0 0-6 6v3" />
             </svg>
@@ -81,7 +81,7 @@
             aria-controls="layer-menu"
             aria-expanded="false"
             aria-label="More layer actions"
-            title="More layer actions"
+            data-hint-disabled="No layers left"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="4" />
@@ -143,7 +143,7 @@
           <input type="radio" name="layer" />
           <svg class="sample" aria-hidden="true"><use /></svg>
           <span></span>
-          <i class="grip" aria-hidden="true" title="Drag to reorder"></i>
+          <i class="grip" aria-hidden="true" data-hint="Drag to reorder"></i>
         </label>
         <button class="eye">
           <svg viewBox="0 0 24 24" aria-hidden="true">

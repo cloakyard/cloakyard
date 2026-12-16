@@ -349,7 +349,8 @@ forced colours. Moving the layer carries the mark with it.
    Put focus on persistent Undo. Let the neighbours close the gap before
    the removal message becomes visible in the freed space. Announce the
    result on commit. Undo restores the original position, visibility and
-   selection. Redo follows the same path. A new edit clears Redo.
+   selection. Keep focus on the toolbar command for repeated edits.
+   Redo follows the same path. A new edit clears Redo.
 
 **Keep the destination in view.** If moving the item requires scrolling,
 reveal it directly. Settle on resize, keyboard focus entering a moving
@@ -462,6 +463,13 @@ surface cannot receive initial focus.
   At 640px and below the modal becomes a full-width sheet. Translate it
   from its own height without scaling or fading the contents. Fade the
   scrim separately. Keep the heading and footer outside the scrolling body.
+- [Watch a hint give way to a menu](../../docs/air/evidence/air-glass/guide-hints.mp4).
+  Start the 180ms entrance on keyboard focus or after 400ms of mouse
+  hover. Cancel the delay on departure. Keep a narrow path across the
+  gap so the pointer can move onto the text at any speed. Use 160ms
+  for dismissal. Clear the hint immediately when another action takes
+  over. With reduced motion or forced colours skip the animation and
+  keep the hover delay.
 - [Watch Components open and close](../../docs/air/evidence/air-glass/guide-index.mp4).
   Allow 240ms in and 160ms out. On early dismissal, reverse from the
   visible position. Stop accepting input inside the panel and keep the

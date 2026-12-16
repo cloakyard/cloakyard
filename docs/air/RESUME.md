@@ -12,6 +12,11 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 52 maps [what each family demonstrates](../../design/air/glass-coverage.md#what-the-guide-demonstrates)
+to the offline guide. For [icon hints](../../design/air/glass-web.md#hints-for-icon-buttons),
+compare hover, keyboard and touch. Repeat the [coverage and hint checks](validation.md#air-glass-hints-and-example-coverage)
+when changing a toolbar, its history or a study link.
+
 Review 51 aligns [study navigation](../../design/air/glass-web.md#returning-from-a-full-screen-study)
 with the work below. [Watch Escape dismiss each layer](evidence/air-glass/guide-study.mp4)
 and repeat the [return and recovery checks](validation.md#air-glass-study-navigation)

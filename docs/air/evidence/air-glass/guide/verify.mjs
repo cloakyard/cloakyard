@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { guideData } from "./source.mjs";
 import { verifyIndex } from "./verify-index.mjs";
 import { verifyStudies } from "./verify-studies.mjs";
+import { verifyHints } from "./verify-hints.mjs";
 import { controlScale, inspectionSizes } from "../layout.mjs";
 const html = await readFile(process.argv[2], "utf8");
 const { components } = guideData();
@@ -207,6 +208,8 @@ function inspect({ components, zoom, scale }) {
         const clearance = $("#states").ariaOrientation === "vertical" ? 20 : 8;
         check(label.width <= rect(t).width - 2 * clearance + 0.6, "state text clearance");
       }
+      check($("#launch").hidden === !component.study, "study availability");
+      check($("#rules").textContent.includes(component.task), "interaction scope");
       if (!$("#launch").hidden) {
         const action = rect($("#launch"));
         const group = rect($("#states"));
@@ -558,6 +561,7 @@ try {
     await checkFinish(width, height, scale);
   await verifyIndex(open);
   await verifyStudies(open);
+  await verifyHints(open);
   assert.deepEqual(errors, []);
   console.log(
     "Verified",

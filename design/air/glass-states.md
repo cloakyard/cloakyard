@@ -90,6 +90,11 @@ Only verification needs Playwright and Chromium. Set `PLAYWRIGHT_MODULE`
 and `CHROME_PATH` when using an external install. The completed HTML file
 works offline. See the [test record](../../docs/air/validation.md#air-glass-component-guide).
 
+See [what each family demonstrates](glass-coverage.md#what-the-guide-demonstrates)
+before testing. The notes below the example identify the interaction to
+try and the checks that still need a product. **Illustration only** means
+the guide shows three states without a dedicated working example.
+
 1. Open the file. On narrow screens, open [**Components**](glass-web.md#browsing-a-long-list)
    to see the current family. Tap Search to find a family, shape or state.
    Down focuses the first match. Enter in Search opens it. Escape in a
@@ -130,8 +135,13 @@ Check the top of the sheet, Close, Format and Retry against the
 | Select · Exploring | In the editor open Export, then Format. Arrow to the next row and press Escape twice. | First restore focus to Format with the old value. Then close Export and return to its opener. |
 | Checkboxes · Mixed | Open Image review. Toggle one check, then All checks, then clear one. | The dash and count return together. The progress bar reports the exact number of completed checks. |
 | Sliders · Invalid | In Adjust type 2.5 EV and try Apply. Correct the value or press Escape. | The invalid field stays reachable, the last valid preview survives and the first Escape leaves Adjust open. |
-| Lists · Removed | Open Layers, remove a layer, resize, then Undo. | Identity and position survive the layout change. The marker and keyboard focus return to the restored layer. |
+| Menus · Trigger | In Layers, Tab to More, press Escape, then Enter. | Escape hides the hint and keeps focus on More. Enter opens the command menu without the hint. |
+| Lists · Removed | In Layers, remove Emblem, resize, then activate Undo with the keyboard. | Emblem returns to the same position with its selection mark. Focus stays on the persistent Undo button. |
 | Buttons · Retry | In Export recovery retry the sample operation, then stop it. | The result from the previous attempt cannot replace the current message or commit the draft. |
+
+The illustrated list uses a temporary inline Undo action. When it
+disappears, restore focus to the recovered row. In the Layers study the
+[toolbar persists](glass-motion.md#following-an-item-through-an-edit), so the command keeps focus.
 
 Repeat applicable cases in the [product scenarios](glass-scenarios.md)
 before adoption. Record the app, view, engine, input, text scale and

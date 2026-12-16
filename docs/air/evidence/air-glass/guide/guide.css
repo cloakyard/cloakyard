@@ -643,9 +643,6 @@ body:has(dialog[open]) {
   color: var(--muted);
   margin-top: 4px;
 }
-#rules > div:last-child {
-  grid-column: 1/-1;
-}
 #content details {
   border-top: 1px solid var(--edge);
 }

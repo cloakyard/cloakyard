@@ -136,6 +136,12 @@ dismiss the menu and focus More without scrolling the row back.
 
 ## When layers change
 
+- **Hints.** Attach one visible [hint](glass-web.md#hints-for-icon-buttons)
+  to its trigger with `aria-describedby` and give the text `role="tooltip"`.
+  Keep existing descriptions intact. The hint never takes focus. Escape
+  removes the hint and its association, leaving focus on the trigger.
+  Opening a menu cancels any pending hint and clears a visible one before
+  focus enters the menu. Returning focus from that menu leaves the hint closed.
 - **Opening.** Close unrelated hints, menus and drag previews first. Make
   the modal visible before autofocus. Give its safe starting control focus,
   contain Tab, Shift+Tab and scroll, and make underlying tasks inert. A non-modal

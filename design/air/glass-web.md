@@ -1,11 +1,11 @@
 # Air Glass for web
 
-**Web design direction · Review 51 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 52 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
 
-[All 21 families at phone scale](../../docs/air/evidence/air-glass/guide-controls.webp) · [Component guide](glass-states.md) · [When states overlap](glass-states.md#when-states-overlap) · [Try the offline studies](glass-states.md#review-the-examples)
+[All 21 families at phone scale](../../docs/air/evidence/air-glass/guide-controls.webp) · [Component guide](glass-states.md) · [What you can try](glass-coverage.md#what-the-guide-demonstrates) · [When states overlap](glass-states.md#when-states-overlap) · [Offline studies](glass-states.md#review-the-examples)
 
 [![The floating Adjust inspector picks up the warm ridge at the top and cool water below. The active preset, tab and actions catch the same narrow highlight.](../../docs/air/evidence/air-glass/liquid-editor.webp)](../../docs/air/evidence/air-glass/liquid-night.webp)
 
@@ -753,6 +753,28 @@ fits beside Layers even at 200% text. In a smaller split window, keep
 the preview and name still while the commands scroll. Preserve text
 size and the full touch target. See the [gesture rules](glass-motion.md#holding-a-layer).
 
+### Hints for icon buttons
+
+[![Keyboard focus on More in light appearance and on Undo in dark appearance. The first hint names the layer. The second names what Undo will restore.](../../docs/air/evidence/air-glass/guide-hints.webp)](../../docs/air/evidence/air-glass/guide-hints.mp4)
+
+[Watch the keyboard sequence](../../docs/air/evidence/air-glass/guide-hints.mp4) ·
+[320px at 200% text](../../docs/air/evidence/air-glass/guide-hints-zoom.webp)
+
+**Describe the next change.** Keep the button name stable. When Undo
+would restore a removed layer, show **Restore Emblem**. If moving the
+layer up is unavailable, explain **Already at the front**. In the guide,
+the next arrow previews the name of the family it will open.
+
+Use one opaque popup with an 18px radius, the menu rim and Note type.
+Allow 8px above and below the text and 12px at the sides. Wrap at 18rem
+or the available width. Keep 16px clear at the window edges and respect
+safe insets. Avoid a second lens over the inspector.
+
+Centre the hint on its control. Prefer 8px of clear space above the
+panel rim for header buttons. If space runs out, place the hint below
+the trigger and shift it inwards. Keep the whole focus ring visible.
+If neither side fits, leave the optional hint out.
+
 ### Popups, menus and modals
 
 [Compare Export and its open picker](../../docs/air/evidence/air-glass/liquid-export.webp).
@@ -787,9 +809,9 @@ the list is open, reposition it and keep the active option in view.
   scale as Select. Preserve restricted dates, partial dates and time semantics.
   On a 320px touch screen, use a full-width sheet with seven 44px columns and
   at most 4px grid inset on each side. Keep normal gutters for the other content.
-- **Tooltip.** Show supplemental text after 400ms on hover and immediately
-  on keyboard focus. Allow Escape and pointer travel to the hint. Put required
-  instructions and actions in the interface itself.
+- **Tooltip.** Show [supplemental text](#hints-for-icon-buttons) after 400ms
+  of mouse hover or immediately on keyboard focus. Keep required information
+  visible and let the first tap perform the action.
 - **Modal.** Use the existing top layer or accessible primitive, named title,
   [leading Close action](glass-proportions.md#corner-actions) and `scrim`.
   Use 24px body gutters, 20px on sheets and 16px on short screens.

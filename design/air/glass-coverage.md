@@ -14,6 +14,38 @@ surface, then with keyboard focus in the corresponding study or app.
 An illustration documents the target. Only a working control can
 demonstrate input handling, cancellation and return focus.
 
+## What the guide demonstrates
+
+Every family has three illustrations. **Try** opens a working example
+of a related interaction. For example, the Table study lets you edit
+text in a cell while the illustration shows a filename. An **Illustration**
+row has no dedicated study. Use its last column to check the real product.
+The separate Glass study compares material and refraction across families.
+
+| Guide name | Study | What to try |
+| --- | --- | --- |
+| Buttons & icons | Export recovery | Retry a failed export and stop it before completion. |
+| Text fields | Table | Edit a pier name, cancel, then edit again and apply. Check multiline editing in the product. |
+| Select | Editor | Open Export and explore Format. Escape keeps the previous choice. |
+| Checkboxes & radios | Image review | Toggle All checks and change the radio choice independently. |
+| Segmented choices | Editor | Drag between presets, then switch between Light and Color in Adjust. |
+| Switch | Editor | Drag Preview across the midpoint and back. Check save failures in the product. |
+| Sliders & numbers | Editor | Enter an invalid Exposure value and restore the last valid setting. |
+| Navigation & tools | Editor | Move between the preset dock and Adjust. Check overflow navigation in the product. |
+| Dialogs & sheets | Editor | Resize Export with Format open. Check destructive confirmation in the product. |
+| Menus & hints | Layers | Focus More, dismiss its hint, then open and dismiss the menu. |
+| Notices & progress | Export recovery | Retry or stop the sample export. For counted progress, use Image review. |
+| Lists & layers | Layers | Reorder, hide and remove a layer. Undo the removal and check its position. |
+| File intake | Illustration | Reject a replacement file and keep the previous source. |
+| Rich writing | Illustration | Cancel a link edit and check the text selection and undo history. |
+| Drawing & signatures | Illustration | Undo Clear and compare the exported strokes and transparency. |
+| Colour & levels | Illustration | Enter a partial hex value and check the last valid swatch and alpha. |
+| Canvas & document | Editor | Compare the image with Preview off and on. Check zoom anchors and handles in the product. |
+| Search & libraries | Illustration | Clear an empty search while an earlier request is still pending. |
+| Privacy & recovery | Illustration | Decline the download and check that local editing stays available. |
+| Install & updates | Illustration | Defer an update with unsaved work and reopen the installed app. |
+| Reading & links | Illustration | Collapse a section from inside and check focus and reading position. |
+
 ### Check the same control in different places
 
 1. Compare the [phone examples](../../docs/air/evidence/air-glass/guide-controls.webp)

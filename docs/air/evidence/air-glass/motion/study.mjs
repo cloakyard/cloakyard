@@ -2,6 +2,7 @@
 import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
 import { motionMilliseconds } from "../../../../../design/air/motion.mjs";
 import { refract } from "./refraction.mjs";
+import "./hints.mjs";
 
 const $ = (selector) => document.querySelector(selector);
 refract(document.querySelectorAll(".glass, .raised"), { sliders: true });

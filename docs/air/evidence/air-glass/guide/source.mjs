@@ -6,6 +6,14 @@ import { readFileSync } from "node:fs";
 export const read = (path, encoding = "utf8") =>
   readFileSync(new URL(path, import.meta.url), encoding);
 export const air = "../../../../../design/air/";
+export const work = {
+  editor: "Editor",
+  recovery: "Export recovery",
+  review: "Image review",
+  layers: "Layers",
+  table: "Table",
+  optics: "Glass",
+};
 export function rows(doc, first, second) {
   const lines = doc.split("\n");
   const cells = (line) =>
@@ -44,6 +52,19 @@ export function guideData() {
     return new Map(entries.map(([name, ...cells]) => [name, cells]));
   };
   const states = source("states", "Key");
+  const routes = table("glass-coverage", "Study", "Guide name");
+  assert.deepEqual(
+    routes.map(([title]) => title),
+    Array.from(states.values(), ([, title]) => title),
+    "Give every guide family an example or an explicit illustration-only check",
+  );
+  const examplesByTitle = new Map(
+    routes.map(([title, name, task]) => {
+      const study = Object.keys(work).find((id) => work[id] === name);
+      assert(study || name === "Illustration", "Unknown study for " + title);
+      return [title, { study, task }];
+    }),
+  );
   const web = source("web", "Current Air reference");
   const coverage = source("coverage", "Air contract", "Family");
   const motion = source("motion", "Motion to review");
@@ -73,6 +94,7 @@ export function guideData() {
       family,
       id,
       title,
+      ...examplesByTitle.get(title),
       examples,
       summary: web.get(family)[1],
       check,
@@ -93,6 +115,7 @@ export function guideData() {
       "Duplicate guide " + key,
     );
   return {
+    work,
     components,
     type,
     scale: table("glass-proportions", "Small or short", "Visible part"),
