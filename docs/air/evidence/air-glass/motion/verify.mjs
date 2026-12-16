@@ -541,7 +541,24 @@ async function checkPicker(p, touch) {
   }
   await hit("#format");
   const menu = await p.locator("#picker").boundingBox();
+  const capture = await p.evaluateHandle(() => {
+    const clicks = [];
+    const dialog = document.querySelector("dialog");
+    const record = (e) => {
+      if (!document.querySelector("#picker").contains(e.target))
+        clicks.push(e.target.id || e.target.tagName);
+    };
+    dialog.addEventListener("click", record, true);
+    return () => {
+      dialog.removeEventListener("click", record, true);
+      return clicks;
+    };
+  });
   await hit("#png");
+  const clicks = await capture.evaluate((stop) => stop());
+  await capture.dispose();
+  assert.deepEqual(clicks, [], "A picker tap leaked to the parent");
+  assert.equal(await p.evaluate(() => document.activeElement.id), "format");
   assert.deepEqual(await geometry(), original);
   assert.equal((await p.locator("#lossless").boundingBox()).y, label.y);
   assert.equal(await p.getAttribute("#format", "aria-describedby"), "lossless");

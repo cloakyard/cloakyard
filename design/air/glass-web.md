@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 33 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 34 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the image come through at the edge of a tool. Keep the centre quiet enough
 to read a value at a glance. Give the work itself the most space and colour.
@@ -596,6 +596,10 @@ the list is open, reposition it and keep the active option in view.
   A select follows its trigger with a 15rem preferred minimum. A command menu
   prefers 18rem. Cap both to available space. Wrap labels, scroll long lists
   and preserve arrow keys, typeahead, Home/End and topmost dismissal.
+  In a fully visible custom picker, [slide between options](glass-motion.md#sliding-through-a-picker)
+  and choose on release. The check stays on the saved value while the
+  highlight moves. Reserve vertical touch movement for scrolling when
+  the list overflows.
 - **Settings popover.** Prefer 20rem with 20px padding. Keep controls and
   validation on the opaque interior. Allow non-modal dismissal. On touch,
   opening should avoid summoning a keyboard until the user chooses a field.

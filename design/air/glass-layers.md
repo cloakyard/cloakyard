@@ -116,6 +116,10 @@ uses the space the item left. The editor’s document order changes separately.
   unmounted. Tapping over Export closes the list. A second tap opens
   Export. An explicit command **in** the list may open its destination
   directly. A protected modal may refuse dismissal and still blocks input.
+- **Inside a picker.** Keep [the moving highlight](glass-motion.md#sliding-through-a-picker)
+  below the labels and check. When a choice closes the list on release,
+  prevent the browser's follow-up click from activating a newly exposed
+  button or taking focus from the trigger.
 - **Leaving.** Make outgoing controls inert immediately. Keep the barrier
   until exit finishes or settles. Ignore repeated closes. Restore focus to
   the trigger or a persistent equivalent. For a replacement, release the

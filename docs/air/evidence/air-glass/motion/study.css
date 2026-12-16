@@ -843,7 +843,7 @@ button.face:not([aria-disabled="true"]):is([data-down], :active:focus-visible)::
     ):hover,
   :is([role="radio"][aria-checked="false"], [role="tab"][aria-selected="false"]):hover::before,
   .toolbar button:hover::before,
-  [role="option"]:hover {
+  #picker:not([data-tracking]) [role="option"]:hover {
     background: var(--air-surface-hover);
   }
 }
@@ -1013,7 +1013,10 @@ dialog:has(#picker:not([hidden])) > * {
 }
 #picker {
   position: absolute;
-  padding: calc(var(--glass-radius-popup) - var(--glass-radius-row));
+  --row-inset: calc(var(--glass-radius-popup) - var(--glass-radius-row));
+  padding: var(--row-inset);
+  user-select: none;
+  -webkit-user-select: none;
   border-radius: var(--glass-radius-popup);
   z-index: 2;
   background: var(--panel);
@@ -1035,13 +1038,35 @@ dialog:has(#picker:not([hidden])) > * {
     min-height: min(calc(3 * 48px + 16px), var(--menu-room));
   }
 }
+#picker[data-fits] [role="option"] {
+  touch-action: pinch-zoom;
+}
+/* One shallow wash under the ink. The check remains on the saved value. */
+#picker[data-tracking]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline: var(--row-inset);
+  top: 0;
+  height: var(--option-height);
+  transform: translateY(var(--option-top));
+  transition: transform var(--response);
+  border-radius: var(--glass-radius-row);
+  background:
+    linear-gradient(light-dark(#ffffff59, #ffffff0d), transparent 45%),
+    color-mix(in srgb, var(--air-accent) 12%, var(--air-surface));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--air-accent) 14%, transparent),
+    inset 0 1px 1px var(--glint);
+}
 [role="option"] {
+  position: relative;
   padding: 6px 12px;
   min-height: var(--target);
   border-radius: var(--glass-radius-row);
   cursor: pointer;
 }
-[role="option"][aria-selected="true"] {
+#picker:not([data-tracking]) [role="option"][aria-selected="true"] {
   background: var(--air-surface-soft);
 }
 [role="option"][aria-selected="true"]::after {
@@ -1053,7 +1078,7 @@ dialog:has(#picker:not([hidden])) > * {
   border: solid var(--air-accent);
   border-width: 0 0 2px 2px;
 }
-#picker:focus-visible .active {
+#picker:not([data-tracking]):focus-visible .active {
   outline: 2px solid var(--air-accent);
   outline-offset: -2px;
 }
@@ -1585,6 +1610,11 @@ dialog:has(#picker:not([hidden])) > * {
   .range[data-contact] .knob::before {
     backdrop-filter: none;
   }
+  #picker[data-tracking]::before {
+    background: var(--air-surface-hover);
+    box-shadow: none;
+    transition: none;
+  }
   .knob::before {
     background: var(--solid);
     box-shadow: inset 0 0 0 1px var(--inner);
@@ -1612,7 +1642,16 @@ dialog:has(#picker:not([hidden])) > * {
     backdrop-filter: none;
   }
 }
+@media (prefers-contrast: more), (forced-colors: active) {
+  #picker[data-tracking] .active {
+    outline: 2px solid var(--air-accent);
+    outline-offset: -2px;
+  }
+}
 @media (forced-colors: active) {
+  #picker[data-tracking] .active {
+    outline-color: Highlight;
+  }
   #format,
   input[type="number"] {
     /* Forced colours can paint transparent borders as solid bands. */

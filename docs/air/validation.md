@@ -1,5 +1,38 @@
 # Air refresh — validation evidence
 
+## Air Glass format picker
+
+Review 34 · 16 December 2026 · [Previous and refined](evidence/air-glass/picker.mp4) ·
+[Gesture](../../design/air/glass-motion.md#sliding-through-a-picker) ·
+[Material](../../design/air/glass-rendering.md#one-highlight-inside-a-picker)
+
+In [review 33](https://github.com/cloakyard/cloakyard/tree/abdb94557efa78b2dc5fbcaa46a5b107489d3ed5/docs/air/evidence/air-glass/motion),
+dragging from JPEG to PNG left JPEG selected and the list open.
+A mouse drag could also select the label text. The comparison replays
+the same path through WebP and back in both appearances. The dot marks
+contact. These are sampled Chromium frames at 390 × 844 and 2×, with
+holds for inspection. The 159 frames play at 24 fps.
+
+The [touch replay](evidence/air-glass/motion/touch.mjs) covered 320 × 568,
+390 × 844, 768 × 1024 and 1024 × 768 in both themes. The active row
+changed as the finger moved. JPEG stayed checked and Quality remained
+available until release. A second finger cancelled the preview. An arrow
+key took over from WebP without committing a format. At 820 × 1180 a
+simulated pen changed target 15ms into the 120ms transition. The highlight
+kept its 44px height and its top stayed at 50.38px across that input.
+
+At 200% text a vertical swipe scrolled through all 28px of overflow at
+568 × 320 and 2px at 740 × 360. Neither swipe changed the format.
+At 390 × 844 we tapped PNG directly over the centre of Download with
+normal and reduced motion. The [dialog check](evidence/air-glass/motion/verify.mjs)
+guards against the synthetic click that previously stole focus during
+development. Focus returned to Format and Tab reached Cancel. The parent
+received no click and no download started.
+
+The Chromium sweep passed 868 viewport, input and text combinations,
+62 installed layouts and 160 layer cases. Physical touch and pen,
+assistive technology, Safari and Firefox remain open.
+
 ## Air Glass slider control
 
 Review 33 · 16 December 2026 · [Previous and refined](evidence/air-glass/slider.mp4) ·

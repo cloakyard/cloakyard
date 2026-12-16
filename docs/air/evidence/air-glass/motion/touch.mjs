@@ -40,7 +40,7 @@ async function run(width, height, colorScheme) {
   const release = () => finger("touchEnd"),
     cancel = async () => {
       await finger("touchCancel");
-      await page.waitForSelector("[data-contact],[data-gliding]", {
+      await page.waitForSelector("[data-contact],[data-gliding],[data-tracking]", {
         state: "detached",
         timeout: 2500,
       });
@@ -398,6 +398,70 @@ async function run(width, height, colorScheme) {
   await move(ex - 120, ey);
   await release();
   assert(await page.isHidden("dialog"));
+  // One candidate moves through the open picker. Its check and export
+  // settings stay put through reversals and interrupted contact.
+  await page.tap("#open");
+  await settle();
+  await page.tap("#format");
+  await settle();
+  const picker = page.locator("#picker");
+  const [jpeg, webp, png] = await Promise.all(["#jpeg", "#webp", "#png"].map((s) => point(s)));
+  const active = () => picker.getAttribute("aria-activedescendant");
+  const checkedFormat = () => picker.locator("[aria-selected=true]").getAttribute("id");
+  assert(await picker.evaluate((el) => el.hasAttribute("data-fits")));
+  await down(...jpeg);
+  for (const [where, id] of [
+    [webp, "webp"],
+    [png, "png"],
+    [webp, "webp"],
+  ]) {
+    await move(...where);
+    assert.equal(await active(), id);
+    assert.equal(await checkedFormat(), "jpeg");
+    assert(await page.isVisible("#Quality"));
+    await settle();
+    assert(
+      await picker.evaluate((el) => {
+        const paint = getComputedStyle(el, "::before");
+        const row = el.querySelector(".active");
+        return (
+          Math.abs(new DOMMatrix(paint.transform).m42 - row.offsetTop) < 0.1 &&
+          parseFloat(paint.height) === row.offsetHeight
+        );
+      }),
+    );
+  }
+  await cancel();
+  assert.equal(await active(), "jpeg");
+  await down(...jpeg);
+  await move(...webp);
+  await page.keyboard.press("ArrowDown");
+  await release();
+  assert.equal(await active(), "png");
+  assert.equal(await checkedFormat(), "jpeg");
+  await page.keyboard.press("Home");
+  await down(...jpeg);
+  await move(...png);
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [
+      { id: 0, x: png[0], y: png[1] },
+      { id: 1, x: webp[0], y: webp[1] },
+    ],
+  });
+  await release();
+  assert.equal(await active(), "jpeg");
+  assert.equal(await checkedFormat(), "jpeg");
+  await down(...jpeg);
+  await move(...webp);
+  await move(...png);
+  await release();
+  await settle();
+  assert.equal(await checkedFormat(), "png");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "format");
+  assert(await page.isHidden("#Quality"));
+  await page.tap("#close");
+  await settle();
   // With larger text, start a vertical scroll on the range itself. Verify
   // that the scroll owner moves without briefly editing the draft.
   if (width === 320) {
@@ -421,6 +485,24 @@ async function run(width, height, colorScheme) {
       .count(),
     0,
   );
+  if (width === 320) {
+    await page.setViewportSize({ width: 568, height: 320 });
+    await page.tap("#open");
+    await settle();
+    await page.tap("#format");
+    await settle();
+    const menu = await box("#picker");
+    assert(await picker.evaluate((el) => el.scrollHeight > el.clientHeight));
+    const x = menu.x + menu.width / 2,
+      y = menu.y + 24;
+    await down(x, y);
+    await move(x, y + 20);
+    await move(x, y + 55);
+    await release();
+    await page.waitForFunction(() => document.querySelector("#picker").scrollTop === 0);
+    assert.equal(await checkedFormat(), "png");
+    assert(await picker.isVisible());
+  }
   await page.close();
   console.log(width, height, colorScheme, "touch passed");
 }

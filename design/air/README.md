@@ -10,6 +10,7 @@ See [the review record](../../docs/air/DESIGN_FREEZE.md).
 Start with the [paired controls](glass-web.md#one-language-across-the-interface),
 [Glassloom comparison and live refraction](glass-rendering.md#refraction-in-the-browser),
 [touch gestures](glass-motion.md#touch-compared-with-glassloom),
+[choosing from a popup](glass-motion.md#sliding-through-a-picker),
 [slider pickup and refraction](glass-motion.md#taking-over-a-slider),
 [switches in motion](glass-motion.md#picking-up-a-switch),
 [sliding between choices](glass-motion.md#between-two-choices),

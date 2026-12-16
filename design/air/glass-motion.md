@@ -230,6 +230,42 @@ The [upper reflection](glass-rendering.md#light-on-a-moving-selection)
 changes sides on reversal. The shape, text and blue mark keep their sizes
 throughout. With reduced motion the new choice appears immediately.
 
+### Sliding through a picker
+
+Open **Export → Format**. Press JPEG, slide to PNG, return to WebP
+and release on PNG. The check stays on JPEG throughout the drag.
+The trigger changes once, Quality becomes Lossless and focus returns to
+Format. The [comparison](../../docs/air/evidence/air-glass/picker.mp4)
+shows the same finger path in both appearances.
+
+[![While the finger rests over WebP, one soft highlight sits behind WebP and the check stays on JPEG.](../../docs/air/evidence/air-glass/picker.png)](../../docs/air/evidence/air-glass/picker.mp4)
+
+Glassloom [tracks a press across menu rows](https://github.com/cloakyard/glassloom/blob/14bd785dd76702dd86276ab7be8a767d584f5d20/crates/glassloom/src/menu/panel.rs#L447-L471)
+and [chooses on release](https://github.com/cloakyard/glassloom/blob/14bd785dd76702dd86276ab7be8a767d584f5d20/docs/integration.md#L2207).
+For a web listbox, keep focus on the list while it is open.
+
+1. **Follow the row.** Change `aria-activedescendant` immediately.
+   Move [one highlight](glass-rendering.md#one-highlight-inside-a-picker)
+   behind the labels over 120ms. Let it turn from its visible position.
+   Keep `aria-selected`, the check and the settings unchanged.
+2. **Keep scrolling available.** If the whole list fits, touch and pen
+   can slide between options. If it overflows, let a vertical swipe
+   scroll and a tap choose. A mouse can track across visible rows.
+   Leave pinch zoom available.
+3. **Resolve the release.** Use the enabled row under the final pointer
+   position. Leaving clears the moving highlight. Re-entry restores it.
+   Releasing outside, a second finger or a resize cancels the preview.
+   An arrow key continues from the active row and takes over the choice.
+   A late pointer release has no effect.
+4. **Protect the dialog.** Escape dismisses just the list, even during
+   a press. A completed touch belongs to the list through the synthetic
+   click. Require a fresh press on Download. Keep click-only activation
+   available to assistive technology.
+
+Keep platform behaviour for native pickers. This example covers an
+open list of reversible choices. Action buttons still require their
+own [valid press and release](glass-web.md#press-drag-and-release).
+
 ### Feedback inside a control
 
 [Watch the six-second comparison](../../docs/air/evidence/air-glass/feedback.mp4).
@@ -337,7 +373,7 @@ The table defines the intended behaviour. The examples below exercise a subset.
 | -------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | Buttons / icon actions           | Press, leave, return and release. Darken a light face or brighten a dark one.         | Label, focus, size and action count.               |
 | Text / multiline fields          | Show input, composition, focus and correction immediately.                            | Caret, selection, suffix and scroll.               |
-| Select                           | Fold the chevron on open and close. Let the OS animate native pickers.                | Checked value while focus moves.                   |
+| Select                           | Slide a highlight through a short list. Fold the chevron on open and close.           | Checked value while focus moves.                   |
 | Checkbox / radio                 | Settle the new tick or dot in place. Clear immediately. Keep the dash still.          | Boundary, label and row height.                    |
 | Segmented choices                | Slide one fixed-width face and mark on commit. Retarget in place.                     | Labels, slot widths and hit areas.                 |
 | Switch                           | Match the tint to the thumb on tap. Follow a drag. Restore a failed change.           | Track bounds, label and confirmed state on drag.   |

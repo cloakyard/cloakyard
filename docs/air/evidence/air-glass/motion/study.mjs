@@ -116,12 +116,12 @@ let gesture;
 function cancelGesture() {
   gesture?.end(false);
 }
-function contact(element, start, { capture = true, lift = false } = {}) {
+function contact(element, start, { capture = true, lift = false, horizontal = true } = {}) {
   let timer, holdAfter, lifting;
   // A fast horizontal edit can start browser momentum and consume the
   // next tap. Intercept only that single-finger move on its owning control.
   // Leave vertical pans, pinch zoom, taps and native clicks to the browser.
-  if (capture) {
+  if (capture && horizontal) {
     element.addEventListener(
       "touchmove",
       (event) => {
@@ -198,7 +198,7 @@ function contact(element, start, { capture = true, lift = false } = {}) {
     // Commit to the first clear direction, even if the last sample arrives
     // with pointerup. A vertical pan cannot become an edit halfway through.
     function direction(e) {
-      if (!touch || !capture || owner.horizontal) return "edit";
+      if (!touch || !capture || !horizontal || owner.horizontal) return "edit";
       const dx = Math.abs(e.clientX - event.clientX);
       const dy = Math.abs(e.clientY - event.clientY);
       if (Math.max(dx, dy) < 6) return "tap";
@@ -777,17 +777,18 @@ document.addEventListener("keydown", (e) => {
   // owner, and the modal still shields Adjust during its exit animation.
   e.preventDefault();
   if (e.repeat) return;
-  if (gesture) cancelGesture();
+  if (gesture && gesture.element !== picker) cancelGesture();
   else if (dialog.open) dismiss();
   else adjust(false);
 });
 const rows = [...picker.children];
 let active = 0,
   chosen = 0;
-function highlight(i) {
+function highlight(i, reveal = true) {
   active = clamp(i, 0, rows.length - 1);
   rows.forEach((row, n) => row.classList.toggle("active", n === active));
   picker.setAttribute("aria-activedescendant", rows[active].id);
+  if (!reveal) return;
   const row = rows[active];
   if (row.offsetTop < picker.scrollTop) picker.scrollTop = row.offsetTop;
   if (row.offsetTop + row.offsetHeight > picker.scrollTop + picker.clientHeight)
@@ -795,6 +796,7 @@ function highlight(i) {
 }
 function place() {
   if (!picking) return;
+  if (gesture?.element === picker) cancelGesture();
   const y = options.offsetTop + format.offsetTop - options.scrollTop;
   const after = y + format.offsetHeight + 8,
     before = y - 8;
@@ -821,10 +823,12 @@ function place() {
   picker.dataset.placement = above ? "above" : "below";
   picker.style.setProperty("--menu-room", Math.max(44, above ? aboveSpace : below) + "px");
   picker.style.top = (above ? before - picker.offsetHeight : after) + "px";
+  picker.toggleAttribute("data-fits", picker.scrollHeight <= picker.clientHeight);
   highlight(active);
 }
 function pick(open) {
   if (open && (!modal || pending)) return;
+  if (gesture?.element === picker) cancelGesture();
   picking = open;
   format.setAttribute("aria-expanded", open);
   if (open) {
@@ -859,6 +863,15 @@ format.onkeydown = (e) => {
 };
 picker.onkeydown = (e) => {
   if (composing(e)) return;
+  if (
+    gesture?.element === picker &&
+    (e.key.length === 1 || ["ArrowDown", "ArrowUp", "Home", "End", "Enter", "Tab"].includes(e.key))
+  ) {
+    // Keyboard navigation continues from the row the user just saw.
+    const row = active;
+    cancelGesture();
+    highlight(row);
+  }
   if (e.key === "Enter" && e.repeat) return e.preventDefault();
   const next = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: rows.length - 1 }[e.key];
   if (next !== undefined) highlight(next);
@@ -874,7 +887,66 @@ picker.onkeydown = (e) => {
   } else return;
   e.preventDefault();
 };
-rows.forEach((row, i) => (row.onclick = () => chooseFormat(i)));
+// A press owns the preview. Selection and Quality change only on a
+// valid release. Leave a scrollable list to the browser on touch.
+contact(
+  picker,
+  (e) => {
+    const previous = active;
+    const drag = e.pointerType === "mouse" || picker.hasAttribute("data-fits");
+    const rowAt = (event) => {
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      return rows.indexOf(target?.closest('[role="option"]:not([aria-disabled=true])'));
+    };
+    const first = rowAt(e);
+    if (!picking || first < 0) return;
+    if (e.pointerType === "mouse") e.preventDefault();
+    let current = -1;
+    function visit(i) {
+      if (i === current) return;
+      current = i;
+      picker.toggleAttribute("data-tracking", i >= 0);
+      highlight(i >= 0 ? i : previous, false);
+      if (i < 0) return;
+      picker.style.setProperty("--option-top", rows[i].offsetTop + "px");
+      picker.style.setProperty("--option-height", rows[i].offsetHeight + "px");
+    }
+    visit(first);
+    const moved = (event) => Math.abs(event.clientY - e.clientY) >= 6;
+    return {
+      move(event) {
+        if (!drag && moved(event)) return cancelGesture();
+        if (drag) visit(rowAt(event));
+      },
+      end(valid, event) {
+        const i = valid ? rowAt(event) : -1;
+        delete picker.dataset.tracking;
+        picker.style.removeProperty("--option-top");
+        picker.style.removeProperty("--option-height");
+        if (i >= 0 && (drag || (i === first && !moved(event)))) chooseFormat(i);
+        else highlight(previous, false);
+      },
+    };
+  },
+  { horizontal: false },
+);
+// Once pointerup closes the list, the browser can aim a synthetic tap
+// at the newly exposed dialog (even Download). Suppress that tap at
+// its original option. Leave scroll, zoom and click-only input intact.
+picker.addEventListener(
+  "touchend",
+  (e) => {
+    if (e.cancelable && !e.touches.length && e.target.closest('[role="option"]'))
+      e.preventDefault();
+  },
+  { passive: false },
+);
+rows.forEach(
+  (row, i) =>
+    (row.onclick = (e) => {
+      if (!e.detail && row.getAttribute("aria-disabled") !== "true") chooseFormat(i);
+    }),
+);
 // Dismiss on a complete click. Capture activations without a pointer as well.
 dialog.addEventListener(
   "click",

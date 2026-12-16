@@ -238,6 +238,21 @@ At 70% opacity, compositing the secondary text over those same limiting
 backgrounds gives only 2.99:1 in light mode and 4.09:1 in dark mode.
 The study now changes the selected face and leaves the unit at full opacity.
 
+## One highlight inside a picker
+
+Keep the raised rim and shadow on the popup. During a
+[drag through options](glass-motion.md#sliding-through-a-picker), move
+a single tint behind the active label. Mix 12% `accent` into `surface`
+in sRGB. Fade the top reflection to clear at 45% of the row height.
+Use a fine inset edge and the row's 10px corners. Keep the same 8px
+inset from the popup edge at either end of the list.
+
+Use the row's actual height as type and layout change. The check stays
+in the label layer. Keep the text, check and hit areas stationary.
+With reduced motion or reduced transparency, show a solid hover fill
+on the active row immediately. Increased contrast adds a 2px inset
+outline. Forced colours use the system highlight.
+
 ## Glass over a rail
 
 Use the same lifted face on a slider and a [switch](#switch-in-motion).

@@ -289,6 +289,14 @@ portrait sheet, a short landscape window, a tablet and a laptop dialog.
 3. Reopen the list. Its position should match the first opening at the
    same viewport. Choose WebP again and verify 73%. Repeat with enlarged
    text and allow the settings to scroll.
+4. [Drag across the options](glass-motion.md#sliding-through-a-picker).
+   Reverse twice. Match the moving highlight to each row and keep the
+   check on the original format. Test cancellation, a second contact,
+   keyboard takeover and release outside the list.
+5. At 200% text in a short landscape sheet, swipe through the clipped
+   list. Only its scroll position should change. In portrait, tap PNG
+   over the Download button underneath. Verify one selection, focus on
+   Format and no activation in the dialog. Repeat with reduced motion.
 
 ### Stopping and retrying an export
 
