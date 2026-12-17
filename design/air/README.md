@@ -41,8 +41,7 @@ refresh awaits approval. Air 1.11.4 remains the implementation baseline.
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
 For the proposed refresh, compare the [seven Air Glass landing pages](glass-landing.md).
-See [how light moves on the app marks](glass-landing.md#light-on-the-app-marks),
-review [product navigation](glass-landing.md#product-navigation), follow
+Review [product navigation](glass-landing.md#product-navigation), follow
 the [first screen](glass-landing.md#the-first-screen) into the
 [short-screen example](glass-landing.md#frame-the-example), review
 [touch and keyboard choices](glass-landing.md#compare-by-touch) and

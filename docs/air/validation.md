@@ -1,43 +1,5 @@
 # Air refresh — validation evidence
 
-## Air Glass app marks
-
-Review 63 · 17 December 2026 · [Light on the app marks](../../design/air/glass-landing.md#light-on-the-app-marks) ·
-[Before and after](evidence/air-glass/landing/reflections-compare.webp) ·
-[Both appearances](evidence/air-glass/landing/reflections.webp) ·
-[Page layouts](evidence/air-glass/landing/reflections-layouts.webp) ·
-[Pull, scroll and return](evidence/air-glass/landing/reflections.mp4)
-
-The comparison shows CloakPDF and CloakRoll at the same shelf positions
-in `f43a37e` and this review. Both use the original 512px masters. The
-recording pairs two crops from 1440×900, then two 390×780 phone views.
-The study runs at double pixel density with scripted gestures and scroll
-positions sampled at 25 frames per second. This shows the intended motion.
-Frame pacing on a physical device still needs measurement.
-
-Run [the reflection check](evidence/air-glass/landing/verify-discs.mjs)
-on the [offline file](../../design/air/glass-landing.md#try-the-scroll-study).
-It sampled every 75px in light and dark. Each appearance covered 27
-positions at 390×844, 26 at 820×1112, 23 at 1280×800 and 24 at 1440×900.
-At all 200 samples, each of the six marks had one visible picture with
-both reflections. Its bounding box matched the image within 0.1 CSS px.
-Neither reflection took pointer events. Each mark changed its angle
-in flight and settled at zero. Returning through the same intermediate
-position restored the same angles to the nearest milliradian.
-
-A simulated lateral touch moved the highlight and selected CloakPDF.
-Reducing motion removed the travelling copies and left twelve still
-marks through a theme change. Reduced transparency, extra contrast,
-forced colours and print removed both reflections. At 320×568 with
-200% text the connected study kept the local marks visible at the top
-and at 600px and 900px of scroll. In the directory-only file the shelf
-nudge stopped when reduced motion was enabled.
-
-The directory, 72 product visits and 108 header measurements passed
-in offline Chromium 156 on Linux with emulated input. Safari, Firefox,
-physical devices and installed windows remain unverified. This review
-covers the landing study. Production pages and controls are unchanged.
-
 ## Air Glass product headers
 
 Review 62 · 17 December 2026 · [Product navigation](../../design/air/glass-landing.md#product-navigation) ·

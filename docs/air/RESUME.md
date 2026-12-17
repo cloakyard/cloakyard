@@ -12,12 +12,6 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
-Review 63 adds [light to the round app marks](../../design/air/glass-landing.md#light-on-the-app-marks).
-Watch [the wire and the shelves](evidence/air-glass/landing/reflections.mp4)
-and compare the [new edges at page scale](evidence/air-glass/landing/reflections-layouts.webp).
-Use the [handoff checks](validation.md#air-glass-app-marks) when changing
-the motion. Keep the original logo files and the navigation layout below.
-
 Review 62 replaces the floating capsule on all six visits with
 [navigation on the page](../../design/air/glass-landing.md#product-navigation).
 [Watch the glass appear and clear](evidence/air-glass/landing/navigation.mp4)

@@ -105,9 +105,6 @@
   .paper-transit-layer {
     display: none;
   }
-  :is([data-paper-slot], [data-paper-hero]) .app-disc {
-    --local-disc: "";
-  }
   [data-paper-slot] img[data-paper-travelling],
   [data-paper-hero] img[data-paper-travelling] {
     opacity: 1;

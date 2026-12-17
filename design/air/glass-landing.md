@@ -1,24 +1,12 @@
 # Air Glass landing pages
 
-**Review 63 · 17 December 2026 · Web proposal**
+**Review 62 · 17 December 2026 · Web proposal**
 
-[Watch the reflections](../../docs/air/evidence/air-glass/landing/reflections.mp4) · [Try the study](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/reflections-layouts.webp) · [Audit](../../docs/air/validation.md#air-glass-app-marks)
+[Watch the header on scroll](../../docs/air/evidence/air-glass/landing/navigation.mp4) · [Try the study](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/navigation-layouts.webp) · [Audit](../../docs/air/validation.md#air-glass-product-headers)
 
 **Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
 
 The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Keep [Air 1.11.4](contract.md#landing-pages) in production until adoption is approved.
-
-## Light on the app marks
-
-[![Cloakyard’s six app marks in light and dark. The thin reflections change angle across the wire.](../../docs/air/evidence/air-glass/landing/reflections.webp)](../../docs/air/evidence/air-glass/landing/reflections.mp4)
-
-**Pull CloakRoll sideways and watch the lower edge.** A short flash of amber and blue travels around the rim as the filmstrip turns. Let go. The light settles with the swing. Scroll slowly and the same reflection follows the mark onto its shelf. Reverse the scroll and it retraces the turn.
-
-- **On the wire.** Keep the original symbol sharp. Give the rim two unequal arcs of white light and a soft shadow below. Vary the angle across the six marks so each catches the light from its position.
-- **On the way to the shelf.** Move the picture and [its reflections](glass-rendering.md#round-app-marks) together. Keep the blue selection ring outside the rim. The larger touch areas and focus indicators stay independent of the highlights.
-- **At rest.** Leave the reflection still. Use a quieter version on the 36px mark beside the name. Keep the surrounding navigation bare. Reserve the colour split for artwork so it never competes with a status, label or keyboard ring.
-
-[Compare the old and new edges](../../docs/air/evidence/air-glass/landing/reflections-compare.webp) · [See the marks at page scale](../../docs/air/evidence/air-glass/landing/reflections-layouts.webp) · [Check the handoff](../../docs/air/validation.md#air-glass-app-marks)
 
 ## Product navigation
 
@@ -251,7 +239,6 @@ With this branch’s pinned dependencies installed, run the following from the r
 ```sh
 node docs/air/evidence/air-glass/landing/build.mjs ../air-glass-family.html --family /path/to/checkouts
 node docs/air/evidence/air-glass/landing/verify-family.mjs ../air-glass-family.html
-node docs/air/evidence/air-glass/landing/verify-discs.mjs ../air-glass-family.html
 node docs/air/evidence/air-glass/landing/verify-choices.mjs ../air-glass-family.html
 node docs/air/evidence/air-glass/landing/verify-header.mjs ../air-glass-family.html
 node docs/air/evidence/air-glass/landing/verify-opening.mjs ../air-glass-family.html
