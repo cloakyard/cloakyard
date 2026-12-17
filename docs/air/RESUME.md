@@ -12,6 +12,11 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 61 keeps the [opening actions, requirements and artwork](../../design/air/glass-landing.md#the-first-screen)
+together on short screens. [Watch all six](evidence/air-glass/landing/opening.mp4)
+and compare the [504 measurements](validation.md#air-glass-first-screen).
+Check large text, safe areas and contact feedback on physical devices before adoption.
+
 Review 60 keeps [the drawing and controls in view](../../design/air/glass-landing.md#frame-the-example)
 after **Try the example**. [Watch the landscape visit](evidence/air-glass/landing/framing.mp4)
 and review the [396 measurements](validation.md#air-glass-example-framing).

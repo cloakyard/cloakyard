@@ -40,10 +40,11 @@ utilities, writing sections and site interactions. See the [rendering study](gla
 refresh awaits approval. Air 1.11.4 remains the implementation baseline.
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
-For the proposed refresh, compare the [seven Air Glass landing pages](glass-landing.md)
-and their [short-screen layouts](glass-landing.md#frame-the-example),
-review [touch and keyboard choices](glass-landing.md#compare-by-touch)
-and try the [scroll study](glass-landing.md#try-the-scroll-study).
+For the proposed refresh, compare the [seven Air Glass landing pages](glass-landing.md).
+Follow the [first screen](glass-landing.md#the-first-screen) into the
+[short-screen example](glass-landing.md#frame-the-example), review
+[touch and keyboard choices](glass-landing.md#compare-by-touch) and
+try the [scroll study](glass-landing.md#try-the-scroll-study).
 
 The [Finder installer sources](installer/guidance.md) provide the shared Air background and document icon for the three Mac products. `node scripts/sync-air-design.mjs --bundle` puts editable copies in each native checkout; each product supplies its own installer configuration and app icon.
 

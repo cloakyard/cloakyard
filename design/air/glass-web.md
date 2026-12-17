@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 60 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 61 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -685,6 +685,12 @@ directory to six short product visits. Try starting a swipe directly on
 a mark, then choosing that mark with a separate tap. Compare a sample,
 reverse the scroll and return to the link you followed. The selected
 segment should hold through the reversal.
+
+On the [first screen](glass-landing.md#the-first-screen), make the product
+and the next step clear before the opening animation finishes. Put a
+specific task above the two actions and keep the Mac requirements close.
+Use the space beside the illustration on short screens.
+[Compare all six openings](../../docs/air/evidence/air-glass/landing/openings.webp).
 
 When a visitor jumps to [an example](glass-landing.md#frame-the-example),
 bring its illustration, choices and result into view together. Keep

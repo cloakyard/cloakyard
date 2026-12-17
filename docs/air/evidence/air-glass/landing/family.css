@@ -339,26 +339,124 @@ html:has(.story[open]) {
 .story h2 {
   text-wrap: balance;
 }
-.story-hero .air-hero-lead {
+.story .story-hero .air-hero-lead {
   max-width: 40ch;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .story-hero .requirements {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   color: var(--air-ink-secondary);
   font-size: 0.875rem;
 }
+/* Use the width left beside the artwork, including after a text resize. */
+.story .air-hero-actions {
+  container: actions / inline-size;
+}
 .story .air-button {
-  border-radius: 999px;
+  --inset: 2px;
+  --face: var(--air-surface);
+  --edge: light-dark(#fffe, #ffffff55);
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  min-height: 44px;
+  border-radius: max(22px, 0.7em + 8px);
+  font-size: 0.9375rem;
+  border: none;
+}
+.story .air-button svg {
+  flex: none;
+}
+/* Keep the native target and the ink still, including during an Air press. */
+dialog.story .story-page .air-button,
+dialog.story .story-page .air-button:is(:hover, :active, :focus-visible) {
+  transform: none;
+  transition: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
 }
 .story .air-button--primary {
-  box-shadow:
-    inset 0 1px 1px #ffffff65,
-    0 2px 4px #05193a24,
-    0 7px 19px -9px #0b234b35;
+  --face: var(--air-action);
+  --edge: light-dark(#e0f4ff60, #ffffffbf);
 }
-.story .air-button--primary:active {
-  scale: 0.98;
+.story .air-button::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: var(--inset) 0;
+  z-index: -1;
+  border-radius: max(22px - var(--inset), 0.7em + 8px - var(--inset));
+  background-color: var(--face);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--edge) 55%, transparent),
+    transparent 4px,
+    transparent calc(100% - 4px),
+    color-mix(in srgb, var(--edge) 40%, transparent)
+  );
+  --rim:
+    inset 0 1px 1px var(--edge), inset 0 -1px 1px var(--edge),
+    inset 0 0 0 1px light-dark(#28386413, #ffffff1f), inset 0 0 5px #d1e5ff42;
+  --shadow: light-dark(#10254926, #0005);
+  box-shadow:
+    var(--rim),
+    0 2px 6px var(--shadow);
+}
+.story .air-button:focus-visible::before {
+  outline: 2px solid var(--air-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .story .air-button:hover::before {
+    background-color: color-mix(in srgb, var(--face) 95%, currentColor);
+  }
+}
+.story .air-button:active::before {
+  background-color: color-mix(in srgb, var(--face) 92%, light-dark(black, white));
+  box-shadow:
+    var(--rim),
+    0 1px 2px var(--shadow);
+  @supports (color: rgb(from white max(0, r - 20) g b)) {
+    background-color: light-dark(
+      rgb(from var(--face) max(0, r - 20) max(0, g - 20) max(0, b - 20)),
+      rgb(from var(--face) min(255, r + 20) min(255, g + 20) min(255, b + 20))
+    );
+  }
+}
+@media (any-pointer: coarse) and (width >= 768px) {
+  .story .air-button {
+    --inset: 0px;
+  }
+}
+@media (width <= 360px), (height < 500px) {
+  .story .air-button {
+    --inset: 3px;
+  }
+}
+.compact-app {
+  display: none;
+}
+@container actions (width < 22.25rem) {
+  .story .air-button {
+    font-size: 0.875rem;
+    gap: 5px;
+    padding-inline: 11px;
+  }
+}
+@container actions (width < 20rem) {
+  .story .air-button--primary {
+    min-width: min(100%, 8rem);
+  }
+  .compact-app {
+    display: inline;
+  }
+  .action-product {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
 }
 .story-art {
   position: relative;
@@ -693,8 +791,10 @@ html:has(.story[open]) {
   display: inline;
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .story:not([data-quiet]) .air-button {
-    transition: scale 0.14s ease;
+  .story:not([data-quiet]) .air-button:active:not(:focus-visible)::before {
+    transition:
+      background-color var(--air-motion-press) var(--air-ease-out),
+      box-shadow var(--air-motion-press) var(--air-ease-out);
   }
   .story:not([data-quiet]) .example:not([data-preview]) .proof.rest g {
     transition:
@@ -846,13 +946,6 @@ html:has(.story[open]) {
   .story .story-brand {
     gap: 6px;
     font-size: 1rem;
-  }
-  .story .air-hero-actions {
-    column-gap: 4px;
-  }
-  .story .air-button {
-    font-size: 0.9375rem;
-    padding-inline: 12px;
   }
 }
 .visit-bar .compact-source {
@@ -1014,17 +1107,68 @@ html:has(.story[open]) {
     }
   }
 }
-@media (max-height: 500px) and (orientation: landscape) and (min-width: 40rem) {
-  .story-page header {
-    min-height: 52px;
+/* Keep the original 4:3 frame. Give short portrait windows a smaller
+   illustration before changing any text or touch targets. */
+@media (height < 44rem) {
+  @container (width < 44rem) {
+    .story .story-hero {
+      gap: 16px;
+    }
+    .story .story-hero h1 {
+      font-size: clamp(2rem, min(11cqi, 6.4svh), 2.5rem);
+    }
+    .story .story-art {
+      --available: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      max-width: clamp(10rem, (var(--available) - 23.25rem) * 4 / 3, 25rem);
+    }
+    .story[data-web] .story-art {
+      max-width: clamp(11rem, (var(--available) - 21.25rem) * 4 / 3, 25rem);
+    }
   }
-  .story .story-hero {
-    padding-block: 20px 40px;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 4%;
+}
+@media (height < 48rem) and ((width >= 34rem) or (orientation: landscape)) {
+  @container (28rem <= width < 56rem) {
+    .story .story-page .story-hero {
+      --air-hero-prose: 1rem;
+      --air-hero-gap: 16px;
+      padding-block: clamp(16px, 12svh - 27px, 54px) 48px;
+      grid-template-columns: clamp(50%, 17.75rem, 63%) minmax(0, 1fr);
+      gap: 4%;
+      min-height: auto;
+    }
+    .story .story-page .story-hero h1 {
+      font-size: clamp(1.75rem, min(5.6cqi, 10svh), 2.75rem);
+    }
+    .story .story-page .story-art {
+      width: min(100%, 22rem, 90svh);
+      max-width: none;
+    }
   }
-  .story .story-art {
-    width: min(100%, 21rem);
+}
+@media (height < 40rem) {
+  @container (width >= 56rem) {
+    .story .story-hero {
+      padding-block: clamp(16px, 12svh - 27px, 54px) 48px;
+    }
+    .story .story-hero h1 {
+      font-size: min(5.25vw, max(2rem, 10svh), 4.25rem);
+    }
+    .story .story-art {
+      width: min(100%, 31rem, 90svh);
+      justify-self: center;
+    }
+  }
+}
+@media (height < 34rem) {
+  .story-hero .requirements {
+    margin-top: 8px;
+  }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .story .air-button::before {
+    border: 1px solid currentColor;
+    box-shadow: none;
+    background-image: none;
   }
 }
 @media print,

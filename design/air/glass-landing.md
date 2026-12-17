@@ -1,16 +1,33 @@
 # Air Glass landing pages
 
-**Review 60 · 17 December 2026 · Web proposal**
+**Review 61 · 17 December 2026 · Web proposal**
 
-[Watch the landscape visit](../../docs/air/evidence/air-glass/landing/framing.mp4) · [Try all six](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/routes.webp) · [Audit](../../docs/air/validation.md#air-glass-example-framing)
+[Watch all six openings](../../docs/air/evidence/air-glass/landing/opening.mp4) · [Try the study](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/routes.webp) · [Audit](../../docs/air/validation.md#air-glass-first-screen)
 
 **Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
 
 The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Keep [Air 1.11.4](contract.md#landing-pages) in production until adoption is approved.
 
+## The first screen
+
+[![Before and after. A 568×320 CloakRoll visit now shows the photographs and Mac requirements. At 768×580 the entire CloakPDF folder fits alongside the actions.](../../docs/air/evidence/air-glass/landing/opening.webp)](../../docs/air/evidence/air-glass/landing/opening.mp4)
+
+**Make the decision possible while the illustration is still moving.** On CloakRoll, the visitor can see that copying originals takes a USB cable, check the Mac requirements and choose between a release and a sample. The photographs settle into place beside that decision. The words and controls stay still.
+
+Give each product a two-line title and one short description of the task. Put the main action first. Use ↗ for a link that opens the app or its releases and ↓ for **Try the example** on this page. Keep the Mac requirements directly below both actions. Verify them against the current release before shipping.
+
+- **Phone portrait.** Keep the copy, actions and illustration in reading order. Below 44rem of height in a narrow column, allow 16px between copy and art. Fit the whole 4∶3 illustration into the remaining height, allowing an extra 2rem for Mac requirements. Leave room for safe areas. If the content needs more height, let it scroll.
+- **Landscape and split views.** Below 48rem of height, use two columns in landscape or at widths of 34rem and up, provided at least 28rem remains inside the gutters and safe areas. Reserve 4% between columns. Keep a tall tablet’s web opening stacked. At 56rem of usable width use the wide layout.
+- **Action labels.** Size the pair by the width beside the illustration. Below 20rem of action space, shorten **Open CloakResume** to **Open app**. Keep the product name in the accessible label and the header. Let longer translations and enlarged text wrap onto separate rows. Keep the body at 1rem.
+- **Contact.** Match the visible heights of both actions and keep [44px targets](glass-proportions.md#the-scale). The primary fill stays solid. Give the example a quieter face with a narrow reflection. On press, change the tone and shorten the shadow over [120ms](glass-motion.md#contact-and-release). Keep the label, arrow and target fixed. Use the same treatment for the last action on the page.
+
+[Compare the six phone screens](../../docs/air/evidence/air-glass/landing/openings.webp) · [Inspect the first-screen measurements](../../docs/air/evidence/air-glass/landing/opening.csv)
+
 ## Frame the example
 
 [![Before and after choosing Try the example. At 568×320 the movie and its three controls now fit together. At 768×580 the file, receipt and full checksum are visible below the header.](../../docs/air/evidence/air-glass/landing/framing.webp)](../../docs/air/evidence/air-glass/landing/framing.mp4)
+
+[Watch the landscape visit](../../docs/air/evidence/air-glass/landing/framing.mp4)
 
 Choose **Try the example** in CloakRoll. You should see both the bird and the control that moves it. On CloakDrop you should be able to compare the file with the receipt and read the entire checksum without another swipe.
 
@@ -191,7 +208,7 @@ Use the [existing reveal observer](../../docs/air/landing-reveal.mjs) and [timin
 - **Phone.** At 390px keep 16px gutters, then heading, task, assistance and art in that order. Let buttons wrap before text shrinks. Use at least 44px touch targets and the [compact visible faces](glass-proportions.md). Preserve native vertical panning even on a hanging mark. At 320px and 200% text let the caption grow, hold its largest label and delay release if focusing the first mark scrolls the art into view.
 - **Tablet.** At 820px keep 24px gutters. Stack the three browser app illustrations so the picker or start choices have room. Keep the Mac hero split when both columns fit. The directory can use a split opening and single listings with an open artwork track on the right. Reflow by available width in split view.
 - **Laptop and desktop.** At 1280px use 40px gutters. Retain the existing bounded frame at greater widths. Put the illustration opposite the action with a clear gap. Keep three listings aligned per row where they fit. In short landscape windows reduce artwork and empty space first. Respect safe areas and installed-window insets.
-- **Type.** Use the [system type roles](glass-web.md#typography). The study tries a heading at `clamp(2.5rem, 5.25vw, 4.25rem)` with 1.065 line height and weight 450 where supported. At a 16px root this gives 40px on a phone, 43px at 820px, 67px at 1280px and a 68px ceiling. Keep body copy at 1rem, left aligned and legible without the light. Preserve document and screenshot typography.
+- **Type.** Use the [system type roles](glass-web.md#typography). The regular opening uses `clamp(2.5rem, 5.25vw, 4.25rem)` with 1.065 line height and weight 450 where supported. At a 16px root this gives 40px at 390×844, 43px at 820×1112 and 67px at 1280×800. Allow 32–40px in short portrait layouts and 28–44px in narrow two-column openings. Keep body copy at 1rem, left aligned and legible without the light. Preserve document and screenshot typography.
 - **Back to front.** Page colour, bounded light, original art and inert moving copies, then sharp text and live controls. Keep visible focus above the selected face. Use [one lens](glass-rendering.md#one-lens-per-surface) on the floating caption. Keep the intake surface quiet, the main action solid and the [overlay order](glass-layers.md) intact. No travelling object takes a hit or enters the accessibility tree twice.
 
 [All seven phones in dark appearance](../../docs/air/evidence/air-glass/landing/phones.webp) · [All seven tablets in light appearance](../../docs/air/evidence/air-glass/landing/tablets.webp)
@@ -210,6 +227,7 @@ With this branch’s pinned dependencies installed, run the following from the r
 node docs/air/evidence/air-glass/landing/build.mjs ../air-glass-family.html --family /path/to/checkouts
 node docs/air/evidence/air-glass/landing/verify-family.mjs ../air-glass-family.html
 node docs/air/evidence/air-glass/landing/verify-choices.mjs ../air-glass-family.html
+node docs/air/evidence/air-glass/landing/verify-opening.mjs ../air-glass-family.html
 node docs/air/evidence/air-glass/landing/verify-framing.mjs ../air-glass-family.html
 ```
 

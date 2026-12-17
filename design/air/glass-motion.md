@@ -24,6 +24,13 @@ of the visit. On a tap the page swap can take up to 320ms. Reduced
 motion shows the new state directly.
 [Watch the filmstrip, page order and cut guides change](../../docs/air/evidence/air-glass/landing/compare.mp4).
 
+Keep the [opening actions](glass-landing.md#the-first-screen) available
+throughout the illustration. Press either one. The reflection stays near
+the rim as the fill changes tone and the shadow tightens from 2px down
+with 6px blur to 1px down with 2px blur. Allow 120ms on press. Restore
+the surface immediately on release. Keep the text, icon and hit area
+still. Show both states immediately with reduced motion.
+
 When [jumping to an example](glass-landing.md#frame-the-example),
 focus the heading without scrolling, then make one native scroll to
 the group. Let the same scroll drive the illustration. Preserve the

@@ -17,7 +17,7 @@ const scenes = {
     frames: 44,
     duration: 1450,
     title: ["Your PDF.", "Your space."],
-    lead: "Mark up a page, bring files together or sign the final copy. Work with your PDFs right on your device.",
+    lead: "Mark up, combine and sign PDFs right on your device.",
     chapter: "Two pages, one document.",
     detail:
       "Try a different reading order. Put the field notes up front or let the photograph introduce the report.",
@@ -32,7 +32,7 @@ const scenes = {
     frames: 32,
     duration: 1050,
     title: ["Your story.", "Taking shape."],
-    lead: "Build and tailor your résumé in your browser. Keep your draft and job description on your device.",
+    lead: "Tailor your résumé to each job. Your draft stays on your device.",
     chapter: "One résumé, two copies.",
     detail: "Send a polished copy today. Keep the same work history ready for the next opening.",
     options: ["PDF", "JSON"],
@@ -46,7 +46,7 @@ const scenes = {
     frames: 69,
     duration: 2300,
     title: ["Your photos.", "Your way."],
-    lead: "Adjust colour, combine photos and prepare prints right on your device.",
+    lead: "Adjust colour, combine photos and prepare prints on your device.",
     chapter: "Ready for paper.",
     detail:
       "Arrange four copies of the same portrait on a sheet. Compare the clean print with a version marked for trimming.",
@@ -62,7 +62,7 @@ const scenes = {
     frames: 49,
     duration: 1630,
     title: ["Your downloads.", "Under control."],
-    lead: "Run several downloads at once and resume interrupted transfers on your Mac.",
+    lead: "Start, pause and resume multiple downloads on your Mac.",
     chapter: "Check the finished file.",
     detail:
       "Compare the file’s checksum with the one the publisher provided. These two sample values match.",
@@ -77,7 +77,7 @@ const scenes = {
     frames: 80,
     duration: 2660,
     title: ["Your memories.", "In your hands."],
-    lead: "Bring your original photos and videos from iPhone to Mac. A cable, a folder and a little peace of mind.",
+    lead: "Copy original photos and videos from iPhone to Mac over USB.",
     chapter: "One moment, two originals.",
     detail:
       "A Live Photo pairs a still image with a short movie. Step through the movie to see what happened around the shot.",
@@ -97,7 +97,7 @@ const scenes = {
     frames: 74,
     duration: 2460,
     title: ["Small tasks.", "Less friction."],
-    lead: "Create a file, prepare an image or open a link. Keep the tools you use within reach on your Mac.",
+    lead: "Create files, convert images and open links in the right app.",
     chapter: "A copy of its own.",
     detail:
       "Prepare a smaller image for sharing. See how the new file sits alongside the photograph you started with.",
@@ -258,7 +258,15 @@ function Story({ tool, close }) {
   }
   const action = (
     <a href={target} className="air-button air-button--primary" target="_blank" rel="noreferrer">
-      {web ? "Open " + tool.name : "View releases"} <ArrowUpRight size={16} aria-hidden="true" />
+      {web ? (
+        <span>
+          Open<span className="compact-app"> app</span>
+          <span className="action-product"> {tool.name}</span>
+        </span>
+      ) : (
+        <span>View releases</span>
+      )}
+      <ArrowUpRight size={16} aria-hidden="true" />
     </a>
   );
   return (

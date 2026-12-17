@@ -1,5 +1,57 @@
 # Air refresh — validation evidence
 
+## Air Glass first screen
+
+Review 61 · 17 December 2026 · [Opening layout](../../design/air/glass-landing.md#the-first-screen) ·
+[Watch the six openings](evidence/air-glass/landing/opening.mp4) ·
+[Before and after](evidence/air-glass/landing/opening.webp) ·
+[Phone comparison](evidence/air-glass/landing/openings.webp) ·
+[504 paired measurements](evidence/air-glass/landing/opening.csv)
+
+At 568×320 the Mac requirements on CloakRoll ended 27px below the screen.
+The photographs had yet to appear. Both now fit with 18px below the
+requirements and 42px below the artwork. At 640×360 the last 14px of
+CloakResume’s example button were out of view. Both actions now sit on
+one row with 75px below them. At 768×580 the bottom of the CloakPDF
+folder frame moved from 134px below the viewport to 225px inside it.
+
+Across six products, two appearances and 42 window and input combinations,
+the earlier layout put part of an action below the screen in 14 cases,
+the copy block in 36 and the artwork frame in 212. These sets overlap.
+The revised layout kept all three in view in every case. The smallest
+bottom clearances were 34px for the actions, 14px for the whole copy
+block including requirements and 13px for the artwork. The smallest
+gap between the copy and the 4∶3 frame was 16px.
+
+**Reproduce the comparison.** Run [the opening check](evidence/air-glass/landing/verify-opening.mjs)
+against the [full offline study](../../design/air/glass-landing.md#try-the-scroll-study).
+Run the same checker with the study built at `febdbbb` and append
+`--measure-only`. Pair rows by window, input, appearance and product.
+Bottom clearance is the viewport height minus the lower edge of each
+box in CSS pixels, rounded down. A negative number indicates clipping.
+The artwork measurement excludes the surrounding glow.
+
+- At default text size with reduced motion, resize the open visit across
+  35 touch and seven mouse layouts without scrolling. Check two title
+  lines, a single action row, horizontal fit and a full illustration.
+  Test the centre 1px inside the top and bottom of each 44px target
+  and measure the painted faces separately.
+- With motion enabled at 1280×800, press both CloakResume actions in
+  each appearance. Check the 120ms change in tone and shadow, unchanged
+  label, arrow and target bounds, and immediate restoration on release
+  outside. Tab to the example and check the 2px outline with 3px clearance.
+- Separately inspect CloakResume at 320×568 with forced colours and with
+  200% root text. At the larger size both actions remain reachable in
+  a vertical stack. Check CloakTools at 844×390 with simulated 47px
+  side and 21px bottom insets. Repeat the [396 example jumps](#air-glass-example-framing).
+
+The film samples the opening animations at 25 frames per second and
+uses a scripted scroll on the last pair. It illustrates timing and
+placement. Measure frame delivery on hardware. These checks used the
+offline proposal in Chromium 156 on Linux. Safari, Firefox, physical
+touch, installed windows and live Mac requirements still need review.
+Production Air controls and product sites are unchanged.
+
 ## Air Glass example framing
 
 Review 60 · 17 December 2026 · [Frame the example](../../design/air/glass-landing.md#frame-the-example) ·
