@@ -430,30 +430,87 @@ html:has(.story[open]) {
   min-width: 0;
 }
 .choices {
+  --face: 40px;
+  --edge: 4px;
+  --reach: 4px;
+  --mark-width: 20px;
+  --mark-height: 3px;
+  --mark-gap: 4px;
+  --direction: 1;
+  --step: calc((100% + 4px) * var(--choice));
+  --slot: calc((100% - 2 * var(--edge) + 4px) / var(--count) - 4px);
   position: relative;
   isolation: isolate;
   display: grid;
+  gap: 4px;
+  user-select: none;
   grid-template-columns: repeat(var(--count), minmax(0, 1fr));
   width: min(100%, calc(7.5rem * var(--count)));
   min-inline-size: 0;
   box-sizing: border-box;
   margin: 0;
-  padding: 3px;
+  padding: var(--edge);
   border: 0;
-  border-radius: 24px;
+  border-radius: 999px;
   background: color-mix(in srgb, var(--pigment) 6%, var(--air-surface-soft));
   box-shadow:
     inset 0 1px 3px #0d264119,
     inset 0 0 0 1px #748bad33;
 }
+/* The study build rewrites :dir() to a language list. A translated
+   page or a single embedded comparison can set direction separately. */
+[dir="rtl"] .choices:not([dir="ltr"]),
+.choices[dir="rtl"] {
+  --direction: -1;
+}
+@media (any-pointer: coarse) {
+  .choices {
+    --face: 36px;
+  }
+}
+@media (width < 768px), (height < 500px) {
+  .choices {
+    --face: 34px;
+    --edge: 3px;
+    --reach: 5px;
+    --mark-width: 18px;
+    --mark-height: 2px;
+    --mark-gap: 3px;
+  }
+}
+@media (width <= 360px), (height < 500px) {
+  .choices {
+    --face: 30px;
+    --reach: 7px;
+    --mark-gap: 2px;
+  }
+}
+.story:not([data-quiet]) .choices {
+  touch-action: pan-y pinch-zoom;
+}
+.choices::before,
+.choice-mark {
+  pointer-events: none;
+  position: absolute;
+  inset-block: var(--edge);
+  inset-inline-start: var(--edge);
+  width: var(--slot);
+  transform: translateX(calc(var(--direction) * var(--step) + var(--shift, 0px)));
+  border-radius: 999px;
+}
 .choices::before {
   content: "";
-  position: absolute;
-  inset: 3px auto 3px 3px;
-  width: calc((100% - 6px) / var(--count));
-  transform: translateX(calc(100% * var(--choice)));
-  border-radius: 21px;
-  background: linear-gradient(170deg, #ffffff27, transparent 60%), light-dark(#ffffffdc, #465266ed);
+  --shift: var(--drag, 0px);
+  background-color: light-dark(#ffffffc9, #465266da);
+  background-image:
+    radial-gradient(ellipse 18% 4px at 50% 0, var(--crest, transparent), transparent),
+    linear-gradient(170deg, #ffffff34, transparent 60%);
+  background-position:
+    var(--light, 50%) 0,
+    center;
+  background-size:
+    150% 100%,
+    cover;
   backdrop-filter: var(--lens-filter, blur(10px) saturate(1.12));
   box-shadow:
     inset 0 1px 1px #fff9,
@@ -461,26 +518,75 @@ html:has(.story[open]) {
     0 1px 2px #15294c29,
     0 3px 8px -2px #14274924;
 }
+.choice-mark::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - var(--mark-width) / 2);
+  bottom: var(--mark-gap);
+  width: var(--mark-width);
+  height: var(--mark-height);
+  border-radius: 999px;
+  background: var(--air-accent);
+  box-shadow: 0 0 0 1px var(--air-surface);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .story:not([data-quiet]) .choices::before {
+    --press: var(--air-motion-press) var(--air-ease-out);
+    transition:
+      transform var(--slide, var(--air-motion-popover)) var(--air-ease-out),
+      background-position var(--press),
+      background-color var(--press),
+      box-shadow var(--press);
+  }
+  .choices[data-dragging] {
+    --slide: 0ms;
+  }
+  .choices[data-side]::before {
+    --crest: light-dark(white, #ffffffbf);
+    --light: 82%;
+    background-color: light-dark(#ffffff80, #4652669e);
+    box-shadow:
+      inset 0 1px 1px #fff9,
+      inset 0 -1px 1px #ffffff68,
+      0 1px 2px #15294c19,
+      0 3px 8px -2px #14274924;
+  }
+  .choices[data-side="right"]::before {
+    --light: 18%;
+  }
+  .story:not([data-quiet]) .choices:not(:has(:focus-visible)) .choice-mark {
+    transition: transform var(--air-motion-popover) var(--air-ease-out);
+  }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .choices::before,
+  .choices[data-side]::before {
+    backdrop-filter: none;
+    background: var(--air-surface);
+    outline: 1px solid var(--air-ink-secondary);
+  }
+}
 .choices label {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 38px;
+  min-height: var(--face);
   text-align: center;
-  padding: 7px 6px;
-  font: 500 0.91rem/1.25 var(--air-font);
-  letter-spacing: -0.01em;
+  padding: 2px 5px 5px;
+  font: 500 0.875rem/1.4 var(--air-font);
   overflow-wrap: anywhere;
   color: var(--air-ink-secondary);
 }
-.choices label:has(:checked) {
+.choices label:has(:checked),
+.choices label[data-pressed],
+.choices[data-side] label {
   color: var(--air-ink);
 }
 .choices input {
   position: absolute;
-  inset: -3px 0;
+  inset: calc(-1 * var(--reach)) 0;
   width: 100%;
-  height: calc(100% + 6px);
+  height: calc(100% + 2 * var(--reach));
   margin: 0;
   opacity: 0;
   cursor: pointer;
@@ -488,7 +594,7 @@ html:has(.story[open]) {
 .choices label:has(:focus-visible) {
   outline: 2px solid var(--air-accent);
   outline-offset: 1px;
-  border-radius: 21px;
+  border-radius: 999px;
 }
 .sample-result-copy {
   display: grid;
@@ -557,13 +663,19 @@ html:has(.story[open]) {
 #story-img [data-choice="0"] [data-cut-guides] {
   opacity: 0;
 }
+#story-img [data-cut-guides] path {
+  vector-effect: non-scaling-stroke;
+  stroke: #963b24;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+}
 #story-resume [data-choice="1"] [data-export-copy="pdf"],
 #story-resume [data-choice="0"] [data-export-copy="json"],
 #story-tools [data-choice="1"] .action-study > g:first-of-type,
 #story-tools [data-choice="0"] .image-result,
 #story-drop [data-choice="1"] .checksum-proof > g > g:first-of-type,
 #story-drop [data-choice="0"] .checksum-receipt {
-  opacity: 0.55;
+  opacity: 0.7;
 }
 #story-roll .proof :is([data-exposure], [data-marker]) {
   display: none;
@@ -574,13 +686,10 @@ html:has(.story[open]) {
   display: inline;
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .story:not([data-quiet]) .choices::before {
-    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
   .story:not([data-quiet]) .air-button {
     transition: scale 0.14s ease;
   }
-  .story:not([data-quiet]) .proof.rest g {
+  .story:not([data-quiet]) .example:not([data-preview]) .proof.rest g {
     transition:
       opacity 200ms ease,
       translate 320ms cubic-bezier(0.2, 0.85, 0.25, 1);
@@ -797,19 +906,21 @@ html:has(.story[open]) {
     padding-block: 0.5rem;
   }
   .choices {
+    --edge: 3px;
+    --reach: 0px;
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: 1fr;
     border-radius: 16px;
   }
-  .choices::before {
+  .choices::before,
+  .choice-mark {
     width: calc(100% - 6px);
-    height: calc((100% - 6px) / var(--count));
-    transform: translateY(calc(100% * var(--choice)));
+    height: var(--slot);
+    transform: translateY(var(--step));
     border-radius: 13px;
   }
-  .choices input {
-    inset: 0;
-    height: 100%;
+  .choices label:has(:focus-visible) {
+    border-radius: 13px;
   }
   .choices label {
     min-height: 44px;
@@ -878,9 +989,10 @@ html:has(.story[open]) {
   .choices::before {
     backdrop-filter: none;
     background: Canvas;
-  }
-  .choices::before {
     outline: 2px solid Highlight;
+  }
+  .choice-mark {
+    display: none;
   }
   .choices input:checked + span {
     text-decoration: underline;

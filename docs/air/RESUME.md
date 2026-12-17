@@ -12,6 +12,12 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 59 brings [touch comparisons](../../design/air/glass-landing.md#compare-by-touch)
+to the six landing examples. [Watch the phone film](evidence/air-glass/landing/compare.mp4)
+and check the [measured sizes and gestures](validation.md#air-glass-landing-comparisons).
+Before adoption, repeat the drag, cancellation and vertical scroll on
+physical phones and tablets. Check spoken feedback with a screen reader.
+
 Review 58 refines [moving between apps](../../design/air/glass-landing.md#moving-between-apps).
 [Watch CloakRoll](evidence/air-glass/landing/return.mp4) or compare
 the [six headers](evidence/air-glass/landing/headers.webp). Repeat the

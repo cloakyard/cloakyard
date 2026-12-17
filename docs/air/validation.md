@@ -1,5 +1,55 @@
 # Air refresh — validation evidence
 
+## Air Glass landing comparisons
+
+Review 59 · 17 December 2026 · [Compare by touch](../../design/air/glass-landing.md#compare-by-touch) ·
+[Phone film](evidence/air-glass/landing/compare.mp4) ·
+[Six examples](evidence/air-glass/landing/examples.webp) ·
+[72 comparisons](evidence/air-glass/landing/choices.csv)
+
+The previous examples used a 44px group with a 38px highlight on every
+screen. A choice moved after the click. The new study separates the
+visible face from the hit target and lets a visitor try the drawing
+before confirming. The print guides now hold their stroke width as the
+artwork shrinks. In paired illustrations the quieter file stays visible
+at 70% opacity.
+
+| Emulated window       | Input | Group | Face | Hit height |
+| --------------------- | ----- | ----: | ---: | ---------: |
+| 320×568 and 740×360   | Touch |    36 |   30 |         44 |
+| 390×844               | Touch |    40 |   34 |         44 |
+| 820×1112              | Touch |    44 |   36 |         44 |
+| 1280×800 and 1440×900 | Mouse |    48 |   40 |         48 |
+
+Run the [offline checks](../../design/air/glass-landing.md#try-the-scroll-study)
+against the same file. The [choice check](evidence/air-glass/landing/verify-choices.mjs)
+prints one row per product, window and appearance. Dimensions are CSS
+pixels at default text size. Indices start at zero. Change counts are
+cumulative within each visit. Each of the 72 rows recorded one change
+on release and still one after a second drag ended outside the group.
+
+- Drag the selected face, cross a gap, reverse into it and release. The
+  reflection changes sides. The mark and live result wait for release.
+  The face keeps its width. The labels, target rectangles and reader’s
+  position stay put. Probe both ends of each target by hit testing.
+- Check keyboard focus and the immediate mark with Home or End. In
+  CloakRoll also check a fresh tap inside a gap, vertical scroll from
+  the strip, pointer cancellation and Escape. Reverse the strip with
+  an explicit right-to-left direction and check the glass and Right arrow.
+  The build previously inferred direction from language alone.
+- Repeat the [navigation checks](#air-glass-navigation), including
+  reduced motion and the forced colours, Save Data and memory fixtures.
+  Additional CloakRoll checks covered changing the motion preference
+  during a drag, increased contrast and a 320px window with 200% root
+  text. The selected row, glass and keyboard focus aligned in the stack.
+
+The [three frames](evidence/air-glass/landing/compare.webp) and 14.64s
+film use a 390×844 viewport at double pixel density with edited pacing.
+This review used offline Chromium 156 with emulated input. It checks
+the live region’s text. Actual speech, installed windows, OS gestures,
+Safari, Firefox and physical touch remain to be tested. The six
+examples use sample content and leave shipping controls unchanged.
+
 ## Air Glass navigation
 
 Review 58 · 17 December 2026 · [Moving between apps](../../design/air/glass-landing.md#moving-between-apps) ·

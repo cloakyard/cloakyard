@@ -33,6 +33,11 @@ These are **visible** dimensions at default text size. Heights are in CSS
 pixels. Measure the title in rem, using 1.125, 1.25 and 1.375 at a 16px
 root. Allow surfaces and rows to grow with enlarged or translated text.
 
+The [landing examples](glass-landing.md#compare-by-touch) use all four
+profiles. Compare [measured face and hit heights](../../docs/air/evidence/air-glass/landing/choices.csv)
+at the same text size. Keep the 4px gap between equal options even
+when a short landscape window needs the smallest face.
+
 | Visible part             | Small or short | Compact |   Touch | Pointer |
 | ------------------------ | -------------: | ------: | ------: | ------: |
 | Tool group               |             36 |      40 |      44 |      48 |

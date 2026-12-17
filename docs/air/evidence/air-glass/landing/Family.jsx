@@ -3,7 +3,8 @@
 import "./entry.mjs";
 import "./family.css";
 import { createRoot } from "react-dom/client";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { compare } from "./comparison.mjs";
 import { ArrowDown, ArrowUpRight, ChevronLeft, GitBranch, Grid2X2 } from "lucide-react";
 import { productivityTools } from "../../../../../src/data/tools";
 import { ProductMark } from "../../../../../src/components/ProductMark";
@@ -139,6 +140,11 @@ function Opening({ tool, scene }) {
 function Demonstration({ tool, scene, restricted }) {
   const { slug } = tool;
   const [choice, setChoice] = useState(scene.initial ?? 0);
+  const [preview, show] = useState(null);
+  const shown = preview ?? choice;
+  const strip = useRef(null);
+  const artwork = useMemo(() => ({ __html: globalThis.examples[slug] }), [slug]);
+  useLayoutEffect(() => compare(strip.current, show, restricted), [restricted]);
   const [done, finish] = useState(false);
   const drawing = useRef(null);
   // These two examples represent completed work. An upward scroll must
@@ -162,7 +168,12 @@ function Demonstration({ tool, scene, restricted }) {
   }, [slug, done, restricted]);
 
   return (
-    <section className="example" aria-labelledby="sample-title" data-choice={choice}>
+    <section
+      className="example"
+      aria-labelledby="sample-title"
+      data-choice={shown}
+      data-preview={preview === null ? undefined : ""}
+    >
       <div className="sample-copy">
         <h2 id="sample-title" tabIndex={-1}>
           {scene.chapter}
@@ -171,16 +182,18 @@ function Demonstration({ tool, scene, restricted }) {
       </div>
       <div
         ref={drawing}
-        className={"proof" + (restricted || done ? " rest" : "")}
+        className={"proof" + (restricted || done || preview !== null ? " rest" : "")}
         aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: globalThis.examples[slug] }}
+        dangerouslySetInnerHTML={artwork}
       />
       <div className="comparison">
         <fieldset
+          ref={strip}
           className="choices"
           style={{ "--count": scene.options.length, "--choice": choice }}
         >
           <legend className="visually-hidden">{scene.chapter}</legend>
+          <span className="choice-mark" aria-hidden="true" />
           {scene.options.map((name, i) => (
             <label key={name}>
               <input
@@ -197,13 +210,16 @@ function Demonstration({ tool, scene, restricted }) {
             </label>
           ))}
         </fieldset>
-        <div className="sample-result-copy" aria-live="polite" aria-atomic="true">
+        <div className="sample-result-copy" aria-hidden="true">
           {scene.results.map((text, i) => (
-            <span key={text} aria-hidden={i !== choice}>
+            <span key={text} aria-hidden={i !== shown}>
               {text}
             </span>
           ))}
         </div>
+        <span className="visually-hidden" aria-live="polite" aria-atomic="true">
+          {scene.results[choice]}
+        </span>
         {slug === "drop" && (
           <code>62d16911ed80a7944cfbe3cc59e5ae47cada18b059fdca2b86c879d969ba6d0d</code>
         )}

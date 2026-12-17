@@ -16,11 +16,13 @@ settles by the middle of the viewport even on a fast scroll.
 [Follow a mark into a product](glass-landing.md#follow-an-app).
 For touch, leave vertical pan and pinch zoom to the browser. Wait for
 a tap or a clear sideways pull before changing the selection. Keep the
-rim on the painted disc as it moves. Once a visitor changes an example,
-let the control own the drawing for the rest of that visit. The glass
-highlight travels between equal positions over 260ms. The drawing can
-take up to 320ms to settle. Reduced motion shows the new state directly.
-[Watch the page order and filmstrip change](../../docs/air/evidence/air-glass/landing/family.mp4).
+rim on the painted disc as it moves. In a [product comparison](glass-landing.md#compare-by-touch),
+let the glass follow the finger and preview each drawing without a delay.
+The blue mark waits for release. Settle the face and mark over 180ms.
+After a confirmed change let the control own the drawing for the rest
+of the visit. On a tap the page swap can take up to 320ms. Reduced
+motion shows the new state directly.
+[Watch the filmstrip, page order and cut guides change](../../docs/air/evidence/air-glass/landing/compare.mp4).
 
 Watch the [CloakRoll header](../../docs/air/evidence/air-glass/landing/return.mp4)
 as the illustration passes. Across the first 72px of native scroll,

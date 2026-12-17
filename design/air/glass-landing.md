@@ -1,12 +1,29 @@
 # Air Glass landing pages
 
-**Review 58 · 17 December 2026 · Web proposal**
+**Review 59 · 17 December 2026 · Web proposal**
 
-[Watch the phone journey](../../docs/air/evidence/air-glass/landing/return.mp4) · [Try all six](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/routes.webp) · [Audit](../../docs/air/validation.md#air-glass-navigation)
+[Watch a comparison](../../docs/air/evidence/air-glass/landing/compare.mp4) · [Try all six](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/routes.webp) · [Audit](../../docs/air/validation.md#air-glass-landing-comparisons)
 
 **Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
 
 The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Keep [Air 1.11.4](contract.md#landing-pages) in production until adoption is approved.
+
+## Compare by touch
+
+[![CloakRoll at rest, during a drag and after release. The bird in the movie takes flight while the still photograph stays put. The blue mark waits under Perched until release.](../../docs/air/evidence/air-glass/landing/compare.webp)](../../docs/air/evidence/air-glass/landing/compare.mp4)
+
+Choose **Perched**. Slide the glass towards **Gliding**. Watch the bird in the movie and the small blue mark under your starting point. Lift to keep that frame, or move outside the strip and let go to return to **Perched**.
+
+**Scrolling tells the story. Touch lets the visitor check a detail.** A vertical swipe over a choice still scrolls the page. Pinching still zooms. Let a sideways drag starting on the selected face move the glass directly. As the finger enters another option, show its drawing and caption together. Keep both labels and targets still. Keep focus, the checked radio, the blue mark and the spoken result on the last confirmed choice.
+
+- **At a boundary**, keep the last neighbour through the [4px gap](glass-motion.md#between-two-choices). A fresh tap there goes to the closer option. Keep the [upper reflection](glass-rendering.md#light-on-a-moving-selection) on the leading edge when reversing.
+- **On release**, confirm once. Settle the face and mark from their own positions in 180ms. A tap works without dragging. With a keyboard, move the mark and focus immediately. Keep the arrow keys and support Home and End. Escape during a drag cancels the preview and leaves the visit open.
+- **On smaller screens**, let the [visible face](glass-proportions.md#the-scale) shrink to 30px on a small or short window and 34px on a compact phone. Use 36px for tablet touch and 40px for pointer layouts. Keep at least 44px of actual hit height. When enlarged text needs a stack, use equal rows, taps and arrow keys. Leave vertical swipes to the page.
+- **With reduced motion**, show each result on selection without travel. In forced colours, outline the chosen face and underline its label. Keep a single radio group, reserve the longest caption’s space and announce only a confirmed change.
+
+Make the difference visible at phone size. On the print sheet, darken the short cut guides and keep their strokes at 1.5 CSS pixels as the artwork scales. For two files shown side by side, keep the quieter one legible. Leave sample names, page numbers and checksums anchored as the visitor compares them.
+
+[Compare all six examples](../../docs/air/evidence/air-glass/landing/examples.webp) · [Watch the phone journey](../../docs/air/evidence/air-glass/landing/return.mp4)
 
 ## Moving between apps
 
@@ -43,7 +60,7 @@ The [connected study](../../docs/air/evidence/air-glass/landing/Family.jsx) give
 | CloakRoll   | The still and the short movie enter one folder. | Step through three moments. Keep the still frame and both names fixed. |
 | CloakTools  | A smaller copy separates from the original.     | Compare the two files without implying that the original changed.      |
 
-Use one set of equal segments with a single moving highlight. Reserve room for the longest response. Stack the options at very large text sizes. Announce the result once. After a choice, retire that drawing’s scroll animation for the rest of the visit. The controls, their labels and the reader’s position stay put. On short screens let the reader continue down to the controls. Never pin the illustration over them.
+After a [confirmed change](#compare-by-touch), retire that drawing’s scroll animation for the rest of the visit. A cancelled preview hands the drawing back to its previous state. Keep the receipt checked and the originals in their folder once those stories finish. On short screens let the reader continue down to the controls. Never pin the illustration over them.
 
 [Compare the six examples on a phone](../../docs/air/evidence/air-glass/landing/visits.webp) · [Inspect two tablet layouts](../../docs/air/evidence/air-glass/landing/visit-tablet.webp) · [Compare the original six proposals](../../docs/air/evidence/air-glass/landing/overview.webp)
 
@@ -177,6 +194,7 @@ With this branch’s pinned dependencies installed, run the following from the r
 ```sh
 node docs/air/evidence/air-glass/landing/build.mjs ../air-glass-family.html --family /path/to/checkouts
 node docs/air/evidence/air-glass/landing/verify-family.mjs ../air-glass-family.html
+node docs/air/evidence/air-glass/landing/verify-choices.mjs ../air-glass-family.html
 ```
 
 **Directory only.** This smaller version retains the outward links and the playful shelf nudge. It needs only the Cloakyard checkout.
