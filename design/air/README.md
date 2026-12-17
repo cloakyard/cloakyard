@@ -40,7 +40,8 @@ utilities, writing sections and site interactions. See the [rendering study](gla
 refresh awaits approval. Air 1.11.4 remains the implementation baseline.
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
-For the proposed refresh, compare the [seven Air Glass landing pages](glass-landing.md),
+For the proposed refresh, compare the [seven Air Glass landing pages](glass-landing.md)
+and their [short-screen layouts](glass-landing.md#frame-the-example),
 review [touch and keyboard choices](glass-landing.md#compare-by-touch)
 and try the [scroll study](glass-landing.md#try-the-scroll-study).
 

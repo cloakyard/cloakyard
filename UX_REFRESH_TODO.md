@@ -63,6 +63,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Connect the directory to [six short product visits](design/air/glass-landing.md#follow-an-app). Check [touch intent, sample controls, focus and Back](docs/air/validation.md#air-glass-connected-pages) in both appearances.
 - [x] Review [navigation between apps](design/air/glass-landing.md#moving-between-apps). Check [selection without motion, return after a platform jump and header fit](docs/air/validation.md#air-glass-navigation).
 - [x] Review the [six sample comparisons](design/air/glass-landing.md#compare-by-touch). Check [drag, release, cancellation, keyboard focus and target sizes](docs/air/validation.md#air-glass-landing-comparisons) across all four profiles.
+- [x] Review [where the example jump lands](design/air/glass-landing.md#frame-the-example). Measure [artwork, controls and result visibility](docs/air/validation.md#air-glass-example-framing) in short windows, split views and both appearances.
 - [ ] Before adoption, reconcile the directory release labels and Mac requirements with each product owner. Verify the scroll sequence on real touch hardware with motion enabled and reduced.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.

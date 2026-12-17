@@ -24,6 +24,12 @@ of the visit. On a tap the page swap can take up to 320ms. Reduced
 motion shows the new state directly.
 [Watch the filmstrip, page order and cut guides change](../../docs/air/evidence/air-glass/landing/compare.mp4).
 
+When [jumping to an example](glass-landing.md#frame-the-example),
+focus the heading without scrolling, then make one native scroll to
+the group. Let the same scroll drive the illustration. Preserve the
+reader’s ability to interrupt it. With reduced motion, go straight to
+the same destination. [Watch two short landscape visits](../../docs/air/evidence/air-glass/landing/framing.mp4).
+
 Watch the [CloakRoll header](../../docs/air/evidence/air-glass/landing/return.mp4)
 as the illustration passes. Across the first 72px of native scroll,
 bring the glass face from 55% to full opacity. Keep the app mark,

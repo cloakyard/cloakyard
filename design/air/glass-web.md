@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**Web design direction · Review 59 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 60 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
@@ -685,6 +685,11 @@ directory to six short product visits. Try starting a swipe directly on
 a mark, then choosing that mark with a separate tap. Compare a sample,
 reverse the scroll and return to the link you followed. The selected
 segment should hold through the reversal.
+
+When a visitor jumps to [an example](glass-landing.md#frame-the-example),
+bring its illustration, choices and result into view together. Keep
+keyboard focus on the heading. Use the available width beside the art
+on short screens. Let larger text reflow and remain scrollable.
 
 Try [sliding through the movie](glass-landing.md#compare-by-touch).
 The glass follows the finger while the mark remembers the last choice.

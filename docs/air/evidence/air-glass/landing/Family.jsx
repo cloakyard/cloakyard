@@ -174,55 +174,57 @@ function Demonstration({ tool, scene, restricted }) {
       data-choice={shown}
       data-preview={preview === null ? undefined : ""}
     >
-      <div className="sample-copy">
-        <h2 id="sample-title" tabIndex={-1}>
-          {scene.chapter}
-        </h2>
-        <p>{scene.detail}</p>
-      </div>
-      <div
-        ref={drawing}
-        className={"proof" + (restricted || done || preview !== null ? " rest" : "")}
-        aria-hidden="true"
-        dangerouslySetInnerHTML={artwork}
-      />
-      <div className="comparison">
-        <fieldset
-          ref={strip}
-          className="choices"
-          style={{ "--count": scene.options.length, "--choice": choice }}
-        >
-          <legend className="visually-hidden">{scene.chapter}</legend>
-          <span className="choice-mark" aria-hidden="true" />
-          {scene.options.map((name, i) => (
-            <label key={name}>
-              <input
-                type="radio"
-                name="example"
-                value={name}
-                checked={i === choice}
-                onChange={() => {
-                  finish(true);
-                  setChoice(i);
-                }}
-              />
-              <span>{name}</span>
-            </label>
-          ))}
-        </fieldset>
-        <div className="sample-result-copy" aria-hidden="true">
-          {scene.results.map((text, i) => (
-            <span key={text} aria-hidden={i !== shown}>
-              {text}
-            </span>
-          ))}
+      <div className="example-body">
+        <div className="sample-copy">
+          <h2 id="sample-title" tabIndex={-1}>
+            {scene.chapter}
+          </h2>
+          <p>{scene.detail}</p>
         </div>
-        <span className="visually-hidden" aria-live="polite" aria-atomic="true">
-          {scene.results[choice]}
-        </span>
-        {slug === "drop" && (
-          <code>62d16911ed80a7944cfbe3cc59e5ae47cada18b059fdca2b86c879d969ba6d0d</code>
-        )}
+        <div
+          ref={drawing}
+          className={"proof" + (restricted || done || preview !== null ? " rest" : "")}
+          aria-hidden="true"
+          dangerouslySetInnerHTML={artwork}
+        />
+        <div className="comparison">
+          <fieldset
+            ref={strip}
+            className="choices"
+            style={{ "--count": scene.options.length, "--choice": choice }}
+          >
+            <legend className="visually-hidden">{scene.chapter}</legend>
+            <span className="choice-mark" aria-hidden="true" />
+            {scene.options.map((name, i) => (
+              <label key={name}>
+                <input
+                  type="radio"
+                  name="example"
+                  value={name}
+                  checked={i === choice}
+                  onChange={() => {
+                    finish(true);
+                    setChoice(i);
+                  }}
+                />
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+          <div className="sample-result-copy" aria-hidden="true">
+            {scene.results.map((text, i) => (
+              <span key={text} aria-hidden={i !== shown}>
+                {text}
+              </span>
+            ))}
+          </div>
+          <span className="visually-hidden" aria-live="polite" aria-atomic="true">
+            {scene.results[choice]}
+          </span>
+          {slug === "drop" && (
+            <code>62d16911ed80a7944cfbe3cc59e5ae47cada18b059fdca2b86c879d969ba6d0d</code>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -249,9 +251,10 @@ function Story({ tool, close }) {
     };
   }, []);
   function explore() {
-    const title = panel.current.querySelector("#sample-title");
-    title.focus({ preventScroll: true });
-    title.scrollIntoView({ behavior: restricted ? "instant" : "smooth", block: "start" });
+    // The artwork can start above the heading in a two-column example.
+    const example = panel.current.querySelector(".example-body");
+    example.querySelector("#sample-title").focus({ preventScroll: true });
+    example.scrollIntoView({ behavior: restricted ? "instant" : "smooth", block: "start" });
   }
   const action = (
     <a href={target} className="air-button air-button--primary" target="_blank" rel="noreferrer">

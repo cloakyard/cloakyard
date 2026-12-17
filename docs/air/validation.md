@@ -1,5 +1,53 @@
 # Air refresh — validation evidence
 
+## Air Glass example framing
+
+Review 60 · 17 December 2026 · [Frame the example](../../design/air/glass-landing.md#frame-the-example) ·
+[Landscape film](evidence/air-glass/landing/framing.mp4) ·
+[CloakRoll and CloakDrop](evidence/air-glass/landing/framing.webp) ·
+[CloakResume and CloakIMG](evidence/air-glass/landing/sheets.webp) ·
+[396 paired measurements](evidence/air-glass/landing/framing.csv)
+
+**Try the example** used to align the heading. At 740×360 that put the
+top of the résumé drawing 14px above the viewport. At 568×320 the
+entire movie selector was below the screen. The new target includes
+the illustration, explanation, choices and result. The heading still
+receives focus. A shallow window can use the width beside the drawing.
+
+The previous visit left part of the example outside the available area
+in 150 of 396 checks. In 104 of those cases the selector extended past
+the bottom edge. The revised visit kept the whole example visible in
+all 396 checks. The smallest measured clearances were 23px at the top,
+18px below the example and 16px between the explanation and drawing.
+
+**Reproduce.** Run [the framing check](evidence/air-glass/landing/verify-framing.mjs)
+on the [full offline study](../../design/air/glass-landing.md#try-the-scroll-study).
+Use the same checker with the file from commit `98e59c1` and append
+`--measure-only` for the earlier dimensions. Pair the printed rows by
+window, input, appearance and product. The ledger records CSS pixels
+rounded down. Top clearance starts below the header when it stays visible.
+Bottom clearance ends at the viewport edge. Negative values indicate
+clipping. The strip measurement excludes the result below it.
+
+- At default text size with reduced motion, test six products in both
+  appearances across 29 touch and four mouse configurations. The window
+  sizes span 320×480 to 1440×900. The check activates the jump without
+  scrolling a test locator into view and checks focus and horizontal fit.
+- With motion enabled, activate the button and check for intermediate
+  scroll positions at 320×568, 568×320, 768×580 and 1280×800. After
+  scrolling ends, Tab reaches the checked radio. Right Arrow changes
+  the selection without moving the page. Repeat the 72 [choice](#air-glass-landing-comparisons)
+  and 72 [navigation](#air-glass-navigation) visits.
+- Additional checks in both appearances used CloakRoll at 844×390 with
+  47px side insets and a 21px bottom inset, plus 568×320 with 200% root
+  text. The larger text used a scrolling stack with visible keyboard
+  focus. The one-screen measurements apply to default text only.
+
+The 13.88s film uses browser frames from a 568×320 window at double
+pixel density with edited scroll timing. Tests used offline Chromium
+with emulated input. Safari, Firefox, hardware rotation and installed
+phone and tablet windows remain open. Production pages are unchanged.
+
 ## Air Glass landing comparisons
 
 Review 59 · 17 December 2026 · [Compare by touch](../../design/air/glass-landing.md#compare-by-touch) ·

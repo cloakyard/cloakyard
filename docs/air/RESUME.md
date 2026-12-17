@@ -12,6 +12,11 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 60 keeps [the drawing and controls in view](../../design/air/glass-landing.md#frame-the-example)
+after **Try the example**. [Watch the landscape visit](evidence/air-glass/landing/framing.mp4)
+and review the [396 measurements](validation.md#air-glass-example-framing).
+Repeat the jump and first Tab with large text and safe areas on hardware.
+
 Review 59 brings [touch comparisons](../../design/air/glass-landing.md#compare-by-touch)
 to the six landing examples. [Watch the phone film](evidence/air-glass/landing/compare.mp4)
 and check the [measured sizes and gestures](validation.md#air-glass-landing-comparisons).

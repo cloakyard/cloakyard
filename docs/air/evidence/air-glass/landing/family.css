@@ -227,7 +227,7 @@ html:has(.story[open]) {
     position: sticky;
     top: calc(12px + env(safe-area-inset-top));
   }
-  .story .story-page h2 {
+  .story .story-page :is(h2, .example-body) {
     scroll-margin-top: 18px;
   }
   .visit-bar::after {
@@ -381,17 +381,23 @@ html:has(.story[open]) {
 .story .air-hero .air-composer {
   max-width: 31rem;
 }
-.story .example,
+.story .example-body,
 .story .trust {
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0 7%;
+}
+.story .example,
+.story .trust {
   padding-block: clamp(60px, 9vw, 116px) clamp(48px, 6.5vw, 92px);
 }
 .story .example {
   position: relative;
   isolation: isolate;
+}
+.example-body {
+  scroll-margin-top: 24px;
   grid-template-rows: auto auto;
 }
 .story .example::before {
@@ -612,7 +618,8 @@ html:has(.story[open]) {
 }
 .comparison code {
   display: block;
-  max-width: 34ch;
+  /* Allow for fractional glyph widths when splitting the 64 digits. */
+  max-width: 32.25ch;
   overflow-wrap: anywhere;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -726,7 +733,7 @@ html:has(.story[open]) {
   .story-hero h1 {
     font-size: clamp(2.5rem, 5.25vw, 3.1rem);
   }
-  .story .example {
+  .story .example-body {
     gap: 0 5%;
   }
 }
@@ -764,10 +771,13 @@ html:has(.story[open]) {
   }
 }
 @container (width < 56rem) {
-  .story .example,
+  .story .example-body,
   .story .trust {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
+  }
+  .story .example,
+  .story .trust {
     padding-block: 48px;
   }
   .story .sample-copy,
@@ -816,8 +826,10 @@ html:has(.story[open]) {
   .story .proof {
     width: min(90%, 27rem);
   }
-  .story .example {
+  .story .example-body {
     gap: 40px;
+  }
+  .story .example {
     padding-block: 68px;
   }
   .story .example::before {
@@ -926,34 +938,83 @@ html:has(.story[open]) {
     min-height: 44px;
   }
 }
+/* Use the available text column after safe areas and text scaling.
+   A shallow split view can have room for two columns even in portrait. */
+@media (height < 43rem) {
+  @container (width < 32rem) {
+    .story .example-body {
+      gap: 16px;
+    }
+    .story .sample-copy h2 {
+      font-size: clamp(1.75rem, 9cqi, 2rem);
+    }
+    .story .sample-copy p {
+      margin-top: 10px;
+    }
+    .story .proof {
+      width: min(92%, 22rem, max(14rem, 47svh));
+    }
+    #story-resume .proof {
+      max-width: clamp(14rem, 40svh, 21rem);
+    }
+  }
+}
+@media (height < 43rem) and ((width >= 34rem) or (orientation: landscape)) {
+  @container (28rem <= width < 56rem) {
+    .story .example {
+      padding-block: 48px;
+    }
+    .story .example-body {
+      /* Reserve 17rem for the choices and checksum when the column allows. */
+      grid-template-columns: clamp(40%, 96% - 17rem, 44%) minmax(0, 1fr);
+      gap: 0 4%;
+    }
+    .story .sample-copy {
+      grid-column: 2;
+      text-align: start;
+    }
+    .story .proof {
+      grid-area: 1/1/3/2;
+      width: min(100%, 22rem);
+    }
+    .story .comparison {
+      grid-area: 2/2;
+      text-align: start;
+      margin-top: 20px;
+    }
+    .story .sample-copy :is(h2, p),
+    .story .comparison :is(.choices, .sample-result-copy, code) {
+      margin-inline: 0;
+    }
+    .story .example::before {
+      inset: 0 42% 0 -15%;
+    }
+    .story .sample-copy h2 {
+      font-size: clamp(1.5rem, 4.2cqi, 2rem);
+    }
+    .story .sample-copy p {
+      margin-top: 10px;
+    }
+  }
+}
+@media (height < 34rem) {
+  @container (width >= 28rem) {
+    .story .example {
+      padding-block: 24px;
+    }
+    .story .example-body {
+      min-height: min(100svh - 48px, 24rem);
+      align-content: center;
+    }
+    .story .proof {
+      max-width: min(22rem, 90svh);
+    }
+    .story .comparison {
+      margin-top: 16px;
+    }
+  }
+}
 @media (max-height: 500px) and (orientation: landscape) and (min-width: 40rem) {
-  .story .example {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    padding-block: 42px;
-    gap: 0 4%;
-  }
-  .story .sample-copy {
-    grid-column: 2;
-    text-align: left;
-  }
-  .story .proof {
-    grid-area: 1/1/3/2;
-    width: min(90%, 20rem);
-  }
-  .story .comparison {
-    grid-area: 2/2;
-    margin-top: 16px;
-  }
-  .story .example::before {
-    inset: 0 42% 0 -15%;
-  }
-  .story .sample-copy h2 {
-    font-size: 1.675rem;
-  }
-  .story .sample-copy p {
-    margin-top: 10px;
-    font-size: 0.9375rem;
-  }
   .story-page header {
     min-height: 52px;
   }

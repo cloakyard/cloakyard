@@ -1,12 +1,27 @@
 # Air Glass landing pages
 
-**Review 59 · 17 December 2026 · Web proposal**
+**Review 60 · 17 December 2026 · Web proposal**
 
-[Watch a comparison](../../docs/air/evidence/air-glass/landing/compare.mp4) · [Try all six](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/routes.webp) · [Audit](../../docs/air/validation.md#air-glass-landing-comparisons)
+[Watch the landscape visit](../../docs/air/evidence/air-glass/landing/framing.mp4) · [Try all six](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/routes.webp) · [Audit](../../docs/air/validation.md#air-glass-example-framing)
 
 **Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
 
 The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Keep [Air 1.11.4](contract.md#landing-pages) in production until adoption is approved.
+
+## Frame the example
+
+[![Before and after choosing Try the example. At 568×320 the movie and its three controls now fit together. At 768×580 the file, receipt and full checksum are visible below the header.](../../docs/air/evidence/air-glass/landing/framing.webp)](../../docs/air/evidence/air-glass/landing/framing.mp4)
+
+Choose **Try the example** in CloakRoll. You should see both the bird and the control that moves it. On CloakDrop you should be able to compare the file with the receipt and read the entire checksum without another swipe.
+
+**Scroll to the group. Focus the heading.** Put the heading, artwork, selector and longest result inside a single scroll target. In two columns the illustration can start higher than the first line of text. Use the top of the group to clear the glass header. Keep at least 16px above and below the content when it fits. One press of Tab should reach the selected option without shifting the drawing.
+
+- **Phone portrait.** Keep the illustration between the explanation and the choices. On a short screen, reduce the gaps from 26px to 16px and scale the artwork to the available height. The taller résumé sheet gets a lower width limit. Preserve the 1rem body copy and the [touch targets](glass-proportions.md#the-scale).
+- **Landscape and split views.** Below 43rem of height, try two columns in landscape or at window widths of 34rem and up. Require at least 28rem of usable width after gutters and safe areas. Give the artwork 40–44% and leave 4% between columns. Align the heading, choices and result on one leading edge. At 56rem of usable width the regular wide layout takes over.
+- **Short landscape.** Let the header scroll away. Centre the pair vertically within the available height, capping the inner space at 24rem. Keep the next section in normal flow. Use ordinary scrolling throughout, with no snapping or pinned artwork.
+- **Enlarged text.** When the content needs more height, let it grow and scroll. Stack the choices when necessary. Keep every label, the full result and the next action reachable. Keep the selected value as the layout changes.
+
+[Compare CloakResume and CloakIMG](../../docs/air/evidence/air-glass/landing/sheets.webp) · [Inspect the measured clearances](../../docs/air/evidence/air-glass/landing/framing.csv)
 
 ## Compare by touch
 
@@ -195,6 +210,7 @@ With this branch’s pinned dependencies installed, run the following from the r
 node docs/air/evidence/air-glass/landing/build.mjs ../air-glass-family.html --family /path/to/checkouts
 node docs/air/evidence/air-glass/landing/verify-family.mjs ../air-glass-family.html
 node docs/air/evidence/air-glass/landing/verify-choices.mjs ../air-glass-family.html
+node docs/air/evidence/air-glass/landing/verify-framing.mjs ../air-glass-family.html
 ```
 
 **Directory only.** This smaller version retains the outward links and the playful shelf nudge. It needs only the Cloakyard checkout.
