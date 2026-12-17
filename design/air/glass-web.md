@@ -1,11 +1,13 @@
 # Air Glass for web
 
-**Web design direction · Review 54 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 55 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
 
 [All 21 families at phone scale](../../docs/air/evidence/air-glass/guide-controls.webp) · [Component guide](glass-states.md) · [What you can try](glass-coverage.md#what-the-guide-demonstrates) · [When states overlap](glass-states.md#when-states-overlap) · [Offline studies](glass-states.md#review-the-examples)
+
+[Find an app on the new landing page](#finding-an-app) · [Laptop and phone](../../docs/air/evidence/air-glass/landing.webp) · [Watch the app preview](../../docs/air/evidence/air-glass/landing.mp4)
 
 [![The floating Adjust inspector picks up the warm ridge at the top and cool water below. The active preset, tab and actions catch the same narrow highlight.](../../docs/air/evidence/air-glass/liquid-editor.webp)](../../docs/air/evidence/air-glass/liquid-night.webp)
 
@@ -667,6 +669,51 @@ contract, shared classes and product-specific variations.
 | AI / privacy / recovery          | [Reading](reading.html), [recovery](recovery.html), [file workflow](files.mjs)           | Keep disclosure, consent, download size, cache state and recovery text opaque. Preserve local data, retry and cancellation. Confirm destructive loss explicitly.                                                                                |
 | PWA / install / update           | [Update notice](update-notice.tsx), [lifecycle](pwa-updates.ts)                          | Share the notice and modal patterns. Distinguish offline, downloading and ready. Protect unsaved work and preserve defer and retry actions.                                                                                                     |
 | Landing / reading / footer       | [Reading shell](reading.html), `.air-page-header`, `.air-page-footer`                    | Keep copy, navigation, links, disclosures and skip targets clear on solid backgrounds. Confine product colours and decorative light to artwork.                                                                                                 |
+
+### Finding an app
+
+Give people who know their platform a short path. **Web apps** and
+**Mac apps** lead straight to their headings. Keep both groups in the
+document. A quiet link opposite each heading switches groups without
+a trip back to the top. Keep `#tools` for existing links to the directory.
+
+![Cloakyard on a laptop and phone. The same two actions precede the hanging marks. The link beneath them offers Open CloakPDF in the browser or View CloakRoll for Mac.](../../docs/air/evidence/air-glass/landing.webp)
+
+**Give the artwork a useful second role.** Choose a mark by touch or use
+the arrow keys. The [preview](../../docs/air/evidence/air-glass/landing.mp4)
+names the app and its destination. Tab reaches that link. Selection alone
+never launches an app. Keep the link in one place as the caption changes.
+Use the widest and tallest wrapped labels to size it. One lens picks up
+the light below the mobile. Leave the type, marks, wires and directory
+outside the filter. In Solid the ring and the same text identify the choice.
+
+**Make the destination explicit.** Use **Open** for a browser app and
+**View** for a Mac product page. Take each requirement from the
+[registry](../../src/data/tools.ts). CloakDrop and CloakRoll require
+macOS 26+ on Apple silicon. CloakTools requires 27+. Keep release status
+and privacy claims with their app, and give Source its own labelled link.
+The name and artwork on the shelf share one destination and one tab stop.
+
+![The tablet shows the Mac directory with release labels, requirements and sources. On the phone the first principle opens beside a Privacy link and a Collapse action.](../../docs/air/evidence/air-glass/landing-reading.webp)
+
+**Follow the available width.** Put the actions before the mobile on a
+phone. Stack them at enlarged text when the labels no longer fit.
+In a [short window](../../docs/air/evidence/air-glass/landing-short.webp)
+shorten the artwork first. At 41rem of content width the caption and
+introduction fit side by side. Three listings share rows for the name,
+description, requirements and source. Below that width move each mark
+beside its own copy. At high magnification give the copy the full line.
+
+**Keep a way back.** Skip goes to the main content. Menu opens in the
+page. Collapse it before measuring a section jump. In Our approach,
+return focus to the summary before hiding its contents. Preserve the
+reader’s line when it is visible. Allow the document to scroll just
+enough to show it otherwise. With scripts off, the platform links,
+directory, principles and footer still work.
+
+[Try Landing page](glass-motion.md#try-the-study) ·
+[Product handoffs](glass-scenarios.md#sites-and-recovery) ·
+[Layout and keyboard checks](../../docs/air/validation.md#air-glass-landing-page)
 
 ### Choosing a colour
 

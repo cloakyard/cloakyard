@@ -15,6 +15,7 @@ export const work = {
   optics: "Glass",
   intake: "File intake",
   colour: "Colour picker",
+  landing: "Landing page",
 };
 export function rows(doc, first, second) {
   const lines = doc.split("\n");

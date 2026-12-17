@@ -111,7 +111,7 @@ the guide shows three states without a dedicated working example.
    label on each backing. Expand the size, type, timing, material,
    layer and state tables below the example.
 4. For live interaction, look for **Try** [beside the tabs or below the
-   caption](glass-web.md#keeping-tabs-with-their-panel). All eight examples
+   caption](glass-web.md#keeping-tabs-with-their-panel). All nine examples
    are available under **Interactive studies** at the bottom. Each uses
    the guide’s [chosen appearance](glass-rendering.md#switching-between-glass-and-solid)
    and has its own controls and starting state.
@@ -132,6 +132,7 @@ Check the top of the sheet, Close, Format and Retry against the
 
 | Start | Change | Expected result |
 | --- | --- | --- |
+| Reading & links · Closed | In [Landing page](glass-web.md#finding-an-app) select CloakRoll, then jump to Mac apps. Expand a principle and use Collapse. | The link and listing agree on macOS 26+. Focus returns to the same summary. Escape from the closed summary returns to the guide. |
 | Select · Exploring | In the editor open Export, then Format. Arrow to the next row and press Escape twice. | First restore focus to Format with the old value. Then close Export and return to its opener. |
 | Checkboxes · Mixed | Open Image review. Toggle one check, then All checks, then clear one. | The dash and count return together. The progress bar reports the exact number of completed checks. |
 | Sliders · Invalid | In Adjust type 2.5 EV and try Apply. Correct the value or press Escape. | The invalid field stays reachable, the last valid preview survives and the first Escape leaves Adjust open. |

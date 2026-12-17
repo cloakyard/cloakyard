@@ -188,14 +188,14 @@ header {
 .toolbar button,
 #open,
 .segments,
-button.face {
+:is(a, button).face {
   position: relative;
 }
 .glass,
 .toolbar button,
 .segments,
 :is([role="tab"], [role="radio"]),
-button.face {
+:is(a, button).face {
   isolation: isolate;
 }
 .glass::before,
@@ -203,7 +203,7 @@ button.face {
 .segments::before,
 .selection::before,
 :is([role="tab"], [role="radio"])::before,
-button.face::before {
+:is(a, button).face::before {
   content: "";
   position: absolute;
   inset: var(--bar-inset) 0;
@@ -351,11 +351,11 @@ button.face::before {
 :is([role="tab"], [role="radio"])::before {
   inset-block: var(--segment-inset);
 }
-button.face::before {
+:is(a, button).face::before {
   inset-block: var(--action-inset);
 }
 .selection::before,
-button.face::before {
+:is(a, button).face::before {
   --fill: var(--floating-face, var(--air-surface));
   --crest: light-dark(#ffffffec, #ffffff55);
   --rim:
@@ -372,7 +372,7 @@ button.face::before {
   box-shadow: var(--elevation);
   border-radius: var(--glass-radius-full);
 }
-button.face.primary::before {
+:is(a, button).face.primary::before {
   --fill: var(--glass-action, var(--air-action));
   --crest: light-dark(#e0f4ff40, #ffffff70);
   --rim:
@@ -380,7 +380,7 @@ button.face.primary::before {
     inset 0 -1px 1px light-dark(#f4f7ff62, #ffffffad), inset 0 0 0 1px #ffffff26,
     inset 0 0 5px 1px #cdeaff40;
 }
-button.face.primary {
+:is(a, button).face.primary {
   color: var(--air-on-action);
 }
 /* Keyboard focus follows the same contour as the paint. The native
@@ -1211,7 +1211,8 @@ dialog:has(#picker:not([hidden])) > * {
   input[type="number"]:not(.well) {
     min-height: 44px;
   }
-  .actions button {
+  .actions button,
+  .air-hero-actions a.face {
     --action-min: 48px;
   }
 }
@@ -1901,7 +1902,7 @@ button.face.corner::before {
   }
   /* Draw inside the existing bounds. A border takes the short inspector
      below its 16rem layout threshold and moves the switch when toggled. */
-  :is(.glass, .segments, .selection, button.face)::before {
+  :is(.glass, .segments, .selection, :is(a, button).face)::before {
     box-sizing: border-box;
     border: 1px solid ButtonText;
   }

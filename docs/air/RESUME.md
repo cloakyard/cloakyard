@@ -1,6 +1,6 @@
 # Air refresh — current handoff
 
-## Start here in a new conversation — saved 2026-12-16
+## Start here in a new conversation — saved 2026-12-17
 
 This section is the current entry point. The dated checkpoints below preserve the
 implementation history and evidence. Older “Next” suggestions are historical;
@@ -11,6 +11,15 @@ resolve them against the latest checkpoint and source before repeating work.
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
+
+Review 55 adds the [landing page](../../design/air/glass-web.md#finding-an-app)
+to **Reading & links**. Compare [the two routes](evidence/air-glass/landing.webp)
+and [the Mac listing](evidence/air-glass/landing-reading.webp). Build the
+[standalone study](../../design/air/glass-motion.md#try-the-study) for browser
+history and repeat the [landing checks](validation.md#air-glass-landing-page)
+after a registry or layout change. Sixteen families now link to a working
+example and five have illustrations only. The study leaves the live directory,
+product controls and optional 3D scenes unchanged. Adoption still needs approval.
 
 Review 54 adds the [colour picker](../../design/air/glass-web.md#choosing-a-colour).
 Compare the [two appearances](evidence/air-glass/colour.mp4) and

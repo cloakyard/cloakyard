@@ -1,5 +1,56 @@
 # Air refresh — validation evidence
 
+## Air Glass landing page
+
+Review 55 · 17 December 2026 · [Laptop and phone](evidence/air-glass/landing.webp) ·
+[Tablet and reading](evidence/air-glass/landing-reading.webp) ·
+[Landscape](evidence/air-glass/landing-short.webp) ·
+[Motion](evidence/air-glass/landing.mp4) ·
+[Design](../../design/air/glass-web.md#finding-an-app)
+
+The old hero linked to the start of the directory. A Mac visitor had
+to pass all three browser apps. The study links directly to either
+group and offers the other platform at each heading. The shared Mac
+caption also said macOS 27 for every app. Preview and listing now use
+the same registry field, including 26+ for CloakDrop and CloakRoll.
+
+The [guide checks](evidence/air-glass/guide/verify-landing.mjs) cover
+20 windows in both appearances at 100% and 200% text. The 80 layouts
+include the host header. Each selects all six marks and compares the
+destinations, sources, status and requirements with the registry.
+Sixteen of the [21 families](../../design/air/glass-coverage.md#what-the-guide-demonstrates)
+now have working examples. Five have illustrations only.
+
+- At 320px the original hit rectangles overlapped. The revised targets
+  measure at least 44px on both axes and remain separate. At enlarged
+  text every link fills the same caption bounds. Check the whole target
+  when the Mac requirement wraps.
+- The first compact Menu covered the brand. The revised header gives
+  them opposite ends of the row. At 740 × 360 both platform actions and
+  the app preview fit. A wrapped Public beta label previously offset one
+  description. The three descriptions, requirements and source rows now
+  align at tablet width.
+- Touch, arrow keys and Tab reached the selected destination. Escape
+  closed Menu or a principle before returning to the guide. Collapsing
+  from inside each principle restored focus within one pixel of the
+  starting line. Only the summary chevron turned. The second interaction
+  pass used forced colours.
+- In the standalone file, Skip, both platform fragments, Back, Forward
+  and reload reached their targets. Both platform actions fit in the
+  first viewport at ten sizes from 320 × 568 through 1920 × 1080,
+  including 536 × 320. At 390 × 844 with JavaScript disabled the directory,
+  Mac link and Privacy disclosure worked in both appearances.
+- The recording samples the mark animation every 40ms, pauses on each
+  choice, then steps through the scroll to the Mac heading. Use the
+  [standalone file](../../design/air/glass-motion.md#try-the-study)
+  to judge browser scroll timing.
+
+These checks used offline Chromium with simulated touch. Destinations
+were compared as links. Live app launches, native downloads, screen
+reader speech, Safari and physical devices remain unverified. The
+study covers navigation and reading. It uses static artwork for the
+folio and closing mark and leaves the production animation unchanged.
+
 ## Air Glass colour picker
 
 Review 54 · 16 December 2026 · [Light and dark](evidence/air-glass/colour.webp) ·

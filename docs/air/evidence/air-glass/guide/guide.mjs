@@ -439,7 +439,11 @@ for (const [name, delta] of [
 function launch(id, opener) {
   if (demo.open) return;
   const iframe = document.createElement("iframe");
-  iframe.setAttribute("sandbox", "allow-scripts allow-downloads");
+  // Only this example links to the public products. Open them separately
+  // without an opener or referrer. Keep the study isolated from the guide.
+  iframe.setAttribute("sandbox", id === "landing"
+    ? "allow-scripts allow-popups allow-popups-to-escape-sandbox"
+    : "allow-scripts allow-downloads");
   iframe.title = work[id] + " study";
   // Where the panel already names the task, identify its artwork in the bar.
   $("#demo-title").textContent = artworkNames[id] ?? work[id];

@@ -265,7 +265,7 @@ A control follows its container when it moves from a page to a dialog.
 | Search / template / icon library | Search surface        | Keep results beneath the search command. Mount a detail review above the library it suspends.               |
 | AI / privacy / recovery          | Task or recovery view | Bring consent above the requesting task. Keep download progress local.                                      |
 | PWA / install / update           | Notice region         | Keep Defer reachable. Hand off to a confirmation before any destructive reload.                             |
-| Landing / reading / footer       | Page                  | Keep artwork behind links. Let the focused skip link clear sticky navigation.                               |
+| Landing / reading / footer       | Page                  | Keep artwork behind the app preview. Keep Menu in flow and let focused Skip clear navigation. |
 
 ## Product checks
 

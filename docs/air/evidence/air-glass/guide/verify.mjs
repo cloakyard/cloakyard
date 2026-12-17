@@ -7,6 +7,7 @@ import { verifyStudies } from "./verify-studies.mjs";
 import { verifyHints } from "./verify-hints.mjs";
 import { verifyIntake } from "./verify-intake.mjs";
 import { verifyColour } from "./verify-colour.mjs";
+import { verifyLanding } from "./verify-landing.mjs";
 import { controlScale, inspectionSizes } from "../layout.mjs";
 const html = await readFile(process.argv[2], "utf8");
 const { components, work } = guideData();
@@ -523,6 +524,7 @@ try {
       ["Glass", "input[value=lake]", "main[data-scene=lake]"],
       ["File intake", "#expand", "dialog[open]"],
       ["Colour picker", "#sample", "dialog[open]"],
+      ["Landing page", "#privacy summary", "#privacy[open]"],
     ];
     assert.deepEqual(trials.map(([name]) => name), Object.values(work));
     for (const [name, trigger, result] of trials) {
@@ -570,6 +572,7 @@ try {
   await verifyHints(open);
   await verifyIntake(open);
   await verifyColour(open);
+  await verifyLanding(open);
   assert.deepEqual(errors, []);
   console.log(
     "Verified",

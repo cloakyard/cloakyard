@@ -249,6 +249,14 @@ anchor, a deep link, return navigation and a page with scripts unavailable.
 Verify that the return link works even from a nested path on the real host.
 Keep notices and navigation readable with artwork paused or missing.
 
+Start at the [Cloakyard directory](glass-web.md#finding-an-app).
+Choose a browser app and follow its link to the app’s existing starting
+task. For PDF, Resume and IMG preserve the choice to start with a file,
+a résumé or a sample where offered. A directory visit grants no file
+access. A Mac link leads to the product site. Match its system
+requirements and release label before offering a download. Never start
+one from the directory. Keep KERR’s exploration link separate.
+
 | Site                                   | View or control                            | Scenario and expected result                                                                                                                                                                           |
 | -------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [Cloakyard](products/cloakyard.md)     | Directory, principles and exploration      | Follow skip navigation and select another principle during a scroll. Its pressed state, description and illustration must agree. Keep product, source and KERR destinations distinct.                  |

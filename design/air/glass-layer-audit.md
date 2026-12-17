@@ -86,7 +86,7 @@ column identifies work still needed before adoption.
 | Search / template / icon library | Selected PDF search results and inspected 17 template cards.                                                              | Return from detail to a filtered icon grid.                   |
 | AI / privacy / recovery          | Declined two image model prompts. Opened Ask PDF. Reproduced hidden focus on image load and failure.                      | Interrupt active processing, retry and restore work.          |
 | PWA / install / update           | Simulated cache and update notices around Export.                                                                         | Install and upgrade on a device with unsaved work.            |
-| Landing / reading / footer       | Inspected public navigation, disclosure controls and recovery pages.                                                      | Follow Skip through long pages with a screen reader.          |
+| Landing / reading / footer       | Inspected public navigation and recovery pages. [Tested Menu, Skip, app links and disclosure return](../../docs/air/validation.md#air-glass-landing-page) in the study. | Follow Skip through long pages with a screen reader. |
 
 [image]: https://github.com/cloakyard/cloakimg/blob/090bd9795bec8a105dace86c1f040c7478296512/src/editor/UnifiedEditor.tsx#L214-L245
 [modal]: https://github.com/cloakyard/cloakresume/blob/94b77089510c80b85313a46fa8c1a40c2ac8bcac/src/utils/useModalDialog.ts#L124-L135

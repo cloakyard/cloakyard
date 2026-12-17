@@ -8,7 +8,7 @@ const moduleURL = (source) =>
 const timing = moduleURL(await read(air + "motion.mjs"));
 export const presence = moduleURL((await read(air + "presence.mjs")).replace("./motion.mjs", timing));
 export const hints = moduleURL((await read("hints.mjs")).replace(air + "presence.mjs", presence));
-const modes = ["review", "recovery", "layers", "optics", "table", "intake", "colour"];
+const modes = ["review", "recovery", "layers", "optics", "table", "intake", "colour", "landing"];
 export async function pack(mode = "") {
   const recovery = mode === "--recovery";
   const example = mode && !recovery ? mode.slice(2) : "study";
@@ -22,10 +22,14 @@ export async function pack(mode = "") {
     .replace(air + "presence.mjs", presence);
   const tokens = await read(air + "air.css"),
     css = await read("study.css");
-  const extra = ["layers", "optics", "table", "intake", "colour"].includes(example)
+  const extra = ["layers", "optics", "table", "intake", "colour", "landing"].includes(example)
     ? await read(example + ".css")
     : "";
-  const html = (await read(example === "study" ? "index.html" : example + ".html"))
+  const template = await read(example === "study" ? "index.html" : example + ".html");
+  const page = example === "landing"
+    ? await (await import("./pack-landing.mjs")).landing(template)
+    : template;
+  const html = page
     .replace("<body>", recovery ? '<body data-example="recovery">' : "<body>")
     .replace(
       "Air Glass · Motion study",

@@ -413,7 +413,7 @@ repeated parts wherever the control appears.
 | Search / template / icon library | Search input            | Field and Row                    | Align filter triggers and clear actions with the field. Use the same selected mark on filters and 20 or 22px checks on multi-select tiles.     |
 | AI / privacy / recovery          | Settings and progress   | Panel and Full round             | Reuse full consent rows and the measured bar for known byte totals. Keep phase, size and retry readable at enlarged text.                      |
 | PWA / install / update           | Notice actions          | Popup                            | Hide Install in standalone. Fit Update, Later and Close above the bottom inset without covering actions.                                       |
-| Landing / reading / footer       | Standard actions        | Flush and Full round             | Match search, navigation and disclosures to their UI peers. Keep inline reading links in the text rhythm. Preserve artwork proportions.        |
+| Landing / reading / footer       | Standard actions        | Flush and Full round             | Match platform links to footer actions. Keep the two faces equal and each hanging mark’s target at least 44×44px. Keep inline links in the text rhythm. |
 
 ## Where to compare the proposal
 

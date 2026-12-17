@@ -550,13 +550,13 @@ The table defines the intended behaviour. The examples below exercise a subset.
 | Search / template / icon library | Show the picker once. Replace results directly as input changes.                      | Focus, query and active result.                    |
 | AI / privacy / recovery          | Reveal a disclosure or notice. Update real phase changes immediately.                 | Consent, retry and local work.                     |
 | PWA / install / update           | Reveal the available action once. Keep system prompts native.                         | Deferred choice and unsaved work.                  |
-| Landing / reading / footer       | Use the Air reading disclosure and link arrow. Keep artwork motion in its own bounds. | Text, link targets and scroll restoration.         |
+| Landing / reading / footer       | Swing the selected mark from its upper rim. Rotate only the disclosure chevron. | Text, link targets and scroll restoration.         |
 
 ## Try the study
 
 The [offline component guide](glass-states.md#review-the-examples)
 includes the editor, export recovery, image review, layers, table, glass,
-file intake and colour picker studies. Open a study to try a gesture in
+file intake, colour picker and landing page studies. Open a study to try a gesture in
 the [selected finish](glass-rendering.md#switching-between-glass-and-solid).
 **Back to guide** closes the study, returns focus to its opener and
 restores the same reference state.
@@ -574,7 +574,17 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-optics.html --op
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-table.html --table
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-intake.html --intake
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-colour.html --colour
+node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-landing.html --landing
 ```
+
+In [Landing page](glass-web.md#finding-an-app), move between the marks
+using the arrow keys. A selection updates the destination immediately.
+The mark swings through −6° and 2° before settling at 360ms. Its target
+and the link remain still. Try a second selection before it settles.
+Reduced motion removes the swing and the light ring’s response to scroll.
+Links to other sites open in a new tab and need a connection. Inside
+the guide, section jumps stay within the example. Open the standalone
+file to check native fragment history.
 
 In [Colour picker](glass-web.md#choosing-a-colour), choose **Sample image**.
 Tap a point or use the arrow keys to move one source pixel. Hold Shift

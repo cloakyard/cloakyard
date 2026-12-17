@@ -44,7 +44,7 @@ The separate Glass study compares material and refraction across families.
 | Search & libraries | Illustration | Clear an empty search while an earlier request is still pending. |
 | Privacy & recovery | Illustration | Decline the download and check that local editing stays available. |
 | Install & updates | Illustration | Defer an update with unsaved work and reopen the installed app. |
-| Reading & links | Illustration | Collapse a section from inside and check focus and reading position. |
+| Reading & links | Landing page | Jump to Mac apps. Expand a principle and collapse it from inside. Check focus and reading position. |
 
 ### Check the same control in different places
 
