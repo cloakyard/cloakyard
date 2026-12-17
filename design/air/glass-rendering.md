@@ -25,6 +25,31 @@ units before display scaling. Neither value specifies a CSS opacity or blur
 radius. These three samples calibrate one family material. The user sees a
 consistent treatment across tools.
 
+## Round app marks
+
+[![CloakPDF and CloakRoll on their shelves. The symbol and shelf stay fixed as the new edge catches the light.](../../docs/air/evidence/air-glass/landing/reflections-compare.webp)](../../docs/air/evidence/air-glass/landing/reflections.mp4)
+
+At a small size, the clearest sign of depth is the narrow dark turn
+between the white edge and the centre. Let the two bright arcs taper
+into that darker region. Split a little warm and cool light at their ends.
+Keep the sharpest colour at the rim. The centre carries the artwork.
+
+The [web study](../../docs/air/evidence/air-glass/landing/discs.css)
+places two CSS layers over the registered light or dark image. The first
+shades the shoulder and catches a little light from below. The second
+masks an off-centre conic gradient to the edge. Its strongest band spans
+92.5–96.5% of the radius, about 2.8px on a 139px disc. A much fainter
+reflection fades inward. The inner 74% of the radius stays clear.
+This simulates the reflection on a polished edge. The image underneath
+keeps its own colours and detail. It needs no live backdrop sampling.
+
+Keep the shadow 4px down with 6px blur and −2px spread as the mark
+changes size. On a 36px header mark, reduce the reflection to 68% opacity
+and use a 1px offset with 3px blur. Preserve the [page edge](glass-landing.md#product-navigation)
+behind it. Omit both decorative layers in print, forced colours, higher
+contrast or reduced transparency. Keep the original image available
+when gradient masks are unavailable.
+
 ## One lens per surface
 
 The [component guide](glass-states.md#review-the-examples) uses this

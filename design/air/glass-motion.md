@@ -13,6 +13,15 @@ Use the [seven page sequences](glass-landing.md#scroll-choreography)
 to distinguish reversible drawings from completed examples. Text
 settles by the middle of the viewport even on a fast scroll.
 
+[Watch a sideways pull and a scroll reversal](../../docs/air/evidence/air-glass/landing/reflections.mp4).
+The [reflection](../../docs/air/evidence/air-glass/landing/reflection.mjs)
+uses the existing tilt, turn and position on the wire. Counter the tilt
+to keep the light steady in the room. Let the highlight move quickly
+at the start of a turn and slow as the disc turns edge on. Fade the
+position offset to zero as it lands. Reuse the current pose on reversal.
+Give the reflection no independent clock. With reduced motion, show a
+still edge on both the hanging and shelved marks.
+
 [Follow a mark into a product](glass-landing.md#follow-an-app).
 For touch, leave vertical pan and pinch zoom to the browser. Wait for
 a tap or a clear sideways pull before changing the selection. Keep the

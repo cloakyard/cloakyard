@@ -97,6 +97,7 @@ The production site is a small client-rendered React app. There is no router, ba
 
 [Air Glass for web](design/air/glass-web.md) is the next design direction for the family.
 Compare [all seven landing pages](design/air/glass-landing.md),
+[watch the app marks catch the light](docs/air/evidence/air-glass/landing/reflections.mp4),
 [watch the product header on scroll](docs/air/evidence/air-glass/landing/navigation.mp4) or
 [try all six product examples](design/air/glass-landing.md#try-the-scroll-study).
 Use the [component guide](design/air/glass-states.md) to compare 63 illustrated

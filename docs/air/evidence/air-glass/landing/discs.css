@@ -1,0 +1,124 @@
+/* One square for the registered image and both reflections. The mark
+   stays measurable, including while the copy in flight owns the light. */
+picture.app-disc {
+  display: grid;
+  width: max-content;
+  isolation: isolate;
+  --unit: calc(1px * var(--rim-scale, 1));
+}
+.paper-leaf picture {
+  transform: translate(var(--paper-pin-x), var(--paper-pin-y));
+}
+.paper-leaf picture img {
+  transform: none;
+}
+.paper-transit-layer picture {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: top left;
+}
+.paper-transit-layer .paper-transit-sheet {
+  position: static;
+}
+.tool-sculpture picture {
+  z-index: 1;
+  width: calc(var(--mark-diameter) * var(--mark-scale, 1));
+  transform-origin: bottom center;
+}
+.tool-sculpture picture .tool-paper {
+  width: 100%;
+}
+.app-disc > img {
+  grid-area: 1 / 1;
+}
+@supports (mask-image: radial-gradient(black, transparent)) {
+  .app-disc {
+    /* One shadow in screen units even when the travelling image scales. */
+    --glass-object-shadow: none;
+    &::before,
+    &::after {
+      content: "";
+      grid-area: 1 / 1;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: 50%;
+    }
+    /* A cool inner return and a fine outer contour. Leave the glyph clear. */
+    &::before {
+      background:
+        radial-gradient(
+          circle closest-side,
+          transparent 74%,
+          light-dark(#38567e19, #bbdfff13) 85%,
+          light-dark(#1e436435, #b5d5ff3d) 89%,
+          #fffb 90.5%,
+          light-dark(#2b456287, #091d32bf) 92%,
+          #85b8e296 95%,
+          #fff 98.4%,
+          light-dark(#30406277, #afd8ff9e) 100%
+        ),
+        radial-gradient(ellipse 44% 29% at 46% 106%, #def6ffa3, transparent);
+      box-shadow: 0 calc(4 * var(--unit)) calc(6 * var(--unit)) calc(-2 * var(--unit))
+        light-dark(#10254750, #000a);
+    }
+    /* Opposed reflections break into a warm and a cool edge at grazing angles. */
+    &::after {
+      background: conic-gradient(
+        from -13deg at 62% 40%,
+        #fff5,
+        white 19deg 45deg,
+        #fffadf 51deg,
+        #ff9f73 55deg,
+        #183457 57deg 61deg,
+        #4ebaff 65deg,
+        #fff 72deg,
+        #fffa 93deg,
+        transparent 122deg,
+        #a4d3ff61 144deg,
+        #fff 171deg 213deg,
+        #fff6b3 217deg,
+        #ff8665 219deg,
+        #152c4d 221deg 224deg,
+        #6fcbff 227deg,
+        white 232deg,
+        #fff8 256deg,
+        transparent 311deg,
+        #fff5
+      );
+      mask-image: radial-gradient(
+        circle closest-side,
+        transparent 75%,
+        #00000017 85%,
+        transparent 89.2%,
+        #0009 90.5%,
+        black 92.5% 96.5%,
+        transparent 99.5%
+      );
+      transform: rotate(var(--reflection, 0rad));
+    }
+    &:has(> [hidden]) {
+      display: none;
+    }
+    &:has(> [data-paper-travelling]) {
+      &::before,
+      &::after {
+        content: var(--local-disc, none);
+      }
+    }
+  }
+  :is(.story-brand, .air-page-brand) .app-disc::before {
+    box-shadow: 0 1px 3px light-dark(#10254726, #0006);
+  }
+  :is(.story-brand, .air-page-brand) .app-disc::after {
+    opacity: 0.68;
+  }
+}
+@media print,
+  (forced-colors: active),
+  (prefers-contrast: more),
+  (prefers-reduced-transparency: reduce) {
+  .app-disc::before,
+  .app-disc::after {
+    display: none;
+  }
+}

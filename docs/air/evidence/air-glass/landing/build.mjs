@@ -58,7 +58,12 @@ if (family) {
 
 // These adapters apply to this build only. Fail loudly if a source seam changes.
 function adapt(code, id) {
-  if (!id.startsWith(root + "src/components/") && id !== root + "docs/air/composer.mjs") return;
+  if (
+    !id.startsWith(root + "src/components/") &&
+    id !== root + "docs/air/composer.mjs" &&
+    id !== root + "src/App.tsx"
+  )
+    return;
   function change(from, to) {
     const next = code.replace(from, to);
     if (next === code) throw Error("Update study adapter for " + id + " (" + from + ")");
@@ -69,6 +74,10 @@ function adapt(code, id) {
       /sheet\.src = still\.src\.replace\(.+?\);/,
       'sheet.src = globalThis.plates[root.dataset.opening + "-motion-" + appearance + ".webp"];',
     );
+  } else if (!family && id.endsWith("/App.tsx")) {
+    change('querySelectorAll(".tool-paper")', 'querySelectorAll(".tool-sculpture picture")');
+  } else if (!family && id.endsWith("/ToolEntry.tsx")) {
+    change("paper.current.animate(", "paper.current.parentElement!.animate(");
   } else if (family && id.endsWith("/ToolEntry.tsx")) {
     change("href={tool.href}", 'href={"#visit-" + tool.slug}');
     change(/ArrowUpRight/g, "ArrowRight");
@@ -80,6 +89,7 @@ function adapt(code, id) {
     );
     change(/<\/div>\s*<\/article>/, "</a></article>");
   } else if (id.endsWith("/ProductMark.tsx")) {
+    change("<picture>", '<picture className="app-disc">');
     change("src={src}", "src={globalThis.plates[src]}");
     change(/srcSet=\{(src\.replace\(.+?\))\}/, "srcSet={globalThis.plates[$1]}");
   } else if (id.endsWith("/GlassMark.tsx")) {
@@ -110,6 +120,12 @@ function adapt(code, id) {
   } else if (family && id.endsWith("/tools-navigation.ts")) {
     change('.hero-actions a[href^="#"]', '.hero-actions a[href^="#"], .platform-jump');
   } else if (id.endsWith("/mobile/interaction.ts")) {
+    change(
+      "setPaperPose(papers[i], { tilt, turn });",
+      `const light = { tilt, turn, offset: (p.x - xMin) / width - 0.5 };
+      setPaperPose(papers[i], light);
+      sheets[i].style.setProperty("--reflection", reflection(light));`,
+    );
     // A touch down may be the start of a scroll. Confirm intent on tap or lateral pull.
     change(
       /describe\(i\);\s*handle.setPointerCapture/,
@@ -124,10 +140,20 @@ function adapt(code, id) {
     }`,
     );
   } else if (id.endsWith("/paper-transit.ts")) {
+    // Carry the reflection on the same picture as the registered image.
+    change("image, clone, index, basis", "image, clone, disc: flyingPicture, index, basis");
+    change("image, clone, index } = item", "image, clone, disc, index } = item");
+    change(
+      "turn: (orientation?.turn",
+      "offset: (orientation?.offset ?? 0) * (1 - t), turn: (orientation?.turn",
+    );
     change(
       "clone.style.transform =",
-      'clone.style.setProperty("--rim-scale", String(item.basis / flight.width)); clone.style.transform =',
+      `disc.style.setProperty("--rim-scale", String(item.basis / flight.width));
+      disc.style.setProperty("--reflection", reflection(flight));
+      disc.style.transform =`,
     );
+    change("clone.style.opacity =", "disc.style.opacity =");
     // A browser centring the first focus target can scroll beyond the release
     // line with enlarged text. Keep the whole set available below the fold.
     change(
@@ -157,6 +183,8 @@ function adapt(code, id) {
       '";\n' +
       code;
   }
+  if (/\/mobile\/(interaction|paper-transit)\.ts$/.test(id))
+    code = 'import { reflection } from "' + here("reflection.mjs") + '";\n' + code;
   if (/\/(GlassMark\.tsx|folio\.ts|Principles\.tsx)$/.test(id))
     change(/`\/composer\/[^`]+\.webp`/g, "globalThis.plates[$&]");
   return code;
