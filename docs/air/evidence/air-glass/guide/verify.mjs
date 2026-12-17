@@ -232,9 +232,9 @@ function inspect({ components, zoom, scale }) {
         selected = rect(tabs[j]);
       face(pill.height, scale.segment, "state face");
       check(
-        near(pill.left, selected.left) &&
+        Math.abs(pill.left - selected.left) < 0.05 &&
           near(pill.width, selected.width) &&
-          near(pill.top + pill.height / 2, selected.top + selected.height / 2),
+          Math.abs(pill.top + pill.height / 2 - (selected.top + selected.height / 2)) < 0.05,
         "moving highlight",
       );
       controls();

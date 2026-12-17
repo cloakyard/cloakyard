@@ -1,0 +1,85 @@
+product,appearance,width_px,height_px,overflow_100_px,overflow_200_px,menu_focus_return,footer_and_return,heading_px,heading_200_px,heading_restored_px,editor_paths_passed
+cloakyard,light,390,844,0,0,pass,pass,40.0,80.0,40.0,
+cloakimg,light,390,844,0,0,pass,pass,40.0,80.0,40.0,recovery and export
+cloakresume,light,390,844,0,0,pass,pass,40.0,80.0,40.0,drafts and actions
+cloakpdf,light,390,844,0,0,pass,pass,40.0,80.0,40.0,export
+cloakdrop,light,390,844,0,0,pass,pass,40.0,80.0,40.0,
+cloakroll,light,390,844,0,0,pass,pass,40.0,80.0,40.0,
+cloaktools,light,390,844,0,0,pass,pass,40.0,80.0,40.0,
+cloakyard,light,820,1112,0,0,,pass,45.1,80.0,45.1,
+cloakimg,light,820,1112,0,0,,pass,45.1,80.0,45.1,recovery and export
+cloakresume,light,820,1112,0,0,,pass,45.1,80.0,45.1,drafts and actions
+cloakpdf,light,820,1112,0,0,,pass,45.1,80.0,45.1,export
+cloakdrop,light,820,1112,0,0,,pass,45.1,80.0,45.1,
+cloakroll,light,820,1112,0,0,,pass,45.1,80.0,45.1,
+cloaktools,light,820,1112,0,0,,pass,45.1,80.0,45.1,
+cloakyard,light,1280,720,0,0,,pass,,,,
+cloakimg,light,1280,720,0,0,,pass,,,,recovery and export
+cloakresume,light,1280,720,0,0,,pass,,,,drafts and pickers
+cloakpdf,light,1280,720,0,0,,pass,,,,N-up and export
+cloakdrop,light,1280,720,0,0,,pass,,,,
+cloakroll,light,1280,720,0,0,,pass,,,,
+cloaktools,light,1280,720,0,0,,pass,,,,
+cloakyard,light,1440,900,0,0,,pass,,,,
+cloakimg,light,1440,900,0,0,,pass,,,,recovery and export
+cloakresume,light,1440,900,0,0,,pass,,,,drafts and pickers
+cloakpdf,light,1440,900,0,0,,pass,,,,N-up and export
+cloakdrop,light,1440,900,0,0,,pass,,,,
+cloakroll,light,1440,900,0,0,,pass,,,,
+cloaktools,light,1440,900,0,0,,pass,,,,
+cloakyard,light,320,568,0,0,pass,pass,,,,
+cloakimg,light,320,568,0,0,pass,pass,,,,
+cloakresume,light,320,568,0,0,pass,pass,,,,
+cloakpdf,light,320,568,0,0,pass,pass,,,,
+cloakdrop,light,320,568,0,0,pass,pass,,,,
+cloakroll,light,320,568,0,0,pass,pass,,,,
+cloaktools,light,320,568,0,0,pass,pass,,,,
+cloakyard,light,844,390,0,0,,pass,,,,
+cloakimg,light,844,390,0,0,,pass,,,,
+cloakresume,light,844,390,0,0,,pass,,,,
+cloakpdf,light,844,390,0,0,,pass,,,,
+cloakdrop,light,844,390,0,0,,pass,,,,
+cloakroll,light,844,390,0,0,,pass,,,,
+cloaktools,light,844,390,0,0,,pass,,,,
+cloakyard,dark,390,844,0,0,pass,pass,40.0,80.0,40.0,
+cloakimg,dark,390,844,0,0,pass,pass,40.0,80.0,40.0,recovery and export
+cloakresume,dark,390,844,0,0,pass,pass,40.0,80.0,40.0,drafts and actions
+cloakpdf,dark,390,844,0,0,pass,pass,40.0,80.0,40.0,export
+cloakdrop,dark,390,844,0,0,pass,pass,40.0,80.0,40.0,
+cloakroll,dark,390,844,0,0,pass,pass,40.0,80.0,40.0,
+cloaktools,dark,390,844,0,0,pass,pass,40.0,80.0,40.0,
+cloakyard,dark,820,1112,0,0,,pass,45.1,80.0,45.1,
+cloakimg,dark,820,1112,0,0,,pass,45.1,80.0,45.1,recovery and export
+cloakresume,dark,820,1112,0,0,,pass,45.1,80.0,45.1,drafts and actions
+cloakpdf,dark,820,1112,0,0,,pass,45.1,80.0,45.1,export
+cloakdrop,dark,820,1112,0,0,,pass,45.1,80.0,45.1,
+cloakroll,dark,820,1112,0,0,,pass,45.1,80.0,45.1,
+cloaktools,dark,820,1112,0,0,,pass,45.1,80.0,45.1,
+cloakyard,dark,1280,720,0,0,,pass,,,,
+cloakimg,dark,1280,720,0,0,,pass,,,,recovery and export
+cloakresume,dark,1280,720,0,0,,pass,,,,drafts and pickers
+cloakpdf,dark,1280,720,0,0,,pass,,,,N-up and export
+cloakdrop,dark,1280,720,0,0,,pass,,,,
+cloakroll,dark,1280,720,0,0,,pass,,,,
+cloaktools,dark,1280,720,0,0,,pass,,,,
+cloakyard,dark,1440,900,0,0,,pass,,,,
+cloakimg,dark,1440,900,0,0,,pass,,,,recovery and export
+cloakresume,dark,1440,900,0,0,,pass,,,,drafts and pickers
+cloakpdf,dark,1440,900,0,0,,pass,,,,N-up and export
+cloakdrop,dark,1440,900,0,0,,pass,,,,
+cloakroll,dark,1440,900,0,0,,pass,,,,
+cloaktools,dark,1440,900,0,0,,pass,,,,
+cloakyard,dark,320,568,0,0,pass,pass,,,,
+cloakimg,dark,320,568,0,0,pass,pass,,,,
+cloakresume,dark,320,568,0,0,pass,pass,,,,
+cloakpdf,dark,320,568,0,0,pass,pass,,,,
+cloakdrop,dark,320,568,0,0,pass,pass,,,,
+cloakroll,dark,320,568,0,0,pass,pass,,,,
+cloaktools,dark,320,568,0,0,pass,pass,,,,
+cloakyard,dark,844,390,0,0,,pass,,,,
+cloakimg,dark,844,390,0,0,,pass,,,,
+cloakresume,dark,844,390,0,0,,pass,,,,
+cloakpdf,dark,844,390,0,0,,pass,,,,
+cloakdrop,dark,844,390,0,0,,pass,,,,
+cloakroll,dark,844,390,0,0,,pass,,,,
+cloaktools,dark,844,390,0,0,,pass,,,,

@@ -16,6 +16,11 @@ simulations for permission and update decisions. See the
 [verification record](validation.md#air-glass-web-controls) for the product fixes,
 the limits of the browser runs and the next physical-device checks.
 
+The [WebKitGTK review](validation.md#air-glass-in-webkit) fixed a fractional
+offset in the guide’s selected tab. It covers all seven landing pages,
+three editor handoffs, download contents and cached reopening. Safari,
+installed mode and assistive technology still need device checks.
+
 The dated design reviews below describe the earlier baselines. Use the
 current contract for implementation. No release or native UI change is included.
 

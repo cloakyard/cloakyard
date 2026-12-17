@@ -521,6 +521,12 @@ Only [slide the face](glass-motion.md#switching-tabs-and-presets) when
 the user changes tabs within the same group. When the whole set of
 choices changes, show the new selection in place.
 
+Keep the fractional distance between slots. When the group reflows, measure
+from the first tab to the last and divide by the number of gaps. Use that
+distance for each step, including in a vertical stack. A rounded width can
+shift the third face by a visible pixel. Check both ends after changing
+the font size or reversing the reading direction.
+
 ### Six choices on a phone
 
 ![A 390px phone at 100% text in both themes. The Light group shows Exposure, Contrast, Highlights, Shadows, Whites and Blacks, with the first and last choices selected in turn.](../../docs/air/evidence/air-glass/parameters.webp)

@@ -70,6 +70,7 @@ Status: **active — Air 1.12.0 is enabled on seven web review builds. Physical-
 - [x] Refresh the reference controls, opt in seven web builds and run the [browser checks](docs/air/validation.md#air-glass-web-controls).
 - [x] Fix IMG keyboard focus, Resume nested dismissal and PDF click-through. Repeat the original paths in Chromium.
 - [x] Check preset cancellation, adjustment recovery and nested export in the editor study. Verify the PDF modal suite with generated fixtures.
+- [x] Correct the tab highlight in [desktop WebKitGTK](docs/air/validation.md#air-glass-in-webkit). Recheck the seven landing pages, three editor handoffs, cached reopening and export contents.
 - [ ] Repeat the [device checks](docs/air/validation.md#physical-device-checks) on iPhone, iPad and Android, including installed mode, soft keyboards, accessibility, motion and scroll.
 - [ ] Confirm product output, platform behaviour and release metadata with each owner before shipping.
 
@@ -118,7 +119,7 @@ Status: **active — Air 1.12.0 is enabled on seven web review builds. Physical-
       including short landscape, rapid reopening, focus and reduced motion.
 - [x] Check section links, arrow direction, disclosures and landing reveals on
       all seven local sites. See the [coverage ledger](docs/air/evidence/2026-12-12-motion.md).
-- [ ] Repeat on WebKit and physical touch devices. WebKit downloads were blocked here.
+- [ ] Repeat the full motion review on Safari and physical touch devices. The [WebKitGTK review](docs/air/validation.md#air-glass-in-webkit) covers selected interactions.
 
 ### Web menu verification · 2026-12-09
 

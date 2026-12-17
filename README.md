@@ -103,6 +103,8 @@ Use the [component guide](design/air/glass-states.md) to compare 63 illustrated
 states or open 14 working studies offline. Try [finding an app on the landing page](design/air/glass-web.md#finding-an-app),
 [sampling a colour](design/air/glass-web.md#choosing-a-colour) from the lake
 or [replacing the sample](design/air/glass-web.md#replacing-an-image) with a local photo.
+Compare the [phone and tablet layouts in WebKit](docs/air/validation.md#air-glass-in-webkit)
+in light and dark appearances.
 The [component checklist](design/air/glass-coverage.md) covers shared and custom
 controls. The [app scenarios](design/air/glass-scenarios.md) cover the seven
 web products and record the views checked. The [type study](design/air/glass-web.md#typography) shows how a

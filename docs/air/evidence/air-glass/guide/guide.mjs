@@ -391,6 +391,13 @@ function fitStates() {
     parent.append(trial);
     if (focused) trial.focus({ preventScroll: true });
   }
+  // WebKit can round the face's width before multiplying a percentage
+  // translation. Measure the full grid span once per fit, never per tap.
+  const axis = states.ariaOrientation === "vertical" ? "top" : "left";
+  const first = tabsList[0].getBoundingClientRect()[axis];
+  const last = tabsList.at(-1).getBoundingClientRect()[axis];
+  const step = Math.abs(last - first) / (tabsList.length - 1);
+  states.style.setProperty("--slot-step", step + "px");
   // A different family or a reflow has no previous slot to travel from.
   for (const animation of $("#pill").getAnimations())
     if (animation.transitionProperty === "transform") animation.finish();

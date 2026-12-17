@@ -1,5 +1,69 @@
 # Air refresh — validation evidence
 
+## Air Glass in WebKit
+
+17 December 2026 · [Phone widths](evidence/air-glass/webkit/phone.webp) ·
+[Tablet widths](evidence/air-glass/webkit/tablet.webp) ·
+[Checks by view](evidence/air-glass/webkit/views.csv) ·
+[Tab positioning](../../design/air/glass-web.md#keeping-tabs-with-their-panel)
+
+The third tab in the guide could settle almost a pixel off centre. In a 368px
+group WebKit moved it 242px across a 242.65625px span. In short landscape
+with doubled text it overshot by 0.671875px. The guide now measures the span
+once when fitting the tabs, avoiding layout reads on each press. The
+180ms slide still reverses in flight and reduced motion still changes instantly.
+
+The guide check found 168 alignment errors in 1,512 illustrations before
+the change. All 1,512 passed with the tolerance tightened from 0.6 to 0.05
+CSS pixels on both axes. The check used 63 states, six sizes, two themes and
+100% and 200% root text. At 390, 820, 1280 and 1440px, 96 further readings
+covered all three tabs in both reading directions at 100%, 125%, 160% and
+200% text. The largest offset was 0.0078125px. Keyboard selection and
+reversal passed at all four widths. The Chromium `--sweep` run passed
+5,040 illustrations and all 14 studies without external requests.
+
+### Product and workflow checks
+
+These runs used local production builds, synthetic files and WebKitGTK
+2.54.3 on Linux. WebKitWebDriver exercised a desktop pointer and keyboard
+in viewports of 320 × 568, 390 × 844, 844 × 390, 820 × 1112, 1280 × 720
+and 1440 × 900 CSS pixels. Product checks paired light appearance with
+normal motion and dark appearance with reduced motion for the layout
+and editor runs. Blank cells in the view log mean that a check did not
+run at that size or the page did not have that control.
+
+- **Seven landing pages** passed 84 layout checks. At normal and doubled
+  text, the page stayed within the viewport, as did visible header links,
+  menu triggers and primary Air buttons. All 28 compact menus returned
+  focus on Escape from the first link. Each page reached its footer and
+  returned to the top. At 390 and 820px, the heading returned to its
+  original size and line breaks after restoring text size.
+- **Three editors** passed 24 runs at 390, 820, 1280 and 1440px. IMG
+  recovered from a broken PNG. Resume kept the parent dialog open during
+  composition and repeated Escape. The wider layouts also checked the
+  date, colour and logo pickers and PDF’s N-up list. The first press outside
+  a picker dismissed it and a separate press opened Export. Composition
+  and repeat events were synthetic. The tested close targets were 44px
+  square with a 20px symbol, inside 24px phone or 26px larger corners.
+- **Five guide studies** passed 50 runs across both appearances at 320,
+  390, 820, 1280 and 1440px. These covered writing, drawing, search,
+  permission recovery and deferring an update.
+- **Cached reopening** passed on IMG, PDF and Resume. Each production
+  service worker activated and controlled its page. After the local server
+  began dropping connections, navigating away and back restored the
+  heading, worker control and 26px dialog token in the same browser session.
+- **Exported content** was captured from each app’s download link at
+  1280 × 720 in light appearance with reduced motion. The test intercepted
+  the file before the system save dialog. The 900 × 600 WebP retained
+  its dimensions with a mean absolute difference of 0.93 per 8-bit RGB
+  channel. The unedited four-page Letter PDF matched the source byte for
+  byte. The one-page A4 résumé contained only the synthetic profile and
+  experience. No editor controls appeared in the rendered files.
+
+The [device checks](#physical-device-checks) remain open. This run covers
+the named paths in desktop WebKitGTK. It cannot verify Safari, installed
+launch after a restart, native file handling or assistive technology.
+
 ## Air Glass web controls
 
 17 December 2026 · [Air 1.12.0](../../design/air/contract.md) · [Workflows](../../design/air/glass-states.md#five-workflows) · [Product tests](../../scripts/test-air-glass-products.mjs)
@@ -76,10 +140,10 @@ outcome, observed outcome and an anonymised capture for any failure.
 - [ ] Rotate while typing in a dialog. Enlarge text, open the software keyboard, dismiss it and return by system gesture. Verify safe areas, focus, scroll position and reachable actions with an external keyboard as well.
 - [ ] Repeat the three product handoffs above with VoiceOver and TalkBack. Check the spoken control names, selected state, announcements and one dismissal per gesture.
 - [ ] Compare switch reversal, preset cancellation, slider takeover and landing scroll on a real display in normal and reduced motion. Record a performance trace including dropped frames and input delay against that display’s refresh interval.
-- [ ] Repeat in desktop WebKit and check reduced transparency, increased contrast, keyboard traversal, screen reader order and a real PDF, image and résumé export. Inspect content and dimensions for any chrome leaking into the output.
+- [ ] In Safari on macOS, check reduced transparency, increased contrast, keyboard traversal and screen reader order. Save and reopen the PDF, image and résumé through the system file dialog. Compare their content and dimensions with the [WebKitGTK exports](#product-and-workflow-checks).
 
-No physical devices were attached. The WebKit download was unavailable in
-this environment. Chromium emulation and manifest checks leave these items open.
+No physical devices were attached. Record hardware results separately from
+the Chromium and WebKitGTK checks.
 
 ## Air Glass product headers
 

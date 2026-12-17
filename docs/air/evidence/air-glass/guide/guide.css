@@ -607,7 +607,7 @@ body:has(dialog[open]) {
 #pill {
   grid-area: 1 / 1 / 2 / 2;
   inset: var(--segment-inset) 0;
-  transform: translateX(calc(var(--choice) * var(--step, 1) * (100% + 4px)));
+  transform: translateX(calc(var(--choice) * var(--step, 1) * var(--slot-step, 0px)));
   transition: transform var(--air-motion-popover) var(--air-ease-out);
 }
 #pill::before {
@@ -993,7 +993,7 @@ iframe {
   border-radius: var(--glass-radius-panel);
 }
 #states[aria-orientation="vertical"] #pill {
-  transform: translateY(calc(var(--choice) * (100% + 2 * var(--segment-inset) + 4px)));
+  transform: translateY(calc(var(--choice) * var(--slot-step, 0px)));
 }
 #states[aria-orientation="vertical"] button {
   padding-inline: 20px;
