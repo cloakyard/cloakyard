@@ -10,6 +10,11 @@ resolve them against the latest checkpoint and source before repeating work.
 ### Air Glass web controls · 1.13.0
 
 Start with [Liquid Glass first](../../design/air/glass-web.md#liquid-glass-first). The seven sites opt into the same material with their own action colours.
+Try the [Alpine Lake example](../../design/air/glass-web.md#keep-the-subject-in-view).
+Open the current product name to change the action colour. The
+[export checks](validation.md#alpine-lake-export) cover 14 sizes in both themes.
+This refinement is confined to the standalone example and guidance.
+
 Review [web updates and sharing](validation.md#web-updates-and-sharing).
 Use **App update → Review update** in the guide for the modal interaction.
 Air Glass applies to websites and installed web apps. Native Mac apps use

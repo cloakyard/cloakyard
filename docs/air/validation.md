@@ -17,11 +17,43 @@ production builds with Playwright and Chromium. Product-specific captures
 keep their actual pigment. The separate notice comparison sets a common
 action pigment to isolate unintended differences in the panel.
 
-The offline export example ran at six sizes from 320×568 through 1440×900,
-including short landscape. The test changed product, selected PNG, halved
-the dimensions, opened and dismissed the update, then verified the downloaded
-900×600 PNG. It checked the solid option, dark and light appearance, closing
-and reopening, keyboard return and horizontal fit.
+## Alpine Lake export
+
+[Web example](../../design/air/glass-web.md#keep-the-subject-in-view) ·
+[Phone](evidence/air-glass/experience/phone.webp) ·
+[Landscape](evidence/air-glass/experience/landscape.webp) ·
+[Tablet](evidence/air-glass/experience/tablet.webp) ·
+[Desktop](evidence/air-glass/experience/desktop.webp)
+
+The standalone example ran in Chromium at the [14 required sizes](../../design/air/contract.md#6-responsive-and-accessibility-contract)
+in light and dark. At default text size all 28 layouts fit without scrolling.
+The checks measured a minimum 44px hit area, equal format widths, separate
+range and switch targets, and alignment of the visible Close circle with
+both the corner radius and the file row. Five widths from 320 to 1280px
+also passed a horizontal fit check at 200% root text size. Enlarged content
+can scroll vertically. The same geometry checks ran during a resize through
+seven intermediate sizes, including 480×320 and 667×576. A shorter window
+narrower than 480px keeps the full controls and permits vertical scrolling.
+
+At 390×844, the test changed product colours, checked keyboard and touch
+input, cancelled a swipe, repeated a short off-centre switch drag and
+confirmed a longer drag. It checked focus return, settings after a simulated
+update, stable panel bounds, reduced motion, solid surfaces, more contrast
+and forced colours. JPEG at 1800×1200 and PNG and WebP at 900×600 matched
+the displayed file sizes after rounding. A pointer run at 1280×720 checked
+release outside the selector, right-to-left format order and switch drag.
+
+Run with Playwright and Chromium. Set `PLAYWRIGHT_MODULE` and `CHROME_PATH`
+for external installations. Set `AIR_EVIDENCE_DIR` to save the screenshots.
+
+```sh
+node docs/air/evidence/air-glass/experience/build.mjs /tmp/Air-Glass.html
+node docs/air/evidence/air-glass/experience/verify.mjs /tmp/Air-Glass.html
+```
+
+This exercise covers the offline example. It uses emulated touch. Physical
+devices, installed PWAs, other engines and real update delivery remain
+separate checks.
 
 ## Web updates and sharing
 

@@ -14,10 +14,25 @@
       <symbol id="save" viewBox="0 0 24 24">
         <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
       </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" /></symbol>
     </svg>
+    <div id="ambient" aria-hidden="true"><img alt="" /></div>
     <img id="lake" src="alpine.webp" alt="A sailboat on a mountain lake at sunset" />
     <header>
-      <div class="wordmark">Air Glass <span id="brand">CloakIMG</span></div>
+      <button
+        id="products"
+        popovertarget="palette"
+        title="Change app colour"
+        aria-describedby="choose"
+      >
+        <span id="icon"></span>
+        <span class="wordmark">Air Glass <span id="brand">CloakIMG</span></span>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <div id="palette" class="lens raised" popover role="group" aria-labelledby="choose">
+        <strong id="choose">App colour</strong>
+        <!-- palette -->
+      </div>
       <div class="tools">
         <button
           id="material"
@@ -67,14 +82,26 @@
           </button>
           <h1 id="title">Export image</h1>
         </div>
-        <div class="file"><strong>Alpine Lake</strong><span id="dimensions"></span></div>
-        <div id="formats" role="group" aria-label="File format" class="air-segments">
-          <button aria-pressed="true">JPEG</button><button aria-pressed="false">PNG</button
-          ><button aria-pressed="false">WebP</button>
+        <div class="file">
+          <img alt="" id="thumbnail" width="54" height="40" />
+          <div>
+            <strong>Alpine Lake<span id="extension"></span></strong>
+            <div id="dimensions"></div>
+          </div>
+          <output for="formats quality half" id="weight" aria-label="File size"></output>
         </div>
-        <div class="adjust">
+        <div id="formats" role="radiogroup" aria-label="File format" class="air-segments">
+          <button role="radio" aria-checked="true">JPEG</button>
+          <button role="radio" aria-checked="false" tabindex="-1">PNG</button>
+          <button role="radio" aria-checked="false" tabindex="-1">WebP</button>
+        </div>
+        <div class="adjust" id="adjust">
           <label for="quality">Quality</label><output for="quality" id="value">90%</output>
           <input type="range" id="quality" min="10" max="100" value="90" />
+        </div>
+        <div id="lossless" hidden>
+          <strong>Lossless PNG</strong>
+          <span>Keeps every pixel at this size.</span>
         </div>
         <label class="row" for="half"
           >Half size<input type="checkbox" id="half" class="air-switch"
@@ -85,11 +112,6 @@
       </section>
       <button id="restore" class="air-button air-button--primary" hidden>Export image</button>
     </main>
-    <footer>
-      <div id="palette" class="lens raised" role="group" aria-label="App colour"
-        ><!-- palette --></div
-      >
-    </footer>
     <div id="status" role="status"></div>
     <dialog id="update" aria-labelledby="question" aria-describedby="details" class="air-dialog">
       <div class="heading">
@@ -104,9 +126,10 @@
         <h2 id="question">Update available</h2>
       </div>
       <p id="details">
-        Your export settings will be kept. This preview simulates an update on this device.
+        This is a preview of an app update. Your file format, size and quality settings will stay
+        the same.
       </p>
-      <button class="air-button air-button--primary" id="apply">Update and reload</button>
+      <button class="air-button air-button--primary" id="apply">Try update</button>
     </dialog>
     <script type="module">
       /* code */

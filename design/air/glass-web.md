@@ -8,10 +8,12 @@ The direction is **70% Liquid Glass and 30% Air**. The balance describes
 what each system contributes. Set transparency according to the content
 under the glass and the contrast the control needs.
 
-[![Alpine Lake with a refractive export inspector, coral download action and seven product choices.](../../docs/air/evidence/air-glass/experience/desktop.webp)](../../docs/air/evidence/air-glass/experience/phone.webp)
+[![The export inspector floats beside the boat. A coral Download image button sits below the format and quality controls.](../../docs/air/evidence/air-glass/experience/desktop.webp)](../../docs/air/evidence/air-glass/experience/phone.webp)
 
 [Phone](../../docs/air/evidence/air-glass/experience/phone.webp) ·
+[Short landscape](../../docs/air/evidence/air-glass/experience/landscape.webp) ·
 [Tablet](../../docs/air/evidence/air-glass/experience/tablet.webp) ·
+[App colours](../../docs/air/evidence/air-glass/experience/palette.webp) ·
 [Update sheet](../../docs/air/evidence/air-glass/experience/update.webp) ·
 [All seven actions](../../docs/air/evidence/air-glass/experience/actions.webp)
 
@@ -33,12 +35,44 @@ action is enough. Give navigation room on the page without a floating top bar.
 node docs/air/evidence/air-glass/experience/build.mjs /tmp/Air-Glass.html
 ```
 
-Choose any of the seven marks to change the action pigment in place. Switch
-appearances, try a different file format, halve the output and download the
-sample. The circular arrows open a simulated update. The overlapping
-circles switch to solid surfaces. The example shares the web CSS, entry
-artwork and Glassloom-inspired displacement study. The exported file
-contains only the landscape.
+Open the app name beside **Air Glass** to compare all seven product colours.
+The overlapping circles turn the glass solid. The moon changes appearance.
+The circular arrows open an update preview that keeps the current draft.
+Download saves just the landscape. Everything runs locally.
+
+### Keep the subject in view
+
+**Compose around the work.** In [portrait](../../docs/air/evidence/air-glass/experience/phone.webp)
+the boat sits above the export panel. Measure the space left by the actual
+controls, including wrapped labels and the bottom safe area. In
+[short landscape](../../docs/air/evidence/air-glass/experience/landscape.webp),
+put the controls beside the scene. Move the quality rail between its label
+and value to make room for a full touch target. This example needs 480px
+across for its two columns. In less space keep one column and allow
+vertical scrolling. Give a user-controlled crop, page position or zoom priority
+over automatic framing. The example only reframes its own sample artwork.
+
+**Keep choices in reach.** Put occasional settings such as the
+[app colour](../../docs/air/evidence/air-glass/experience/palette.webp) behind
+a named control. Use the correct mark for each appearance and a check beside
+the chosen item. Reserve permanent space for actions that change the work.
+Use product colour for Download and blue for settings, focus and selection.
+
+**Separate preview from commitment.** Drag the format highlight across PNG
+to WebP. Its width stays fixed. The blue mark, file details and accessible
+selection stay with the last choice until release. Lift outside the group
+to cancel. A tap or arrow key selects directly. The [switch](glass-motion.md#picking-up-a-switch)
+preserves the distance between a finger and the centre of the thumb. Keep
+vertical scrolling and pinch zoom available.
+
+**Show the result where it changes.** Keep the file name, dimensions and
+encoded size together. A quality adjustment updates the size after a brief
+pause. PNG uses the same space for a lossless explanation and switching back
+restores quality. Download uses the measured bytes. A late result from an
+earlier setting cannot replace the current one. Show completion without
+moving the panel or covering a new decision.
+
+[Interaction checks and device coverage](../../docs/air/validation.md#alpine-lake-export)
 
 **Production boundary.** The web branches implement the material through
 CSS and the [product action palette](contract.md#the-air-glass-action-palette).

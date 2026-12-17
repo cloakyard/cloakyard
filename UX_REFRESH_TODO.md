@@ -4,6 +4,7 @@ Status: **active — Air 1.13.0 is enabled on seven web review builds. Physical-
 
 ### Air Glass for web · design review
 
+- [x] Refine the [Alpine Lake export example](design/air/glass-web.md#keep-the-subject-in-view) around the photo. [Check all 14 layouts](docs/air/validation.md#alpine-lake-export) in both themes, drag cancellation, file sizes and update focus.
 - [x] Map the [21 Air families](design/air/glass-web.md#component-map) to shared surfaces, states and behaviour.
 - [x] Replay the [pinned Glassloom material](design/air/glass-rendering.md) against coloured and neutral backdrops. Measure the Air label treatment in both themes.
 - [x] Check [floating controls at 1× and 2×](design/air/glass-rendering.md#control-sizes-and-contrast). Illustrate preview, selection and keyboard focus in the editor, picker and sheet.

@@ -14,8 +14,11 @@ const apps = [
 const marks = await Promise.all(
   apps.map(async (name) => {
     const id = name.toLowerCase();
-    const file = await read(root + "public/composer/" + id + "-light.webp", "base64");
-    return `<button type="button" data-product="${id}" aria-label="${name}" aria-pressed="${name === "CloakIMG"}" title="${name}"><img src="data:image/webp;base64,${file}" width="36" height="36" alt=""></button>`;
+    const mark = async (mode) => {
+      const file = await read(root + "public/composer/" + id + "-" + mode + ".webp", "base64");
+      return `<img class="${mode}" src="data:image/webp;base64,${file}" width="32" height="32" alt="">`;
+    };
+    return `<button type="button" data-product="${id}" aria-pressed="${name === "CloakIMG"}"><span class="mark">${await mark("light")}${await mark("dark")}</span>${name}<svg aria-hidden="true"><use href="#check"/></svg></button>`;
   }),
 );
 const style = (await read(root + "design/air/air.css")) + "\n" + (await read("experience.css"));
