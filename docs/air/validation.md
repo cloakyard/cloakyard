@@ -2,7 +2,7 @@
 
 ## Product colour on glass
 
-[Export example](../../design/air/glass-web.md#liquid-glass-first) · [Web actions](evidence/air-glass/experience/actions.webp)
+[Export example](../../design/air/glass-web.md#glass-where-surfaces-overlap) · [Web actions](evidence/air-glass/experience/actions.webp)
 
 The [action test](../../scripts/test-air-actions.mjs) inspected a real primary
 control on each of seven local builds at 390, 820, 1280 and 1440 CSS pixels,
@@ -28,12 +28,27 @@ action pigment to isolate unintended differences in the panel.
 The standalone example ran in Chromium at the [14 required sizes](../../design/air/contract.md#6-responsive-and-accessibility-contract)
 in light and dark. At default text size all 28 layouts fit without scrolling.
 The checks measured a minimum 44px hit area, equal format widths, separate
-range and switch targets, and alignment of the visible Close circle with
+range and switch targets, the uncropped photo’s aspect ratio and alignment of the visible Close circle with
 both the corner radius and the file row. Five widths from 320 to 1280px
 also passed a horizontal fit check at 200% root text size. Enlarged content
 can scroll vertically. The same geometry checks ran during a resize through
-seven intermediate sizes, including 480×320 and 667×576. A shorter window
+thirteen intermediate sizes, including a 480×800 split view, a square window
+and both orientations at 820×1180 and 1024×1366. Both menus stayed inside the
+viewport. The boat stayed clear of the panel. A shorter window
 narrower than 480px keeps the full controls and permits vertical scrolling.
+
+The layout check allowed one backdrop filter where controls overlap the
+photo and required a solid face in short landscape. The Chromium example
+installs a displacement map after sizing. Moving **Glass tint** from Clear
+to Solid removes the filter. Moving it back restores the map without
+changing the panel bounds. Setting displacement to zero while keeping
+the blur changed the rendered pixels in the desktop check. The other
+controls have no backdrop filter.
+
+[Compare the three tint settings](evidence/air-glass/experience/tint.webp)
+at 820×1180 and 2× scale. A separate Chromium run at that size disabled
+displacement support. The panel used CSS blur and respected reduced
+transparency. The disabled tint control yielded focus to Review update.
 
 At 390×844, the test changed product colours, checked keyboard and touch
 input, cancelled a swipe, repeated a short off-centre switch drag and

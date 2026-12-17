@@ -30,9 +30,29 @@ function dark(on) {
 }
 dark(matchMedia("(prefers-color-scheme:dark)").matches);
 theme.onclick = () => dark(doc.dataset.airTheme !== "dark");
-material.onclick = () =>
-  material.setAttribute("aria-pressed", String(doc.toggleAttribute("data-solid")));
-
+// The tint changes the panel's colour mix only. At the solid end, release
+// the optical filter entirely. Accessibility preferences take precedence.
+const solidPreference = matchMedia(
+  "(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)",
+);
+const sideBySide = matchMedia("(max-height:430px) and (min-width:480px)");
+function tint() {
+  const amount = material.valueAsNumber;
+  const fixed = solidPreference.matches || sideBySide.matches;
+  const solid = fixed || amount === 100;
+  const label = solid ? "Solid" : amount === 0 ? "Clear" : amount + "%";
+  material.disabled = fixed;
+  material.style.setProperty("--value", amount + "%");
+  byId("tintValue").textContent = label;
+  material.setAttribute("aria-valuetext", label);
+  // Give the clearer end finer steps while keeping a contrast floor in CSS.
+  panel.style.setProperty("--tint", (amount / 100) ** 1.65);
+  doc.toggleAttribute("data-solid", solid);
+}
+sideBySide.addEventListener("change", tint);
+solidPreference.addEventListener("change", tint);
+material.oninput = tint;
+tint();
 const apps = [...palette.querySelectorAll("button")];
 function product(button) {
   doc.dataset.airGlass = button.dataset.product;
@@ -75,6 +95,15 @@ function navigate(buttons, horizontal, select) {
   });
 }
 navigate(apps, false);
+const options = byId("options");
+
+options.ontoggle = () => {
+  if (options.matches(":popover-open")) {
+    clearNotice();
+    if (material.disabled) byId("updates").focus();
+    else material.focus();
+  }
+};
 
 // A preview can move continuously. Only a committed format starts an encode.
 const choices = [...formats.querySelectorAll("button")];
@@ -283,7 +312,8 @@ restore.onclick = () => {
   byId("close").focus();
 };
 byId("updates").onclick = () => {
-  byId("updates").focus();
+  options.hidePopover();
+  byId("more").focus();
   clearNotice();
   update.showModal();
 };
@@ -303,15 +333,24 @@ apply.onclick = () => {
   update.close();
   status("Preview updated. Export settings kept.");
 };
-byId("ambient").firstElementChild.src = lake.src;
-byId("thumbnail").src = lake.src;
 lake.onload = refresh;
 refresh();
-refract([panel, palette]);
-// Size the crop from the actual sheet, including text enlargement and wraps.
-const layout = new ResizeObserver(() => {
-  if (!panel.hidden) doc.style.setProperty("--inspector", panel.offsetHeight + "px");
-  doc.style.setProperty("--picker-top", products.offsetTop + products.offsetHeight + 8 + "px");
-});
-layout.observe(panel);
-layout.observe(products);
+// Anchor to the invoking control even when the header wraps or moves
+// into the shorter column in a split window.
+for (const [menu, trigger] of [
+  [palette, products],
+  [options, byId("more")],
+]) {
+  const positionMenu = () => {
+    const rect = trigger.getBoundingClientRect();
+    menu.style.setProperty("--menu-top", Math.max(8, rect.bottom + 4) + "px");
+    menu.style.setProperty("--anchor", (trigger === products ? rect.left : rect.right) + "px");
+  };
+  menu.onbeforetoggle = (event) => {
+    if (event.newState === "open") positionMenu();
+  };
+  window.addEventListener("resize", () => {
+    if (menu.matches(":popover-open")) positionMenu();
+  });
+}
+refract([panel]);

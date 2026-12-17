@@ -1,6 +1,6 @@
 # Air — the Cloakyard family design system
 
-Start with [Liquid Glass first](glass-web.md#liquid-glass-first) and the [web action palette](contract.md#the-air-glass-action-palette).
+Start with [Glass where surfaces overlap](glass-web.md#glass-where-surfaces-overlap) and the [web action palette](contract.md#the-air-glass-action-palette).
 The [Air contract](contract.md) gives the current version and update date.
 The original direction was locked
 after the user-authorized review on 2026-10-13. Product adoption and feature/device
@@ -11,7 +11,7 @@ See [the review record](../../docs/air/DESIGN_FREEZE.md).
 Start with the [component guide](glass-states.md),
 [paired controls](glass-web.md#one-language-across-the-interface),
 [Close and Apply geometry](glass-proportions.md#corner-actions),
-[current panel finish](glass-rendering.md#one-lens-per-surface),
+[panel lighting study](glass-rendering.md#one-lens-per-surface),
 [Glassloom comparison](glass-rendering.md#matching-glassloom-regular),
 [Firefox and WebKitGTK finishes](glass-rendering.md#glass-without-displacement),
 [live refraction](glass-rendering.md#refraction-in-the-browser),

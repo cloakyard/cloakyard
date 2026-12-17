@@ -2,6 +2,12 @@
 
 [Air Glass for web](glass-web.md) · Material reference for review · 17 December 2026
 
+For the web default, start with [Glass where surfaces overlap](glass-web.md#glass-where-surfaces-overlap).
+The studies below isolate the optics. In the Alpine Lake example a single
+panel samples the photo. The rim uses the bent sample to fill gaps left by
+the blur, so a light background stays light all the way to the edge.
+A tint over the sample protects the labels. Menus and dialogs stay opaque.
+
 Look at the cream stripe where it meets the top of the capsule. It turns
 inwards, then straightens under the label. The rim picks up the blue on one
 side and the coral on the other. These are the details to preserve when the

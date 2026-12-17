@@ -16,8 +16,6 @@
       </symbol>
       <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" /></symbol>
     </svg>
-    <div id="ambient" aria-hidden="true"><img alt="" /></div>
-    <img id="lake" src="alpine.webp" alt="A sailboat on a mountain lake at sunset" />
     <header>
       <button
         id="products"
@@ -26,52 +24,56 @@
         aria-describedby="choose"
       >
         <span id="icon"></span>
-        <span class="wordmark">Air Glass <span id="brand">CloakIMG</span></span>
+        <span id="brand">CloakIMG</span>
         <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
       </button>
-      <div id="palette" class="lens raised" popover role="group" aria-labelledby="choose">
+      <div id="palette" popover role="group" aria-labelledby="choose">
         <strong id="choose">App colour</strong>
         <!-- palette -->
       </div>
       <div class="tools">
         <button
-          id="material"
-          class="lens"
-          aria-label="Reduce transparency"
-          aria-pressed="false"
-          title="Reduce transparency"
-        >
-          <svg viewBox="0 0 24 24">
-            <circle cx="9" cy="12" r="7" />
-            <circle cx="15" cy="12" r="7" />
-          </svg>
-        </button>
-        <button
           id="theme"
-          class="lens"
           aria-label="Dark appearance"
           aria-pressed="false"
           title="Dark appearance"
         >
-          <svg viewBox="0 0 24 24">
+          <svg class="night" viewBox="0 0 24 24">
             <path d="M20.3 13.6A8.6 8.6 0 0 1 10.4 3.7a8.6 8.6 0 1 0 9.9 9.9Z" />
           </svg>
+          <svg class="day" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            />
+          </svg>
         </button>
-        <button
-          id="updates"
-          class="lens"
-          aria-label="Review update"
-          title="Review update"
-          aria-haspopup="dialog"
-        >
-          <svg viewBox="0 0 24 24">
-            <path d="M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6m-5 3a8 8 0 0 0 14 4l3-3m0 6v-6h-6" />
+        <button id="more" popovertarget="options" aria-label="More actions" title="More actions">
+          <svg viewBox="0 0 24 24" stroke="none" fill="currentColor">
+            <circle cx="4" cy="12" r="1.25" />
+            <circle cx="12" cy="12" r="1.25" />
+            <circle cx="20" cy="12" r="1.25" />
           </svg>
         </button>
       </div>
+      <div id="options" popover role="group" aria-label="More actions">
+        <label class="tint">
+          <span>Glass tint</span>
+          <output for="material" id="tintValue"></output>
+          <input type="range" id="material" min="0" max="100" value="50" />
+        </label>
+        <button id="updates" aria-haspopup="dialog">Review update</button>
+      </div>
     </header>
     <main>
-      <section id="panel" class="lens raised" aria-labelledby="title">
+      <img
+        id="lake"
+        src="alpine.webp"
+        width="1800"
+        height="1200"
+        alt="A sailboat on a mountain lake at sunset"
+      />
+      <section id="panel" class="raised" aria-label="Export image">
         <div class="heading">
           <button
             id="close"
@@ -80,14 +82,11 @@
           >
             <svg><use href="#x" /></svg>
           </button>
-          <h1 id="title">Export image</h1>
+          <h1 id="title">Alpine Lake<span id="extension"></span></h1>
         </div>
         <div class="file">
-          <img alt="" id="thumbnail" width="54" height="40" />
-          <div>
-            <strong>Alpine Lake<span id="extension"></span></strong>
-            <div id="dimensions"></div>
-          </div>
+          <span id="dimensions"></span>
+          <span aria-hidden="true">·</span>
           <output for="formats quality half" id="weight" aria-label="File size"></output>
         </div>
         <div id="formats" role="radiogroup" aria-label="File format" class="air-segments">
@@ -125,10 +124,7 @@
         </button>
         <h2 id="question">Update available</h2>
       </div>
-      <p id="details">
-        This is a preview of an app update. Your file format, size and quality settings will stay
-        the same.
-      </p>
+      <p id="details">This preview keeps your export settings. Nothing will be installed.</p>
       <button class="air-button air-button--primary" id="apply">Try update</button>
     </dialog>
     <script type="module">

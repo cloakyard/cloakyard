@@ -241,7 +241,10 @@ export function refract(tools, { sliders = false, prefix = "air-lens" } = {}) {
             values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 .035",
           }),
           svg("feComposite", { in: "bent", in2: "edge", operator: "in", result: "detail" }),
-          svg("feComposite", { in: "detail", in2: "soft", operator: "over", result: "material" }),
+          svg("feComposite", { in: "detail", in2: "soft", operator: "over", result: "diffuse" }),
+          // A clipped blur can lose alpha at the panel boundary. Fill only the
+          // missing sample with the bent ray before tone mapping the surface.
+          svg("feComposite", { in: "diffuse", in2: "bent", operator: "over", result: "material" }),
         );
       } else
         filter.append(

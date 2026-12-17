@@ -111,7 +111,7 @@ web products and record the views checked. The [type study](design/air/glass-web
 phone sheet adapts to larger text. [Try the motion study](design/air/glass-motion.md#try-the-study)
 to compare dragging, interruption and reduced motion. The [material study](design/air/glass-rendering.md) explains the edges,
 pressed states and contrast limits. [Air 1.13.0](docs/air/validation.md#air-glass-web-controls) is enabled on the web review branches.
-[Try the new web material](design/air/glass-web.md#liquid-glass-first) and compare [primary actions](design/air/contract.md#the-air-glass-action-palette).
+[Try the adjustable glass panel](design/air/glass-web.md#glass-where-surfaces-overlap) and compare [primary actions](design/air/contract.md#the-air-glass-action-palette).
 [Web updates and sharing](docs/air/validation.md#web-updates-and-sharing) cover
 the editor notices and Open Graph cards. Native Mac apps follow Apple’s Liquid Glass guidelines.
 

@@ -4,6 +4,7 @@ Status: **active — Air 1.13.0 is enabled on seven web review builds. Physical-
 
 ### Air Glass for web · design review
 
+- [x] Limit [glass to overlapping tools](design/air/glass-web.md#glass-where-surfaces-overlap). Check tint, solid appearance, image framing and menus as the [export example](docs/air/validation.md#alpine-lake-export) resizes.
 - [x] Refine the [Alpine Lake export example](design/air/glass-web.md#keep-the-subject-in-view) around the photo. [Check all 14 layouts](docs/air/validation.md#alpine-lake-export) in both themes, drag cancellation, file sizes and update focus.
 - [x] Map the [21 Air families](design/air/glass-web.md#component-map) to shared surfaces, states and behaviour.
 - [x] Replay the [pinned Glassloom material](design/air/glass-rendering.md) against coloured and neutral backdrops. Measure the Air label treatment in both themes.
@@ -72,7 +73,7 @@ Status: **active — Air 1.13.0 is enabled on seven web review builds. Physical-
 - [x] Fix IMG keyboard focus, Resume nested dismissal and PDF click-through. Repeat the original paths in Chromium.
 - [x] Check preset cancellation, adjustment recovery and nested export in the editor study. Verify the PDF modal suite with generated fixtures.
 - [x] Correct the tab highlight in [desktop WebKitGTK](docs/air/validation.md#air-glass-in-webkit). Recheck the seven landing pages, three editor handoffs, cached reopening and export contents.
-- [x] Give each website a [product-coloured glass action](design/air/contract.md#the-air-glass-action-palette) and compare actions at four widths in both themes. Try the [interactive export example](design/air/glass-web.md#liquid-glass-first).
+- [x] Give each website a [product-coloured glass action](design/air/contract.md#the-air-glass-action-palette) and compare actions at four widths in both themes. Try the [interactive export example](design/air/glass-web.md#glass-where-surfaces-overlap).
 - [x] Unify web update notices and demonstrate a user-opened review dialog. Check [installed Chromium recovery and the seven web sharing cards](docs/air/validation.md#web-updates-and-sharing).
 - [ ] Render the three Finder backgrounds with AppKit and inspect mounted disks at 1× and 2×. Check standard Sparkle windows on macOS with system accessibility settings.
 - [ ] Repeat the [device checks](docs/air/validation.md#physical-device-checks) on iPhone, iPad and Android, including installed mode, soft keyboards, accessibility, motion and scroll.

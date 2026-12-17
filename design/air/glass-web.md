@@ -2,11 +2,13 @@
 
 **[Air 1.13.0](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-web-controls)**
 
-## Liquid Glass first
+## Glass where surfaces overlap
 
-The direction is **70% Liquid Glass and 30% Air**. The balance describes
-what each system contributes. Set transparency according to the content
-under the glass and the contrast the control needs.
+**Start with the work.** Keep the photograph at its original proportions,
+the header open and the controls easy to read. Where a tool crosses the
+image, let the edge bend a little of its colour into the panel. Soften
+the detail before it reaches a label. In a layout with room to place the
+tools beside the image, a solid surface is enough.
 
 [![The export inspector floats beside the boat. A coral Download image button sits below the format and quality controls.](../../docs/air/evidence/air-glass/experience/desktop.webp)](../../docs/air/evidence/air-glass/experience/phone.webp)
 
@@ -17,17 +19,29 @@ under the glass and the contrast the control needs.
 [Update sheet](../../docs/air/evidence/air-glass/experience/update.webp) ·
 [All seven actions](../../docs/air/evidence/air-glass/experience/actions.webp)
 
-**Liquid Glass supplies the shape, light and movement.** Float the tools
-over the work. Bend the image at the edge of one shared panel and soften
-it beneath text. Place a clear moving face inside a shallow track. Use
-directional light at the leading edge and a softer reflection below. Let
-a press change the light and bring the shadow closer. A format change
-moves the same face to an equal-width slot in 180ms.
+**Use one layer of glass.** On a wide tablet the export panel crosses
+the side of the photograph. In portrait it sits over the water below the
+boat. The picture stays still when a setting changes. The format selector,
+slider and switch sit on the same surface. Only the selected face or thumb
+moves. Keep the app colour for the main action and a small blue mark for
+the selected format.
 
-**Air supplies the reading order.** Keep the quiet type scale, familiar
-spacing, persistent labels and aligned targets. Let the work fill the canvas.
-Keep inputs, long copy and consequential decisions clear. One brand-coloured
-action is enough. Give navigation room on the page without a floating top bar.
+**Protect the reading surface.** Leave the page, menu rows and update
+dialog quiet. Use one soft shadow and a fine edge where a panel lifts away
+from the page. Keep fields solid. Skip decorative reflections, a second
+copy of the image behind the page and a floating bar around the header.
+
+**What we take from iPadOS 27.** The [WWDC26 keynote](https://developer.apple.com/videos/play/wwdc2026/101/?time=436)
+describes stronger diffusion behind text and control over tint. Apple's
+[UIKit session](https://developer.apple.com/videos/play/wwdc2026/278/?time=744)
+also describes quieter menus on iPad. Here the tint slider is a way to
+compare finishes in the example. Apps can respect system preferences
+without adding a settings panel to every task.
+
+[![The same tablet export at Clear, default and Solid. The title stays still as the lake colour fades.](../../docs/air/evidence/air-glass/experience/tint.webp)](../../docs/air/evidence/air-glass/experience/tint.webp)
+
+From left to right, **Clear**, **default** and **Solid**. Look at the warm
+light above the file name. The edge picks it up while the type stays sharp.
 
 **Try the material.** Build the offline example from the repository root.
 
@@ -35,10 +49,10 @@ action is enough. Give navigation room on the page without a floating top bar.
 node docs/air/evidence/air-glass/experience/build.mjs /tmp/Air-Glass.html
 ```
 
-Open the app name beside **Air Glass** to compare all seven product colours.
-The overlapping circles turn the glass solid. The moon changes appearance.
-The circular arrows open an update preview that keeps the current draft.
-Download saves just the landscape. Everything runs locally.
+Select the app name to compare seven action colours. The moon switches
+appearance. In **More actions**, move **Glass tint** from Clear to Solid
+or choose **Review update** to try the sheet. Your export settings stay
+in place. Download saves just the landscape. Everything runs locally.
 
 ### Keep the subject in view
 
@@ -50,7 +64,7 @@ put the controls beside the scene. Move the quality rail between its label
 and value to make room for a full touch target. This example needs 480px
 across for its two columns. In less space keep one column and allow
 vertical scrolling. Give a user-controlled crop, page position or zoom priority
-over automatic framing. The example only reframes its own sample artwork.
+over automatic framing. Keep the aspect ratio intact as the window changes size.
 
 **Keep choices in reach.** Put occasional settings such as the
 [app colour](../../docs/air/evidence/air-glass/experience/palette.webp) behind
@@ -95,7 +109,8 @@ colours in forced-colour mode.
 [Phone](../../docs/air/evidence/air-glass/header-phone.webp) ·
 [Watch the glass move](../../docs/air/evidence/air-glass/liquid-pan.mp4)
 
-Follow the colour behind **Adjust** down to **Preview**. The entire
+This optical study makes the effect easier to inspect. Follow the colour
+behind **Adjust** down to **Preview**. The entire
 inspector shares [one lens](glass-rendering.md#one-lens-per-surface).
 The selected tab and Cancel let that colour through. The two numeric
 fields keep the minus sign as sharp as the digits. Use product colour for the main
@@ -135,25 +150,25 @@ and the system’s Liquid Glass appearance. Finder owns the
 
 [![The same phone inspector before and after, in light and dark. The revised panel on the right carries the lake colour through its controls.](../../docs/air/evidence/air-glass/liquid-phone.webp)](../../docs/air/evidence/air-glass/liquid-pan.mp4)
 
-Compare the previous finish on the left with the current one on the
-right. The highlighted tab, thumb and confirmation button keep their
-bounds. On a plain background the curved edge, shallow wells and contact
-shadows still separate their roles. [Compare on grey](../../docs/air/evidence/air-glass/liquid-neutral.webp).
+The comparison above isolates the optics over an image. Check the same
+controls [on grey](../../docs/air/evidence/air-glass/liquid-neutral.webp).
+The selection, thumb and confirmation button should keep their positions
+and remain legible when the material becomes solid.
 
 ![Export options in both themes. A shallow field, lifted JPEG selection, slider, radio buttons, checkbox, switch and two actions share one surface.](../../docs/air/evidence/air-glass/family.webp)
 
-**Look at JPEG, the close button and Download.** All three catch light along
-the same curved edge. The file name sits in a shallow recess. The interface
-should still read as Air Glass on a plain background with blur turned off.
+**Look at JPEG, Close and Download.** The selected face marks the current
+format. Close sits on the curve of the panel. Download carries the product
+colour. Each has a distinct role even with transparency turned off.
 
-| Part           | Treatment                                                                                                                                     | Apply it to                                                                                                                               |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Pressable face | A low capsule with a narrow reflection across the top, darker sides and a small contact shadow. Use a circle for a single square icon target. | Primary and secondary actions, separate icon actions and the selected segment. Quiet links and toolbar neighbours share their container.  |
-| Recess         | A shallow inner shade fades over 5px into an opaque value field or a tinted track. Keep one continuous boundary around each value.            | Text, search, number and date fields, select triggers, switches and segmented tracks. A unit, clear action or chevron stays inside.       |
-| Moving part    | A small, lit thumb on an inset track. During travel the thumb opens into a short lens. Keep the value label in place as the number updates.   | Ranges, history scrubbers and switches. A tick or dot can settle at its centre. A mixed dash stays still.                                 |
-| Raised surface | One continuous rim around the whole surface. Let the surrounding colour reach the perimeter of a detached panel. Keep menu rows quiet.        | Floating inspector, dialog, sheet, menu, popover, tooltip and notice. Use the [panel recipe](glass-rendering.md#panels-and-button-faces). |
-| Floating tools | One shared capsule picks up the image. Only the current item rises above it.                                                                  | Detached tools over imagery. A menu opened from this group gets its own solid reading surface.                                            |
-| Foundation     | Keep connected edges flush. Use spacing and fine rules between rows. The controls inside keep the shapes and light described above.           | Pages, attached rails, lists, fixed inspectors, long text and the canvas surround.                                                        |
+| Part           | Treatment                                                                                                                                                    | Apply it to                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Pressable face | Give the primary action one solid product colour. Keep secondary actions neutral and let related icons share the space around them.                          | Buttons, icon actions, Close and Apply.                                               |
+| Recess         | One quiet boundary groups the value, unit and trailing action. Keep editable text over a solid fill.                                                         | Text, search, number and date fields, select triggers, switches and segmented tracks. |
+| Moving part    | Use one equal-width face or one thumb. Move it with the gesture and keep the label and track still.                                                          | Tabs, format choices, ranges, history scrubbers and switches.                         |
+| Raised surface | Use one [lens](glass-rendering.md#one-lens-per-surface) where a tool overlaps useful artwork. Use a solid reading surface for lists, messages and decisions. | Floating inspector, dialog, sheet, menu, popover, tooltip and notice.                 |
+| Floating tools | Group related controls over the work. Let the group pick up the background once. Keep the individual actions plain.                                          | Detached image tools and contextual navigation.                                       |
+| Foundation     | Keep connected edges flush. Separate sections with spacing and fine rules.                                                                                   | Pages, attached rails, lists, fixed inspectors, long text and the canvas surround.    |
 
 **Changing appearance keeps the draft.** Both views show JPEG at 85%, the
 original size, metadata included and Preview on. The checkbox describes

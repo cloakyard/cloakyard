@@ -54,8 +54,17 @@ async function capture(p, name) {
 }
 async function layout(p) {
   const { width, height } = p.viewportSize();
+  // After a resize, wait for the new displacement map to decode.
+  await p.waitForFunction(() => {
+    const panel = document.getElementById("panel");
+    const bounds = panel.getBoundingClientRect();
+    const photo = document.getElementById("lake").getBoundingClientRect();
+    const overlaps = photo.right > bounds.left && photo.bottom > bounds.top;
+    return overlaps === panel.hasAttribute("data-regular");
+  });
   const check = await p.evaluate(() => {
     const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+    const photo = rect("#lake");
     const panel = rect("#panel"),
       close = rect("#close"),
       text = rect(".file");
@@ -79,6 +88,16 @@ async function layout(p) {
         Math.abs(close.left + close.width / 2 - panel.left - radius) < 0.2 &&
         Math.abs(close.top + close.height / 2 - panel.top - radius) < 0.2 &&
         Math.abs(close.left + 6 - text.left) < 0.2,
+      subject:
+        panel.left > photo.left + photo.width * 0.55 || panel.top > photo.top + photo.height * 0.79,
+      aspect: Math.abs(photo.width / photo.height - 1.5) < 0.01,
+      singleLayer: [...document.querySelectorAll("body *")].every(
+        (el) => el.id === "panel" || getComputedStyle(el).backdropFilter === "none",
+      ),
+      glass:
+        photo.right > panel.left && photo.bottom > panel.top
+          ? getComputedStyle(document.getElementById("panel")).backdropFilter.includes("url(")
+          : getComputedStyle(document.getElementById("panel")).backdropFilter === "none",
       loaded: [...document.images].every((img) => img.complete && img.naturalWidth > 0),
     };
   });
@@ -141,11 +160,13 @@ async function inspect(p) {
   await ready(p);
   assert.deepEqual(await panel(), start);
   await file(p, "png", 900, 600);
+  await p.tap("#more");
   await p.tap("#updates");
   await ready(p);
   await capture(p, "update");
   await p.keyboard.press("Escape");
-  assert.equal(await active(), "updates");
+  assert.equal(await active(), "more");
+  await p.click("#more");
   await p.click("#updates");
   await p.click("#apply");
   assert.equal(await checked(), "PNG");
@@ -204,12 +225,26 @@ async function inspect(p) {
   assert.equal(await active(), "restore");
   await p.click("#restore");
   assert.equal(await active(), "close");
-  await p.click("#material");
+  await p.click("#more");
+  await p.waitForSelector("#material:focus");
+  const tint = p.locator("#material");
+  const wash = () => p.locator("#panel").evaluate((el) => getComputedStyle(el).backgroundColor);
+  const initial = await wash();
+  await tint.press("Home");
+  assert.notEqual(await wash(), initial);
+  assert.equal(await p.textContent("#tintValue"), "Clear");
+  await tint.press("End");
+  assert.equal(await p.textContent("#tintValue"), "Solid");
   assert.equal(
     await p.locator("#panel").evaluate((el) => getComputedStyle(el).backdropFilter),
     "none",
   );
-  await p.click("#material");
+  await tint.press("ArrowLeft");
+  await p.waitForSelector("#panel[data-regular]");
+  await p.keyboard.press("Escape");
+  assert.equal(await active(), "more");
+  await ready(p);
+  assert.deepEqual(await panel(), start);
   await p.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(
     await p
@@ -244,6 +279,16 @@ async function inspect(p) {
       "200% text " + width,
     );
   }
+}
+async function optics(p) {
+  // Disable the bend alone. A blur-only implementation would paint the same pixels.
+  const panel = p.locator("#panel");
+  const bend = p.locator("feDisplacementMap");
+  await p.waitForSelector("#panel[data-regular]");
+  const before = await panel.screenshot();
+  await bend.evaluate((el) => el.setAttribute("scale", "0"));
+  const flat = await panel.screenshot();
+  assert(!before.equals(flat), "The bend should change the image at the panel edge");
 }
 async function pointer(p) {
   const option = p.locator("#formats [aria-checked=true]");
@@ -289,17 +334,51 @@ try {
     [519, 359],
     [521, 361],
     [667, 576],
+    [480, 800],
+    [640, 640],
+    [820, 1180],
+    [1180, 820],
+    [1024, 1366],
+    [1366, 1024],
     [767, 640],
     [901, 361],
     [390, 844],
   ]) {
     await p.setViewportSize({ width, height });
+    // Let the ResizeObserver invalidate the previous map before checking
+    // whether the replacement is present.
+    await p.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    );
     await ready(p);
     await layout(p);
+    if (width === 1024 && height === 1366) {
+      const photo = await p.locator("#lake").boundingBox();
+      assert(photo.width > width * 0.9);
+      await capture(p, "portrait");
+    }
+    console.log(width, height, "resize ok");
+    for (const [trigger, menu] of [
+      ["#more", "#options"],
+      ["#products", "#palette"],
+    ]) {
+      await p.click(trigger);
+      await ready(p);
+      const bounds = await p.locator(menu).boundingBox();
+      assert(
+        bounds.x >= 0 &&
+          bounds.x + bounds.width <= width &&
+          bounds.y >= 0 &&
+          bounds.y + bounds.height <= height,
+        menu + " " + width,
+      );
+      await p.keyboard.press("Escape");
+    }
   }
   await inspect(p);
   await p.close();
   const desktop = await open(1280, 720, "dark");
+  await optics(desktop);
   await pointer(desktop);
   await desktop.close();
   assert.deepEqual(errors, []);
