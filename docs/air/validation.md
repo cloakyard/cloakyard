@@ -1,5 +1,44 @@
 # Air refresh — validation evidence
 
+## Air Glass product headers
+
+Review 62 · 17 December 2026 · [Product navigation](../../design/air/glass-landing.md#product-navigation) ·
+[Before and after](evidence/air-glass/landing/navigation-compare.webp) ·
+[Six openings](evidence/air-glass/landing/navigation-family.webp) ·
+[Three layouts](evidence/air-glass/landing/navigation-layouts.webp) ·
+[Scroll and return](evidence/air-glass/landing/navigation.mp4) ·
+[Header measurements](evidence/air-glass/landing/navigation.csv)
+
+The earlier capsule grouped both links and the app name inside 400px on
+a laptop. The new header uses the same margins as the opening text and
+artwork. At 1280px the links are 40px from the sides. At 1440px they
+sit 120px in. At 390px the two 44px icon targets sit inside 16px gutters.
+The product mark is 36px in every layout. The 64px row leaves the first
+heading in place. The comparison uses the earlier build at `439ddf7`.
+
+Run [the header check](evidence/air-glass/landing/verify-header.mjs)
+against the [offline study](../../design/air/glass-landing.md#try-the-scroll-study).
+The 108 rows cover six products, two appearances and nine windows from
+320×568 to 1440×900. Check both accessible names, hit areas, centring
+and the switch from icons at 479px to labels at 480px. Check the full
+width of the backing and the absence of a corner radius, shadow and
+displacement map.
+
+On the 96 sticky visits, backing opacity measured 0, 0.5 and 1 at 0,
+24 and 240px of scroll. Returning to the top restored zero. At 568×320
+the row left the viewport in all 12 visits. For those rows `sticky` is
+zero and the opacity columns report the CSS default for an unpainted
+pseudo-element. The film shows two 390×704 visits at double pixel density
+with scripted scroll positions sampled at 25 frames per second.
+
+Separately, check CloakResume with a 47px top inset, then with 47px side
+insets in landscape. At 320×568, test the second line at 200% root text,
+the static backing with reduced motion, and the solid fallback and Tab
+focus with forced colours. Repeat the opening, example, selection and
+navigation checks. These are offline Chromium 156 checks on Linux with
+emulated inputs. Safari, Firefox and installed windows on real devices
+still need review. The production sites and Air controls are unchanged.
+
 ## Air Glass first screen
 
 Review 61 · 17 December 2026 · [Opening layout](../../design/air/glass-landing.md#the-first-screen) ·

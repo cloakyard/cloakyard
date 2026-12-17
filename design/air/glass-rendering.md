@@ -1,6 +1,6 @@
 # How Air Glass catches light
 
-[Air Glass for web](glass-web.md) · Material reference for review · 16 December 2026
+[Air Glass for web](glass-web.md) · Material reference for review · 17 December 2026
 
 Look at the cream stripe where it meets the top of the capsule. It turns
 inwards, then straightens under the label. The rim picks up the blue on one
@@ -73,14 +73,14 @@ Feather the panel tint at a 3px inset by 1.6px. Resolve the panel at
 one map pixel per CSS pixel and keep the 160,000 pixel limit. Oversized
 panels and sheets with attached edges take the CSS path.
 
-**When text passes under a narrow header**, a second line of ink
-can appear inside the rim. In the [landing study](glass-landing.md#moving-between-apps),
-mix 3.5% of the sharp sample with a 9px blur before bending it.
-Keep the Regular edge reflection. Tint the face with `#f9fcff89` or
-`#10172499` in dark appearance. Apply the filter to the backing only.
-The [six examples](../../docs/air/evidence/air-glass/landing/headers.webp)
-show the same lens over different pigments. Release the maps and
-observers when the visit ends.
+**Let content pass beneath the page edge.** The [product header](glass-landing.md#product-navigation)
+has no free rim. Use a single CSS backing from edge to edge, including
+the safe area. Leave the displacement map and its reflections on the
+detached controls. Blur the passing content by 18px, use 1.18 saturation
+and tint with 78% page colour. Extend the backing 8px below the 64px
+row and fade its final 24px to clear. Keep the type and icons outside
+the filter. [Watch the colour return to clear](../../docs/air/evidence/air-glass/landing/navigation.mp4).
+Use a solid backing with reduced transparency, high contrast or forced colours.
 
 The web study keeps a pale thumb at rest in both appearances. Its edge
 and contact shadow sit over the rail. Blue travels from zero to the

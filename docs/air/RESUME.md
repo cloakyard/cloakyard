@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 62 replaces the floating capsule on all six visits with
+[navigation on the page](../../design/air/glass-landing.md#product-navigation).
+[Watch the glass appear and clear](evidence/air-glass/landing/navigation.mp4)
+and review the [header checks](validation.md#air-glass-product-headers).
+Use this treatment in place of the earlier header images below.
+Repeat the safe-area and scroll checks on hardware before adoption.
+
 Review 61 keeps the [opening actions, requirements and artwork](../../design/air/glass-landing.md#the-first-screen)
 together on short screens. [Watch all six](evidence/air-glass/landing/opening.mp4)
 and compare the [504 measurements](validation.md#air-glass-first-screen).

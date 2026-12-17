@@ -240,7 +240,7 @@ function Story({ tool, close }) {
     const dialog = panel.current;
     dialog.showModal();
     dialog.scrollTop = 0;
-    const release = refract(dialog.querySelectorAll(".visit-bar,.choices"), {
+    const release = refract(dialog.querySelectorAll(".choices"), {
       prefix: "visit-lens",
     });
     const stop = watchPaperMotionRestriction((reason) => restrict(!!reason));
@@ -283,7 +283,7 @@ function Story({ tool, close }) {
       data-quiet={restricted ? "" : undefined}
     >
       <div className="story-page air-safe-frame">
-        <header className="visit-bar" data-reading="">
+        <header className="visit-bar">
           <button className="return" type="button" onClick={close}>
             <ChevronLeft size={18} aria-hidden="true" />
             <span>All apps</span>

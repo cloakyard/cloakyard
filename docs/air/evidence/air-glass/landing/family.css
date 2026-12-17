@@ -181,79 +181,59 @@ html:has(.story[open]) {
 }
 .story-page {
   overflow-x: clip;
-  padding-inline: max(var(--gutter), 50% - var(--air-page-max) / 2, env(safe-area-inset-left))
-    max(var(--gutter), 50% - var(--air-page-max) / 2, env(safe-area-inset-right));
+  --start: max(var(--gutter), 50vw - var(--air-page-max) / 2, env(safe-area-inset-left));
+  --end: max(var(--gutter), 50vw - var(--air-page-max) / 2, env(safe-area-inset-right));
+  padding-inline: var(--start) var(--end);
   padding-top: env(safe-area-inset-top);
   overflow-wrap: anywhere;
   container-type: inline-size;
 }
+/* Align navigation with the page. Only the content passing under it needs glass. */
 .story-page .visit-bar {
   position: relative;
   z-index: 3;
-  width: min(100%, 25rem);
-  margin: 12px auto 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  min-height: 52px;
+  min-height: 64px;
   gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-}
-.visit-bar::before {
-  position: absolute;
-  content: "";
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: light-dark(#f8fbffd6, #242b37d9);
-  box-shadow:
-    inset 0 1px 1px #fffc,
-    inset 0 -1px 1px #a6bdd866,
-    inset 0 0 2px #45629455,
-    0 1px 3px #07152914,
-    0 5px 18px -4px #192f502b;
-  backdrop-filter: var(--lens-filter, blur(18px) saturate(1.18));
-  pointer-events: none;
-}
-.visit-bar[data-regular]::before {
-  background: light-dark(#f9fcff89, #10172499);
+  padding-block: 10px;
 }
 @media (min-height: 34rem) and (min-width: 20rem) {
   .story {
     scroll-padding-top: calc(78px + env(safe-area-inset-top));
   }
-  .story-page .visit-bar {
-    position: sticky;
-    top: calc(12px + env(safe-area-inset-top));
-  }
-  .story .story-page :is(h2, .example-body) {
-    scroll-margin-top: 18px;
-  }
-  .visit-bar::after {
-    content: "";
-    position: absolute;
-    z-index: -2;
-    pointer-events: none;
-    inset: calc(-12px - env(safe-area-inset-top)) -100px -12px;
-    background: linear-gradient(
-      var(--air-page) 6%,
-      color-mix(in srgb, var(--air-page) 64%, transparent) 34%,
-      transparent 98%
-    );
-    mask-image: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
-  }
-  @supports (animation-timeline: scroll()) {
-    .story:not([data-quiet]) .visit-bar::before {
-      animation: float-bar auto linear both;
-      animation-timeline: scroll(nearest block);
-      animation-range: 0px 72px;
+  @container (width >= 17rem) {
+    .story-page .visit-bar {
+      position: sticky;
+      top: env(safe-area-inset-top);
+    }
+    .story .story-page :is(h2, .example-body) {
+      scroll-margin-top: 18px;
+    }
+    .visit-bar::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      inset: calc(0px - env(safe-area-inset-top)) calc(0px - var(--end)) -8px
+        calc(0px - var(--start));
+      background: color-mix(in srgb, var(--air-page) 78%, transparent);
+      backdrop-filter: blur(18px) saturate(1.18);
+      mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+    }
+    @supports (animation-timeline: scroll()) {
+      .story:not([data-quiet]) .visit-bar::before {
+        animation: reading-glass auto linear both;
+        animation-timeline: scroll(nearest block);
+        animation-range: 0px 48px;
+      }
     }
   }
 }
-@keyframes float-bar {
+@keyframes reading-glass {
   from {
-    opacity: 0.55;
+    opacity: 0;
   }
   to {
     opacity: 1;
@@ -277,21 +257,21 @@ html:has(.story[open]) {
 .story-page .visit-bar :is(a, button) {
   min-width: 44px;
   justify-content: center;
-  border-radius: 999px;
-  color: var(--air-ink);
-  padding-inline: 10px;
-  gap: 2px;
-}
-.story-page .visit-bar a {
+  color: var(--air-ink-secondary);
   gap: 4px;
 }
-.story-page .visit-bar :is(a, button):active {
-  background: color-mix(in srgb, var(--air-ink) 11%, transparent);
+.story-page .visit-bar :is(a, button):focus-visible {
+  border-radius: 8px;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .story-page .visit-bar :is(a, button):hover {
-    background: color-mix(in srgb, var(--air-ink) 7%, transparent);
+    color: var(--air-accent);
   }
+}
+.story-page .visit-bar :is(a, button):active {
+  color: var(--air-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .story-page .return {
   justify-self: start;
@@ -310,15 +290,15 @@ html:has(.story[open]) {
 .story-brand {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-weight: 500;
   letter-spacing: -0.03em;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
 }
 .story-brand img {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
 }
 .story .story-hero {
   display: grid;
@@ -939,19 +919,17 @@ dialog.story .story-page .air-button:is(:hover, :active, :focus-visible) {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
-@container (width < 24rem) {
-  .story-page .visit-bar :is(a, button) {
-    padding-inline: 6px;
-  }
-  .story .story-brand {
-    gap: 6px;
-    font-size: 1rem;
-  }
-}
 .visit-bar .compact-source {
   display: none;
 }
-@container (width < 21rem) {
+@container (width < 28rem) {
+  .story .story-brand {
+    gap: 6px;
+    font-size: 1.0625rem;
+  }
+  .story-page .visit-bar :is(a, button) {
+    color: var(--air-ink);
+  }
   .visit-bar a svg:first-of-type {
     display: none;
   }
@@ -978,11 +956,8 @@ dialog.story .story-page .air-button:is(:hover, :active, :focus-visible) {
     font-size: clamp(1.375rem, 15cqi, 2rem);
   }
   .story-page .visit-bar {
-    position: relative;
-    top: auto;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    border-radius: 24px;
   }
   .story-page .visit-bar .story-brand {
     grid-row: 2;
@@ -1185,8 +1160,8 @@ dialog.story .story-page .air-button:is(:hover, :active, :focus-visible) {
   .story-page .visit-bar::before {
     background: var(--air-page);
     backdrop-filter: none;
-    box-shadow: none;
-    border: 1px solid currentColor;
+    mask-image: none;
+    bottom: 0;
   }
   .story:not([data-quiet]) .visit-bar::before {
     animation: none;

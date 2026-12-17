@@ -37,13 +37,14 @@ the group. Let the same scroll drive the illustration. Preserve the
 reader’s ability to interrupt it. With reduced motion, go straight to
 the same destination. [Watch two short landscape visits](../../docs/air/evidence/air-glass/landing/framing.mp4).
 
-Watch the [CloakRoll header](../../docs/air/evidence/air-glass/landing/return.mp4)
-as the illustration passes. Across the first 72px of native scroll,
-bring the glass face from 55% to full opacity. Keep the app mark,
-labels, focus and hit targets steady. Let this follow scroll in both
-directions. Use the settled face when motion or scroll timelines are
-unavailable. On [short layouts](glass-landing.md#moving-between-apps)
-keep the header in the page flow.
+Watch [CloakPDF and CloakRoll](../../docs/air/evidence/air-glass/landing/navigation.mp4)
+as the illustrations pass under the navigation. Tie the opacity of the
+backing to the first 48px of native scroll. Start at zero, reach half
+at 24px and finish at one. Reverse along the same curve with no delay.
+Only the backing changes. Keep the app mark, labels, focus and targets
+steady. Use the settled backing when motion or scroll timelines are
+unavailable. In [short windows](glass-landing.md#product-navigation)
+let the whole row scroll away.
 
 [![The same image adjustment on a desktop and phone, with the value and thumb aligned.](../../docs/air/evidence/air-glass/motion.webp)](../../docs/air/evidence/air-glass/motion.mp4)
 

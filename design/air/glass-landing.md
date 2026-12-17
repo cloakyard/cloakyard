@@ -1,16 +1,29 @@
 # Air Glass landing pages
 
-**Review 61 · 17 December 2026 · Web proposal**
+**Review 62 · 17 December 2026 · Web proposal**
 
-[Watch all six openings](../../docs/air/evidence/air-glass/landing/opening.mp4) · [Try the study](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/routes.webp) · [Audit](../../docs/air/validation.md#air-glass-first-screen)
+[Watch the header on scroll](../../docs/air/evidence/air-glass/landing/navigation.mp4) · [Try the study](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/navigation-layouts.webp) · [Audit](../../docs/air/validation.md#air-glass-product-headers)
 
 **Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
 
 The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Keep [Air 1.11.4](contract.md#landing-pages) in production until adoption is approved.
 
+## Product navigation
+
+[![CloakRoll in light appearance and CloakPDF in dark. The app mark and name sit directly on the page between the back and source icons.](../../docs/air/evidence/air-glass/landing/navigation.webp)](../../docs/air/evidence/air-glass/landing/navigation.mp4)
+
+**Leave the top of the page clear.** Centre the app mark and name on the same grid as the opening illustration. Place **All apps** and **Source** at the outer margins. The page colour continues behind them, with no enclosing shape, shadow or divider. The primary action is the first filled control.
+
+- **Phone.** Below 28rem of usable width, show a back chevron and a branch icon. Keep both action names available to assistive technology. Use a 20px icon in a 44px target. Keep the 36px product mark beside a 1.0625rem name at weight 500.
+- **Tablet and laptop.** At 28rem and above, show the two labels with their arrows. Use a 1.125rem name. Give each side the same column width so the name stays centred when the labels differ. Align the outer actions with the page gutters, including the wide layout’s 1200px limit.
+- **Scrolling.** Reserve 64px below the safe area. As the first heading approaches, soften the content passing behind the links. Bring in [one continuous layer of glass](glass-rendering.md#one-lens-per-surface) over the first 48px of scroll. Feather the lower edge. Keep the app mark and controls sharp and still. Reverse the effect all the way to clear when scrolling back.
+- **Limited space.** Below 34rem of height or 20rem of window width, scroll the header away with the page. When text enlargement leaves less than 17rem inside the gutters, put the name on the next line, restore the back label and let both lines scroll. Keep a visible focus ring around each keyboard target.
+
+[Before and after](../../docs/air/evidence/air-glass/landing/navigation-compare.webp) · [All six products](../../docs/air/evidence/air-glass/landing/navigation-family.webp) · [Phone, tablet and laptop](../../docs/air/evidence/air-glass/landing/navigation-layouts.webp)
+
 ## The first screen
 
-[![Before and after. A 568×320 CloakRoll visit now shows the photographs and Mac requirements. At 768×580 the entire CloakPDF folder fits alongside the actions.](../../docs/air/evidence/air-glass/landing/opening.webp)](../../docs/air/evidence/air-glass/landing/opening.mp4)
+[Compare the first-screen layouts](../../docs/air/evidence/air-glass/landing/navigation-layouts.webp) · [Earlier sizing study](../../docs/air/validation.md#air-glass-first-screen)
 
 **Make the decision possible while the illustration is still moving.** On CloakRoll, the visitor can see that copying originals takes a USB cable, check the Mac requirements and choose between a release and a sample. The photographs settle into place beside that decision. The words and controls stay still.
 
@@ -21,13 +34,13 @@ Give each product a two-line title and one short description of the task. Put th
 - **Action labels.** Size the pair by the width beside the illustration. Below 20rem of action space, shorten **Open CloakResume** to **Open app**. Keep the product name in the accessible label and the header. Let longer translations and enlarged text wrap onto separate rows. Keep the body at 1rem.
 - **Contact.** Match the visible heights of both actions and keep [44px targets](glass-proportions.md#the-scale). The primary fill stays solid. Give the example a quieter face with a narrow reflection. On press, change the tone and shorten the shadow over [120ms](glass-motion.md#contact-and-release). Keep the label, arrow and target fixed. Use the same treatment for the last action on the page.
 
-[Compare the six phone screens](../../docs/air/evidence/air-glass/landing/openings.webp) · [Inspect the first-screen measurements](../../docs/air/evidence/air-glass/landing/opening.csv)
+[Compare the six phone screens](../../docs/air/evidence/air-glass/landing/navigation-family.webp) · [Inspect the first-screen measurements](../../docs/air/evidence/air-glass/landing/opening.csv)
 
 ## Frame the example
 
-[![Before and after choosing Try the example. At 568×320 the movie and its three controls now fit together. At 768×580 the file, receipt and full checksum are visible below the header.](../../docs/air/evidence/air-glass/landing/framing.webp)](../../docs/air/evidence/air-glass/landing/framing.mp4)
+The [earlier comparison](../../docs/air/validation.md#air-glass-example-framing) shows how the artwork and selector fit together on short screens.
 
-[Watch the landscape visit](../../docs/air/evidence/air-glass/landing/framing.mp4)
+[Watch the scroll to the example and back](../../docs/air/evidence/air-glass/landing/navigation.mp4)
 
 Choose **Try the example** in CloakRoll. You should see both the bird and the control that moves it. On CloakDrop you should be able to compare the file with the receipt and read the entire checksum without another swipe.
 
@@ -55,23 +68,23 @@ Choose **Perched**. Slide the glass towards **Gliding**. Watch the bird in the m
 
 Make the difference visible at phone size. On the print sheet, darken the short cut guides and keep their strokes at 1.5 CSS pixels as the artwork scales. For two files shown side by side, keep the quieter one legible. Leave sample names, page numbers and checksums anchored as the visitor compares them.
 
-[Compare all six examples](../../docs/air/evidence/air-glass/landing/examples.webp) · [Watch the phone journey](../../docs/air/evidence/air-glass/landing/return.mp4)
+[Compare all six examples](../../docs/air/evidence/air-glass/landing/examples.webp) · [Watch the phone journey](../../docs/air/evidence/air-glass/landing/navigation.mp4)
 
 ## Moving between apps
 
-[![CloakRoll on a phone, from the selected app through the opening and the Live Photo example. The title stays legible as the purple light passes through the header.](../../docs/air/evidence/air-glass/landing/return.webp)](../../docs/air/evidence/air-glass/landing/return.mp4)
+[![Three layouts showing the centred product identity with labelled links on a laptop and tablet, and icons on a phone.](../../docs/air/evidence/air-glass/landing/navigation-layouts.webp)](../../docs/air/evidence/air-glass/landing/navigation.mp4)
 
 Start at **Web apps** and use the small **Mac apps ↓** link beside the heading. Open CloakRoll from its name or mark. Scroll slowly past the filmstrip. The app name stays still as the light changes under it. Choose **Gliding**, then **All apps**. Look for the selected mark on its shelf. Press Tab to reach its source.
 
 **The directory remembers which app you chose.** Put the other platform’s link beside each heading, within the text column. Leave the path of the moving marks clear. Keep both lists in the document. Return to the app link and its reading position even if the URL still names the platform. If a change of width moves the link out of view, bring that app back into view. Starting at a product fragment in a new tab should still give a safe route to the directory.
 
-**The product keeps one small navigation surface.** Centre the app mark and name between **All apps** and **Source**. Allow 44px for each action inside a 52px capsule, up to 25rem wide, 12px below the safe area. The surface picks up the illustration’s colour as it passes. Keep the controls and type above the [glass](glass-rendering.md#one-lens-per-surface). Leave clear space above the example heading when jumping to it.
+**Keep the return path visible.** Use the [product navigation](#product-navigation) above each chapter. Leave clear space above the example heading when jumping to it.
 
-- On a short landscape screen, let the header scroll away. At divided widths, keep the action names accessible when their visible labels give way to icons. With enlarged text, put the app name on a second line and let the whole header scroll.
+- Preserve keyboard access to both links when their labels give way to icons. On return, focus the original directory link.
 - When a directory has less than 19rem of inline space, give the description a full line beneath its mark. Keep the marks at rest on the shelves. Protect read order before trying to preserve the flight.
 - With reduced motion, keep both routes, all six selectable marks and the same caption. A tap or an arrow key changes the selection immediately. No pull or movement is required. With increased contrast or reduced transparency, use a solid navigation surface.
 
-[Compare phone, tablet and laptop](../../docs/air/evidence/air-glass/landing/routes.webp) · [Check the six product headers](../../docs/air/evidence/air-glass/landing/headers.webp)
+[Compare the six product headers](../../docs/air/evidence/air-glass/landing/navigation-family.webp) · [Review the earlier directory routes](../../docs/air/validation.md#air-glass-navigation)
 
 ## Follow an app
 
@@ -227,6 +240,7 @@ With this branch’s pinned dependencies installed, run the following from the r
 node docs/air/evidence/air-glass/landing/build.mjs ../air-glass-family.html --family /path/to/checkouts
 node docs/air/evidence/air-glass/landing/verify-family.mjs ../air-glass-family.html
 node docs/air/evidence/air-glass/landing/verify-choices.mjs ../air-glass-family.html
+node docs/air/evidence/air-glass/landing/verify-header.mjs ../air-glass-family.html
 node docs/air/evidence/air-glass/landing/verify-opening.mjs ../air-glass-family.html
 node docs/air/evidence/air-glass/landing/verify-framing.mjs ../air-glass-family.html
 ```
