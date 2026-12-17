@@ -8,6 +8,7 @@ import { verifyHints } from "./verify-hints.mjs";
 import { verifyIntake } from "./verify-intake.mjs";
 import { verifyColour } from "./verify-colour.mjs";
 import { verifyLanding } from "./verify-landing.mjs";
+import { verifyWorkflows } from "./verify-workflows.mjs";
 import { controlScale, inspectionSizes } from "../layout.mjs";
 const html = await readFile(process.argv[2], "utf8");
 const { components, work } = guideData();
@@ -218,9 +219,11 @@ function inspect({ components, zoom, scale }) {
         const action = rect($("#launch"));
         const group = rect($("#states"));
         if ($("#strip").contains($("#launch"))) {
-          check(action.left >= group.right && near(
-            action.top + action.height / 2, group.top + group.height / 2,
-          ), "action beside tabs");
+          check(
+            action.left >= group.right &&
+              near(action.top + action.height / 2, group.top + group.height / 2),
+            "action beside tabs",
+          );
         } else {
           check(action.top >= rect($("#description")).bottom, "action after caption");
         }
@@ -270,8 +273,11 @@ function checkTravel() {
   const mid = face();
   if (marker(pill).display === "none" || marker($("#three")).content !== "none")
     throw Error("One moving tap marker");
-  if (mid.left <= $("#two").getBoundingClientRect().left ||
-      mid.left >= $("#three").getBoundingClientRect().left || Math.abs(mid.width - width) > 0.6)
+  if (
+    mid.left <= $("#two").getBoundingClientRect().left ||
+    mid.left >= $("#three").getBoundingClientRect().left ||
+    Math.abs(mid.width - width) > 0.6
+  )
     throw Error("Keep one slot in motion");
   tap("#one");
   const back = glide();
@@ -281,8 +287,11 @@ function checkTravel() {
   back.finish();
   $("#one").focus();
   $("#one").dispatchEvent(new KeyboardEvent("keydown", { key: "End" }));
-  if (document.activeElement !== $("#three") || marker(pill).display !== "none" ||
-      marker($("#three")).content === "none")
+  if (
+    document.activeElement !== $("#three") ||
+    marker(pill).display !== "none" ||
+    marker($("#three")).content === "none"
+  )
     throw Error("Keyboard mark at destination");
   glide()?.finish();
   $("#next").click();
@@ -432,8 +441,9 @@ try {
       // Keep the same tab focused while the guide reflows at large text.
       await p.focus("#one");
       await p.evaluate(() => (document.documentElement.style.fontSize = "125%"));
-      await p.evaluate(() => new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await p.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      );
       assert.equal(await p.getAttribute("#states", "aria-orientation"), "horizontal");
       await p.evaluate(() => (document.documentElement.style.fontSize = "200%"));
       await p.waitForSelector('#states[aria-orientation="vertical"]');
@@ -525,8 +535,16 @@ try {
       ["File intake", "#expand", "dialog[open]"],
       ["Colour picker", "#sample", "dialog[open]"],
       ["Landing page", "#privacy summary", "#privacy[open]"],
+      ["Link editor", "#editLink", "#linkForm:not([hidden])"],
+      ["Signature pad", "#erase", "#undo:enabled"],
+      ["Template library", "#templates button:last-child", "#applyTemplate:enabled"],
+      ["Local editing", "#decline", "#reconsider:not([hidden])"],
+      ["App update", "#later", "#reviewUpdate:not([hidden])"],
     ];
-    assert.deepEqual(trials.map(([name]) => name), Object.values(work));
+    assert.deepEqual(
+      trials.map(([name]) => name),
+      Object.values(work),
+    );
     for (const [name, trigger, result] of trials) {
       const btn = p.locator("#extras").getByRole("button", { name, exact: true });
       await btn.click();
@@ -573,6 +591,7 @@ try {
   await verifyIntake(open);
   await verifyColour(open);
   await verifyLanding(open);
+  await verifyWorkflows(open);
   assert.deepEqual(errors, []);
   console.log(
     "Verified",

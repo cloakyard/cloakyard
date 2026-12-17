@@ -25,8 +25,16 @@ select();
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a");
-  if (!link || event.defaultPrevented || event.button || event.metaKey || event.altKey ||
-      event.ctrlKey || event.shiftKey) return;
+  if (
+    !link ||
+    event.defaultPrevented ||
+    event.button ||
+    event.metaKey ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.shiftKey
+  )
+    return;
   if (menu.contains(link)) closeNavigationMenu(menu, link);
   if (!link.getAttribute("href").startsWith("#")) return;
   prepareSectionScroll(event);

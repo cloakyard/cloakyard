@@ -51,6 +51,7 @@ function observeRadii() {
         width: Math.round(r.width),
         height: Math.round(r.height),
         viewport: [innerWidth, innerHeight],
+        glass: document.documentElement.hasAttribute("data-air-glass"),
         rootFont: getComputedStyle(document.documentElement).fontSize,
         theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
         paint: { background: s.backgroundColor, border: s.borderTopWidth, style: s.borderTopStyle },
@@ -66,6 +67,7 @@ function observeRadii() {
         row.parent,
         radii,
         row.viewport,
+        row.glass,
         row.rootFont,
         row.theme,
       ]);

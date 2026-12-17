@@ -1,6 +1,6 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and install screenshots. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.12.0 is enabled on seven web review builds. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
 
 ### Air Glass for web · design review
 
@@ -47,7 +47,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Refine [menu fit at 200%](design/air/glass-proportions.md#layer-menu-fit). Keep the name visible through scrolling and verify short labels, keyboard search and changes to the source row.
 - [x] Compare the [shared glass surface](design/air/glass-rendering.md#one-lens-per-surface) with Glassloom and the CSS fallback. Check tinted panels, selected controls, pressed actions, flat grey and moving imagery in both themes.
 - [x] Align [Cancel, Apply and Close](design/air/glass-proportions.md#corner-actions) with the panel and dialog curves. Check mirrored headers, enlarged text, safe areas, press and keyboard focus.
-- [x] Compare [63 states across the 21 component families](design/air/glass-states.md). Check the offline guide at both text sizes and open each of its nine working studies.
+- [x] Compare [63 states across the 21 component families](design/air/glass-states.md). Check the offline guide at both text sizes and open each of its 14 working studies.
 - [ ] Verify displacement on Safari and installed mobile browsers. Measure frame times on devices across engines. Keep the CSS or solid surface wherever displacement fails.
 - [x] Align [sheet actions and titles](design/air/glass-proportions.md#corner-actions) with the content gutters. Check the same layout with one or two actions, unequal safe areas and 200% text.
 - [x] Compare [all 21 families at phone scale](docs/air/evidence/air-glass/guide-controls.webp) and check [control alignment](docs/air/validation.md#air-glass-control-alignment) across viewports. Measure visible field heights, touch areas, stacked selection and plain title gutters.
@@ -55,7 +55,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Check [component navigation](docs/air/validation.md#air-glass-component-navigation) across the sheet, dialog and sidebar. Keep the current row in view after rotation and preserve the query, focus and text selection when the layout changes.
 - [x] Fit [guide tabs](design/air/glass-web.md#keeping-tabs-with-their-panel) to their labels. Check [tap and keyboard markers](docs/air/validation.md#air-glass-state-tabs), history focus and the study action before and after resizing.
 - [x] Align [study navigation](design/air/glass-web.md#returning-from-a-full-screen-study) with the work. Check [focus return, interrupted motion and enlarged recovery text](docs/air/validation.md#air-glass-study-navigation) in the offline guide.
-- [x] Map [working examples and illustration-only families](design/air/glass-coverage.md#what-the-guide-demonstrates). Check [icon hints](docs/air/validation.md#air-glass-hints-and-example-coverage) for timing, placement, menu handoff and focus during Undo.
+- [x] Map [working examples to all 21 families](design/air/glass-coverage.md#what-the-guide-demonstrates). Check [icon hints](docs/air/validation.md#air-glass-hints-and-example-coverage) for timing, placement, menu handoff and focus during Undo.
 - [x] Test [image replacement](design/air/glass-web.md#replacing-an-image) through Browse, paste and drop. Check [cancellation, late decoding and 200% text](docs/air/validation.md#air-glass-file-intake).
 - [x] Verify the [colour picker](design/air/glass-web.md#choosing-a-colour) against [decoded source pixels](docs/air/validation.md#air-glass-colour-picker). Check corner samples, partial hex entry, opacity, rotation, cancellation and Undo.
 - [x] Review the [landing page](design/air/glass-web.md#finding-an-app) across phone, tablet, laptop and desktop. Check [platform jumps, targets, registry links and reading return](docs/air/validation.md#air-glass-landing-page).
@@ -66,12 +66,12 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Review [where the example jump lands](design/air/glass-landing.md#frame-the-example). Measure [artwork, controls and result visibility](docs/air/validation.md#air-glass-example-framing) in short windows, split views and both appearances.
 - [x] Review [the first screen](design/air/glass-landing.md#the-first-screen) on all six product visits. Measure [action, requirement and artwork visibility](docs/air/validation.md#air-glass-first-screen) and check the press and keyboard states.
 - [x] Replace the floating capsule with [page navigation](design/air/glass-landing.md#product-navigation). Review [scroll, target size, keyboard access and safe areas](docs/air/validation.md#air-glass-product-headers) across all six visits.
-- [ ] Before adoption, reconcile the directory release labels and Mac requirements with each product owner. Verify the scroll sequence on real touch hardware with motion enabled and reduced.
-- [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
-- [ ] Obtain approval to refresh the existing reference controls.
-- [ ] After approval, address the [product findings](design/air/glass-layer-audit.md#where-the-order-breaks) and repeat the [handoff checks](docs/air/validation.md#air-glass-product-layer-audit) on devices.
-- [ ] After approval, review the preset, adjustment and nested export sequences against the current gallery. Record input, appearance, fallback, motion and output evidence.
-- [ ] Verify adoption separately in each affected web product. Keep physical-device and assistive-technology checks open until observed.
+- [x] Match release labels and system requirements to the three Mac product sites. Check them with the release owners before shipping new versions.
+- [x] Refresh the reference controls, opt in seven web builds and run the [browser checks](docs/air/validation.md#air-glass-web-controls).
+- [x] Fix IMG keyboard focus, Resume nested dismissal and PDF click-through. Repeat the original paths in Chromium.
+- [x] Check preset cancellation, adjustment recovery and nested export in the editor study. Verify the PDF modal suite with generated fixtures.
+- [ ] Repeat the [device checks](docs/air/validation.md#physical-device-checks) on iPhone, iPad and Android, including installed mode, soft keyboards, accessibility, motion and scroll.
+- [ ] Confirm product output, platform behaviour and release metadata with each owner before shipping.
 
 ### Compact motion · 2026-12-15
 

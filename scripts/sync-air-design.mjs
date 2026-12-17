@@ -44,6 +44,9 @@ async function sync(path, content) {
   }
 }
 for (const [slug, name, destinations] of products) {
+  // A linked worktree can have any directory name. Never write into a
+  // neighbouring checkout of another branch of Cloakyard.
+  const product = slug === "cloakyard" ? repository : resolve(roots, slug);
   const appendix = (
     await readFile(resolve(repository, `design/air/products/${slug}.md`), "utf8")
   ).trim();
@@ -67,7 +70,7 @@ ${contract}
 ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
 `;
   for (const destination of destinations) {
-    await sync(resolve(roots, slug, destination), content);
+    await sync(resolve(product, destination), content);
   }
   if (bundle) {
     // Keep the release assets local to each standalone checkout. Only the
@@ -82,12 +85,12 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
       )
         continue;
       await sync(
-        resolve(roots, slug, site, "public/composer", name),
+        resolve(product, site, "public/composer", name),
         await readFile(resolve(web, name)),
       );
     }
     if (nativeProducts.has(slug)) {
-      const dmg = resolve(roots, slug, "apps/macos/scripts/dmg");
+      const dmg = resolve(product, "apps/macos/scripts/dmg");
       const badge = "cloakyard-light.webp";
       await sync(resolve(dmg, badge), await readFile(resolve(web, badge)));
       for (const file of ["background.swift", "guide-icon.swift", "install-guide.svg"]) {
@@ -101,7 +104,7 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
         ["privacy-navigation.ts", "src"],
       ]) {
         await sync(
-          resolve(roots, slug, destination, file),
+          resolve(product, destination, file),
           await readFile(resolve(repository, "design/air", file), "utf8"),
         );
       }
@@ -127,15 +130,15 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
     const gallery = (await readFile(resolve(repository, "design/air/components.html"), "utf8"))
       .replace("__AIR_STYLESHEET__", `../../${cssPath}?air=${cssHash.slice(0, 12)}`)
       .replace("__AIR_OVERLAY_LOADER_REVISION__", loaderHash.slice(0, 12));
-    await sync(resolve(roots, slug, cssPath), css);
-    await sync(resolve(roots, slug, "docs/air/components.html"), gallery);
+    await sync(resolve(product, cssPath), css);
+    await sync(resolve(product, "docs/air/components.html"), gallery);
     for (const script of [
       "check-air-design.mjs",
       "check-air-portability.mjs",
       "test-air-links.mjs",
     ]) {
       await sync(
-        resolve(roots, slug, "scripts", script),
+        resolve(product, "scripts", script),
         await readFile(resolve(repository, "scripts", script), "utf8"),
       );
     }
@@ -157,6 +160,7 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
       "presence.d.mts",
       "presence.tsx",
       "visible-viewport.ts",
+      "dismiss.ts",
       "artwork.mjs",
       "artwork.d.mts",
       "composer.mjs",
@@ -190,7 +194,7 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
         content = content
           .replace("__AIR_OVERLAY_REVISION__", overlayHash.slice(0, 12))
           .replace("__AIR_COLLECTION_REVISION__", collectionHash.slice(0, 12));
-      await sync(resolve(roots, slug, "docs/air", asset), content);
+      await sync(resolve(product, "docs/air", asset), content);
       studyAssets[asset] = createHash("sha256").update(content).digest("hex");
     }
     const manifest = {
@@ -206,10 +210,7 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
       sha256: cssHash,
       note: "Pinned family bundle. Runtime migration is tracked separately in surfaces.json.",
     };
-    await sync(
-      resolve(roots, slug, "docs/air/bundle.json"),
-      JSON.stringify(manifest, null, 2) + "\n",
-    );
+    await sync(resolve(product, "docs/air/bundle.json"), JSON.stringify(manifest, null, 2) + "\n");
   }
 }
 if (failures) process.exitCode = 1;

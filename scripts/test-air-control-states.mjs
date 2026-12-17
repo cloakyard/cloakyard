@@ -28,8 +28,9 @@ const fixture = `<style>${css}</style>
   <input class="air-check" type="checkbox" aria-label="Mixed">
   <label class="air-precision-value"><input class="air-field" type="number" value="-1.5"><span>EV</span></label>`;
 
-async function check(page, touch, forced, font) {
+async function check(page, touch, forced, font, glass) {
   await page.setContent(fixture);
+  if (glass) await page.evaluate(() => document.documentElement.setAttribute("data-air-glass", ""));
   await page.evaluate((size) => {
     document.documentElement.style.fontSize = size + "px";
   }, font);
@@ -45,8 +46,8 @@ async function check(page, touch, forced, font) {
   };
   const marker = async (selector) => {
     const after = (key) => style(selector, key, "::after");
-    assert.equal(await after("width"), "16px", selector);
-    assert.equal(await after("height"), "2px", selector);
+    assert.equal(await after("width"), glass ? (touch ? "18px" : "20px") : "16px", selector);
+    assert.equal(await after("height"), glass && !touch ? "3px" : "2px", selector);
     assert.equal(await after("bottom"), "0px", selector);
     assert.notEqual(
       await after("backgroundColor"),
@@ -63,7 +64,20 @@ async function check(page, touch, forced, font) {
   await press("Tab");
   await ring(".air-switch", "0px", "::before");
   assert.equal(await style(".air-switch", "backgroundClip", "::before"), "padding-box");
-  assert.equal(await style(".air-switch", "width", "::after"), "18px");
+  assert.equal(
+    await style(".air-switch", "width", "::after"),
+    glass ? (touch ? "20px" : "22px") : "18px",
+  );
+  if (glass) {
+    assert.equal(await style(".air-switch", "width"), touch ? "44px" : "48px");
+    assert.equal(await style(".air-field-group", "borderRadius"), "14px");
+    assert.equal(await style("#action", "borderRadius"), "999px");
+    if (forced)
+      assert.notEqual(
+        await style(".air-switch", "backgroundColor", "::before"),
+        await style(".air-switch", "backgroundColor", "::after"),
+      );
+  }
   for (const kind of [".air-button", ".air-icon-button"]) {
     await press("Tab");
     const guarded = kind + '[aria-disabled="true"]';
@@ -125,16 +139,25 @@ try {
     for (const font of [16, 32]) {
       for (const colorScheme of ["light", "dark"]) {
         for (const forcedColors of ["none", "active"]) {
-          const page = await browser.newPage({
-            hasTouch,
-            colorScheme,
-            forcedColors,
-            reducedMotion: "reduce",
-            viewport: hasTouch ? { width: 320, height: 568 } : { width: 1440, height: 900 },
-          });
-          await check(page, hasTouch, forcedColors === "active", font);
-          await page.close();
-          console.log(hasTouch ? "touch" : "mouse", font, colorScheme, forcedColors, "passed");
+          for (const glass of [false, true]) {
+            const page = await browser.newPage({
+              hasTouch,
+              colorScheme,
+              forcedColors,
+              reducedMotion: "reduce",
+              viewport: hasTouch ? { width: 320, height: 568 } : { width: 1440, height: 900 },
+            });
+            await check(page, hasTouch, forcedColors === "active", font, glass);
+            await page.close();
+            console.log(
+              glass ? "Glass" : "Air",
+              hasTouch ? "touch" : "mouse",
+              font,
+              colorScheme,
+              forcedColors,
+              "passed",
+            );
+          }
         }
       }
     }

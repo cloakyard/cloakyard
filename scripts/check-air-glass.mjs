@@ -24,6 +24,7 @@ const families = names(rows(read("COMPONENTS.md"), "Component", "Current referen
 const guide = guideData();
 assert.equal(guide.components.length, families.length);
 const linked = guide.components.filter((c) => c.study).length;
+assert.equal(linked, families.length, "Every family needs a working example");
 console.log(
   "Air Glass guide covers",
   guide.components.flatMap((c) => c.examples).length,

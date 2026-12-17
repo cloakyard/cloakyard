@@ -7,9 +7,10 @@ The most serious gap is in CloakIMG. Tab moves behind a screen that blocks
 the pointer. CloakResume also lets one held key close two layers. Raising
 either panel would leave the keyboard problem intact.
 
-These observations compare current Air builds with the proposed Air Glass
-rules. The [pinned apps](glass-coverage.md#product-variants) and shared
-controls remain unchanged.
+These findings describe the original [pinned apps](glass-coverage.md#product-variants).
+[Air 1.12.0](../../docs/air/validation.md#air-glass-web-controls) addresses the
+IMG focus leak, Resume nested dismissal and PDF click-through. Repeat the
+original paths with touch and assistive technology before release.
 
 ![CloakIMG with keyboard focus behind an image error, followed by CloakResume Local drafts and the darker page behind its Remove application copy confirmation.](../../docs/air/evidence/air-glass/layer-audit.webp)
 
@@ -64,29 +65,29 @@ Use the [owner table](glass-layers.md#component-ownership) for the expected
 order. A row can record an open panel or a source observation. The last
 column identifies work still needed before adoption.
 
-| Component                        | Evidence from the apps                                                                                                    | Still to exercise                                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Buttons / icon actions           | Export also fired on three picker dismissals per profile.                                                                 | Repeat during a moving exit and with a disabled action.       |
-| Text / multiline fields          | A composing Escape closed Local drafts from Application name.                                                             | Real input methods, dictation and a software keyboard.        |
-| Select                           | Layout and Adjustment group handled the outside tap differently.                                                          | Move an open list between sheet and dialog.                   |
-| Checkbox / radio                 | Changed all six PDF export formats inside the dialog.                                                                     | Focus a separate link beside a wrapping label.                |
-| Segmented choices                | Opened all four résumé review tabs.                                                                                       | Arrow through the last item with enlarged text.               |
-| Switch                           | Checked setting targets inside export surfaces.                                                                           | Reverse a thumb mid-motion under a pinned header.             |
-| Slider / numeric entry           | Sampled Adjust and Levels controls.                                                                                       | Cancel pointer capture during a modal handoff.                |
-| Navigation / tool rail           | Opened compact navigation and traversed both tool registries.                                                             | Move a focused rail item to the dock during rotation.         |
-| Dialog / sheet                   | Export held focus. Nested draft confirmation doubled the scrim.                                                           | Test interrupted exits and reversed portal order in the apps. |
-| Popover / context menu / tooltip | Opened logo, calendar, year and colour pickers.                                                                           | Cross a submenu boundary and interrupt a delayed hint.        |
-| Notices / toast / progress       | Cache notice covered two start-page actions at different widths.                                                          | Queue Undo during a long task and resume its timer.           |
-| Lists / layers / history         | Inspected Move, Organize and draft rows. PDF uses recovery level for a [touch drag copy](glass-layers.md#product-checks). | Interrupt reorder with a blocking prompt and check cleanup.   |
-| Upload / drop zone               | Tested bad image and PDF intake, empty batch and queued image.                                                            | Drop a second file over a suspended target.                   |
-| Rich writing                     | Opened populated Experience and the remaining résumé sections.                                                            | Restore an active selection after formatting and scrolling.   |
-| Signature / drawing              | Opened PDF Signature and image drawing tools.                                                                             | Interrupt live pen strokes and verify lost capture.           |
-| Colour / curves / levels         | The laptop colour popup overlapped zoom. Levels opened over the image.                                                    | Sample an edge with a loupe and move a curve point.           |
-| Canvas / document chrome         | Checked editor, proof and zoom controls.                                                                                  | Verify handle priority during pinch and compare.              |
-| Search / template / icon library | Selected PDF search results and inspected 17 template cards.                                                              | Return from detail to a filtered icon grid.                   |
-| AI / privacy / recovery          | Declined two image model prompts. Opened Ask PDF. Reproduced hidden focus on image load and failure.                      | Interrupt active processing, retry and restore work.          |
-| PWA / install / update           | Simulated cache and update notices around Export.                                                                         | Install and upgrade on a device with unsaved work.            |
-| Landing / reading / footer       | Inspected public navigation and recovery pages. [Tested Menu, Skip, app links and disclosure return](../../docs/air/validation.md#air-glass-landing-page) in the study. | Follow Skip through long pages with a screen reader. |
+| Component                        | Evidence from the apps                                                                                                                                                  | Still to exercise                                             |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Buttons / icon actions           | Export also fired on three picker dismissals per profile.                                                                                                               | Repeat during a moving exit and with a disabled action.       |
+| Text / multiline fields          | A composing Escape closed Local drafts from Application name.                                                                                                           | Real input methods, dictation and a software keyboard.        |
+| Select                           | Layout and Adjustment group handled the outside tap differently.                                                                                                        | Move an open list between sheet and dialog.                   |
+| Checkbox / radio                 | Changed all six PDF export formats inside the dialog.                                                                                                                   | Focus a separate link beside a wrapping label.                |
+| Segmented choices                | Opened all four résumé review tabs.                                                                                                                                     | Arrow through the last item with enlarged text.               |
+| Switch                           | Checked setting targets inside export surfaces.                                                                                                                         | Reverse a thumb mid-motion under a pinned header.             |
+| Slider / numeric entry           | Sampled Adjust and Levels controls.                                                                                                                                     | Cancel pointer capture during a modal handoff.                |
+| Navigation / tool rail           | Opened compact navigation and traversed both tool registries.                                                                                                           | Move a focused rail item to the dock during rotation.         |
+| Dialog / sheet                   | Export held focus. Nested draft confirmation doubled the scrim.                                                                                                         | Test interrupted exits and reversed portal order in the apps. |
+| Popover / context menu / tooltip | Opened logo, calendar, year and colour pickers.                                                                                                                         | Cross a submenu boundary and interrupt a delayed hint.        |
+| Notices / toast / progress       | Cache notice covered two start-page actions at different widths.                                                                                                        | Queue Undo during a long task and resume its timer.           |
+| Lists / layers / history         | Inspected Move, Organize and draft rows. PDF uses recovery level for a [touch drag copy](glass-layers.md#product-checks).                                               | Interrupt reorder with a blocking prompt and check cleanup.   |
+| Upload / drop zone               | Tested bad image and PDF intake, empty batch and queued image.                                                                                                          | Drop a second file over a suspended target.                   |
+| Rich writing                     | Opened populated Experience and the remaining résumé sections.                                                                                                          | Restore an active selection after formatting and scrolling.   |
+| Signature / drawing              | Opened PDF Signature and image drawing tools.                                                                                                                           | Interrupt live pen strokes and verify lost capture.           |
+| Colour / curves / levels         | The laptop colour popup overlapped zoom. Levels opened over the image.                                                                                                  | Sample an edge with a loupe and move a curve point.           |
+| Canvas / document chrome         | Checked editor, proof and zoom controls.                                                                                                                                | Verify handle priority during pinch and compare.              |
+| Search / template / icon library | Selected PDF search results and inspected 17 template cards.                                                                                                            | Return from detail to a filtered icon grid.                   |
+| AI / privacy / recovery          | Declined two image model prompts. Opened Ask PDF. Reproduced hidden focus on image load and failure.                                                                    | Interrupt active processing, retry and restore work.          |
+| PWA / install / update           | Simulated cache and update notices around Export.                                                                                                                       | Install and upgrade on a device with unsaved work.            |
+| Landing / reading / footer       | Inspected public navigation and recovery pages. [Tested Menu, Skip, app links and disclosure return](../../docs/air/validation.md#air-glass-landing-page) in the study. | Follow Skip through long pages with a screen reader.          |
 
 [image]: https://github.com/cloakyard/cloakimg/blob/090bd9795bec8a105dace86c1f040c7478296512/src/editor/UnifiedEditor.tsx#L214-L245
 [modal]: https://github.com/cloakyard/cloakresume/blob/94b77089510c80b85313a46fa8c1a40c2ac8bcac/src/utils/useModalDialog.ts#L124-L135

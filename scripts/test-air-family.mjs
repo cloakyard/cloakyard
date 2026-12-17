@@ -539,8 +539,11 @@ try {
                   height: n.getBoundingClientRect().height,
                 };
               });
+            const buttonCurve = document.documentElement.hasAttribute("data-air-glass")
+              ? "999px"
+              : "10px";
             for (const b of buttons)
-              check(b.radius === "10px" && b.fontWeight === "500", `control skin: ${b.text}`);
+              check(b.radius === buttonCurve && b.fontWeight === "500", `control skin: ${b.text}`);
             for (const link of document.querySelectorAll("footer .air-page-identity a")) {
               const s = getComputedStyle(link);
               check(

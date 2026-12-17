@@ -1,6 +1,11 @@
 // Offline colour study. The working HSV state has more precision than the
 // rounded readouts. Only convert to sRGB at a colour boundary.
-import { hexToHsv, hsvToHex, wheelPosition, wheelValue } from "../../../../../design/air/colour.mjs";
+import {
+  hexToHsv,
+  hsvToHex,
+  wheelPosition,
+  wheelValue,
+} from "../../../../../design/air/colour.mjs";
 import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
 import { refract } from "./refraction.mjs";
 import "./hints.mjs";
@@ -156,26 +161,34 @@ function track(surface, start, horizontal = false) {
   };
 }
 window.addEventListener("blur", () => drag?.end());
-window.addEventListener("pointerdown", (e) => {
-  if (drag && e.pointerId !== drag.id) drag.end();
-}, true);
+window.addEventListener(
+  "pointerdown",
+  (e) => {
+    if (drag && e.pointerId !== drag.id) drag.end();
+  },
+  true,
+);
 
 function edit(surface, getValue, horizontal = false) {
-  track(surface, (down) => {
-    hex.blur();
-    const before = colour;
-    const draft = hex.value;
-    const update = getValue(down, before);
-    return {
-      move: (e) => render(update(e)),
-      finish(valid) {
-        if (valid) return commit(before);
-        render(before);
-        hex.value = draft;
-        error(!parse());
-      },
-    };
-  }, horizontal);
+  track(
+    surface,
+    (down) => {
+      hex.blur();
+      const before = colour;
+      const draft = hex.value;
+      const update = getValue(down, before);
+      return {
+        move: (e) => render(update(e)),
+        finish(valid) {
+          if (valid) return commit(before);
+          render(before);
+          hex.value = draft;
+          error(!parse());
+        },
+      };
+    },
+    horizontal,
+  );
 }
 
 edit(wheel, (_, before) => {
@@ -183,8 +196,8 @@ edit(wheel, (_, before) => {
   return (e) => ({
     ...before,
     ...wheelValue(
-      2 * (e.clientX - box.left) / box.width - 1,
-      2 * (e.clientY - box.top) / box.height - 1,
+      (2 * (e.clientX - box.left)) / box.width - 1,
+      (2 * (e.clientY - box.top)) / box.height - 1,
       before.h,
     ),
     v: before.v || 1,
@@ -213,20 +226,26 @@ for (const [name, key, max] of axes) {
     render(change(before, value));
     commit(before);
   };
-  edit(input.parentElement, (down, before) => {
-    input.focus({ preventScroll: true });
-    const rail = input.nextElementSibling;
-    const { left, width } = rail.getBoundingClientRect();
-    const knob = rail.firstElementChild.getBoundingClientRect();
-    const grabbed = down.clientX >= knob.left && down.clientX <= knob.right;
-    const initial = input.valueAsNumber;
-    return (e) => {
-      const delta = e.clientX - down.clientX;
-      if (grabbed && !delta) return before;
-      const value = grabbed ? initial + delta * max / width : (e.clientX - left) * max / width;
-      return change(before, clamp(Math.round(value), 0, max));
-    };
-  }, true);
+  edit(
+    input.parentElement,
+    (down, before) => {
+      input.focus({ preventScroll: true });
+      const rail = input.nextElementSibling;
+      const { left, width } = rail.getBoundingClientRect();
+      const knob = rail.firstElementChild.getBoundingClientRect();
+      const grabbed = down.clientX >= knob.left && down.clientX <= knob.right;
+      const initial = input.valueAsNumber;
+      return (e) => {
+        const delta = e.clientX - down.clientX;
+        if (grabbed && !delta) return before;
+        const value = grabbed
+          ? initial + (delta * max) / width
+          : ((e.clientX - left) * max) / width;
+        return change(before, clamp(Math.round(value), 0, max));
+      };
+    },
+    true,
+  );
 }
 render(colour);
 $("details").ontoggle = ({ target }) => {
@@ -249,8 +268,11 @@ function inspect(x, y) {
     y: clamp(Math.floor(y), 0, pixels.height - 1),
   };
   const rgb = source.getImageData(point.x, point.y, 1, 1).data;
-  value = "#" + Array.from(rgb.slice(0, 3), (n) => n.toString(16).padStart(2, "0"))
-    .join("").toUpperCase();
+  value =
+    "#" +
+    Array.from(rgb.slice(0, 3), (n) => n.toString(16).padStart(2, "0"))
+      .join("")
+      .toUpperCase();
   $("#reading").value = value;
   $("#reading").style.setProperty("--pixel", value);
   // Magnify eleven source pixels. Clip the neighbourhood at the edge,
@@ -271,8 +293,8 @@ function place() {
   if (!dialog.open) return;
   const image = pixels.getBoundingClientRect();
   const box = view.getBoundingClientRect();
-  const x = (point.x + 0.5) * image.width / pixels.width;
-  const y = (point.y + 0.5) * image.height / pixels.height;
+  const x = ((point.x + 0.5) * image.width) / pixels.width;
+  const y = ((point.y + 0.5) * image.height) / pixels.height;
   aim.style.left = x + "px";
   aim.style.top = y + "px";
   const radius = loupe.offsetWidth / 2 + 2;
@@ -280,8 +302,8 @@ function place() {
   const cy = image.top - box.top + y;
   const offset = radius + 34;
   loupe.style.left = clamp(cx, radius, box.width - radius) + "px";
-  loupe.style.top = clamp(cy - offset < radius ? cy + offset : cy - offset,
-    radius, box.height - radius) + "px";
+  loupe.style.top =
+    clamp(cy - offset < radius ? cy + offset : cy - offset, radius, box.height - radius) + "px";
 }
 new ResizeObserver(place).observe(view);
 track(pixels, () => {
@@ -290,8 +312,10 @@ track(pixels, () => {
   return {
     move(e) {
       const box = pixels.getBoundingClientRect();
-      inspect((e.clientX - box.left) * pixels.width / box.width,
-        (e.clientY - box.top) * pixels.height / box.height);
+      inspect(
+        ((e.clientX - box.left) * pixels.width) / box.width,
+        ((e.clientY - box.top) * pixels.height) / box.height,
+      );
     },
     finish(valid) {
       if (!valid) inspect(before.x, before.y);
@@ -353,13 +377,16 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-picture.decode().then(() => {
-  pixels.width = picture.naturalWidth;
-  pixels.height = picture.naturalHeight;
-  source.drawImage(picture, 0, 0);
-  saved = { x: pixels.width / 2, y: pixels.height / 2 };
-  sample.disabled = false;
-}).catch(() => {
-  sample.hidden = true;
-  $("#status").textContent = "Image unavailable. Choose a colour with the controls.";
-});
+picture
+  .decode()
+  .then(() => {
+    pixels.width = picture.naturalWidth;
+    pixels.height = picture.naturalHeight;
+    source.drawImage(picture, 0, 0);
+    saved = { x: pixels.width / 2, y: pixels.height / 2 };
+    sample.disabled = false;
+  })
+  .catch(() => {
+    sample.hidden = true;
+    $("#status").textContent = "Image unavailable. Choose a colour with the controls.";
+  });

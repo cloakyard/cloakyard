@@ -3,6 +3,23 @@ const equal = (value) => Array(4).fill(`${value}px`);
 export function expectedCorners(row) {
   const classes = new Set(String(row.class).split(/\s+/));
   const has = (...names) => names.some((name) => classes.has(name));
+  if (row.glass) {
+    const [width, height] = row.viewport;
+    if (has("air-modal", "pdf-dialog", "cloak-dialog")) {
+      if (width <= 640) return ["24px", "24px", "0px", "0px"];
+      return equal(width < 768 || height < 500 ? 24 : 26);
+    }
+    if (has("air-segments")) return equal(22);
+    if (
+      has("air-segment") ||
+      (row.tag === "button" && /(?:^|\s)air-segments(?:\s|$)/.test(row.parent))
+    )
+      return equal(18);
+    if (has("air-button", "air-icon-button", "air-switch", "air-file-progress")) return equal(999);
+    if (has("air-field", "air-field-group", "air-select-trigger")) return equal(14);
+    if (has("air-popover", "air-menu", "air-select-popup")) return equal(18);
+    if (has("air-check") && row.type === "checkbox") return equal(5);
+  }
   if (has("resume-template-paper")) return ["0px", "0px", "17px", "17px"];
   if (has("editor-mobile-surface", "editor-mobile-sheet")) return equal(0);
   if (has("pdf-date-popover") && row.viewport[0] <= 360) return ["20px", "20px", "0px", "0px"];

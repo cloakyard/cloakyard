@@ -859,9 +859,12 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
           return { positions, captions };
         });
         for (const tool of productivityTools.filter((entry) => entry.slug in captions)) {
-          const platform = ["drop", "roll", "tools"].includes(tool.slug)
-            ? "Native Swift app for macOS 27"
-            : (tool.hangerCaption ?? tool.platform);
+          const platform =
+            tool.slug === "tools"
+              ? "macOS 27+ · Apple silicon"
+              : ["drop", "roll"].includes(tool.slug)
+                ? "macOS 26+ · Apple silicon"
+                : (tool.hangerCaption ?? tool.platform);
           assert.equal(captions[tool.slug], `${tool.name} · ${platform}`);
         }
         assert.ok(

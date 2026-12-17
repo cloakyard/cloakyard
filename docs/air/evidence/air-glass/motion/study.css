@@ -1,8 +1,8 @@
 /* Offline CSS material approximation. Nothing here ships with Air. */
 .hint-space {
   position: fixed;
-  inset: max(16px, var(--safe-top)) max(16px, var(--safe-right))
-    max(16px, var(--safe-bottom)) max(16px, var(--safe-left));
+  inset: max(16px, var(--safe-top)) max(16px, var(--safe-right)) max(16px, var(--safe-bottom))
+    max(16px, var(--safe-left));
   pointer-events: none;
   z-index: var(--air-z-popover);
 }

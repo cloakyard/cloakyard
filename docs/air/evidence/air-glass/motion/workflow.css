@@ -1,0 +1,231 @@
+main {
+  display: flex;
+  height: auto;
+  min-height: 100dvh;
+  padding: var(--top) var(--right) var(--bottom) var(--left);
+}
+.art {
+  inset: 0;
+}
+.flow {
+  position: relative;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: min(100%, 26rem);
+  min-width: 0;
+  padding: clamp(16px, 5vw, 24px);
+  border-radius: var(--glass-radius-dialog);
+  overflow-wrap: anywhere;
+}
+.flow::before {
+  inset: 0;
+}
+.flow [hidden] {
+  display: none;
+}
+.flow h1 {
+  text-align: center;
+}
+.flow h2 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+.flow p {
+  margin: 0;
+}
+.flow [role="status"] {
+  font-size: var(--air-text-label);
+  min-height: 1.5em;
+}
+.flow [role="status"]:empty {
+  display: none;
+}
+.flow :is(label, #linkForm, .notice, .paper) {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.flow :is(label, #linkForm) {
+  font-weight: 500;
+}
+.flow :is(.paper, .notice) {
+  border-radius: var(--glass-radius-field);
+  background: var(--air-surface);
+  border: 1px solid var(--air-line);
+  padding: 16px;
+}
+.flow .paper {
+  font:
+    400 1.0625rem/1.52 Georgia,
+    serif;
+}
+.flow .paper h2 {
+  font:
+    500 1.5rem/1.25 Georgia,
+    serif;
+}
+.flow .paper p {
+  user-select: text;
+}
+.flow .paper a {
+  color: var(--air-accent);
+  text-decoration: underline;
+}
+.flow .pad {
+  padding: 0;
+  background:
+    linear-gradient(#d7e2ed, #d7e2ed) center 75% / 86% 1px no-repeat,
+    white;
+}
+.flow #ink {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+.flow :is(.commands, .selection-summary, .query) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.flow button {
+  position: relative;
+  padding: var(--action-pad) 14px;
+  min-height: var(--action-min);
+  border-radius: var(--glass-radius-full);
+  font-size: var(--air-text-label);
+  isolation: isolate;
+}
+.flow button::before {
+  content: "";
+  position: absolute;
+  inset: var(--action-inset) 0;
+  border-radius: inherit;
+  z-index: -1;
+  border: 1px solid var(--boundary);
+  background: color-mix(in srgb, var(--air-surface) 65%, transparent);
+  box-shadow:
+    inset 0 1px 1px var(--glint),
+    0 2px 3px var(--shadow);
+}
+.flow button.key:not(:disabled) {
+  color: var(--air-on-action);
+}
+.flow button.key:not(:disabled)::before {
+  background: var(--air-accent);
+  border-color: transparent;
+}
+.flow button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+.flow button:not(:disabled):active::before {
+  filter: brightness(0.9);
+  box-shadow: inset 0 1px 2px var(--shadow);
+}
+.flow button:not(:disabled):hover::before {
+  border-color: currentColor;
+}
+.commands button {
+  flex: 1 0 max-content;
+  max-width: 100%;
+}
+.flow input {
+  width: 100%;
+  font-size: max(1rem, var(--field));
+  font-weight: 400;
+  min-height: var(--target);
+  padding: 8px 12px;
+}
+.flow input,
+.flow .query {
+  background: var(--air-surface);
+  border: 1px solid var(--boundary);
+  border-radius: var(--glass-radius-field);
+}
+.flow .query {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+.flow .query input {
+  background: transparent;
+  border: 0;
+  flex: 1;
+}
+.flow #clear::before {
+  display: none;
+}
+.flow #templates {
+  display: grid;
+  gap: 6px;
+}
+.flow #templates button {
+  justify-content: start;
+  text-align: start;
+  gap: 12px;
+  border-radius: var(--glass-radius-row);
+  padding-inline: 10px;
+}
+.flow #templates button::after {
+  content: "";
+  width: 1.25rem;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--boundary);
+  margin-left: auto;
+}
+.flow #templates [aria-pressed="true"]::after {
+  background: var(--air-accent);
+  box-shadow: inset 0 0 0 4px var(--air-surface);
+  border-color: var(--air-accent);
+}
+.flow #templates i {
+  width: 24px;
+  height: 30px;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--swatch), var(--swatch)) 0 0/100% 7px no-repeat,
+    repeating-linear-gradient(white 0 4px, #8592a0 4px 5px) center/70% 80% no-repeat,
+    white;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+.flow strong {
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow button::before {
+    transition:
+      background-color var(--response),
+      box-shadow var(--response),
+      filter var(--response);
+  }
+  .flow :is(#linkForm, .notice):not([hidden]) {
+    animation: showFlow var(--air-motion-popover) var(--air-ease-out);
+  }
+}
+@keyframes showFlow {
+  from {
+    opacity: 0.4;
+    translate: 0 3px;
+  }
+}
+@media (forced-colors: active) {
+  .flow #templates [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .flow button::before {
+    border: 1px solid ButtonText;
+  }
+  .flow #ink {
+    forced-color-adjust: none;
+    background: white;
+  }
+}

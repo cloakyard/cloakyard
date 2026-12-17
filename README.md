@@ -100,7 +100,7 @@ Compare [all seven landing pages](design/air/glass-landing.md),
 [watch the product header on scroll](docs/air/evidence/air-glass/landing/navigation.mp4) or
 [try all six product examples](design/air/glass-landing.md#try-the-scroll-study).
 Use the [component guide](design/air/glass-states.md) to compare 63 illustrated
-states or open nine working studies offline. Try [finding an app on the landing page](design/air/glass-web.md#finding-an-app),
+states or open 14 working studies offline. Try [finding an app on the landing page](design/air/glass-web.md#finding-an-app),
 [sampling a colour](design/air/glass-web.md#choosing-a-colour) from the lake
 or [replacing the sample](design/air/glass-web.md#replacing-an-image) with a local photo.
 The [component checklist](design/air/glass-coverage.md) covers shared and custom
@@ -108,7 +108,7 @@ controls. The [app scenarios](design/air/glass-scenarios.md) cover the seven
 web products and record the views checked. The [type study](design/air/glass-web.md#typography) shows how a
 phone sheet adapts to larger text. [Try the motion study](design/air/glass-motion.md#try-the-study)
 to compare dragging, interruption and reduced motion. The [material study](design/air/glass-rendering.md) explains the edges,
-pressed states and contrast limits. Air 1.11.4 governs the shipped controls during review.
+pressed states and contrast limits. [Air 1.12.0](docs/air/validation.md#air-glass-web-controls) is enabled on the web review branches.
 
 This repository owns the [portable Air contract](design/air/contract.md), [reference and tokens](design/air/README.md), and [component matrix](design/air/COMPONENTS.md). Product copies are generated with `node scripts/sync-air-design.mjs --bundle`; verify them with `--bundle --check`.
 

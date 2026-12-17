@@ -7,6 +7,18 @@ implementation history and evidence. Older “Next” suggestions are historical
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
 
+### Air Glass web controls · 1.12.0
+
+The seven `spec/air-glass-web` branches opt in to the shared web controls.
+[All 21 families](../../design/air/glass-states.md#five-workflows) have working
+examples. The five new studies include an SVG signature export and local
+simulations for permission and update decisions. See the
+[verification record](validation.md#air-glass-web-controls) for the product fixes,
+the limits of the browser runs and the next physical-device checks.
+
+The dated design reviews below describe the earlier baselines. Use the
+current contract for implementation. No release or native UI change is included.
+
 ### Air Glass web review
 
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)

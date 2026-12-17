@@ -49,13 +49,13 @@ and adds stronger diffusion under a stack of controls. One map describes the
 outer contour. A tab, button or switch inside that contour never filters
 the image again. The travelling thumb samples only its own rail.
 
-| Surface | Light | Dark | Where the colour comes from |
-| --- | --- | --- | --- |
-| Floating tools | 40% white | 58% `#1a1d23` | Tone-mapped Regular with the original 5px soft sample. |
-| Detached panel | 50% white | 66% `#131720` | Bend the image once, then soften it at 11px. Keep 3.5% fine detail in the centre. |
-| Raised choice or Cancel | `#ffffff9e` | `#51678370` | Local fill over the group, with a fine upper reflection and contact shadow. |
-| Apply or Download | `#1556cce8` | `#95c4fff2` | Blue over the protected panel. Use `on-action` for the label. |
-| Numeric field or select | `#f3f6fb` | `#18212e` | Opaque well with a shallow inner shade. Keep the editable value still. |
+| Surface                 | Light       | Dark          | Where the colour comes from                                                       |
+| ----------------------- | ----------- | ------------- | --------------------------------------------------------------------------------- |
+| Floating tools          | 40% white   | 58% `#1a1d23` | Tone-mapped Regular with the original 5px soft sample.                            |
+| Detached panel          | 50% white   | 66% `#131720` | Bend the image once, then soften it at 11px. Keep 3.5% fine detail in the centre. |
+| Raised choice or Cancel | `#ffffff9e` | `#51678370`   | Local fill over the group, with a fine upper reflection and contact shadow.       |
+| Apply or Download       | `#1556cce8` | `#95c4fff2`   | Blue over the protected panel. Use `on-action` for the label.                     |
+| Numeric field or select | `#f3f6fb`   | `#18212e`     | Opaque well with a shallow inner shade. Keep the editable value still.            |
 
 The percentages describe the final colour layer over a tone-mapped
 image. They cannot be used as opacity on a container or directly over
@@ -563,10 +563,10 @@ support on a device. Verify a new renderer before enabling the bend there.
 Use these [CSS settings](../../docs/air/evidence/air-glass/motion/study.css)
 on the toolbar, floating Export button and preset strip.
 
-| Appearance | Backdrop in paint order                                           | Tint at 2–3px | Total from 3px |
-| ---------- | ----------------------------------------------------------------- | ------------: | -------------: |
-| Light      | `blur(2px) contrast(42%) saturate(175%) brightness(143%)`         |           20% |            40% |
-| Dark       | `blur(2px) contrast(45%) saturate(253%)`                          |           29% |            58% |
+| Appearance | Backdrop in paint order                                   | Tint at 2–3px | Total from 3px |
+| ---------- | --------------------------------------------------------- | ------------: | -------------: |
+| Light      | `blur(2px) contrast(42%) saturate(175%) brightness(143%)` |           20% |            40% |
+| Dark       | `blur(2px) contrast(45%) saturate(253%)`                  |           29% |            58% |
 
 The filters approximate the [Regular tone response](#how-the-web-study-draws-the-surface).
 Paint the two bands on the filtered backing itself. On WebKitGTK a separate
@@ -635,12 +635,12 @@ blur, reflection and tint fixed.
 
 ## Web rendering choices
 
-| Situation                                                      | Treatment                                                                                                                                              |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Detached tools above a renderer that already owns the backdrop | The measured Regular shape and Air label treatment are the visual target. Keep sampling bounded to the necessary area.                                 |
-| Floating tools in the [web study](#refraction-in-the-browser)  | Mix fine and soft detail, bend once and [light the group](#matching-glassloom-regular). Never sample each child separately.                               |
+| Situation                                                      | Treatment                                                                                                                                                                 |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Detached tools above a renderer that already owns the backdrop | The measured Regular shape and Air label treatment are the visual target. Keep sampling bounded to the necessary area.                                                    |
+| Floating tools in the [web study](#refraction-in-the-browser)  | Mix fine and soft detail, bend once and [light the group](#matching-glassloom-regular). Never sample each child separately.                                               |
 | Standard DOM treatment                                         | Use the [CSS finish](#glass-without-displacement) for floating tools and a 13px blur with the same tone curve for panels. Keep menus, fields and reading surfaces opaque. |
-| Opaque UI or uncertain support, cost or contrast               | Keep Air `surface`, `ink` and role-specific separation. The target, indicator, name, focus and behaviour stay identical.                               |
+| Opaque UI or uncertain support, cost or contrast               | Keep Air `surface`, `ink` and role-specific separation. The target, indicator, name, focus and behaviour stay identical.                                                  |
 
 The [shared panel](#one-lens-per-surface) replaces the earlier two
 coats that left 7.6% of the scene at the centre. A docked sheet blends

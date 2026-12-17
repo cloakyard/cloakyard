@@ -1,32 +1,42 @@
 ---
 name: Cloakyard — Cloakyard Air
-version: 1.11.4
+version: 1.12.0
 status: approved
-date: 2026-12-15
+date: 2026-12-17
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: a04144df6fd6476812e859ef3c02e4ae8c4a39cd1ea883bb1b125021d4bfe9bc
+family-contract-sha256: 6b7094930397e72dafd293561577ff0cecb3ecda5059118e254f830ff1c093af
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
 
 # Cloakyard Air design contract
 
-Version: **1.11.4 — Compact menus and drawer motion** · Direction: **Air** · Updated: **2026-12-15**
+Version: **1.12.0 — Air Glass web controls** · Direction: **Air** · Updated: **2026-12-17**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
 complete. The reference remains an interactive design study, not proof of product
 conformance. Each adopted surface still passes its own feature and device gates.
 
-**Design review · Air Glass for web.** The next direction keeps reading and
-editing surfaces opaque, groups detached tools over visual content and uses
-local highlights during direct manipulation. The proposal and measured
-Glassloom reference live in `design/air/glass-web.md` and
-`design/air/glass-rendering.md` in `cloakyard/cloakyard`. This note and the
-product review notes are informational. Air 1.11.4 remains the approved
-implementation contract. The control refresh awaits separate approval.
+**Air Glass for web.** Opt in with `data-air-glass` on the root of the web
+interface. This profile takes precedence over the base dimensions below for
+the named roles. Keep the reading surface, fields, dialog body and all output
+opaque. Apply one backing to a detached picker. Disable backdrop work inside
+dialogs, on solid surfaces and when the system requests reduced transparency.
+Preserve a visible focus outline, control names and native keyboard behaviour.
+Keep the existing hit areas. Round the button faces, use 14px field corners,
+18px menu corners and 26px dialog corners (24px on compact layouts). Attached
+sheet edges stay square. Give Close a 32px face and a 20px symbol in a 44px
+target. Switch tracks are 48×28 with a 22px thumb. Below 768px
+wide or 500px high use 44×26 and a 20px thumb. Progress is 10px or 8px.
+Give segments equal space and show the selected marker even without motion.
+A press outside a picker dismisses it through click. Ignore repeating or
+composing Escape events. Retain focus and a single scrim in nested dialogs.
+See `design/air/glass-web.md` and `design/air/glass-rendering.md` in
+`cloakyard/cloakyard` for the complete direction and the Glassloom comparison.
+Device acceptance and release remain separate for each product.
 
 This is the portable design contract for the Cloakyard web family.
 It applies to existing and future products, all routes, all states, and every

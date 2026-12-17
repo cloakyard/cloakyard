@@ -377,7 +377,9 @@ function render(message = "", preview) {
     } else if (selected && id === "up") {
       button.dataset.hint = index ? "Move above " + name(order[index - 1]) : "Already at the front";
     } else if (selected && id === "down") {
-      button.dataset.hint = order[index + 1] ? "Move below " + name(order[index + 1]) : "Already at the back";
+      button.dataset.hint = order[index + 1]
+        ? "Move below " + name(order[index + 1])
+        : "Already at the back";
     }
   }
   const removed = [...rows.keys()].filter((id) => !order.includes(id));

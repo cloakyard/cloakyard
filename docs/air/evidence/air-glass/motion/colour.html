@@ -40,8 +40,15 @@
             <label class="caption" for="hex">Hex colour</label>
             <div class="well">
               <span id="swatch" aria-hidden="true"></span>
-              <input id="hex" value="#3058AD" autocomplete="off" autocapitalize="characters"
-                spellcheck="false" enterkeyhint="done" aria-describedby="error" />
+              <input
+                id="hex"
+                value="#3058AD"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                enterkeyhint="done"
+                aria-describedby="error"
+              />
             </div>
             <p id="error" role="alert" hidden>Use six hex digits.</p>
           </div>
@@ -67,14 +74,21 @@
       </div>
       <div id="viewport">
         <div id="image">
-          <canvas id="pixels" tabindex="0" autofocus aria-label="Choose a pixel"
-            aria-describedby="help"></canvas>
+          <canvas
+            id="pixels"
+            tabindex="0"
+            autofocus
+            aria-label="Choose a pixel"
+            aria-describedby="help"
+          ></canvas>
           <span id="aim" aria-hidden="true"></span>
         </div>
         <canvas id="loupe" width="132" height="132" aria-hidden="true"></canvas>
       </div>
-      <p id="help" class="sr">Tap or drag on the picture. Arrow keys move one pixel.
-        Hold Shift for ten. Enter applies the colour. Escape cancels.</p>
+      <p id="help" class="sr">
+        Tap or drag on the picture. Arrow keys move one pixel. Hold Shift for ten. Enter applies the
+        colour. Escape cancels.
+      </p>
     </dialog>
     <script type="module" src="./colour.mjs"></script>
   </body>

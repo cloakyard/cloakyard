@@ -1,5 +1,86 @@
 # Air refresh — validation evidence
 
+## Air Glass web controls
+
+17 December 2026 · [Air 1.12.0](../../design/air/contract.md) · [Workflows](../../design/air/glass-states.md#five-workflows) · [Product tests](../../scripts/test-air-glass-products.mjs)
+
+The directory, three web apps and three Mac sites activate the same web
+profile on their review branches. The previous [layer audit](#air-glass-product-layer-audit)
+documents the original symptoms. These checks used local builds in Chromium
+with generated data. Live services, installed apps and native windows are outside this run.
+
+| Build                | Browser exercise                                                                                                    | Result                                                                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Cloakyard            | Mobile directory at 24 layouts and six fallbacks                                                                    | Caption uses the selected platform. The registry lists Drop RC 5 and Roll public beta on macOS 26+, Tools public beta on 27+.       |
+| CloakIMG             | Decode a broken photo. Tab in both directions, try the command shortcut and return.                                 | Only Back to start is available. Focus returns to Browse files.                                                                     |
+| CloakResume          | Open the removal confirmation inside Local drafts. Compose text, hold Escape, release, then press again.            | One scrim is visible. Each fresh Escape dismisses one layer. A representative offline notice reserves space above the landing page. |
+| CloakResume editor   | Open Years inside the date picker, hold Escape, then press Export. Repeat with logo and colour. Check preview zoom. | The date picker survives the held key. The dismissal press does not export. Zoom remains reachable.                                 |
+| CloakPDF             | Open N-up on a generated PDF. Press Export underneath an open list, then press again.                               | The first activation closes the picker. The second opens Export. The modal suite also checks cancellation and unsaved changes.      |
+| Drop, Roll and Tools | Build each product site, verify the shared profile and measure the first screen in both themes.                     | No horizontal overflow at the tested widths. The native apps, packages and signing information are untouched.                       |
+
+The seven-build run covers 390 × 844, 820 × 1112, 1280 × 720 and 1440 × 900
+in light and dark (56 page checks). Small layouts use touch emulation.
+The two larger layouts use mouse in light mode and touch in dark mode.
+Dark mode uses reduced motion. The editor date, logo, colour and PDF picker
+exercises run on the two larger layouts. The offline banner check injects
+the notice markup into the real layout. This run blocks service workers.
+
+The [landing scroll suite](../../scripts/test-air-landing-reveals.mjs)
+passed 44 layouts per site across all seven sites. The 308 checks cover
+scroll timing, focus, fragment navigation, reduced motion and privacy.
+The [control check](../../scripts/test-air-control-states.mjs) passed 32
+cases across the two profiles, touch and pointer layouts, light and dark
+themes, normal and forced colours and two font sizes.
+
+The [editor checks](../../scripts/test-air-editors.mjs) compared text fields,
+export actions and dialog controls with the shared reference in 24 editor
+layouts. In the first visual pass, two product dialog wrappers still read
+the earlier corner token. The web profile now sets that token directly.
+The check measures the panel, Close symbol and target in the rendered app.
+[Compare the three phone dialogs in both appearances](evidence/air-glass/app-dialogs.webp).
+
+The [offline guide](../../design/air/glass-states.md) has 63 illustrations and
+14 studies. The guide check passed 1,008 illustration cases, all 14 studies
+and the no-network check. It exercised the five new studies at 320, 390, 820, 1280 and 1440px,
+in both themes at 100% and 200% text. The signature check reads the exported
+SVG. Permission and update examples simulate failures locally. The separate
+editor study passed 168 text layouts, 100 corner layouts and 56 proportion
+checks, plus keyboard, forced colours, live motion changes, resize, nested
+dismissal, PNG geometry and 40 recovery layouts each for mouse and touch.
+
+### Repeating the web checks
+
+Use Node 24, Playwright and local production builds. Serve the directory,
+IMG, Resume, PDF, Drop, Roll and Tools on seven loopback origins in that
+order. In CloakPDF first generate synthetic files with
+`python3 scripts/generate-demo-fixtures.py`. Set `AIR_PDF_FIXTURE` to
+use another local multipage sample. Set `CHROME_PATH` and `PLAYWRIGHT_MODULE`
+for an external browser and module. Set `AIR_EVIDENCE_DIR` to retain captures.
+
+```sh
+node scripts/sync-air-design.mjs --bundle --check
+node scripts/check-air-glass.mjs --family ..
+node scripts/check-air-pwa-manifests.mjs ..
+node scripts/test-air-control-states.mjs
+export AIR_GLASS_URLS=http://127.0.0.1:8730/,http://127.0.0.1:8731/,http://127.0.0.1:8732/,http://127.0.0.1:8733/,http://127.0.0.1:8734/,http://127.0.0.1:8735/,http://127.0.0.1:8736/
+node scripts/test-air-glass-products.mjs ..
+```
+
+### Physical device checks
+
+Keep a separate result for each device, OS, browser, build and installed mode.
+Record orientation, input, text size, appearance, motion preference, expected
+outcome, observed outcome and an anonymised capture for any failure.
+
+- [ ] On iPhone Safari, iPad Safari in split view and Android Chrome, install and reopen the three PWAs. Test offline launch, update deferral, save, restart and draft recovery with real service workers.
+- [ ] Rotate while typing in a dialog. Enlarge text, open the software keyboard, dismiss it and return by system gesture. Verify safe areas, focus, scroll position and reachable actions with an external keyboard as well.
+- [ ] Repeat the three product handoffs above with VoiceOver and TalkBack. Check the spoken control names, selected state, announcements and one dismissal per gesture.
+- [ ] Compare switch reversal, preset cancellation, slider takeover and landing scroll on a real display in normal and reduced motion. Record a performance trace including dropped frames and input delay against that display’s refresh interval.
+- [ ] Repeat in desktop WebKit and check reduced transparency, increased contrast, keyboard traversal, screen reader order and a real PDF, image and résumé export. Inspect content and dimensions for any chrome leaking into the output.
+
+No physical devices were attached. The WebKit download was unavailable in
+this environment. Chromium emulation and manifest checks leave these items open.
+
 ## Air Glass product headers
 
 Review 62 · 17 December 2026 · [Product navigation](../../design/air/glass-landing.md#product-navigation) ·
@@ -308,15 +389,15 @@ cover `apps/site`. These are local production builds, with no assertion
 about the revision currently deployed. The [earlier component study](#air-glass-landing-page)
 remains a separate test of selection and keyboard interaction.
 
-| Landing route | Revision | Reveal blocks | Positions sampled | Current behaviour to preserve |
-| --- | --- | ---: | ---: | --- |
-| [Cloakyard](https://github.com/cloakyard/cloakyard/tree/5e11b15243e332696faa7cc5f0e900ab2bea05da/src) | `5e11b15` | 11 | 136 | Moving marks, directory ink, KERR, folio and closing assembly |
-| [CloakPDF](https://github.com/cloakyard/cloakpdf/tree/cc0fbca6b1346ef9d134461e4029c37670f44165/src) | `cc0fbca` | 4 | 56 | Binding, signature, answer and filing |
-| [CloakResume](https://github.com/cloakyard/cloakresume/tree/94b77089510c80b85313a46fa8c1a40c2ac8bcac/src) | `94b7708` | 7 | 56 | Sample career and split outputs |
-| [CloakIMG](https://github.com/cloakyard/cloakimg/tree/090bd9795bec8a105dace86c1f040c7478296512/src) | `090bd97` | 8 | 68 | Loupe, manual saturation and print copies |
-| [CloakDrop](https://github.com/cloakyard/cloakdrop/tree/dbd2c4cd99c15149d3c9c6d84415de55738367c0/apps/site/src) | `dbd2c4c` | 11 | 90 | Align the receipt and finish the check |
-| [CloakRoll](https://github.com/cloakyard/cloakroll/tree/c2c2448d86ac02f8852d2c0bdf56b47691896cad/apps/site/src) | `c2c2448` | 13 | 110 | File the still and motion originals |
-| [CloakTools](https://github.com/cloakyard/cloaktools/tree/7dd9d7bc6d650bf1bee9878b784aa8aa7709ce1c/apps/site/src) | `7dd9d7b` | 13 | 96 | Resolve each sample action locally |
+| Landing route                                                                                                     | Revision  | Reveal blocks | Positions sampled | Current behaviour to preserve                                 |
+| ----------------------------------------------------------------------------------------------------------------- | --------- | ------------: | ----------------: | ------------------------------------------------------------- |
+| [Cloakyard](https://github.com/cloakyard/cloakyard/tree/5e11b15243e332696faa7cc5f0e900ab2bea05da/src)             | `5e11b15` |            11 |               136 | Moving marks, directory ink, KERR, folio and closing assembly |
+| [CloakPDF](https://github.com/cloakyard/cloakpdf/tree/cc0fbca6b1346ef9d134461e4029c37670f44165/src)               | `cc0fbca` |             4 |                56 | Binding, signature, answer and filing                         |
+| [CloakResume](https://github.com/cloakyard/cloakresume/tree/94b77089510c80b85313a46fa8c1a40c2ac8bcac/src)         | `94b7708` |             7 |                56 | Sample career and split outputs                               |
+| [CloakIMG](https://github.com/cloakyard/cloakimg/tree/090bd9795bec8a105dace86c1f040c7478296512/src)               | `090bd97` |             8 |                68 | Loupe, manual saturation and print copies                     |
+| [CloakDrop](https://github.com/cloakyard/cloakdrop/tree/dbd2c4cd99c15149d3c9c6d84415de55738367c0/apps/site/src)   | `dbd2c4c` |            11 |                90 | Align the receipt and finish the check                        |
+| [CloakRoll](https://github.com/cloakyard/cloakroll/tree/c2c2448d86ac02f8852d2c0bdf56b47691896cad/apps/site/src)   | `c2c2448` |            13 |               110 | File the still and motion originals                           |
+| [CloakTools](https://github.com/cloakyard/cloaktools/tree/7dd9d7bc6d650bf1bee9878b784aa8aa7709ce1c/apps/site/src) | `7dd9d7b` |            13 |                96 | Resolve each sample action locally                            |
 
 **Current pages.** In Chromium, exercise 390×844 and 820×1112 with
 emulated touch, then 1280×800 and 1440×900 with a pointer. Repeat in
@@ -741,12 +822,12 @@ field for both a column width and a cell value. Measurements include
 the focus stroke. The gap starts at the bottom of the caption line
 box and ends at the visible top edge of the field.
 
-| Window | Input | Field face | Target height | Caption gap |
-| --- | --- | ---: | ---: | ---: |
-| 320×320 and 536×320 | Touch | 36px | 44px | 8px |
-| 390×844 | Touch | 38px | 44px | 8px |
-| 820×1180 | Touch | 40px | 44px | 8px |
-| 1366×900 and 1600×1000 | Pointer | 40px | 40px | 8px |
+| Window                 | Input   | Field face | Target height | Caption gap |
+| ---------------------- | ------- | ---------: | ------------: | ----------: |
+| 320×320 and 536×320    | Touch   |       36px |          44px |         8px |
+| 390×844                | Touch   |       38px |          44px |         8px |
+| 820×1180               | Touch   |       40px |          44px |         8px |
+| 1366×900 and 1600×1000 | Pointer |       40px |          40px |         8px |
 
 The table’s plain heading now has the same padding above and beside
 it. Copy fallback associates the instruction with the visible text
@@ -790,12 +871,12 @@ gutter to place each face and derive the exposed corner. Close leads,
 the first title line sits level with the symbols and the body supplies
 the centre line. Compact Adjust puts Reset beside Preview.
 
-| Window | Surface | Face inset | Centre from top | Body alignment |
-| --- | --- | ---: | ---: | --- |
-| 390×844 | Adjust | 16px | 32px | Both ends of the tab strip |
-| 390×844 | Export | 20px | 36px | Thumbnail |
-| 536×320 | Export with a 44px left safe area | 50px left, 16px top | 32px | Thumbnail with the full target clear of the cutout |
-| 820×1180 and 1280×800 | Export | 24px | 40px | Outer edge of the preview column |
+| Window                | Surface                           |          Face inset | Centre from top | Body alignment                                     |
+| --------------------- | --------------------------------- | ------------------: | --------------: | -------------------------------------------------- |
+| 390×844               | Adjust                            |                16px |            32px | Both ends of the tab strip                         |
+| 390×844               | Export                            |                20px |            36px | Thumbnail                                          |
+| 536×320               | Export with a 44px left safe area | 50px left, 16px top |            32px | Thumbnail with the full target clear of the cutout |
+| 820×1180 and 1280×800 | Export                            |                24px |            40px | Outer edge of the preview column                   |
 
 The comparison uses the same 390×844 browser at 2× density. At normal
 text, Adjust grew from 298 to 300px. In the 536×320 safe area test,
@@ -926,12 +1007,12 @@ reference, first in the outer 4px and then across the centre. The unit is
 one level out of 255. These figures describe tools at 180×52 CSS pixels
 and 2× scale. The larger panel uses a separate diffusion rule.
 
-| Input | Light lens | Dark lens | Light CSS | Dark CSS |
-| --- | ---: | ---: | ---: | ---: |
+| Input         |  Light lens |   Dark lens |    Light CSS |     Dark CSS |
+| ------------- | ----------: | ----------: | -----------: | -----------: |
 | Curved stripe | 3.55 / 1.44 | 6.02 / 1.53 | 14.16 / 2.32 | 17.17 / 2.43 |
-| Sharp split | 3.36 / 0.98 | 6.62 / 2.00 | 9.71 / 1.11 | 12.97 / 2.29 |
-| Neutral grey | 5.30 / 2.01 | 5.80 / 1.28 | 9.20 / 2.79 | 9.01 / 1.15 |
-| Lake | 3.82 / 1.47 | 5.45 / 1.41 | 13.26 / 2.85 | 12.25 / 2.33 |
+| Sharp split   | 3.36 / 0.98 | 6.62 / 2.00 |  9.71 / 1.11 | 12.97 / 2.29 |
+| Neutral grey  | 5.30 / 2.01 | 5.80 / 1.28 |  9.20 / 2.79 |  9.01 / 1.15 |
+| Lake          | 3.82 / 1.47 | 5.45 / 1.41 | 13.26 / 2.85 | 12.25 / 2.33 |
 
 The [label check](evidence/air-glass/motion/verify-material.mjs) samples
 up to 16×12 pixels beneath each of 18 labels on ten scenes, then samples
@@ -1184,12 +1265,12 @@ the [previous controls](https://github.com/cloakyard/cloakyard/tree/1ea1e10bf8c3
 The colour split remained sharp and texture was visible right under the
 labels. The revised controls use a single CSS backing in these engines.
 
-| Engine and appearance       | Rim before | Rim now | Centre before | Centre now |
-| --------------------------- | ---------: | ------: | ------------: | ---------: |
-| Firefox ESR 153.5.1 light   |      45.71 |   10.99 |         19.64 |       1.60 |
-| Firefox ESR 153.5.1 dark    |      25.34 |   13.32 |          6.74 |       1.81 |
-| WebKitGTK 2.52.6 light      |      45.33 |   11.97 |         19.86 |       1.55 |
-| WebKitGTK 2.52.6 dark       |      24.76 |   14.62 |          6.74 |       2.16 |
+| Engine and appearance     | Rim before | Rim now | Centre before | Centre now |
+| ------------------------- | ---------: | ------: | ------------: | ---------: |
+| Firefox ESR 153.5.1 light |      45.71 |   10.99 |         19.64 |       1.60 |
+| Firefox ESR 153.5.1 dark  |      25.34 |   13.32 |          6.74 |       1.81 |
+| WebKitGTK 2.52.6 light    |      45.33 |   11.97 |         19.86 |       1.55 |
+| WebKitGTK 2.52.6 dark     |      24.76 |   14.62 |          6.74 |       2.16 |
 
 Values are the mean absolute differences from the reference in 8-bit RGB
 levels. Measure the first 4 CSS px separately from the remaining interior.
@@ -1231,11 +1312,11 @@ grey and lake at 2× in Chromium 156. The [previous study](https://github.com/cl
 used the same inputs and positions.
 
 | Mean absolute difference from the reference, 0–255 | Previous | Refined |
-| ------------------------------------------------- | -------: | ------: |
-| Light rim                                         |    21.04 |    4.52 |
-| Light centre                                      |    19.04 |    0.95 |
-| Dark rim                                          |    23.71 |    6.46 |
-| Dark centre                                       |     5.67 |    1.43 |
+| -------------------------------------------------- | -------: | ------: |
+| Light rim                                          |    21.04 |    4.52 |
+| Light centre                                       |    19.04 |    0.95 |
+| Dark rim                                           |    23.71 |    6.46 |
+| Dark centre                                        |     5.67 |    1.43 |
 
 Average the absolute differences across RGB channels and pixel centres
 inside the CSS capsule. The first 4 CSS px form the rim. The remaining
@@ -1246,8 +1327,7 @@ fixture tolerances. They do not measure perceived quality or frame time.
 
 To catch detail loss in a narrow area, sample red 0.75 CSS px either
 side of the teal and cream split. The difference was 36 levels in light
-and 17 in dark on the reference. The previous browser finish gave 15 and
-12. The revised finish gave 34 and 17. The check allows a difference of
+and 17 in dark on the reference. The previous browser finish gave 15 and 12. The revised finish gave 34 and 17. The check allows a difference of
 five levels from the reference in either theme.
 
 Switching the original page to dark matched a fresh dark capture exactly.
@@ -1403,9 +1483,9 @@ finish reached 2.86:1 over white at 390 × 844 even though it passed
 at rest. The new side treatment keeps this band above 4.5:1.
 
 | Minimum contrast at 2× | 320 × 568 | 375 × 812 | 390 × 844 | 820 × 1180 |
-| --- | ---: | ---: | ---: | ---: |
-| Light | 5.12:1 | 5.12:1 | 5.12:1 | 5.12:1 |
-| Dark | 5.36:1 | 5.36:1 | 5.36:1 | 5.36:1 |
+| ---------------------- | --------: | --------: | --------: | ---------: |
+| Light                  |    5.12:1 |    5.12:1 |    5.12:1 |     5.12:1 |
+| Dark                   |    5.36:1 |    5.36:1 |    5.36:1 |     5.36:1 |
 
 Also checked fresh taps and clicks on both sides of the midpoint, with
 left-to-right and right-to-left layout and a disabled neighbour. Reviewed
@@ -1448,9 +1528,9 @@ in the red channel in the first 12px shows the cream reaching the blue
 edge. Over the central 28px, compare all three colour channels.
 
 | Measured change in 8-bit levels | Light 1× | Light 2× | Dark 1× | Dark 2× |
-| --- | ---: | ---: | ---: | ---: |
-| Left edge, maximum red increase | 139 | 164 | 125 | 152 |
-| Centre, maximum absolute change | 0 | 0 | 0 | 0 |
+| ------------------------------- | -------: | -------: | ------: | ------: |
+| Left edge, maximum red increase |      139 |      164 |     125 |     152 |
+| Centre, maximum absolute change |        0 |        0 |       0 |       0 |
 
 At 320 × 568 and 2×, the 36px preset face kept its 44px target. At 150%
 text the wrapped strip took the 24px panel corner. At 200% the three-row
@@ -1486,12 +1566,12 @@ plates below still use `100ba76`. The film uses the same Chromium touch
 paths on review 28 and the refined example. Rings show contact. Frames
 are sampled and assembled at 24 fps, with pauses for inspection.
 
-| Gesture in the packed editor | Review 28 | Review 29 |
-| --- | --- | --- |
-| Move Vivid 45px towards Warm | The face stays put and the other slot shades in | The face follows 45px. The marker stays with Vivid until release. |
-| Touch Exposure 9px right of centre | 0.2 EV on contact | 0.0 EV on contact and after returning to the grab point |
-| Tap Preview initially off with 5px of movement on the label | Remains off | Turns on once |
-| Flick horizontally, then immediately tap Adjust | Zero of eight clicks | Eight of eight clicks |
+| Gesture in the packed editor                                | Review 28                                       | Review 29                                                         |
+| ----------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------- |
+| Move Vivid 45px towards Warm                                | The face stays put and the other slot shades in | The face follows 45px. The marker stays with Vivid until release. |
+| Touch Exposure 9px right of centre                          | 0.2 EV on contact                               | 0.0 EV on contact and after returning to the grab point           |
+| Tap Preview initially off with 5px of movement on the label | Remains off                                     | Turns on once                                                     |
+| Flick horizontally, then immediately tap Adjust             | Zero of eight clicks                            | Eight of eight clicks                                             |
 
 The last probe used a 320 × 568 dark window, four immediate taps and
 four 80ms taps. Both builds received all eight down and up pairs. The

@@ -63,8 +63,14 @@ export async function verifyHints(open) {
   await checkHover(open);
   let count = 0;
   const sizes = [
-    [320, 568], [390, 844], [640, 320], [740, 360],
-    [820, 1180], [1024, 768], [1366, 900], [1600, 960],
+    [320, 568],
+    [390, 844],
+    [640, 320],
+    [740, 360],
+    [820, 1180],
+    [1024, 768],
+    [1366, 900],
+    [1600, 960],
   ];
   for (const theme of ["light", "dark"]) {
     const p = await open(390, 844, theme, { hasTouch: true });
@@ -125,5 +131,9 @@ export async function verifyHints(open) {
     );
     await p.close();
   }
-  console.log("Verified", count, "hint layouts, hover timing, travel, menu focus and edit history.");
+  console.log(
+    "Verified",
+    count,
+    "hint layouts, hover timing, travel, menu focus and edit history.",
+  );
 }

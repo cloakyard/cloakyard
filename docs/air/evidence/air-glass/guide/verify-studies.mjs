@@ -62,7 +62,12 @@ function interrupt() {
 async function checkRecovery(p) {
   await p.evaluate(() => (document.documentElement.style.fontSize = "200%"));
   const frame = p.frameLocator("#demo iframe");
-  for (const [width, height] of [[740, 360], [640, 320], [320, 568], [390, 844]]) {
+  for (const [width, height] of [
+    [740, 360],
+    [640, 320],
+    [320, 568],
+    [390, 844],
+  ]) {
     await p.setViewportSize({ width, height });
     await p.locator("#extras button").nth(1).click();
     await frame.locator("dialog[open]").waitFor();
@@ -103,8 +108,15 @@ export async function verifyStudies(open) {
       await p.locator("#extras button").nth(1).click();
       await p.frameLocator("#demo iframe").locator("dialog[open]").waitFor();
       for (const [width, height] of [
-        [320, 320], [320, 568], [390, 844], [640, 320], [740, 360],
-        [820, 1180], [1024, 768], [1366, 900], [1600, 960],
+        [320, 320],
+        [320, 568],
+        [390, 844],
+        [640, 320],
+        [740, 360],
+        [820, 1180],
+        [1024, 768],
+        [1366, 900],
+        [1600, 960],
       ]) {
         await p.setViewportSize({ width, height });
         count += await p.evaluate(inspectBar);
@@ -133,15 +145,18 @@ export async function verifyStudies(open) {
   await p.emulateMedia({ reducedMotion: "reduce" });
   await p.waitForSelector("#demo iframe", { state: "detached" });
   // A late close event from an old session must not remove the new document.
-  assert.deepEqual(await p.evaluate(async () => {
-    const launch = document.querySelector("#launch");
-    launch.click();
-    document.querySelector("#return").click();
-    launch.click();
-    const frames = document.querySelectorAll("#demo iframe");
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    return [frames.length, frames[0] === document.querySelector("#demo iframe")];
-  }), [1, true]);
+  assert.deepEqual(
+    await p.evaluate(async () => {
+      const launch = document.querySelector("#launch");
+      launch.click();
+      document.querySelector("#return").click();
+      launch.click();
+      const frames = document.querySelectorAll("#demo iframe");
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return [frames.length, frames[0] === document.querySelector("#demo iframe")];
+    }),
+    [1, true],
+  );
   await p.keyboard.press("Escape");
   await p.waitForSelector("#launch:focus");
   await checkRecovery(p);

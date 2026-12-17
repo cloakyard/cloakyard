@@ -441,9 +441,12 @@ function launch(id, opener) {
   const iframe = document.createElement("iframe");
   // Only this example links to the public products. Open them separately
   // without an opener or referrer. Keep the study isolated from the guide.
-  iframe.setAttribute("sandbox", id === "landing"
-    ? "allow-scripts allow-popups allow-popups-to-escape-sandbox"
-    : "allow-scripts allow-downloads");
+  iframe.setAttribute(
+    "sandbox",
+    id === "landing"
+      ? "allow-scripts allow-popups allow-popups-to-escape-sandbox"
+      : "allow-scripts allow-downloads",
+  );
   iframe.title = work[id] + " study";
   // Where the panel already names the task, identify its artwork in the bar.
   $("#demo-title").textContent = artworkNames[id] ?? work[id];
@@ -462,9 +465,13 @@ function launch(id, opener) {
   const { signal } = events;
   // A file dropped on the study header must not replace the guide.
   for (const type of ["dragover", "drop"])
-    demo.addEventListener(type, (event) => {
-      if (event.dataTransfer.types.includes("Files")) event.preventDefault();
-    }, { signal });
+    demo.addEventListener(
+      type,
+      (event) => {
+        if (event.dataTransfer.types.includes("Files")) event.preventDefault();
+      },
+      { signal },
+    );
   // Keep the live document mounted and the guide inert until the last frame.
   // Clean up this frame synchronously so a quick reopen owns a fresh one.
   const motion = createPresenceMotion(demo, "fade", () => {

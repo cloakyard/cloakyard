@@ -1,8 +1,18 @@
 import assert from "node:assert/strict";
 
 const sizes = [
-  [320, 320], [320, 568], [390, 844], [536, 320], [640, 320], [667, 375],
-  [740, 360], [768, 1024], [820, 1180], [1024, 768], [1366, 900], [1600, 960],
+  [320, 320],
+  [320, 568],
+  [390, 844],
+  [536, 320],
+  [640, 320],
+  [667, 375],
+  [740, 360],
+  [768, 1024],
+  [820, 1180],
+  [1024, 768],
+  [1366, 900],
+  [1600, 960],
 ];
 
 async function launch(page) {
@@ -22,8 +32,12 @@ async function measure(root, { zoom, sampling }) {
     if (!ok) throw Error([innerWidth, innerHeight, zoom, what].join(" · "));
   }
   function inside(a, b) {
-    return a.left >= b.left - 1 && a.right <= b.right + 1 &&
-      a.top >= b.top - 1 && a.bottom <= b.bottom + 1;
+    return (
+      a.left >= b.left - 1 &&
+      a.right <= b.right + 1 &&
+      a.top >= b.top - 1 &&
+      a.bottom <= b.bottom + 1
+    );
   }
   check(root.scrollWidth <= innerWidth && root.scrollHeight <= innerHeight + 1, "page fit");
   check(!window.resizeWarning, "stable resize");
@@ -155,17 +169,23 @@ async function samplePixels(open) {
   await el("#opacity").press("ArrowLeft");
   await button.tap();
   const pixels = el("#pixels");
-  const reference = (point) => pixels.evaluate((canvas, [x, y]) => {
-    const copy = document.createElement("canvas");
-    const image = document.querySelector(".art");
-    copy.width = image.naturalWidth;
-    copy.height = image.naturalHeight;
-    const ctx = copy.getContext("2d");
-    ctx.drawImage(image, 0, 0);
-    if (canvas.width !== copy.width || canvas.height !== copy.height) throw Error("source scale");
-    const rgb = ctx.getImageData(x, y, 1, 1).data;
-    return "#" + [...rgb.slice(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join("").toUpperCase();
-  }, point);
+  const reference = (point) =>
+    pixels.evaluate((canvas, [x, y]) => {
+      const copy = document.createElement("canvas");
+      const image = document.querySelector(".art");
+      copy.width = image.naturalWidth;
+      copy.height = image.naturalHeight;
+      const ctx = copy.getContext("2d");
+      ctx.drawImage(image, 0, 0);
+      if (canvas.width !== copy.width || canvas.height !== copy.height) throw Error("source scale");
+      const rgb = ctx.getImageData(x, y, 1, 1).data;
+      return (
+        "#" +
+        Array.from(rgb.slice(0, 3), (n) => n.toString(16).padStart(2, "0"))
+          .join("")
+          .toUpperCase()
+      );
+    }, point);
   await pixels.waitFor();
   assert.equal(await read(), await reference([900, 600]));
   await page.keyboard.press("Shift+ArrowUp");
@@ -195,8 +215,16 @@ async function samplePixels(open) {
   const image = await pixels.boundingBox();
   await page.mouse.move(image.x + 12, image.y + 12);
   await page.mouse.down();
-  for (const [dx, dy] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
-    await page.mouse.move(image.x + (dx ? image.width + 4 : -4), image.y + (dy ? image.height + 4 : -4));
+  for (const [dx, dy] of [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+  ]) {
+    await page.mouse.move(
+      image.x + (dx ? image.width + 4 : -4),
+      image.y + (dy ? image.height + 4 : -4),
+    );
     assert.equal(await read(), await reference([1799 * dx, 1199 * dy]));
     await frame.locator("html").evaluate(measure, { zoom: 100, sampling: true });
   }
@@ -214,5 +242,9 @@ export async function verifyColour(open) {
   await controls(open);
   await samplePixels(open);
   for (const theme of ["light", "dark"]) await layouts(open, theme);
-  console.log("Verified", sizes.length * 8, "colour layouts, source pixels, draft, opacity and history.");
+  console.log(
+    "Verified",
+    sizes.length * 8,
+    "colour layouts, source pixels, draft, opacity and history.",
+  );
 }

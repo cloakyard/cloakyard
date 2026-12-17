@@ -2,7 +2,7 @@
 
 [Web direction](glass-web.md) · [Control proportions](glass-proportions.md) · [Motion by component](glass-motion.md#component-review) · [Material study](glass-rendering.md) · [Air matrix](COMPONENTS.md)
 
-This is a design review against Air 1.11.4. The [shared treatments](glass-web.md#one-language-across-the-interface)
+The original inventory uses Air 1.11.4. See [Air 1.12.0 checks](../../docs/air/validation.md#air-glass-web-controls) for the updated builds. The [shared treatments](glass-web.md#one-language-across-the-interface)
 apply to a control wherever it appears. Start by checking the control on a
 plain background with transparency off. If the button loses its curved face,
 a field looks raised or every item in a rail has its own outline, revise it
@@ -23,33 +23,33 @@ demonstrate input handling, cancellation and return focus.
 
 Every family has three illustrations. **Try** opens a working example
 of a related interaction. For example, the Table study lets you edit
-text in a cell while the illustration shows a filename. An **Illustration**
-row has no dedicated study. Use its last column to check the real product.
+text in a cell while the illustration shows a filename. All 21 families have a working example.
+Use the last column to check the real product.
 The separate Glass study compares material and refraction across families.
 
-| Guide name | Study | What to try |
-| --- | --- | --- |
-| Buttons & icons | Export recovery | Retry a failed export and stop it before completion. |
-| Text fields | Table | Edit a pier name, cancel, then edit again and apply. Check multiline editing in the product. |
-| Select | Editor | Open Export and explore Format. Escape keeps the previous choice. |
-| Checkboxes & radios | Image review | Toggle All checks and change the radio choice independently. |
-| Segmented choices | Editor | Drag between presets, then switch between Light and Color in Adjust. |
-| Switch | Editor | Drag Preview across the midpoint and back. Check save failures in the product. |
-| Sliders & numbers | Editor | Enter an invalid Exposure value and restore the last valid setting. |
-| Navigation & tools | Editor | Move between the preset dock and Adjust. Check overflow navigation in the product. |
-| Dialogs & sheets | Editor | Resize Export with Format open. Check destructive confirmation in the product. |
-| Menus & hints | Layers | Focus More, dismiss its hint, then open and dismiss the menu. |
-| Notices & progress | Export recovery | Retry or stop the sample export. For counted progress, use Image review. |
-| Lists & layers | Layers | Reorder, hide and remove a layer. Undo the removal and check its position. |
-| File intake | File intake | Drop a PDF, then a photo. Check the name, size and preview. Test queues and batch cancellation in the product. |
-| Rich writing | Illustration | Cancel a link edit and check the text selection and undo history. |
-| Drawing & signatures | Illustration | Undo Clear and compare the exported strokes and transparency. |
-| Colour & levels | Colour picker | Sample the image, change opacity, then type a partial hex value. Check the last valid swatch and Undo. Test curves and levels in the product. |
-| Canvas & document | Editor | Compare the image with Preview off and on. Check zoom anchors and handles in the product. |
-| Search & libraries | Illustration | Clear an empty search while an earlier request is still pending. |
-| Privacy & recovery | Illustration | Decline the download and check that local editing stays available. |
-| Install & updates | Illustration | Defer an update with unsaved work and reopen the installed app. |
-| Reading & links | Landing page | Jump to Mac apps. Expand a principle and collapse it from inside. Check focus and reading position. |
+| Guide name           | Study            | What to try                                                                                                                                   |
+| -------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Buttons & icons      | Export recovery  | Retry a failed export and stop it before completion.                                                                                          |
+| Text fields          | Table            | Edit a pier name, cancel, then edit again and apply. Check multiline editing in the product.                                                  |
+| Select               | Editor           | Open Export and explore Format. Escape keeps the previous choice.                                                                             |
+| Checkboxes & radios  | Image review     | Toggle All checks and change the radio choice independently.                                                                                  |
+| Segmented choices    | Editor           | Drag between presets, then switch between Light and Color in Adjust.                                                                          |
+| Switch               | Editor           | Drag Preview across the midpoint and back. Check save failures in the product.                                                                |
+| Sliders & numbers    | Editor           | Enter an invalid Exposure value and restore the last valid setting.                                                                           |
+| Navigation & tools   | Editor           | Move between the preset dock and Adjust. Check overflow navigation in the product.                                                            |
+| Dialogs & sheets     | Editor           | Resize Export with Format open. Check destructive confirmation in the product.                                                                |
+| Menus & hints        | Layers           | Focus More, dismiss its hint, then open and dismiss the menu.                                                                                 |
+| Notices & progress   | Export recovery  | Retry or stop the sample export. For counted progress, use Image review.                                                                      |
+| Lists & layers       | Layers           | Reorder, hide and remove a layer. Undo the removal and check its position.                                                                    |
+| File intake          | File intake      | Drop a PDF, then a photo. Check the name, size and preview. Test queues and batch cancellation in the product.                                |
+| Rich writing         | Link editor      | Cancel a link edit and check the text selection and undo history.                                                                             |
+| Drawing & signatures | Signature pad    | Undo Clear and compare the exported strokes and transparency.                                                                                 |
+| Colour & levels      | Colour picker    | Sample the image, change opacity, then type a partial hex value. Check the last valid swatch and Undo. Test curves and levels in the product. |
+| Canvas & document    | Editor           | Compare the image with Preview off and on. Check zoom anchors and handles in the product.                                                     |
+| Search & libraries   | Template library | Clear an empty search while an earlier request is still pending.                                                                              |
+| Privacy & recovery   | Local editing    | Decline the simulated download and check that local editing stays available.                                                                  |
+| Install & updates    | App update       | Defer the simulated update with unsaved work, then save and reopen the document.                                                              |
+| Reading & links      | Landing page     | Jump to Mac apps. Expand a principle and collapse it from inside. Check focus and reading position.                                           |
 
 ### Check the same control in different places
 
@@ -154,7 +154,7 @@ in that example. A button inside a dialog still uses Action. Repeat each
 with motion reduced. Use the [layer map](glass-layers.md#component-ownership)
 to check what can overlap each family and which surface receives input.
 The [layer audit](glass-layer-audit.md#component-evidence) pairs observations
-with open checks. The checks below describe what to verify after approval.
+with open checks. The checks below describe what to verify in each product.
 
 | Family                           | Air contract                                             | Text roles                    | What to compare                                                                                                                                                                                                               |
 | -------------------------------- | -------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -551,7 +551,7 @@ row and clearance between the presets and inspector.
 These cases vary the root size and selected labels in the isolated study.
 They do not exercise browser zoom or a complete translated product.
 
-After approval, check product controls in Chromium and WebKit.
+Before release, check product controls in Chromium and WebKit.
 Test 200% text and 200% zoom separately.
 Check accents and joining scripts, right-to-left control order, selection,
 composition, caret position and suffix alignment. Repeat with user text

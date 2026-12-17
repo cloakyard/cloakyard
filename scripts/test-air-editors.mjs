@@ -194,6 +194,7 @@ try {
             ]),
           );
           return {
+            glass: document.documentElement.hasAttribute("data-air-glass"),
             coarse: matchMedia("(pointer: coarse)").matches,
             tokens,
             shell: val(document.querySelector(sel.shell)),
@@ -211,7 +212,7 @@ try {
         assert.equal(metrics.header.rect.height, 64, `${app} header height at default text size`);
         assert.equal(metrics.field.length > 0, true, `${app} control missing`);
         const control = metrics.field[0];
-        assert.equal(control.radius, "10px", `${app} field radius`);
+        assert.equal(control.radius, metrics.glass ? "14px" : "10px", `${app} field radius`);
         assert.equal(control.borderWidth, "1px", `${app} field contour`);
         assert.equal(control.shadow, "none", `${app} field shadow`);
         assert.equal(
@@ -290,6 +291,30 @@ try {
         rows.at(-1).componentStates = await compareControlStates(p, modalControls);
         const box = await dismiss.boundingBox();
         assert(box && box.width >= 44 && box.height >= 44, `${app} dismiss target`);
+        if (metrics.glass) {
+          const corner = await dismiss.evaluate((button) => {
+            const panel = button.closest(".air-modal, .cloak-dialog, .pdf-dialog");
+            const icon = button.querySelector("svg");
+            const style = getComputedStyle(panel);
+            return {
+              top: style.borderTopLeftRadius,
+              bottom: style.borderBottomLeftRadius,
+              face: getComputedStyle(button).backgroundImage.includes("radial-gradient"),
+              icon: getComputedStyle(icon).width,
+            };
+          });
+          const radius = width < 768 || height < 500 ? "24px" : "26px";
+          assert.deepEqual(
+            corner,
+            {
+              top: radius,
+              bottom: width <= 640 ? "0px" : radius,
+              face: true,
+              icon: "20px",
+            },
+            `${app} dialog and Close`,
+          );
+        }
         await dismiss.click();
         await p.getByRole("dialog").waitFor({ state: "hidden" });
         assert(await field.isVisible(), `${app} workspace lost after closing dialog`);

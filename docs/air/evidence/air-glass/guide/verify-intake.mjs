@@ -2,8 +2,18 @@ import assert from "node:assert/strict";
 
 // Check the actual sandbox, including the space used by the guide bar.
 const sizes = [
-  [320, 320], [320, 568], [390, 844], [536, 320], [640, 320], [740, 360],
-  [820, 1180], [960, 768], [961, 768], [1024, 768], [1366, 900], [1600, 960],
+  [320, 320],
+  [320, 568],
+  [390, 844],
+  [536, 320],
+  [640, 320],
+  [740, 360],
+  [820, 1180],
+  [960, 768],
+  [961, 768],
+  [1024, 768],
+  [1366, 900],
+  [1600, 960],
 ];
 
 function checkLayout(body, { zoom, error }) {
@@ -69,13 +79,17 @@ async function checkReplacement(open) {
   const headerDrop = await p.locator("#demo-title").evaluate((title) => {
     const dataTransfer = new DataTransfer();
     dataTransfer.items.add(new File(["a"], "missed.pdf"));
-    return title.dispatchEvent(new DragEvent("drop", { dataTransfer, bubbles: true, cancelable: true }));
+    return title.dispatchEvent(
+      new DragEvent("drop", { dataTransfer, bubbles: true, cancelable: true }),
+    );
   });
   assert.equal(headerDrop, false, "Dropping on the bar must not navigate away");
   const focused = (id) => el(id).evaluate((node) => node === document.activeElement);
-  const identity = () => el("source").evaluate((node) => [
-    node.innerText, document.querySelector("#photo").src.slice(-64),
-  ]);
+  const identity = () =>
+    el("source").evaluate((node) => [
+      node.innerText,
+      document.querySelector("#photo").src.slice(-64),
+    ]);
   const sample = await identity();
   const png = await el("photo").evaluate(() => {
     const canvas = document.createElement("canvas");
@@ -120,9 +134,10 @@ async function checkReplacement(open) {
     const transfer = new DataTransfer();
     transfer.items.add(new File(["a"], "a"));
     transfer.items.add(new File(["b"], "b"));
-    const fire = (node, type) => node.dispatchEvent(
-      new DragEvent(type, { dataTransfer: transfer, bubbles: true, cancelable: true }),
-    );
+    const fire = (node, type) =>
+      node.dispatchEvent(
+        new DragEvent(type, { dataTransfer: transfer, bubbles: true, cancelable: true }),
+      );
     fire(target, "dragenter");
     fire(target.firstElementChild, "dragenter");
     fire(target, "dragleave");
@@ -151,7 +166,10 @@ async function checkReplacement(open) {
     });
     await input.setInputFiles(valid);
     assert.equal(await el("browse").getAttribute("aria-busy"), "true");
-    assert.deepEqual(await el("read").evaluate((bar) => [bar.value, bar.max]), [7, valid.buffer.length]);
+    assert.deepEqual(await el("read").evaluate((bar) => [bar.value, bar.max]), [
+      7,
+      valid.buffer.length,
+    ]);
     await el("stop").focus();
     if (escape) await p.keyboard.press("Escape");
     else await el("stop").tap();
@@ -221,5 +239,9 @@ async function checkReplacement(open) {
 export async function verifyIntake(open) {
   for (const theme of ["light", "dark"]) await checkSizes(open, theme);
   await checkReplacement(open);
-  console.log("Verified", sizes.length * 8, "file layouts, rejection, cancellation and replacement.");
+  console.log(
+    "Verified",
+    sizes.length * 8,
+    "file layouts, rejection, cancellation and replacement.",
+  );
 }

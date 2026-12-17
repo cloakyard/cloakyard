@@ -173,7 +173,9 @@ function select(files) {
     if (!type) {
       const prefix = new Uint8Array(reader.result, 0, Math.min(4, source.size));
       return reject(
-        String.fromCharCode(...prefix) === "%PDF" ? "PDF isn’t supported." : "Unsupported file type.",
+        String.fromCharCode(...prefix) === "%PDF"
+          ? "PDF isn’t supported."
+          : "Unsupported file type.",
       );
     }
     // The file size says nothing about the work still needed to decode it.

@@ -122,12 +122,12 @@ CSS pixels for the painted geometry. Compare how each control changes
 through the gesture. Keep the [web sizes](glass-proportions.md#the-scale)
 and targets for the current layout.
 
-| Control | Glassloom simulator observation                                                                                                 | Air Glass decision                                                                                                                        |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Button  | The 118pt face reaches 134pt on touch. It stays at 118pt with Reduce Motion.                                                    | Keep the face still so adjacent actions never collide. Change its tone and shadow. Activate on one valid click.                           |
-| Picker  | The 75.3pt selection becomes a clear lens about 103pt wide in travel.                                                           | Let the glass clear and travel under the finger. Keep its width equal to one slot. The blue mark identifies the committed choice.         |
-| Slider  | Width goes from 35 to 55.7pt on contact, 58.7pt moving, then 55.7pt held.                                                       | A compact 20px thumb lifts to 24px, reaches 26px in travel and holds at 24px. Keep the rail visible through the lens.                     |
-| Switch  | The [switch study][turn] measures a 37pt resting core and a 58pt lifted rim. [Rust][switch-release] distinguishes tap and drag. | A tap anywhere on the row toggles once. Only a drag starting on the track previews a side. Choose by thumb centre on release.             |
+| Control | Glassloom simulator observation                                                                                                 | Air Glass decision                                                                                                                |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Button  | The 118pt face reaches 134pt on touch. It stays at 118pt with Reduce Motion.                                                    | Keep the face still so adjacent actions never collide. Change its tone and shadow. Activate on one valid click.                   |
+| Picker  | The 75.3pt selection becomes a clear lens about 103pt wide in travel.                                                           | Let the glass clear and travel under the finger. Keep its width equal to one slot. The blue mark identifies the committed choice. |
+| Slider  | Width goes from 35 to 55.7pt on contact, 58.7pt moving, then 55.7pt held.                                                       | A compact 20px thumb lifts to 24px, reaches 26px in travel and holds at 24px. Keep the rail visible through the lens.             |
+| Switch  | The [switch study][turn] measures a 37pt resting core and a 58pt lifted rim. [Rust][switch-release] distinguishes tap and drag. | A tap anywhere on the row toggles once. Only a drag starting on the track previews a side. Choose by thumb centre on release.     |
 
 Use the **actual pointer type** on hybrid devices. A mouse on a touch
 laptop keeps the pointer behaviour. Follow the first clear direction as in
@@ -336,7 +336,7 @@ label, outline and neighbouring controls still. Never queue a second effect.
 
 | Control            | What to watch                                                                                                                                                                                  | What interrupts it                                                                                                                     |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Preview switch     | On a tap or Space, change the image and accessible state immediately. Ease the thumb, rim and track tint together over 120ms. Keep the rim visible on the first frame.                         | Reverse from the visible position. During a drag, move the tint with the thumb and commit the value on release.                       |
+| Preview switch     | On a tap or Space, change the image and accessible state immediately. Ease the thumb, rim and track tint together over 120ms. Keep the rim visible on the first frame.                         | Reverse from the visible position. During a drag, move the tint with the thumb and commit the value on release.                        |
 | Reset              | Each changed, visible slider returns to its own default in 180ms. On a signed range the fill and thumb meet at zero. Commit numbers, units, accessible values and image together at the start. | A new drag, focus or key press takes over immediately. Skip travel on resize, initial load and draft restoration.                      |
 | Format picker      | Fold the chevron vertically in its fixed box over 120ms as the popup opens or closes. Transfer focus at once.                                                                                  | Escape reverses the fold. Leave the chosen value and check in place while browsing. Keep native pickers native.                        |
 | Checkbox and radio | Show the selected fill and its mark together. A tick or dot can grow from 72% to full size in place over 120ms. Show the mixed dash at full size.                                              | Remove the old mark immediately, including when reversing with the keyboard. Keep one radio selected and leave its outer circle still. |
@@ -567,29 +567,29 @@ step independently of progress, errors and the running file count.
 Use each row with its [interaction and type checks](glass-coverage.md#component-checks).
 The table defines the intended behaviour. The examples below exercise a subset.
 
-| Component                        | Motion to review                                                                      | What stays stable                                  |
-| -------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Buttons / icon actions           | Press, leave, return and release. Darken a light face or brighten a dark one.         | Label, focus, size and action count.               |
-| Text / multiline fields          | Show input, composition, focus and correction immediately.                            | Caret, selection, suffix and scroll.               |
-| Select                           | Slide a highlight through a short list. Fold the chevron on open and close.           | Checked value while focus moves.                   |
-| Checkbox / radio                 | Settle the new tick or dot in place. Clear immediately. Keep the dash still.          | Boundary, label and row height.                    |
-| Segmented choices                | Slide one fixed-width face. With keyboard focus, land the mark immediately.           | Labels, slot widths and hit areas.                 |
-| Switch                           | Match the tint to the thumb on tap. Follow a drag. Restore a failed change.           | Track bounds, label and confirmed state on drag.   |
-| Slider / numeric entry           | Follow input directly. On Reset, return the fill and thumb together.                  | Zero tick, numeric baseline and undo boundary.     |
-| Navigation / tool rail           | Reveal the dock as a unit. Slide the equal-width highlight between peer tabs.         | Existing rail, document and selected tool.         |
-| Dialog / sheet                   | Reverse during entry, resize and close a nested layer.                                | Draft, focus ownership, scroll and safe insets.    |
-| Popover / context menu / tooltip | Reveal from the anchor. Hover hints wait 400ms. Keyboard hints appear immediately.    | Trigger and command order.                         |
-| Notices / toast / progress       | Reveal once. Ease confirmed increases. Correct a smaller count immediately.           | Real progress, recovery action and announcements.  |
-| Lists / layers / history         | Follow the hand. Make room during drag and settle on release. Reverse on Undo.       | Item identity, command positions and focus.        |
-| Upload / drop zone               | Show the drop target immediately. A confirmed completion may settle once.             | File identity, cancellation and truthful progress. |
-| Rich writing                     | Reveal the formatting popup at the selection.                                         | Text runs, caret, composition and line breaks.     |
-| Signature / drawing              | Follow the pen sample immediately. Use contact feedback on tools only.                | Stroke geometry, pressure and output.              |
-| Colour / curves / levels         | Follow the pointer through reversals. Update values together.                         | Sample coordinates and colour accuracy.            |
-| Canvas / document chrome         | Reveal just the controls. Keep pan and zoom attached to input.                        | Document aspect ratio, anchor and pixels.          |
-| Search / template / icon library | Show the picker once. Replace results directly as input changes.                      | Focus, query and active result.                    |
-| AI / privacy / recovery          | Reveal a disclosure or notice. Update real phase changes immediately.                 | Consent, retry and local work.                     |
-| PWA / install / update           | Reveal the available action once. Keep system prompts native.                         | Deferred choice and unsaved work.                  |
-| Landing / reading / footer       | Swing the selected mark from its upper rim. Rotate only the disclosure chevron. | Text, link targets and scroll restoration.         |
+| Component                        | Motion to review                                                                   | What stays stable                                  |
+| -------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Buttons / icon actions           | Press, leave, return and release. Darken a light face or brighten a dark one.      | Label, focus, size and action count.               |
+| Text / multiline fields          | Show input, composition, focus and correction immediately.                         | Caret, selection, suffix and scroll.               |
+| Select                           | Slide a highlight through a short list. Fold the chevron on open and close.        | Checked value while focus moves.                   |
+| Checkbox / radio                 | Settle the new tick or dot in place. Clear immediately. Keep the dash still.       | Boundary, label and row height.                    |
+| Segmented choices                | Slide one fixed-width face. With keyboard focus, land the mark immediately.        | Labels, slot widths and hit areas.                 |
+| Switch                           | Match the tint to the thumb on tap. Follow a drag. Restore a failed change.        | Track bounds, label and confirmed state on drag.   |
+| Slider / numeric entry           | Follow input directly. On Reset, return the fill and thumb together.               | Zero tick, numeric baseline and undo boundary.     |
+| Navigation / tool rail           | Reveal the dock as a unit. Slide the equal-width highlight between peer tabs.      | Existing rail, document and selected tool.         |
+| Dialog / sheet                   | Reverse during entry, resize and close a nested layer.                             | Draft, focus ownership, scroll and safe insets.    |
+| Popover / context menu / tooltip | Reveal from the anchor. Hover hints wait 400ms. Keyboard hints appear immediately. | Trigger and command order.                         |
+| Notices / toast / progress       | Reveal once. Ease confirmed increases. Correct a smaller count immediately.        | Real progress, recovery action and announcements.  |
+| Lists / layers / history         | Follow the hand. Make room during drag and settle on release. Reverse on Undo.     | Item identity, command positions and focus.        |
+| Upload / drop zone               | Show the drop target immediately. A confirmed completion may settle once.          | File identity, cancellation and truthful progress. |
+| Rich writing                     | Reveal the formatting popup at the selection.                                      | Text runs, caret, composition and line breaks.     |
+| Signature / drawing              | Follow the pen sample immediately. Use contact feedback on tools only.             | Stroke geometry, pressure and output.              |
+| Colour / curves / levels         | Follow the pointer through reversals. Update values together.                      | Sample coordinates and colour accuracy.            |
+| Canvas / document chrome         | Reveal just the controls. Keep pan and zoom attached to input.                     | Document aspect ratio, anchor and pixels.          |
+| Search / template / icon library | Show the picker once. Replace results directly as input changes.                   | Focus, query and active result.                    |
+| AI / privacy / recovery          | Reveal a disclosure or notice. Update real phase changes immediately.              | Consent, retry and local work.                     |
+| PWA / install / update           | Reveal the available action once. Keep system prompts native.                      | Deferred choice and unsaved work.                  |
+| Landing / reading / footer       | Swing the selected mark from its upper rim. Rotate only the disclosure chevron.    | Text, link targets and scroll restoration.         |
 
 ## Try the study
 

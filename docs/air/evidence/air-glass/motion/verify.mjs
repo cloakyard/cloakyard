@@ -924,7 +924,7 @@ try {
       const knob = box.querySelector(".knob");
       const result = ["press", "move", "hold"].map((phase) => {
         box.dataset.contact = phase;
-        getComputedStyle(knob, "::before").transform;
+        void getComputedStyle(knob, "::before").transform;
         for (const a of knob.getAnimations({ subtree: true })) a.finish();
         const style = getComputedStyle(knob, "::before");
         const matrix = new DOMMatrix(style.transform);

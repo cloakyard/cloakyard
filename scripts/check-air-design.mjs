@@ -71,6 +71,7 @@ else {
     "presence.d.mts",
     "presence.tsx",
     "visible-viewport.ts",
+    "dismiss.ts",
     "artwork.mjs",
     "artwork.d.mts",
     "landing-reveal.css",

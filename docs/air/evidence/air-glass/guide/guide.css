@@ -514,10 +514,14 @@ body:has(dialog[open]) {
 }
 #surface.intake {
   background: var(--air-surface);
-  box-shadow: inset 0 0 0 1px var(--air-line-control), var(--air-shadow-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--air-line-control),
+    var(--air-shadow-surface);
 }
 #stage[data-frame="1"] #surface.intake {
-  box-shadow: inset 0 0 0 2px var(--accent), var(--air-shadow-surface);
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    var(--air-shadow-surface);
   background: var(--air-accent-soft);
 }
 .intake-help {
@@ -870,7 +874,9 @@ footer span {
 }
 #return:active::before {
   background-color: color-mix(in srgb, var(--fill) 92%, light-dark(black, white));
-  box-shadow: var(--rim), 0 1px 2px var(--shadow);
+  box-shadow:
+    var(--rim),
+    0 1px 2px var(--shadow);
 }
 @media (height >= 500px) and (any-pointer: coarse), (height >= 500px) and (width < 768px) {
   .study-bar {

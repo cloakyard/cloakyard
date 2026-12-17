@@ -1,4 +1,4 @@
-/* Cloakyard Air 1.11.4 — portable family foundations and opt-in component shells.
+/* Cloakyard Air 1.12.0 — portable family foundations and opt-in component shells.
  * Source: cloakyard/design/air/air.css. Never override --air-* in product styles.
  * Document templates, image pixels and PDF content keep their own styles. */
 :root {
@@ -2804,5 +2804,179 @@ header.air-editor-header--compact {
     .air-motion-backdrop:not([data-air-motion="immediate"]) {
       opacity: 1;
     }
+  }
+}
+
+/* Air Glass. Surface treatment belongs to the UI and never to document output. */
+@media screen {
+  :root[data-air-glass] {
+    --air-glass-edge:
+      inset 0 1px 1px light-dark(#ffffffed, #ffffff47),
+      inset 0 -1px 1px light-dark(#18284213, #ffffff0f);
+    --air-glass-float:
+      0 2px 5px light-dark(#14213718, #0004), 0 12px 30px light-dark(#1421371c, #0003);
+    --air-glass-track: 48px;
+    --air-glass-thumb: 22px;
+    --air-glass-progress: 10px;
+    --air-glass-mark: 20px;
+    --air-glass-stroke: 3px;
+    --air-radius-dialog: 26px;
+  }
+  @media (width < 768px), (height < 500px) {
+    :root[data-air-glass] {
+      --air-glass-track: 44px;
+      --air-glass-thumb: 20px;
+      --air-glass-progress: 8px;
+      --air-glass-mark: 18px;
+      --air-glass-stroke: 2px;
+      --air-radius-dialog: 24px;
+    }
+  }
+  :where([data-air-glass]) :is(.air-button, .air-icon-button) {
+    border-radius: 999px;
+  }
+  :where([data-air-glass]) :is(.air-field, .air-field-group, .air-select-trigger) {
+    border-radius: 14px;
+  }
+  :where([data-air-glass]) .air-check[type="checkbox"] {
+    border-radius: 5px;
+  }
+  :where([data-air-glass]) :is(.air-popover, .air-menu, .air-select-popup) {
+    border-radius: 18px;
+  }
+  :where([data-air-glass]) .air-dismiss > svg {
+    inline-size: 20px;
+    block-size: 20px;
+    stroke-width: 2.2;
+  }
+  @media (max-width: 640px) {
+    :where([data-air-glass]) .air-modal {
+      border-radius: var(--air-radius-dialog) var(--air-radius-dialog) 0 0;
+    }
+  }
+  :where([data-air-glass]) .air-segments {
+    border-radius: 22px;
+  }
+  :where([data-air-glass]) .air-segments > :is(button, .air-segment) {
+    flex: 1 1 0;
+    border-radius: 18px;
+    min-inline-size: min(100%, 44px);
+  }
+  :where([data-air-glass])
+    .air-segments
+    > :is([aria-pressed="true"], [aria-selected="true"], .air-segment:has(input:checked))::after {
+    inset-inline-start: calc(50% - var(--air-glass-mark) / 2);
+    width: var(--air-glass-mark);
+    height: var(--air-glass-stroke);
+  }
+  :where([data-air-glass]) .air-file-progress {
+    block-size: var(--air-glass-progress);
+    border-radius: 999px;
+  }
+  :where([data-air-glass]) .air-switch {
+    width: var(--air-glass-track);
+    flex-basis: var(--air-glass-track);
+    border-radius: 999px;
+  }
+  :where([data-air-glass]) .air-switch::before {
+    inset: calc((44px - var(--air-glass-thumb)) / 2 - 3px) 0;
+    border-radius: 999px;
+  }
+  :where([data-air-glass]) .air-switch::after {
+    width: var(--air-glass-thumb);
+    height: var(--air-glass-thumb);
+    top: calc((44px - var(--air-glass-thumb)) / 2);
+    left: 3px;
+  }
+  :where([data-air-glass]) .air-switch:checked::after {
+    transform: translateX(calc(var(--air-glass-track) - var(--air-glass-thumb) - 6px));
+  }
+  :where([data-air-glass]) .air-switch:active:not(:disabled)::after {
+    scale: 1.12;
+  }
+  /* A nested confirmation retains the inert parent's input barrier. */
+  :where([data-air-glass])
+    .air-modal-viewport[inert]:has(~ .air-modal-viewport[data-air-layer="nested"])
+    > .air-presence-backdrop {
+    visibility: hidden;
+  }
+}
+@media screen and (forced-colors: none) {
+  :root[data-air-glass] {
+    --air-shadow-dialog: var(--air-glass-edge), var(--air-glass-float);
+  }
+  /* Keep the visible 32px circle centred within the 44px hit area. */
+  [data-air-glass] .air-dismiss.air-icon-button {
+    background: radial-gradient(
+      circle,
+      var(--air-surface-soft) 15px,
+      var(--air-line) 15.5px,
+      transparent 16.5px
+    );
+  }
+  [data-air-glass] .air-dismiss.air-icon-button:is(:hover, :active):not(:disabled) {
+    background: radial-gradient(circle, var(--air-line) 15.5px, transparent 16.5px);
+  }
+  :where([data-air-glass]) .air-switch::before {
+    background: var(--air-line-control);
+  }
+  :where([data-air-glass]) .air-switch::after {
+    background: #fff;
+    box-shadow:
+      0 1px 3px #08173b42,
+      inset 0 0 1px #09163050;
+  }
+  :where([data-air-glass]) .air-switch:checked::after {
+    background: var(--air-on-action);
+  }
+  :where([data-air-glass]) :is(.air-button, .air-icon-button):not(.air-button--quiet, :disabled),
+  :where([data-air-glass])
+    .air-segments
+    > :is([aria-pressed="true"], [aria-selected="true"], .air-segment:has(input:checked)) {
+    box-shadow:
+      var(--air-glass-edge),
+      0 2px 5px light-dark(#14213718, #0003);
+  }
+  :where([data-air-glass])
+    :is(.air-button, .air-icon-button):not(.air-button--quiet, :disabled):active {
+    box-shadow:
+      var(--air-glass-edge),
+      0 1px 2px light-dark(#14213729, #0004);
+  }
+  :where([data-air-glass]) :is(.air-menu, .air-popover, .air-select-popup, .air-modal) {
+    box-shadow: var(--air-glass-edge), var(--air-glass-float);
+  }
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+    :where([data-air-glass]:not([data-solid]))
+      :is(.air-menu, .air-popover, .air-select-popup):not(.air-modal *) {
+      background: color-mix(in srgb, var(--air-surface) 88%, transparent);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+    }
+  }
+}
+@media screen and (prefers-reduced-transparency: reduce) {
+  [data-air-glass] :is(.air-menu, .air-popover, .air-select-popup) {
+    background: var(--air-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :where([data-air-glass]) .air-switch::before {
+    transition: background-color var(--air-motion-press) var(--air-ease-out);
+  }
+  :where([data-air-glass]) .air-switch::after {
+    transition:
+      transform 180ms var(--air-ease-out),
+      scale var(--air-motion-press) var(--air-ease-out);
+  }
+  :where([data-air-glass]) .air-segments > :is(button, .air-segment) {
+    transition:
+      color var(--air-motion-press) var(--air-ease-out),
+      background-color 180ms var(--air-ease-out),
+      box-shadow 180ms var(--air-ease-out);
   }
 }

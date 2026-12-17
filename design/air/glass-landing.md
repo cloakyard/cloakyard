@@ -6,7 +6,7 @@
 
 **Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
 
-The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Keep [Air 1.11.4](contract.md#landing-pages) in production until adoption is approved.
+The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Follow the [shared landing rules](contract.md#landing-pages) for production changes.
 
 ## Product navigation
 
@@ -125,7 +125,7 @@ Use three layouts. A **directory** groups by platform. A **browser app** lets th
 
 ![Cloakyard changes from Explore the apps and Our approach to Web apps and Mac apps, with a glass link under the mobile.](../../docs/air/evidence/air-glass/landing/directory.webp)
 
-**Current.** Explore the apps starts at the browser group. A Mac visitor passes three unrelated entries. The caption and group description say macOS 27 even where the [app registry](../../src/data/tools.ts) specifies 26+. The six marks can already travel into the directory and back.
+**Current.** Explore the apps starts at the browser group. A Mac visitor passes three unrelated entries. The caption and listings use the [app registry](../../src/data/tools.ts). Drop requires macOS 26+ (RC 5), Roll requires 26+ (public beta) and Tools requires 27+ (public beta). All three require Apple silicon. The six marks can already travel into the directory and back.
 
 **Proposed.** Keep the two groups in reading order. Web apps and Mac apps jump to focusable headings. Preserve `#tools`, Curiosity, Our approach and the footer. Let the caption invite scrolling until someone taps a mark or uses the arrow keys. Then offer **Open** for the browser or **View** for a Mac product site. Keep the destination still and reserve the largest wrapped label. The shelf always carries the actual requirement, source and release state. Opening a product requires a separate activation.
 
@@ -136,7 +136,7 @@ Use three layouts. A **directory** groups by platform. A **browser app** lets th
 
 [![Six moments in the scroll, from the mobile through the directory to KERR, the folio and the finished family mark.](../../docs/air/evidence/air-glass/landing/story.webp)](../../docs/air/evidence/air-glass/landing/scroll.mp4)
 
-The [motion study](../../docs/air/evidence/air-glass/landing/build.mjs) runs the real [travel path](../../src/components/mobile/paper-transit.ts), [folio](../../src/components/Principles.tsx) and [closing sequence](../../src/components/GlassMark.tsx). It retains the current shelf nudge and principle buttons. The earlier [selection study](glass-web.md#finding-an-app) covers the reciprocal platform links, shared shelf link and disclosure focus. Keep those interaction checks when combining both studies. Resolve the release mismatch below before publishing product copy.
+The [motion study](../../docs/air/evidence/air-glass/landing/build.mjs) runs the real [travel path](../../src/components/mobile/paper-transit.ts), [folio](../../src/components/Principles.tsx) and [closing sequence](../../src/components/GlassMark.tsx). It retains the current shelf nudge and principle buttons. The earlier [selection study](glass-web.md#finding-an-app) covers the reciprocal platform links, shared shelf link and disclosure focus. Keep those interaction checks when combining both studies. Check these labels against the product release pages at each release.
 
 ## Browser apps
 
@@ -168,9 +168,9 @@ Each opening action goes to the release section. Keep the actual download as a s
 
 ### CloakDrop
 
-**Current.** PKG, ZIP and ISO arrive in the teal tray over 1,630ms. The queue shows transfer progress. The verification example matches a digest. The release block offers **RC 5**, while the directory currently groups Drop under **Beta**.
+**Current.** PKG, ZIP and ISO arrive in the teal tray over 1,630ms. The queue shows transfer progress. The verification example matches a digest. The release block and the directory offer **RC 5**.
 
-**Proposed.** Carry the ISO into verification. Let the receipt line up before the check appears. Keep both illustrative fragments and their disclosure readable after the first pass. The example cannot certify a real download. Keep resume limits, the release index, checksums, local signing and notarization status with the appropriate actions. Show Apple silicon and macOS 26+. Reconcile the directory label with the release owner before adoption.
+**Proposed.** Carry the ISO into verification. Let the receipt line up before the check appears. Keep both illustrative fragments and their disclosure readable after the first pass. The example cannot certify a real download. Keep resume limits, the release index, checksums, local signing and notarization status with the appropriate actions. Show Apple silicon and macOS 26+.
 
 ### CloakRoll
 

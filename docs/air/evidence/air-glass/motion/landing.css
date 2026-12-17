@@ -19,7 +19,8 @@
 .air-page-header {
   min-height: 72px;
 }
-.air-page :is(.air-page-brand, .air-page-nav a, .air-page-footer a, .air-page-footer p, .air-button) {
+.air-page
+  :is(.air-page-brand, .air-page-nav a, .air-page-footer a, .air-page-footer p, .air-button) {
   font-family: var(--system);
 }
 .air-page-header .air-page-mark {
@@ -109,7 +110,9 @@ summary::-webkit-details-marker {
 }
 .air-hero-actions a:active::before {
   background-color: color-mix(in srgb, var(--fill) 91%, var(--air-ink-secondary));
-  box-shadow: var(--rim), 0 1px 2px var(--shadow);
+  box-shadow:
+    var(--rim),
+    0 1px 2px var(--shadow);
 }
 .print {
   display: block;
@@ -152,9 +155,21 @@ summary::-webkit-details-marker {
   z-index: -1;
   mask-image: radial-gradient(ellipse 51% 50% at 50% 52%, black 60%, transparent);
   background:
-    radial-gradient(ellipse 50% 44% at 32% 49%, color-mix(in srgb, var(--air-light-cloakyard) 13%, transparent), transparent),
-    radial-gradient(ellipse 47% 41% at 65% 70%, color-mix(in srgb, var(--air-light-cloakdrop) 12%, transparent), transparent),
-    radial-gradient(ellipse 32% 31% at 72% 44%, color-mix(in srgb, var(--air-light-cloakimg) 7%, transparent), transparent);
+    radial-gradient(
+      ellipse 50% 44% at 32% 49%,
+      color-mix(in srgb, var(--air-light-cloakyard) 13%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 47% 41% at 65% 70%,
+      color-mix(in srgb, var(--air-light-cloakdrop) 12%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 32% 31% at 72% 44%,
+      color-mix(in srgb, var(--air-light-cloakimg) 7%, transparent),
+      transparent
+    );
   pointer-events: none;
 }
 .hangers {
@@ -176,10 +191,14 @@ summary::-webkit-details-marker {
   translate: -50% -50%;
   border-radius: 50%;
 }
-.hangers .print, .shelf .print, .seal .print {
+.hangers .print,
+.shelf .print,
+.seal .print {
   border-radius: 50%;
   transform-origin: 50% 0;
-  box-shadow: 0 1px 3px var(--shadow), 0 8px 18px light-dark(#192d5010, #0003);
+  box-shadow:
+    0 1px 3px var(--shadow),
+    0 8px 18px light-dark(#192d5010, #0003);
 }
 .hangers input {
   position: absolute;
@@ -198,7 +217,9 @@ summary::-webkit-details-marker {
   outline-offset: 3px;
 }
 .hangers label:has(:focus-visible) {
-  box-shadow: 0 0 0 7px var(--air-page), 0 0 0 9px var(--air-ink);
+  box-shadow:
+    0 0 0 7px var(--air-page),
+    0 0 0 9px var(--air-ink);
 }
 .caption.glass {
   align-items: stretch;
@@ -236,14 +257,16 @@ summary::-webkit-details-marker {
 .caption a[aria-hidden] {
   visibility: hidden;
 }
-#tools section, .spread {
+#tools section,
+.spread {
   padding-block: var(--space);
   border-top: 1px solid var(--air-line);
 }
 #tools section {
   padding-block: clamp(40px, 4.25vw, 64px);
 }
-#main h2, #invitation p {
+#main h2,
+#invitation p {
   font-size: clamp(1.75rem, 3vw, 2.75rem);
   line-height: 1.15;
   font-weight: 400;
@@ -306,14 +329,18 @@ summary::-webkit-details-marker {
   flex-direction: column;
   align-items: start;
 }
-.name, .byline, .more {
+.name,
+.byline,
+.more {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 4px 12px;
   width: 100%;
 }
-.name span, .byline, .directory .platform {
+.name span,
+.byline,
+.directory .platform {
   font-size: var(--air-text-label);
   line-height: 1.5;
   letter-spacing: 0;
@@ -325,21 +352,35 @@ summary::-webkit-details-marker {
 /* If a release label wraps, reserve the extra line for its neighbours too. */
 @supports (grid-template-rows: subgrid) {
   @container landing (width >= 41rem) {
-    .directory { row-gap: 0 }
+    .directory {
+      row-gap: 0;
+    }
     .directory article {
       grid-row: span 5;
       grid-template-rows: subgrid;
       gap: 0;
     }
-    .shelf { margin-bottom: 12px }
-    .directory article > div:last-child { display: contents }
-    .name { align-self: start }
+    .shelf {
+      margin-bottom: 12px;
+    }
+    .directory article > div:last-child {
+      display: contents;
+    }
+    .name {
+      align-self: start;
+    }
   }
 }
 @container landing (41rem <= width < 47rem) {
-  .directory { column-gap: 3% }
-  .name { column-gap: 6px }
-  #main .name h3 { font-size: 1.125rem }
+  .directory {
+    column-gap: 3%;
+  }
+  .name {
+    column-gap: 6px;
+  }
+  #main .name h3 {
+    font-size: 1.125rem;
+  }
 }
 #main h3 {
   font-size: 1.25rem;
@@ -347,7 +388,8 @@ summary::-webkit-details-marker {
   line-height: 1.3;
   letter-spacing: -0.025em;
 }
-#main :is(h3, .more, .byline, .spread) a, .more button {
+#main :is(h3, .more, .byline, .spread) a,
+.more button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -360,7 +402,8 @@ summary::-webkit-details-marker {
 #main h3 svg {
   color: var(--air-ink-secondary);
 }
-.directory p, .spread p {
+.directory p,
+.spread p {
   color: var(--air-ink-secondary);
   text-wrap: pretty;
 }
@@ -368,10 +411,12 @@ summary::-webkit-details-marker {
   margin-top: auto;
   padding-top: 20px;
 }
-.byline, .more {
+.byline,
+.more {
   justify-content: space-between;
 }
-.byline svg, .spread a svg {
+.byline svg,
+.spread a svg {
   width: 16px;
   height: 16px;
 }
@@ -382,11 +427,16 @@ summary::-webkit-details-marker {
   row-gap: 24px;
   align-items: center;
 }
-.spread a:not(h3 a), .more button {
+.spread a:not(h3 a),
+.more button {
   font-size: var(--air-text-body);
   font-weight: 500;
 }
-#main .more a, #main .more button, #main .byline a, #main #experiments p + a, #main #invitation a {
+#main .more a,
+#main .more button,
+#main .byline a,
+#main #experiments p + a,
+#main #invitation a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -394,7 +444,8 @@ summary::-webkit-details-marker {
 .more {
   margin-top: 8px;
 }
-#experiments p, #invitation p {
+#experiments p,
+#invitation p {
   max-width: 40ch;
   margin-bottom: 12px;
 }
@@ -406,7 +457,8 @@ summary::-webkit-details-marker {
   display: grid;
   place-items: center;
 }
-.orbit::before, .orbit::after {
+.orbit::before,
+.orbit::after {
   content: "";
   position: absolute;
   border-radius: 50%;
@@ -414,13 +466,27 @@ summary::-webkit-details-marker {
 .orbit::before {
   width: 54%;
   aspect-ratio: 1;
-  background: radial-gradient(circle at 45% 40%, #171820 20%, #070810 66%, #a64b24 70%, transparent 72%);
-  box-shadow: 0 0 2px #fff, 0 0 6px #ffca86, 0 0 18px #e8834280, 0 0 48px #ed8c2926;
+  background: radial-gradient(
+    circle at 45% 40%,
+    #171820 20%,
+    #070810 66%,
+    #a64b24 70%,
+    transparent 72%
+  );
+  box-shadow:
+    0 0 2px #fff,
+    0 0 6px #ffca86,
+    0 0 18px #e8834280,
+    0 0 48px #ed8c2926;
 }
 .orbit::after {
   width: 100%;
   height: 70%;
-  box-shadow: 0 0 2px 3px #fffbe4, 0 0 10px 6px #ffe3aa, 0 0 26px 7px #ff8538, inset 0 0 26px 7px #f99344;
+  box-shadow:
+    0 0 2px 3px #fffbe4,
+    0 0 10px 6px #ffe3aa,
+    0 0 26px 7px #ff8538,
+    inset 0 0 26px 7px #f99344;
   transform: rotate(-14deg) rotateX(76deg);
 }
 .folio {
@@ -469,7 +535,9 @@ summary::-webkit-details-marker {
 }
 @media (hover: hover) {
   .hangers label:hover .print {
-    box-shadow: 0 2px 4px var(--shadow), 0 12px 26px var(--shadow);
+    box-shadow:
+      0 2px 4px var(--shadow),
+      0 12px 26px var(--shadow);
   }
   #main :is(h3 a, .byline a, .more a, .more button, summary, .group-heading a):hover {
     color: var(--air-accent);
@@ -477,14 +545,20 @@ summary::-webkit-details-marker {
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   @supports (animation-timeline: view()) {
-    .orbit { view-timeline: --ring }
+    .orbit {
+      view-timeline: --ring;
+    }
     .orbit::after {
       animation: incline linear both;
       animation-timeline: --ring;
     }
     @keyframes incline {
-      from { transform: rotate(-14deg) rotateX(84deg) }
-      to { transform: rotate(-14deg) rotateX(68deg) }
+      from {
+        transform: rotate(-14deg) rotateX(84deg);
+      }
+      to {
+        transform: rotate(-14deg) rotateX(68deg);
+      }
     }
   }
   .hangers .print {
@@ -497,10 +571,18 @@ summary::-webkit-details-marker {
     transition: rotate var(--air-motion-popover) var(--air-ease-out);
   }
   @keyframes settle {
-    0% { rotate: 0deg }
-    32% { rotate: -6deg }
-    70% { rotate: 2deg }
-    100% { rotate: 0deg }
+    0% {
+      rotate: 0deg;
+    }
+    32% {
+      rotate: -6deg;
+    }
+    70% {
+      rotate: 2deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
   }
 }
 @media (forced-colors: active) {
@@ -522,7 +604,8 @@ summary::-webkit-details-marker {
   .air-page-header > nav {
     display: none;
   }
-  .air-page-brand, #menu {
+  .air-page-brand,
+  #menu {
     grid-column: 1;
     grid-row: 1;
     align-self: start;
@@ -543,18 +626,24 @@ summary::-webkit-details-marker {
   }
 }
 @container landing (width < 41rem) {
-  .air-hero, .directory, .spread {
+  .air-hero,
+  .directory,
+  .spread {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
   .air-hero {
     padding-block: 32px 40px;
   }
-  .mobile { max-width: 380px }
-  #main h2, .group-heading {
+  .mobile {
+    max-width: 380px;
+  }
+  #main h2,
+  .group-heading {
     margin-bottom: 24px;
   }
-  #tools section, .spread {
+  #tools section,
+  .spread {
     padding-block: 40px;
   }
   .directory article {
@@ -570,7 +659,8 @@ summary::-webkit-details-marker {
   .directory .platform {
     padding-top: 12px;
   }
-  .folio, .orbit {
+  .folio,
+  .orbit {
     max-width: 288px;
     justify-self: center;
     grid-row: 1;
@@ -581,12 +671,17 @@ summary::-webkit-details-marker {
   }
 }
 @media (height < 500px) and (orientation: landscape) {
-  .mobile { max-width: clamp(280px, (100svh - 168px) * 1.45, 380px) }
+  .mobile {
+    max-width: clamp(280px, (100svh - 168px) * 1.45, 380px);
+  }
   .air-hero {
     padding-block: 16px 24px;
     row-gap: 24px;
   }
-  .air-page-header { min-height: 60px; padding-block: 8px }
+  .air-page-header {
+    min-height: 60px;
+    padding-block: 8px;
+  }
 }
 @container landing (width < 17rem) {
   .intro .air-hero-actions {
@@ -600,5 +695,9 @@ summary::-webkit-details-marker {
     gap: 8px;
   }
 }
-:root:not([data-ready]) :is(.hangers input, .caption.glass, .more button) { display: none }
-:root:not([data-ready]) .hangers label:has(:checked) { outline: none }
+:root:not([data-ready]) :is(.hangers input, .caption.glass, .more button) {
+  display: none;
+}
+:root:not([data-ready]) .hangers label:has(:checked) {
+  outline: none;
+}

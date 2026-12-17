@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Air Glass · Interactive study</title>
+    <link rel="stylesheet" href="../../../../../design/air/air.css" />
+    <link rel="stylesheet" href="./study.css" />
+    <link rel="stylesheet" href="./workflow.css" />
+  </head>
+  <body data-flow="writing">
+    <main>
+      <img class="art" src="../alpine.webp" alt="" />
+      <section class="glass flow" aria-labelledby="title"></section>
+    </main>
+    <template id="writing">
+      <h1 id="title">Field notes</h1>
+      <div class="paper">
+        <h2>At first light</h2>
+        <p id="copy" tabindex="0">
+          From the eastern shore, the path follows the water up to Alpine Lake.
+        </p>
+      </div>
+      <div class="commands" id="formatting">
+        <button id="undo" disabled>Undo</button>
+        <button id="editLink" class="key">Add link</button>
+      </div>
+      <div id="linkForm" hidden>
+        <label for="address">Link address</label>
+        <input
+          id="address"
+          type="url"
+          required
+          placeholder="https://example.com"
+          inputmode="url"
+          autocomplete="off"
+        />
+        <div class="commands">
+          <button type="button" id="cancel">Cancel</button
+          ><button id="addLink" class="key">Apply</button>
+        </div>
+      </div>
+      <p role="status">Select a phrase or use the lake name.</p>
+    </template>
+    <template id="drawing">
+      <h1 id="title">Signature</h1>
+      <div class="paper pad">
+        <svg
+          id="ink"
+          viewBox="0 0 320 136"
+          aria-label="Signature drawing area"
+          role="img"
+          xmlns="http://www.w3.org/2000/svg"
+        ></svg>
+      </div>
+      <div class="commands">
+        <button id="undo" disabled>Undo</button><button id="erase">Clear</button>
+        <button id="download" class="key">Save SVG</button>
+      </div>
+      <p role="status">Draw with a finger, pen or mouse. The background stays transparent.</p>
+    </template>
+    <template id="search">
+      <h1 id="title">Templates</h1>
+      <div class="query">
+        <input
+          id="query"
+          aria-label="Search templates"
+          placeholder="Search templates"
+          autocomplete="off"
+        />
+        <button id="clear" aria-label="Clear search" hidden>Clear</button>
+      </div>
+      <div id="templates" role="group" aria-label="Templates"></div>
+      <p role="status"></p>
+      <div class="selection-summary">
+        <span>Applied <strong id="chosen">Atlas</strong></span>
+        <button class="key" id="applyTemplate" disabled>Apply</button>
+      </div>
+    </template>
+    <template id="privacy">
+      <h1 id="title">Photo notes</h1>
+      <label>Caption<input id="draft" value="First light on the lake" /></label>
+      <div class="notice" id="consent">
+        <h2 tabindex="-1">Describe this photo?</h2>
+        <p>
+          Optional 42 MB model. Your photo stays on this device. This example simulates a failed
+          download and a retry.
+        </p>
+        <div class="commands">
+          <button id="decline">Keep editing</button>
+          <button class="key" id="accept">Try download</button>
+        </div>
+      </div>
+      <button id="reconsider" hidden>Review download</button>
+      <p role="status"></p>
+    </template>
+    <template id="update">
+      <h1 id="title">Travel journal</h1>
+      <label>Entry<input id="draft" value="Sunrise at Alpine Lake" /></label>
+      <div class="selection-summary">
+        <span id="saved">Saved</span><button id="save" disabled>Save</button>
+      </div>
+      <div class="notice" id="upgrade">
+        <h2 tabindex="-1">Update ready</h2>
+        <p id="explain">
+          This sample keeps your saved entry when it reopens. No software is installed.
+        </p>
+        <div class="commands">
+          <button id="later">Later</button
+          ><button class="key" id="updateNow" aria-describedby="explain">Update</button>
+        </div>
+      </div>
+      <button id="reviewUpdate" hidden>Review update</button>
+      <p role="status"></p>
+    </template>
+    <script type="module" src="./workflow.mjs"></script>
+  </body>
+</html>

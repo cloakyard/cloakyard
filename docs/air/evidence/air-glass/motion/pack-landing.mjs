@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { productivityTools as apps, experiments } from "../../../../../src/data/tools.ts";
 import { markRegistration } from "../../../../../src/components/mobile/mark-registration.ts";
 
-const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+const escape = (text) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 const external = (url) => {
   if (new URL(url).protocol !== "https:") throw Error("Expected a public HTTPS destination");
   return `href="${escape(url)}" target="_blank" rel="noopener noreferrer"`;
@@ -40,7 +41,8 @@ function entry(app) {
 // Lay out the arms between the pins. A quadratic passing through the
 // suspension point keeps every wire attached, including the sloping arms.
 function mobile() {
-  const step = 94, size = 92;
+  const step = 94,
+    size = 92;
   const width = apps.length * step + 26;
   const wires = [];
   let bottom = 0;
@@ -53,10 +55,11 @@ function mobile() {
       return [{ x, y: rim + size / 2 }];
     }
     const split = from + Math.ceil(count / 2);
-    const left = 60 + (from + split - 1) * step / 2;
-    const right = 60 + (split + to - 1) * step / 2;
+    const left = 60 + ((from + split - 1) * step) / 2;
+    const right = 60 + ((split + to - 1) * step) / 2;
     const low = y + [65, 44, 36][Math.min(depth, 2)];
-    const a = low - 10, b = low + (depth === 1 ? -16 : 6);
+    const a = low - 10,
+      b = low + (depth === 1 ? -16 : 6);
     const t = (x - left) / (right - left);
     const mid = low - (depth ? 22 : 36);
     const cy = (mid - a * (1 - t) ** 2 - b * t ** 2) / (2 * t * (1 - t));
@@ -67,16 +70,18 @@ function mobile() {
   const pins = arm(width / 2, 8, 0, apps.length, 0);
   const choices = pins.map(({ x, y }, i) => {
     const app = apps[i];
-    return `<label style="left:${100 * x / width}%;top:${100 * y / bottom}%;width:${100 * size / width}%">
+    return `<label style="left:${(100 * x) / width}%;top:${(100 * y) / bottom}%;width:${(100 * size) / width}%">
       <input type="radio" name="app" aria-label="${escape(app.name + ", " + app.platform)}" value="${app.slug}" ${i ? "" : "checked"}/>
       ${mark(app)}
     </label>`;
   });
-  const links = apps.map((app, i) =>
-    `<a class="text-link" ${external(app.href)} data-app="${app.slug}" ${i ? 'aria-hidden="true" tabindex="-1"' : ""}>
+  const links = apps.map(
+    (app, i) =>
+      `<a class="text-link" ${external(app.href)} data-app="${app.slug}" ${i ? 'aria-hidden="true" tabindex="-1"' : ""}>
       <span><strong>${app.platformType === "web" ? "Open" : "View"} <span translate="no">${escape(app.name)}</span></strong>
         <small>${app.platformType === "web" ? "In your browser" : escape(app.platform)}</small></span> {{out}}
-    </a>`);
+    </a>`,
+  );
   return `<div class="hangers" role="radiogroup" aria-label="Choose an app">
     <svg aria-hidden="true" viewBox="0 0 ${width} ${bottom}">
       <circle cx="${width / 2}" cy="8" r="4"/>${wires.join("")}
@@ -94,16 +99,28 @@ export function landing(template) {
   const kerr = experiments.find((app) => app.slug === "kerr");
   const nav = template.match(/<nav class="air-page-nav"[\s\S]*?<\/nav>/)[0];
   const parts = {
-    nav, mobile: mobile(),
+    nav,
+    mobile: mobile(),
     brand: artwork("/composer/cloakyard-light.webp"),
-    web: apps.filter((a) => a.platformType === "web").map(entry).join(""),
-    macos: apps.filter((a) => a.platformType === "macos").map(entry).join(""),
-    folio: ["", "-open", "-care"].map((suffix) => artwork("/composer/cloakyard-folio" + suffix + "-light.webp")).join(""),
+    web: apps
+      .filter((a) => a.platformType === "web")
+      .map(entry)
+      .join(""),
+    macos: apps
+      .filter((a) => a.platformType === "macos")
+      .map(entry)
+      .join(""),
+    folio: ["", "-open", "-care"]
+      .map((suffix) => artwork("/composer/cloakyard-folio" + suffix + "-light.webp"))
+      .join(""),
     experiment: `<h3><a class="text-link" ${external(kerr.href)}>${escape(kerr.name)} {{out}}</a></h3>
       <p>${escape(kerr.description)}</p>
       <a class="text-link" aria-label="KERR source" ${external(kerr.repo)}>Source {{out}}</a>`,
   };
   return template
     .replace(/<!-- (\w+) -->/g, (_, part) => parts[part])
-    .replace(/{{(\w+)}}/g, (_, key) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg>`);
+    .replace(
+      /{{(\w+)}}/g,
+      (_, key) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg>`,
+    );
 }

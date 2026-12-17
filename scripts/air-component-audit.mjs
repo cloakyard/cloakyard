@@ -45,6 +45,8 @@ export async function compareControlStates(page, controls) {
       <button data-kind="quiet" class="air-button air-button--quiet">Quiet</button>
       <input data-kind="field" class="air-field" value="Air field">
       <button data-kind="dismiss" class="air-icon-button air-button--quiet air-dismiss" aria-label="Close">×</button>`);
+    if (await page.locator("html[data-air-glass]").count())
+      await reference.evaluate(() => document.documentElement.setAttribute("data-air-glass", ""));
     for (const { locator, kind, name } of controls) {
       const standard = reference.locator(`[data-kind="${kind}"]`);
       const states = [];

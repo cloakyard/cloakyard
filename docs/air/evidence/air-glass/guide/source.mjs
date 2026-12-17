@@ -16,6 +16,11 @@ export const work = {
   intake: "File intake",
   colour: "Colour picker",
   landing: "Landing page",
+  writing: "Link editor",
+  drawing: "Signature pad",
+  search: "Template library",
+  privacy: "Local editing",
+  update: "App update",
 };
 export function rows(doc, first, second) {
   const lines = doc.split("\n");
@@ -59,12 +64,12 @@ export function guideData() {
   assert.deepEqual(
     routes.map(([title]) => title),
     Array.from(states.values(), ([, title]) => title),
-    "Give every guide family an example or an explicit illustration-only check",
+    "Give every guide family an example",
   );
   const examplesByTitle = new Map(
     routes.map(([title, name, task]) => {
       const study = Object.keys(work).find((id) => work[id] === name);
-      assert(study || name === "Illustration", "Unknown study for " + title);
+      assert(study, "Unknown study for " + title);
       return [title, { study, task }];
     }),
   );

@@ -52,7 +52,9 @@ main {
   object-fit: cover;
 }
 @keyframes show-photo {
-  from { opacity: 0.8; }
+  from {
+    opacity: 0.8;
+  }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   #photo[data-arrived] {
@@ -209,7 +211,9 @@ progress::-moz-progress-bar {
 }
 #details button.face:not([aria-disabled="true"]):active::before {
   background-color: color-mix(in srgb, var(--fill) 92%, light-dark(black, white));
-  box-shadow: var(--rim), 0 1px 2px var(--shadow);
+  box-shadow:
+    var(--rim),
+    0 1px 2px var(--shadow);
 }
 .glass:not([aria-disabled="true"]):active::after {
   background-color: color-mix(in srgb, var(--veil) 90%, light-dark(black, white));
