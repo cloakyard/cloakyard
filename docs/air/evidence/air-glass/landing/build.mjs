@@ -72,11 +72,13 @@ function adapt(code, id) {
   } else if (family && id.endsWith("/ToolEntry.tsx")) {
     change("href={tool.href}", 'href={"#visit-" + tool.slug}');
     change(/ArrowUpRight/g, "ArrowRight");
+    // One link owns the artwork and the name. Source remains independent.
+    change(/<button\s+className="tool-nudge"[\s\S]*?\/>/, "");
     change(
-      "onClick={nudge}",
-      'tabIndex={-1} onClick={() => { location.hash = "visit-" + tool.slug; }}',
+      /<div\s+className="tool-sculpture"/,
+      '<a href={"#visit-"+tool.slug} aria-hidden="true" tabIndex={-1} className="tool-sculpture"',
     );
-    change(/Nudge the \$\{tool.name\} logo on its shelf/, "Explore ${tool.name}");
+    change(/<\/div>\s*<\/article>/, "</a></article>");
   } else if (id.endsWith("/ProductMark.tsx")) {
     change("src={src}", "src={globalThis.plates[src]}");
     change(/srcSet=\{(src\.replace\(.+?\))\}/, "srcSet={globalThis.plates[$1]}");
@@ -95,6 +97,18 @@ function adapt(code, id) {
   } else if (id.endsWith("/ToolSection.tsx")) {
     change(/Native Swift apps for macOS.*?27\./, "Check each app’s requirements.");
     change("<h2 id=", "<h2 tabIndex={-1} id=");
+    if (family) {
+      code = 'import {ArrowDown,ArrowUp} from "lucide-react";\n' + code;
+      change('title: "macOS apps"', 'title: "Mac apps"');
+      change(
+        "<p>{group.description}</p>",
+        `<a className="platform-jump" href={group.type==="web"?"#macos-title":"#web-title"}>
+        {group.type==="web"?<>Mac apps <ArrowDown size={15} aria-hidden="true"/></>:<>Web apps <ArrowUp size={15} aria-hidden="true"/></>}
+        </a><p>{group.description}</p>`,
+      );
+    }
+  } else if (family && id.endsWith("/tools-navigation.ts")) {
+    change('.hero-actions a[href^="#"]', '.hero-actions a[href^="#"], .platform-jump');
   } else if (id.endsWith("/mobile/interaction.ts")) {
     // A touch down may be the start of a scroll. Confirm intent on tap or lateral pull.
     change(
@@ -130,7 +144,18 @@ function adapt(code, id) {
       onKeyDown={moveSelection}`,
     );
     change(/<figcaption[\s\S]*?<\/figcaption>/, "<Destination active={active} />");
-    code = 'import { Destination, moveSelection } from "' + here("Destination.jsx") + '";\n' + code;
+    if (family) {
+      change('role={interactive ? "group" : "img"}', 'role="group"');
+      change(
+        /: null\}\s*<\/div>\s*<\/div>\s*\{interactive \? \(\s*<Destination active=\{active\} \/>\s*\) : null\}/,
+        ": <StaticTargets items={items} active={active} choose={selectPiece}/> }</div></div><Destination active={active}/>",
+      );
+    }
+    code =
+      'import { Destination, moveSelection, StaticTargets } from "' +
+      here("Destination.jsx") +
+      '";\n' +
+      code;
   }
   if (/\/(GlassMark\.tsx|folio\.ts|Principles\.tsx)$/.test(id))
     change(/`\/composer\/[^`]+\.webp`/g, "globalThis.plates[$&]");

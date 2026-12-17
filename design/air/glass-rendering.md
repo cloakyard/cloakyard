@@ -73,6 +73,15 @@ Feather the panel tint at a 3px inset by 1.6px. Resolve the panel at
 one map pixel per CSS pixel and keep the 160,000 pixel limit. Oversized
 panels and sheets with attached edges take the CSS path.
 
+**When text passes under a narrow header**, a second line of ink
+can appear inside the rim. In the [landing study](glass-landing.md#moving-between-apps),
+mix 3.5% of the sharp sample with a 9px blur before bending it.
+Keep the Regular edge reflection. Tint the face with `#f9fcff89` or
+`#10172499` in dark appearance. Apply the filter to the backing only.
+The [six examples](../../docs/air/evidence/air-glass/landing/headers.webp)
+show the same lens over different pigments. Release the maps and
+observers when the visit ends.
+
 The web study keeps a pale thumb at rest in both appearances. Its edge
 and contact shadow sit over the rail. Blue travels from zero to the
 thumb. On a switch the whole track changes with the state. Preserve

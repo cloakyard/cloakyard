@@ -1,13 +1,13 @@
 # Air Glass for web
 
-**Web design direction · Review 57 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 58 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
 
 [All 21 families at phone scale](../../docs/air/evidence/air-glass/guide-controls.webp) · [Component guide](glass-states.md) · [What you can try](glass-coverage.md#what-the-guide-demonstrates) · [When states overlap](glass-states.md#when-states-overlap) · [Offline studies](glass-states.md#review-the-examples)
 
-[Seven landing pages](glass-landing.md) · [Follow an app](glass-landing.md#follow-an-app) · [Watch two visits](../../docs/air/evidence/air-glass/landing/family.mp4) · [Find an app](#finding-an-app) · [Watch the directory](../../docs/air/evidence/air-glass/landing/scroll.mp4)
+[Seven landing pages](glass-landing.md) · [Moving between apps](glass-landing.md#moving-between-apps) · [Watch the phone journey](../../docs/air/evidence/air-glass/landing/return.mp4) · [Find an app](#finding-an-app) · [Watch the directory](../../docs/air/evidence/air-glass/landing/scroll.mp4)
 
 [![The floating Adjust inspector picks up the warm ridge at the top and cool water below. The active preset, tab and actions catch the same narrow highlight.](../../docs/air/evidence/air-glass/liquid-editor.webp)](../../docs/air/evidence/air-glass/liquid-night.webp)
 
@@ -690,6 +690,12 @@ Give people who know their platform a short path. **Web apps** and
 **Mac apps** lead straight to their headings. Keep both groups in the
 document. A quiet link opposite each heading switches groups without
 a trip back to the top. Keep `#tools` for existing links to the directory.
+
+The [product header](glass-landing.md#moving-between-apps) carries
+the app identity as the illustration scrolls away. Keep the return
+action reachable on tall screens. Give that space back to the content
+on short screens. Returning from an app restores its link even after
+a platform jump. Reduced motion keeps selection and navigation available.
 
 ![Cloakyard on a laptop and phone. The same two actions precede the hanging marks. The link beneath them offers Open CloakPDF in the browser or View CloakRoll for Mac.](../../docs/air/evidence/air-glass/landing.webp)
 

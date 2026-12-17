@@ -12,6 +12,13 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 58 refines [moving between apps](../../design/air/glass-landing.md#moving-between-apps).
+[Watch CloakRoll](evidence/air-glass/landing/return.mp4) or compare
+the [six headers](evidence/air-glass/landing/headers.webp). Repeat the
+[navigation checks](validation.md#air-glass-navigation) with an anchored
+directory and with reduced motion. Check the return location after a
+rotation on hardware before adoption.
+
 Review 57 connects the directory to [six interactive visits](../../design/air/glass-landing.md#follow-an-app).
 [Watch the film](evidence/air-glass/landing/family.mp4), compare the
 [phone examples](evidence/air-glass/landing/visits.webp) and

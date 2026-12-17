@@ -81,7 +81,7 @@ function regular(filter, dark) {
     .setAttribute("values", [...rows.flat(), 0, 0, 0, 1, 0].join(" "));
   const material = filter.querySelector('[result="material"]');
   if (!filter.hasAttribute("data-panel")) {
-    const detail = dark ? 0.2 : 0.4;
+    const detail = filter.hasAttribute("data-reading") ? 0.035 : dark ? 0.2 : 0.4;
     material.setAttribute("k2", detail);
     material.setAttribute("k3", 1 - detail);
   }
@@ -90,7 +90,7 @@ function regular(filter, dark) {
   light.setAttribute("k3", dark ? 0.07 : 0);
 }
 
-export function refract(tools, { sliders = false } = {}) {
+export function refract(tools, { sliders = false, prefix = "air-lens" } = {}) {
   // A sandbox can report a different raster scale from its host. Even
   // plain CSS blur may cover only part of the panel. Compare at launch,
   // before painting a filter, and keep this study opaque on disagreement.
@@ -127,7 +127,7 @@ export function refract(tools, { sliders = false } = {}) {
   document.body.append(root);
   const layers = Array.from(tools, (tool, i) => ({
     tool,
-    id: "air-lens-" + i,
+    id: prefix + "-" + i,
     property: "--lens-filter",
   }));
   const thumb = { tool: document.documentElement, id: "air-thumb", property: "--thumb-filter" };
@@ -140,7 +140,8 @@ export function refract(tools, { sliders = false } = {}) {
     for (const { filter } of layers) if (filter) regular(filter, isDark());
   }
   system.addEventListener("change", relight);
-  new MutationObserver(relight).observe(document.documentElement, {
+  const appearance = new MutationObserver(relight);
+  appearance.observe(document.documentElement, {
     attributeFilter: ["data-air-theme"],
   });
   function clear(layer) {
@@ -215,6 +216,10 @@ export function refract(tools, { sliders = false } = {}) {
     filter.append(image);
     if (radius) {
       filter.toggleAttribute("data-panel", panel);
+      // A short navigation lens often passes over text. Soften the ink
+      // before bending the sample and keep the regular directional rim.
+      const reading = tool.hasAttribute("data-reading");
+      filter.toggleAttribute("data-reading", reading);
       // Larger surfaces soften *after* refraction. This puts the detail
       // mask in panel coordinates so the rim samples a sharp ray.
       if (panel) filter.append(bend);
@@ -222,7 +227,7 @@ export function refract(tools, { sliders = false } = {}) {
         svg("feGaussianBlur", {
           in: panel ? "bent" : "SourceGraphic",
           result: "soft",
-          stdDeviation: panel ? 11 : 5,
+          stdDeviation: panel ? 11 : reading ? 9 : 5,
           edgeMode: "duplicate",
         }),
       );
@@ -312,4 +317,19 @@ export function refract(tools, { sliders = false } = {}) {
   window.addEventListener("resize", refresh);
   window.addEventListener("pageshow", refresh);
   refresh();
+  // A review can replace its controls without navigating the document.
+  // Detach the geometry and theme observers along with their filter maps.
+  return () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    material.disconnect();
+    appearance.disconnect();
+    system.removeEventListener("change", relight);
+    solid.removeEventListener("change", refresh);
+    window.removeEventListener("resize", refresh);
+    window.removeEventListener("pageshow", refresh);
+    for (const layer of layers) clear(layer);
+    if (sliders) clear(thumb);
+    root.remove();
+  };
 }

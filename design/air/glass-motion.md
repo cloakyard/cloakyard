@@ -22,6 +22,14 @@ highlight travels between equal positions over 260ms. The drawing can
 take up to 320ms to settle. Reduced motion shows the new state directly.
 [Watch the page order and filmstrip change](../../docs/air/evidence/air-glass/landing/family.mp4).
 
+Watch the [CloakRoll header](../../docs/air/evidence/air-glass/landing/return.mp4)
+as the illustration passes. Across the first 72px of native scroll,
+bring the glass face from 55% to full opacity. Keep the app mark,
+labels, focus and hit targets steady. Let this follow scroll in both
+directions. Use the settled face when motion or scroll timelines are
+unavailable. On [short layouts](glass-landing.md#moving-between-apps)
+keep the header in the page flow.
+
 [![The same image adjustment on a desktop and phone, with the value and thumb aligned.](../../docs/air/evidence/air-glass/motion.webp)](../../docs/air/evidence/air-glass/motion.mp4)
 
 [Watch the phone inspector over a moving image](../../docs/air/evidence/air-glass/liquid-pan.mp4).

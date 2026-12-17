@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { productivityTools } from "../../../../../src/data/tools";
 import { refract } from "../motion/refraction.mjs";
@@ -34,9 +34,67 @@ function Label({ app }) {
   );
 }
 
+// The static drawing has no physics loop. Place the same six buttons on
+// its actual image bounds, once at rest and again only on resize.
+export function StaticTargets({ items, active, choose }) {
+  const first = useRef(null);
+  useLayoutEffect(() => {
+    const stage = first.current.parentElement;
+    const marks = stage.querySelectorAll("[data-paper-piece]");
+    const buttons = stage.querySelectorAll(".still-grip");
+    function place() {
+      const area = stage.getBoundingClientRect();
+      const boxes = Array.from(marks, (node) => node.getBoundingClientRect());
+      // Project close neighbours outwards without changing the artwork.
+      const size = Math.min(44, area.width / boxes.length);
+      let next = 0;
+      const lefts = boxes.map((box, i) => {
+        const x = Math.min(
+          area.width - size * (boxes.length - i),
+          Math.max(next, box.left - area.left + (box.width - size) / 2),
+        );
+        next = x + size;
+        return x;
+      });
+      buttons.forEach((button, i) => {
+        const box = boxes[i];
+        const width = area.width < 385 ? size : Math.max(size, box.width);
+        Object.assign(button.style, {
+          width: width + "px",
+          height: Math.max(44, box.height) + "px",
+          left: lefts[i] - (width - size) / 2 + "px",
+          top: box.top - area.top + Math.min(0, (box.height - 44) / 2) + "px",
+        });
+      });
+    }
+    place();
+    if (!window.ResizeObserver) return;
+    const observer = new ResizeObserver(place);
+    observer.observe(stage);
+    marks.forEach((mark) => observer.observe(mark));
+    return () => observer.disconnect();
+  }, [items]);
+  return items.map((tool, i) => (
+    <button
+      key={tool.slug}
+      ref={i === 0 ? first : null}
+      type="button"
+      className="paper-grip still-grip"
+      data-paper-grip={tool.slug}
+      aria-pressed={tool === active}
+      aria-label={"Select " + tool.name}
+      tabIndex={tool === (active ?? items[0]) ? 0 : -1}
+      onKeyDown={moveSelection}
+      onFocus={() => choose(tool.slug)}
+      onClick={() => choose(tool.slug)}
+    />
+  ));
+}
+
 // The piece that moves is never a link. Select above and follow from a stable place.
 export function Destination({ active }) {
   const caption = useRef(null);
+  useEffect(() => refract([caption.current.querySelector(".destination")]), []);
   useEffect(() => {
     if (!active) return;
     // The selection follows the painted disc. The touch rectangle can be
@@ -95,12 +153,3 @@ export function Destination({ active }) {
     </figcaption>
   );
 }
-
-// Set up the shared study lens once, after React has mounted the first caption.
-const watch = new MutationObserver(() => {
-  const surface = document.querySelector(".destination");
-  if (!surface) return;
-  watch.disconnect();
-  refract([surface]);
-});
-watch.observe(document.getElementById("root"), { childList: true, subtree: true });

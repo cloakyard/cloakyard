@@ -1,16 +1,32 @@
 # Air Glass landing pages
 
-**Review 57 · 17 December 2026 · Web proposal**
+**Review 58 · 17 December 2026 · Web proposal**
 
-[Watch two visits](../../docs/air/evidence/air-glass/landing/family.mp4) · [Try all six](#try-the-scroll-study) · [Phone](../../docs/air/evidence/air-glass/landing/visits.webp) · [Tablet](../../docs/air/evidence/air-glass/landing/visit-tablet.webp) · [Audit](../../docs/air/validation.md#air-glass-connected-pages)
+[Watch the phone journey](../../docs/air/evidence/air-glass/landing/return.mp4) · [Try all six](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/routes.webp) · [Audit](../../docs/air/validation.md#air-glass-navigation)
 
 **Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
 
 The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Keep [Air 1.11.4](contract.md#landing-pages) in production until adoption is approved.
 
+## Moving between apps
+
+[![CloakRoll on a phone, from the selected app through the opening and the Live Photo example. The title stays legible as the purple light passes through the header.](../../docs/air/evidence/air-glass/landing/return.webp)](../../docs/air/evidence/air-glass/landing/return.mp4)
+
+Start at **Web apps** and use the small **Mac apps ↓** link beside the heading. Open CloakRoll from its name or mark. Scroll slowly past the filmstrip. The app name stays still as the light changes under it. Choose **Gliding**, then **All apps**. Look for the selected mark on its shelf. Press Tab to reach its source.
+
+**The directory remembers which app you chose.** Put the other platform’s link beside each heading, within the text column. Leave the path of the moving marks clear. Keep both lists in the document. Return to the app link and its reading position even if the URL still names the platform. If a change of width moves the link out of view, bring that app back into view. Starting at a product fragment in a new tab should still give a safe route to the directory.
+
+**The product keeps one small navigation surface.** Centre the app mark and name between **All apps** and **Source**. Allow 44px for each action inside a 52px capsule, up to 25rem wide, 12px below the safe area. The surface picks up the illustration’s colour as it passes. Keep the controls and type above the [glass](glass-rendering.md#one-lens-per-surface). Leave clear space above the example heading when jumping to it.
+
+- On a short landscape screen, let the header scroll away. At divided widths, keep the action names accessible when their visible labels give way to icons. With enlarged text, put the app name on a second line and let the whole header scroll.
+- When a directory has less than 19rem of inline space, give the description a full line beneath its mark. Keep the marks at rest on the shelves. Protect read order before trying to preserve the flight.
+- With reduced motion, keep both routes, all six selectable marks and the same caption. A tap or an arrow key changes the selection immediately. No pull or movement is required. With increased contrast or reduced transparency, use a solid navigation surface.
+
+[Compare phone, tablet and laptop](../../docs/air/evidence/air-glass/landing/routes.webp) · [Check the six product headers](../../docs/air/evidence/air-glass/landing/headers.webp)
+
 ## Follow an app
 
-[![A tap selects CloakPDF in the directory. The sleeve opens on the product page. The reader puts the photograph first.](../../docs/air/evidence/air-glass/landing/visit.webp)](../../docs/air/evidence/air-glass/landing/family.mp4)
+The [earlier PDF and Roll walkthrough](../../docs/air/evidence/air-glass/landing/family.mp4) shows the example controls before the navigation changes.
 
 **Try the same gesture twice.** On a phone, start a vertical swipe on the PDF mark. The page should follow your thumb and leave your selection alone. Come back and tap the mark. A fine rim follows the paper down to the shelf. The caption stays still so the next tap has a reliable target. A sideways pull moves the paper. Keep pinch zoom available.
 

@@ -4,10 +4,11 @@ import "./entry.mjs";
 import "./family.css";
 import { createRoot } from "react-dom/client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, ChevronLeft, Grid2X2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronLeft, GitBranch, Grid2X2 } from "lucide-react";
 import { productivityTools } from "../../../../../src/data/tools";
 import { ProductMark } from "../../../../../src/components/ProductMark";
 import { mountComposer } from "../../../composer.mjs";
+import { refract } from "../motion/refraction.mjs";
 import { watchPaperMotionRestriction } from "../../../../../src/components/mobile/motion-preferences";
 
 const scenes = {
@@ -221,9 +222,13 @@ function Story({ tool, close }) {
     const dialog = panel.current;
     dialog.showModal();
     dialog.scrollTop = 0;
+    const release = refract(dialog.querySelectorAll(".visit-bar,.choices"), {
+      prefix: "visit-lens",
+    });
     const stop = watchPaperMotionRestriction((reason) => restrict(!!reason));
     return () => {
       stop();
+      release?.();
       dialog.close();
     };
   }, []);
@@ -251,17 +256,18 @@ function Story({ tool, close }) {
       data-quiet={restricted ? "" : undefined}
     >
       <div className="story-page air-safe-frame">
-        <header>
+        <header className="visit-bar" data-reading="">
           <button className="return" type="button" onClick={close}>
             <ChevronLeft size={18} aria-hidden="true" />
-            All apps
+            <span>All apps</span>
           </button>
           <span className="story-brand">
             <ProductMark src={tool.logo} />
             {tool.name}
           </span>
           <a href={tool.repo} target="_blank" rel="noreferrer">
-            Source <ArrowUpRight size={15} aria-hidden="true" />
+            <span>Source</span> <ArrowUpRight size={15} aria-hidden="true" />
+            <GitBranch size={18} aria-hidden="true" className="compact-source" />
           </a>
         </header>
         <div className="air-hero story-hero">
@@ -310,6 +316,34 @@ const host = document.createElement("div");
 document.body.append(host);
 const preview = createRoot(host);
 const getPage = () => productivityTools.find((t) => location.hash === "#visit-" + t.slug);
+// Native fragment restoration also tries to focus the platform heading. Keep
+// the product link as the return target, even from a resized or rotated page.
+let origin;
+document.addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const link = e.target.closest('a[href^="#visit-"]');
+  if (!link) return;
+  const name = link.closest(".tool-entry")?.querySelector(".tool-name") ?? link;
+  origin = {
+    href: location.href,
+    link: name,
+    visit: link.href,
+    scroll: scrollY,
+    width: innerWidth,
+  };
+  document.dispatchEvent(
+    new CustomEvent("paper-select", { detail: link.hash.slice("#visit-".length) }),
+  );
+});
+function restore(entry) {
+  if (location.href !== entry.href || !entry.link.isConnected) return;
+  const link = entry.link;
+  link.focus({ preventScroll: true });
+  scrollTo({ top: entry.scroll, behavior: "instant" });
+  const rect = link.getBoundingClientRect();
+  if (innerWidth !== entry.width || rect.top < 0 || rect.bottom > innerHeight)
+    link.scrollIntoView({ block: "center", behavior: "instant" });
+}
 let canReturn = false;
 function close() {
   if (canReturn) history.back();
@@ -323,6 +357,10 @@ function show(event) {
   canReturn = !!(event && tool);
   preview.render(tool ? <Story key={tool.slug} tool={tool} close={close} /> : null);
   document.title = (tool?.name ?? "Cloakyard") + " · Air Glass";
+  if (!tool && origin && event?.oldURL === origin.visit) {
+    const entry = origin;
+    requestAnimationFrame(() => restore(entry));
+  }
 }
 window.addEventListener("hashchange", show);
 show();

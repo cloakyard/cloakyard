@@ -1,5 +1,52 @@
 # Air refresh — validation evidence
 
+## Air Glass navigation
+
+Review 58 · 17 December 2026 · [Moving between apps](../../design/air/glass-landing.md#moving-between-apps) ·
+[Phone film](evidence/air-glass/landing/return.mp4) ·
+[Screen sizes](evidence/air-glass/landing/routes.webp) ·
+[Headers](evidence/air-glass/landing/headers.webp) ·
+[72 visits](evidence/air-glass/landing/routes.csv)
+
+The previous study returned focus to the platform heading after a
+fragment jump. On a narrow screen this could leave the selected app
+several screens away. The connected build now remembers the app link.
+Opening a product from its mark selects the same app as its name.
+
+**Repeat the [family check](evidence/air-glass/landing/verify-family.mjs).**
+Visit both platforms from their opposite headings, then open all six
+apps from a directory with a fragment. Test a browser return, Escape
+and both All apps buttons. Check the app link, scroll offset, header
+targets, control size, stable choice and cleanup of the two visit
+filters. Also run the directory-only verifier to cover motion in both
+directions, platform jumps and the static fallback.
+
+The ledger covers both appearances at 390×844, 820×1112, 1280×800
+and 1440×900, plus reduced motion in both appearances at 740×360 and
+320×568 with 200% root text on the latter. In the 48 normal visits,
+record the header rectangle and example heading after the jump in
+CSS pixels. The header stayed in place and the heading cleared it.
+The return scroll offset matched the departure within one pixel.
+The other 24 visits check the in-flow header without recording
+geometry. The [film](evidence/air-glass/landing/return.mp4) uses
+edited pacing at 25 fps.
+
+**Additional Chromium checks.** With reduced motion, tap each original
+mark at its painted centre at 320, 375, 390, 428, 740 and 820px widths.
+All 36 taps selected the intended product. Enter CloakRoll through
+its shelf mark, change from 390×844 to 820×1112, switch appearance,
+enable and clear forced colours, then restore reduced motion. The
+lenses cleared and returned. All apps brought the link into view
+at the new width. Forward and Back retained the return target.
+Arrow keys and Tab reached the stationary marks and caption under
+forced colours, Save Data and the 4 GiB memory fixture too.
+
+This was an offline, in-memory Chromium review with emulated input
+and viewports. Repeat on physical touch screens and in Safari and
+Firefox. Check installed window insets, the platform back gesture
+and screen reader navigation. The sample scope and external links
+are unchanged from the [connected study](#air-glass-connected-pages).
+
 ## Air Glass connected pages
 
 Review 57 · 17 December 2026 · [Direction and build](../../design/air/glass-landing.md#follow-an-app) ·

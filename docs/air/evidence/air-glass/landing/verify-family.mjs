@@ -40,6 +40,39 @@ async function swipe(page) {
   await page.waitForSelector(".destination a:focus");
 }
 
+async function platform(page, selector, id) {
+  await page.locator(selector).click();
+  await page.waitForFunction((id) => {
+    const target = document.getElementById(id);
+    return (
+      location.hash === "#" + id &&
+      document.activeElement === target &&
+      Math.abs(target.getBoundingClientRect().top) < 96
+    );
+  }, id);
+}
+
+async function staticMarks(page) {
+  const marks = page.locator(".still-grip");
+  assert.equal(await marks.count(), 6);
+  await marks.first().focus();
+  for (const [i, slug] of apps.entries()) {
+    if (i) await page.keyboard.press("ArrowRight");
+    await page.waitForSelector('.destination a[href="#visit-' + slug + '"]');
+    assert.ok(
+      await marks
+        .nth(i)
+        .evaluate(
+          (node) =>
+            node.matches(":focus[aria-pressed=true]") &&
+            node.offsetHeight >= 44 &&
+            node.offsetWidth >= 44,
+        ),
+    );
+  }
+  await page.keyboard.press("Tab");
+  await page.waitForSelector(".destination a:focus");
+}
 async function visit(page, slug, quiet) {
   const link = page.locator("#tool-" + slug + " .tool-name");
   // The reveal can still be settling when the link first comes into view.
@@ -74,6 +107,20 @@ async function visit(page, slug, quiet) {
     )
     .waitFor();
   assert.ok(await panel.evaluate((d) => d.clientWidth === d.scrollWidth && d.scrollTop === 0));
+  const header = panel.locator(".visit-bar");
+  assert.ok(
+    await header.evaluate((bar) => {
+      const [back, brand, source] = Array.from(bar.children, (n) => n.getBoundingClientRect());
+      return (
+        back.width >= 44 &&
+        back.height >= 44 &&
+        source.width >= 44 &&
+        source.height >= 44 &&
+        back.right <= source.left &&
+        (brand.top >= back.bottom || (back.right <= brand.left && brand.right <= source.left))
+      );
+    }),
+  );
   const primary = await panel
     .locator(".air-button--primary")
     .evaluateAll((nodes) => nodes.map((a) => a.href));
@@ -114,10 +161,23 @@ async function visit(page, slug, quiet) {
   await panel.evaluate((d) => d.scrollTo({ top: d.scrollHeight, behavior: "instant" }));
   assert.notEqual(await checked.inputValue(), value);
   assert.ok(await panel.evaluate((d) => d.scrollWidth === d.clientWidth));
+  assert.ok(
+    await header.evaluate((bar) => {
+      const sticky = getComputedStyle(bar).position === "sticky";
+      const compact =
+        innerHeight < 544 ||
+        innerWidth < 320 ||
+        bar.clientWidth < 17 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const y = bar.getBoundingClientRect().top;
+      return compact ? !sticky && y < 0 : sticky && y >= 0 && y <= 16;
+    }),
+  );
   if (slug === "pdf") await page.goBack();
   else if (slug === "tools") await panel.locator("footer button").click();
+  else if (slug === "roll") await header.locator(".return").click();
   else await page.keyboard.press("Escape");
   await page.waitForSelector(".story", { state: "detached" });
+  assert.equal(await page.locator('[id^="visit-lens-"]').count(), 0);
   await page
     .waitForFunction(
       ({ top, slug }) =>
@@ -144,8 +204,14 @@ async function run(width, height, theme, large = false) {
   try {
     if (large) await p.addStyleTag({ content: "html{font-size:200%!important}" });
     if (width === 390) await swipe(p);
+    if (quiet) await staticMarks(p);
+    await platform(p, '.hero-actions a[href="#web-title"]', "web-title");
+    await platform(p, '.platform-jump[href="#macos-title"]', "macos-title");
+    await platform(p, '.platform-jump[href="#web-title"]', "web-title");
     for (const slug of apps) {
       try {
+        if (slug === "drop")
+          await platform(p, '.platform-jump[href="#macos-title"]', "macos-title");
         await visit(p, slug, quiet);
       } catch (error) {
         console.error(width, theme, slug);
@@ -178,6 +244,7 @@ try {
     [{}, () => Object.defineProperty(navigator, "deviceMemory", { value: 4 })],
   ]) {
     const p = await open(390, 844, "light", options, init);
+    await staticMarks(p);
     await p.locator("#tool-roll a").click();
     await p.waitForSelector(".story[data-quiet] .proof.rest");
     assert.equal(await p.locator(".story .air-composer-frames").count(), 0);
