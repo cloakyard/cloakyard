@@ -118,8 +118,9 @@ main {
   color: var(--air-on-action);
 }
 .flow button.key:not(:disabled)::before {
-  background: var(--air-accent);
+  background: var(--air-glass-glint, none) var(--air-action);
   border-color: transparent;
+  box-shadow: var(--air-glass-rim, none);
 }
 .flow button:disabled {
   cursor: default;
@@ -160,6 +161,10 @@ main {
 }
 .flow #clear::before {
   display: none;
+}
+/* Keep Clear under the pointer as results arrive or disappear. */
+.flow:has(#templates) {
+  margin-block: max(0px, 50dvh - var(--top) - 14rem) auto;
 }
 .flow #templates {
   display: grid;
@@ -227,5 +232,41 @@ main {
   .flow #ink {
     forced-color-adjust: none;
     background: white;
+  }
+}
+
+/* The review shares the export sheet's header, hit target and motion. */
+#upgrade .raised {
+  background: var(--panel);
+  backdrop-filter: none;
+  width: min(416px, calc(100% - 32px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+#upgrade .raised > * {
+  flex: none;
+}
+#upgrade h2 {
+  display: flex;
+  align-items: center;
+  font-size: var(--title);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+#explain {
+  margin: 0 0 20px;
+  color: var(--air-ink-secondary);
+}
+#updateNow {
+  align-self: flex-end;
+  min-height: var(--action-min);
+  border-radius: var(--glass-radius-full);
+  white-space: normal;
+}
+@media (max-width: 640px) {
+  #upgrade .raised,
+  #updateNow {
+    width: 100%;
   }
 }

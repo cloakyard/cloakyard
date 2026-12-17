@@ -374,6 +374,7 @@ header {
 }
 :is(a, button).face.primary::before {
   --fill: var(--glass-action, var(--air-action));
+  background-image: var(--air-glass-glint, none);
   --crest: light-dark(#e0f4ff40, #ffffff70);
   --rim:
     inset 0 1px 1px light-dark(#ecf7ffad, #ffffffec),
@@ -412,7 +413,7 @@ button:where(.glass, .toolbar *, [role="radio"], [role="tab"], .face):focus-visi
 @supports (backdrop-filter: blur(2px)) {
   :root {
     --floating-face: light-dark(#ffffff9e, #51678370);
-    --glass-action: light-dark(#1556cce8, #95c4fff2);
+    --glass-action: var(--air-action);
     --track-wash: light-dark(#1522391f, #0710254d);
     --waterline: light-dark(#ffffff8c, #ffffff35);
     --resting-thumb: #f6faff;
@@ -1003,7 +1004,7 @@ dialog .raised {
   margin: auto;
   height: max-content;
   max-height: calc(100% - 32px);
-  box-shadow: var(--glow), var(--air-shadow-dialog);
+  box-shadow: var(--glow), var(--air-glass-float, var(--air-shadow-dialog));
   --corner-radius: var(--glass-radius-dialog);
 }
 @media (width > 640px) {

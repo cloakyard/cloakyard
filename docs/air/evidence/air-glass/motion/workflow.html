@@ -100,17 +100,22 @@
       <div class="selection-summary">
         <span id="saved">Saved</span><button id="save" disabled>Save</button>
       </div>
-      <div class="notice" id="upgrade">
-        <h2 tabindex="-1">Update ready</h2>
-        <p id="explain">
-          This sample keeps your saved entry when it reopens. No software is installed.
-        </p>
-        <div class="commands">
-          <button id="later">Later</button
-          ><button class="key" id="updateNow" aria-describedby="explain">Update</button>
-        </div>
-      </div>
-      <button id="reviewUpdate" hidden>Review update</button>
+      <button id="reviewUpdate" aria-haspopup="dialog">Review update</button>
+      <dialog id="upgrade" aria-labelledby="updateTitle" aria-describedby="explain">
+        <div data-air-backdrop></div>
+        <section class="raised modal solid" data-air-surface>
+          <h2 id="updateTitle">Update available</h2>
+          <button class="corner face" id="later" aria-label="Dismiss update" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5l14 14M5 19 19 5" />
+            </svg>
+          </button>
+          <p id="explain">Your saved entry will reopen. This example installs no software.</p>
+          <button class="air-button air-button--primary" id="updateNow" aria-describedby="explain">
+            Update and reload
+          </button>
+        </section>
+      </dialog>
       <p role="status"></p>
     </template>
     <script type="module" src="./workflow.mjs"></script>

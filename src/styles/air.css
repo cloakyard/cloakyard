@@ -1,4 +1,4 @@
-/* Cloakyard Air 1.12.0 — portable family foundations and opt-in component shells.
+/* Cloakyard Air 1.13.0 — portable family foundations and opt-in component shells.
  * Source: cloakyard/design/air/air.css. Never override --air-* in product styles.
  * Document templates, image pixels and PDF content keep their own styles. */
 :root {
@@ -2168,6 +2168,7 @@ input.air-colour-brightness {
   box-sizing: border-box;
   inline-size: min(384px, calc(100% - 32px));
   max-block-size: 45dvh;
+  max-block-size: round(down, 45dvh, 1px);
   overflow: auto;
   scroll-padding-block: 6px;
   overscroll-behavior: contain;
@@ -2237,6 +2238,12 @@ input.air-colour-brightness {
   transition: none;
   animation: none;
   transform: none;
+}
+@media (forced-colors: active) {
+  .air-update button:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
 }
 .air-update button:focus-visible {
   outline: 2px solid var(--air-accent);
@@ -2809,6 +2816,28 @@ header.air-editor-header--compact {
 
 /* Air Glass. Surface treatment belongs to the UI and never to document output. */
 @media screen {
+  /* Pigments are adjusted for text contrast, independently of the artwork. */
+  :root[data-air-glass] {
+    --air-action: light-dark(#205edb, #8fc4ff);
+  }
+  :root[data-air-glass="cloakimg"] {
+    --air-action: light-dark(#bf3919, #ff9977);
+  }
+  :root[data-air-glass="cloakpdf"] {
+    --air-action: light-dark(#225be0, #79c5ff);
+  }
+  :root[data-air-glass="cloakresume"] {
+    --air-action: light-dark(#007552, #62dfae);
+  }
+  :root[data-air-glass="cloakdrop"] {
+    --air-action: light-dark(#076e87, #65d2dc);
+  }
+  :root[data-air-glass="cloakroll"] {
+    --air-action: light-dark(#7043be, #bf9af9);
+  }
+  :root[data-air-glass="cloaktools"] {
+    --air-action: light-dark(#2456c4, #8caeff);
+  }
   :root[data-air-glass] {
     --air-glass-edge:
       inset 0 1px 1px light-dark(#ffffffed, #ffffff47),
@@ -2843,6 +2872,22 @@ header.air-editor-header--compact {
   }
   :where([data-air-glass]) :is(.air-popover, .air-menu, .air-select-popup) {
     border-radius: 18px;
+  }
+  /* An update shares the floating dialog corners without taking modal focus. */
+  :where([data-air-glass]) .air-update {
+    border-radius: var(--air-radius-dialog);
+    box-shadow: var(--air-shadow-dialog);
+  }
+  :where([data-air-glass]) .air-update-panel {
+    padding: 8px 8px 16px 20px;
+  }
+  :where([data-air-glass]) .air-update-actions {
+    padding-inline-end: 12px;
+  }
+  :where([data-air-glass]) .air-update-copy {
+    /* Keep top- and bottom-anchored copies on the same pixel grid. */
+    padding-block-start: max(0px, 22px - var(--air-text-body) * 0.75);
+    padding-block-start: round(nearest, max(0px, 22px - var(--air-text-body) * 0.75), 1px);
   }
   :where([data-air-glass]) .air-dismiss > svg {
     inline-size: 20px;
@@ -2905,6 +2950,102 @@ header.air-editor-header--compact {
   :root[data-air-glass] {
     --air-shadow-dialog: var(--air-glass-edge), var(--air-glass-float);
   }
+  :root[data-air-glass] {
+    /* Reflected light falls off before it reaches the text. */
+    --air-glass-glint:
+      radial-gradient(ellipse 70% 6px at 28% 0, #fff6, transparent),
+      radial-gradient(ellipse 56% 5px at 76% 100%, #fff4, transparent),
+      linear-gradient(180deg, #ffffff14, transparent 36%, transparent 65%, #0717330b);
+    --air-glass-rim:
+      inset 0 1px 1px #ffffffad, inset 0 -1px 1px #ffffff47, inset 0 0 0 1px #ffffff1f,
+      inset 0 -2px 4px #0d244512;
+    --air-glass-contact: 0 1px 2px #0d254518, 0 4px 9px light-dark(#122b5310, #0003);
+    --air-glass-colour-shadow:
+      0 1px 2px #07163026, 0 4px 10px color-mix(in srgb, var(--air-action) 19%, transparent);
+    --air-glass-well: inset 0 1px 3px light-dark(#132c5517, #0004), inset 0 -1px #ffffff26;
+  }
+  /* Keep text, icons and focus rings above the optical surface. */
+  [data-air-glass] .air-button--primary:not(.air-button--danger, [aria-pressed="true"]) {
+    background-color: var(--air-action);
+    background-image: var(--air-glass-glint);
+    border-color: color-mix(in srgb, var(--air-action) 88%, #05152c);
+    color: var(--air-on-action);
+    box-shadow: var(--air-glass-rim), var(--air-glass-colour-shadow);
+  }
+  [data-air-glass]
+    .air-button--primary:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+    background: var(--air-surface-soft);
+    color: var(--air-ink);
+    border-color: var(--air-line);
+    box-shadow: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-air-glass]
+      .air-button--primary:hover:not(
+        :disabled,
+        [aria-disabled="true"],
+        .air-button--danger,
+        [aria-pressed="true"]
+      ) {
+      background-color: color-mix(in srgb, var(--air-action) 92%, #061940);
+      background-image: var(--air-glass-glint);
+    }
+  }
+  [data-air-glass]
+    .air-button--primary:active:not(
+      :disabled,
+      [aria-disabled="true"],
+      .air-button--danger,
+      [aria-pressed="true"]
+    ) {
+    background-color: color-mix(in srgb, var(--air-action) 86%, #061940);
+    box-shadow:
+      var(--air-glass-rim),
+      0 1px 3px #06112525;
+  }
+  [data-air-glass]
+    :is(.air-button, .air-icon-button):not(
+      .air-button--quiet,
+      .air-button--primary,
+      .air-button--danger,
+      :disabled,
+      [aria-pressed="true"]
+    ) {
+    background-image: var(--air-glass-glint);
+    border-color: color-mix(in srgb, var(--air-line-control) 35%, transparent);
+    box-shadow: var(--air-glass-edge), var(--air-glass-contact);
+  }
+  [data-air-glass] :is(.air-segments, .air-file-progress) {
+    box-shadow: var(--air-glass-well);
+  }
+  [data-air-glass]
+    .air-segments
+    > :is([aria-pressed="true"], [aria-selected="true"], .air-segment:has(input:checked)) {
+    background-image: var(--air-glass-glint);
+    box-shadow: var(--air-glass-edge), var(--air-glass-contact);
+  }
+  [data-air-glass] :is(.air-file-progress > span, .air-switch::before) {
+    background-image: linear-gradient(#13245412, transparent 44%, #ffffff18);
+  }
+  [data-air-glass] .air-switch::after {
+    background-image: radial-gradient(ellipse at 36% 15%, #ffffff99, transparent 65%);
+    box-shadow:
+      inset 0 1px 1px #ffffffb3,
+      inset 0 -1px 2px #18345e33,
+      0 2px 4px #0c204838;
+  }
+  [data-air-glass]
+    :is(.air-dialog, .air-modal, .air-update, .air-menu, .air-popover, .air-select-popup) {
+    background-image: radial-gradient(
+      ellipse 70% 8px at 32% 0,
+      light-dark(#fff, #ffffff20),
+      transparent
+    );
+    box-shadow:
+      var(--air-glass-edge),
+      inset 0 0 0 1px #ffffff0f,
+      var(--air-glass-float);
+  }
   /* Keep the visible 32px circle centred within the 44px hit area. */
   [data-air-glass] .air-dismiss.air-icon-button {
     background: radial-gradient(
@@ -2927,9 +3068,10 @@ header.air-editor-header--compact {
       inset 0 0 1px #09163050;
   }
   :where([data-air-glass]) .air-switch:checked::after {
-    background: var(--air-on-action);
+    background-color: var(--air-on-action);
   }
-  :where([data-air-glass]) :is(.air-button, .air-icon-button):not(.air-button--quiet, :disabled),
+  :where([data-air-glass])
+    :is(.air-button, .air-icon-button):not(.air-button--quiet, .air-button--primary, :disabled),
   :where([data-air-glass])
     .air-segments
     > :is([aria-pressed="true"], [aria-selected="true"], .air-segment:has(input:checked)) {
@@ -2938,7 +3080,11 @@ header.air-editor-header--compact {
       0 2px 5px light-dark(#14213718, #0003);
   }
   :where([data-air-glass])
-    :is(.air-button, .air-icon-button):not(.air-button--quiet, :disabled):active {
+    :is(.air-button, .air-icon-button):not(
+      .air-button--quiet,
+      .air-button--primary,
+      :disabled
+    ):active {
     box-shadow:
       var(--air-glass-edge),
       0 1px 2px light-dark(#14213729, #0004);
@@ -2951,13 +3097,18 @@ header.air-editor-header--compact {
   @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
     :where([data-air-glass]:not([data-solid]))
       :is(.air-menu, .air-popover, .air-select-popup):not(.air-modal *) {
-      background: color-mix(in srgb, var(--air-surface) 88%, transparent);
-      backdrop-filter: blur(16px) saturate(135%);
-      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      background-color: color-mix(in srgb, var(--air-surface) 84%, transparent);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
     }
   }
 }
-@media screen and (prefers-reduced-transparency: reduce) {
+@media screen and (prefers-reduced-transparency: reduce), screen and (prefers-contrast: more) {
+  :root[data-air-glass] {
+    --air-glass-glint: none;
+    --air-glass-rim: none;
+    --air-glass-colour-shadow: none;
+  }
   [data-air-glass] :is(.air-menu, .air-popover, .air-select-popup) {
     background: var(--air-surface);
     backdrop-filter: none;
@@ -2965,6 +3116,20 @@ header.air-editor-header--compact {
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-air-glass]
+    :is(.air-button, .air-icon-button):active:not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-busy="true"],
+      :focus-visible
+    ) {
+    transform: none;
+  }
+  [data-air-glass] .air-button--primary:not([aria-busy="true"]) {
+    transition:
+      background-color var(--air-motion-press) var(--air-ease-out),
+      box-shadow var(--air-motion-press) var(--air-ease-out);
+  }
   :where([data-air-glass]) .air-switch::before {
     transition: background-color var(--air-motion-press) var(--air-ease-out);
   }

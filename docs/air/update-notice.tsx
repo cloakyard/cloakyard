@@ -219,7 +219,7 @@ function NoticeBody({
           <div className="air-update-actions">
             <button
               type="button"
-              className="air-button air-button--primary"
+              className={blocked && !busy ? "air-button" : "air-button air-button--primary"}
               aria-label={label}
               aria-disabled={busy || blocked || undefined}
               aria-busy={busy || undefined}

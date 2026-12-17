@@ -87,9 +87,13 @@ export async function verifyWorkflows(open) {
           await file.delete();
         }
         if (id === "search") {
+          const fieldTop = () =>
+            find("#query").evaluate((el) => el.getBoundingClientRect().top + scrollY);
+          const beforeSearch = await fieldTop();
           await find("#query").fill("zz");
           await find("#templates[aria-busy=false]").waitFor({ state: "attached" });
           assert.equal(await find("#templates button").count(), 0);
+          assert.equal(await fieldTop(), beforeSearch, "Search field moved with results");
           await find("#query").fill("ced");
           await find("#clear").click();
           await page.waitForTimeout(300);
@@ -113,14 +117,24 @@ export async function verifyWorkflows(open) {
         }
         if (id === "update") {
           await find("#draft").fill("Changes");
-          assert(await find("#updateNow").isDisabled());
-          await find("#later").click();
           await find("#reviewUpdate").click();
+          await find("#upgrade[open] #later:focus").waitFor();
           assert(await find("#updateNow").isDisabled());
-          await find("#save").click();
-          await find("#updateNow").click();
+          await find("#later").press("Escape");
+          await find("#upgrade").waitFor({ state: "hidden" });
+          await find("#reviewUpdate:focus").waitFor();
           assert.equal(await find("#draft").inputValue(), "Changes");
-          assert(await find("#upgrade").isHidden());
+          await find("#reviewUpdate").click();
+          await find("#later").click();
+          await find("#upgrade").waitFor({ state: "hidden" });
+          await find("#save").click();
+          await find("#reviewUpdate").click();
+          assert(await find("#updateNow").isEnabled());
+          await find("#updateNow").click();
+          await find("#upgrade").waitFor({ state: "hidden" });
+          await find("#draft:focus").waitFor();
+          assert.equal(await find("#draft").inputValue(), "Changes");
+          assert(await find("#reviewUpdate").isHidden());
         }
         await page.click("#return");
         await page.locator("#demo iframe").waitFor({ state: "detached" });

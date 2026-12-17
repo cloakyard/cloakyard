@@ -367,9 +367,10 @@ also checked 312 default, hover and focus states against the current Air referen
 The builds used local assets, a synthetic four-page PDF, the supplied orange
 photo and a sample résumé. The browser visits checked layout and selected
 states in the current Air apps. They did not certify every interaction in
-the scenarios above. Device keyboards, screen readers, WebKit, pen input,
-live model downloads, permission and network failures, installed updates,
-complete output verification and product adoption remain open.
+the scenarios above. Follow-up checks covered [desktop WebKit](../../docs/air/validation.md#air-glass-in-webkit)
+and [installed Chromium updates](../../docs/air/validation.md#web-updates-and-sharing).
+Device keyboards, screen readers, pen input, mobile installation, live model
+downloads, permission and network failures still need product-specific checks.
 
 Run `node scripts/check-air-glass.mjs` to compare the ledger with the recorded
 views. For source review, put the seven pinned trees in one directory and run

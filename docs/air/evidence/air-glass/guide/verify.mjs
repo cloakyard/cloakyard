@@ -539,7 +539,7 @@ try {
       ["Signature pad", "#erase", "#undo:enabled"],
       ["Template library", "#templates button:last-child", "#applyTemplate:enabled"],
       ["Local editing", "#decline", "#reconsider:not([hidden])"],
-      ["App update", "#later", "#reviewUpdate:not([hidden])"],
+      ["App update", "#reviewUpdate", "#upgrade[open]"],
     ];
     assert.deepEqual(
       trials.map(([name]) => name),

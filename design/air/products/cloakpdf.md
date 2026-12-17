@@ -480,11 +480,11 @@ independently of extraction boundaries and corrected values.
   preserving valid offline entry/query URLs without masking missing routes.
 - Install/README previews show the real application with synthetic content and
   truthful dimensions/layout/theme labels. Social artwork uses the canonical Air
-  CSS, original mark and real capture. Validate shipped metadata against image bytes;
+  CSS, original mark and resting landing artwork. Validate shipped metadata against image bytes;
   include static HTML/artwork in the surface inventory alongside React sources.
 
 - PWA Update and reload is deferred while an editor or standalone workspace is open.
-  Explain saving/downloading and returning home; keep Later available and restore
+  Explain how to save and return home. Allow dismissal and restore
   update availability on return home. A worker activated by another tab must not
   reload this tab's work. Recheck the current route before the delayed reload so a
   new editor handoff remains safe. First-install cache feedback must not suppress

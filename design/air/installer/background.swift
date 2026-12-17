@@ -2,7 +2,7 @@
 //
 // The artwork is authored in the Finder window's 760x570-point content area and rasterized at
 // 2x. Finder overlays the real app, Applications, and Install Guide icons, so this file
-// only draws the open Air composition, instructions and directional cue.
+// only draws the Finder background, instructions and directional cue.
 //
 //   swift background.swift <out.png>
 
@@ -38,13 +38,13 @@ func hex(_ string: String, _ alpha: CGFloat = 1) -> NSColor {
     )
 }
 
-// Static Air artwork uses the canonical light palette in apps/site/src/styles/air.css.
+// Finder owns the real items and selection indicators. No web controls are drawn here.
 // Finder supports one bitmap per installer; the app itself still follows system appearance.
-let page = hex("#FAFBFC")
+let paper = config.deletingLastPathComponent().appendingPathComponent("finder.svg")
+guard let background = NSImage(contentsOf: paper) else { fatalError("Missing Finder background") }
 let ink = hex("#202329")
 let secondary = hex("#525B68")
 let muted = hex("#646B76")
-let line = hex("#E1E5EB")
 
 func text(_ string: String, size: CGFloat, weight: NSFont.Weight = .regular,
           color: NSColor, x: CGFloat, y: CGFloat, centered: Bool = false,
@@ -60,19 +60,19 @@ func text(_ string: String, size: CGFloat, weight: NSFont.Weight = .regular,
 let image = NSImage(size: NSSize(width: W, height: H), flipped: true) { _ in
     let context = NSGraphicsContext.current!
     context.imageInterpolation = .high
-    page.setFill()
-    NSRect(x: 0, y: 0, width: W, height: H).fill()
+    background.draw(in: NSRect(x: 0, y: 0, width: W, height: H),
+                    from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
 
     // Draw the fixed light family mark alongside the single-colour wordmark.
     mark.draw(in: NSRect(x: 40, y: 28, width: 36, height: 36),
               from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
     text("Cloakyard", size: 18, weight: .medium, color: ink, x: 86, y: 46, tracking: -0.5)
     text("Apple silicon · macOS \(installer.minimumOS)+", size: 12, color: secondary,
-         x: 548, y: 46)
+         x: 562, y: 46)
 
-    text("Install \(installer.product)", size: 34, color: ink,
+    text("Install \(installer.product)", size: 32, weight: .medium, color: ink,
          x: W / 2, y: 116, centered: true, tracking: -1.25)
-    text("Drag the app to Applications.", size: 19, color: secondary,
+    text("Drag the app to Applications.", size: 18, color: secondary,
          x: W / 2, y: 155, centered: true, tracking: -0.2)
 
     // Finder overlays the actual 96pt icons at (204, 282) and (556, 282).
@@ -85,7 +85,7 @@ let image = NSImage(size: NSSize(width: W, height: H), flipped: true) { _ in
     arrow.line(to: NSPoint(x: 401, y: 291))
     arrow.lineCapStyle = .round
     arrow.lineJoinStyle = .round
-    arrow.lineWidth = 1.6
+    arrow.lineWidth = 2
     secondary.setStroke()
     arrow.stroke()
 
@@ -94,13 +94,7 @@ let image = NSImage(size: NSSize(width: W, height: H), flipped: true) { _ in
     text("You can then eject this disk.", size: 13, color: secondary,
          x: W / 2, y: 390, centered: true)
 
-    // Finder centers the document at (380, 464). The rule ends above its top edge.
-    let divider = NSBezierPath()
-    divider.move(to: NSPoint(x: 48, y: 412))
-    divider.line(to: NSPoint(x: 712, y: 412))
-    divider.lineWidth = 1
-    line.setStroke()
-    divider.stroke()
+    // The native Install Guide item sits at (380, 464). Keep its label clear.
     text(installer.website, size: 12, color: muted, x: 48, y: 542)
     return true
 }

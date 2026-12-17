@@ -1,5 +1,97 @@
 # Air refresh — validation evidence
 
+## Product colour on glass
+
+[Export example](../../design/air/glass-web.md#liquid-glass-first) · [Web actions](evidence/air-glass/experience/actions.webp)
+
+The [action test](../../scripts/test-air-actions.mjs) inspected a real primary
+control on each of seven local builds at 390, 820, 1280 and 1440 CSS pixels,
+in light and dark. Across 56 layouts the lowest text contrast against the
+computed base fill was 5.51 to 1. At 1280px the test also included hover,
+press, focus and hit area stability. The check excludes the decorative edge.
+Forced colours removed the gradient. The desktop preview used all seven
+website palettes. The native apps retain Apple’s system colours.
+
+Run `node scripts/test-air-actions.mjs /path/to/checkouts` against sibling
+production builds with Playwright and Chromium. Product-specific captures
+keep their actual pigment. The separate notice comparison sets a common
+action pigment to isolate unintended differences in the panel.
+
+The offline export example ran at six sizes from 320×568 through 1440×900,
+including short landscape. The test changed product, selected PNG, halved
+the dimensions, opened and dismissed the update, then verified the downloaded
+900×600 PNG. It checked the solid option, dark and light appearance, closing
+and reopening, keyboard return and horizontal fit.
+
+## Web updates and sharing
+
+17 December 2026 · Air Glass 1.13.0 for web
+
+[Installed editors](evidence/air-glass/installed/notice.webp) ·
+[Update dialog](evidence/air-glass/installed/dialog.webp) ·
+[Sharing cards](evidence/air-glass/installed/social.webp)
+
+### When a new version arrives
+
+Keep the editor active. IMG and PDF explain how to save the current work
+before reloading. Their blocked button keeps a visible focus ring and neutral
+fill. Resume can apply the update once its draft is saved. All three use one
+notice with a 44px dismiss target and a 32px face. Its title, action and
+dismiss control remain inside the same opaque surface. Resume reserves a
+space on its start page for the short cache confirmation.
+
+**App update → Review update** in the offline guide demonstrates a separate
+user-initiated modal. Checked the close target, focus, overflow and return
+at 320×568, 390×844, 820×1112, 844×390, 1280×800 and 1440×900 in light
+and dark at 100% and 200% text. The study uses a local journal example.
+No software is installed by the study.
+
+### Installed editor checks
+
+The [installed test](../../scripts/test-air-installed.mjs) used three disposable
+Chromium profiles on Linux with production builds on loopback. The test
+installed each PWA, stopped its server, closed Chromium and launched the
+installed window offline. It then changed only the service worker revision,
+checked for a waiting worker and exercised reload protection. A second
+offline restart verified recovery.
+
+| Editor | Verified result                                                                                          |
+| ------ | -------------------------------------------------------------------------------------------------------- |
+| IMG    | Defer with an edit pending. Restore the resize and check a 300×200 download.                             |
+| PDF    | Defer while editing metadata. Reopen the source, restore edits and verify the downloaded document title. |
+| Resume | Apply an update with a saved draft. Reopen offline and check the saved name.                             |
+
+The run covered 24 opening layouts and 24 notice layouts across 390×844,
+820×1112, 1280×800 and 1440×900 in both themes. It also checked forced-colour
+focus. These are installed desktop windows at different sizes. The
+[physical device checks](#physical-device-checks) remain open.
+
+To repeat the run, build the three editors in sibling directories and keep
+CloakPDF’s development dependencies installed. Use Chromium with PWA commands
+and Playwright. Set `CHROME_PATH` to the Chromium executable, `PLAYWRIGHT_MODULE`
+to a local Playwright installation if needed, and `AIR_EVIDENCE_DIR` to a
+scratch directory for captures.
+
+```sh
+node scripts/test-air-installed.mjs /path/to/checkouts
+node scripts/test-air-notices.mjs
+```
+
+### Website cards and Mac installers
+
+The seven local sites passed the [social checks](social-previews.md) on
+25 built HTML pages. Each 1200×630 card uses the website’s resting artwork.
+The image URLs include the current revision. Third-party caches and live
+responses still need release checks.
+
+Air Glass applies to websites and installed web apps. Native Mac dialogs use
+Apple’s Liquid Glass guidelines and the standard Sparkle updater. Keep the
+[Finder artwork](../../design/air/installer/guidance.md) separate. The three
+1520×1140 previews were composed on Linux with Liberation Sans. Re-render with
+AppKit and the system font on macOS. Check actual icons, selection and label
+clearance in mounted disks at both display scales. This run did not package
+a disk, launch native dialogs or change update signing.
+
 ## Air Glass in WebKit
 
 17 December 2026 · [Phone widths](evidence/air-glass/webkit/phone.webp) ·

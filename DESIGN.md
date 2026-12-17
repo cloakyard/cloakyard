@@ -1,19 +1,19 @@
 ---
 name: Cloakyard — Cloakyard Air
-version: 1.12.0
+version: 1.13.0
 status: approved
 date: 2026-12-17
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: 6b7094930397e72dafd293561577ff0cecb3ecda5059118e254f830ff1c093af
+family-contract-sha256: c2f6f3a3ef4d4e724dc689fc4e8c5464d9d63f47f94f95a12891190b96d67f4c
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
 
 # Cloakyard Air design contract
 
-Version: **1.12.0 — Air Glass web controls** · Direction: **Air** · Updated: **2026-12-17**
+Version: **1.13.0 — Air Glass web controls** · Direction: **Air** · Updated: **2026-12-17**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -154,7 +154,7 @@ quiet blue indicator. It does not depend on a framework's default component skin
 - Buttons may use a soft top/side edge and a firmer lower edge. That elevation
   treatment never carries into data-entry fields. Persistent labels and nearby
   help provide clarity without decoration.
-- Neutral primary actions, 10px corners, 14px/500 labels, 16–18px icons, 8px icon
+- Base Air uses neutral actions with 10px corners. Air Glass uses product colour, 14px/500 labels, 16–18px icons, 8px icon
   gap, and 16px side padding. A standalone icon is optically centred in its box.
 - Nested geometry is deliberate: an 18px outer surface with an 8px inset gives a
   10px inner corner. Do not accumulate unrelated radii or padded card layers.
@@ -185,7 +185,7 @@ from that project. Keep both vector masters in the product checkout.
 Use the theme-specific pigments from the official marks below. An existing
 `--air-light-{app}` token supplies its corresponding pigment. For CloakRoll,
 use the foreground ridge of the film mark. For CloakTools, use the cobalt case.
-Page surfaces, `--air-accent`, focus rings, controls and exported user content
+Page surfaces, `--air-accent`, focus rings, secondary controls and exported user content
 retain their established roles.
 
 | Landing     | Light artwork | Dark artwork |
@@ -197,6 +197,33 @@ retain their established roles.
 | CloakIMG    | `#F4512C`     | `#FF9A76`    |
 | CloakRoll   | `#6F4ABC`     | `#B090EA`    |
 | CloakTools  | `#2862DA`     | `#427BE4`    |
+
+### The Air Glass action palette
+
+Air Glass is a web profile. Use the product slug on the document root, for
+example `<html data-air-glass="cloakimg">`. This applies equally to the
+landing page, editor, recovery and update surfaces. A bare attribute uses
+Cloakyard blue. The base Air palette below still applies outside this profile.
+
+| Website     | Light action | Dark action |
+| ----------- | ------------ | ----------- |
+| Cloakyard   | `#205edb`    | `#8fc4ff`   |
+| CloakPDF    | `#225be0`    | `#79c5ff`   |
+| CloakIMG    | `#bf3919`    | `#ff9977`   |
+| CloakResume | `#007552`    | `#62dfae`   |
+| CloakDrop   | `#076e87`    | `#65d2dc`   |
+| CloakRoll   | `#7043be`    | `#bf9af9`   |
+| CloakTools  | `#2456c4`    | `#8caeff`   |
+
+The primary control carries the mark’s hue at a value that supports white
+labels in light mode and dark ink in dark mode. Use `air-button--primary`
+for the single commit action in a group. Keep the fill behind the label
+opaque. Concentrate the brightest light in the top 6px and the reflected
+edge in the lower 5px. On press, lower the contact shadow and deepen the
+fill in place. Reserve product colour for intent. Secondary controls stay
+neutral, Close stays quiet, and destructive actions keep their own wording,
+icon and danger treatment. For a coral action beside a destructive choice,
+put destructive confirmation in its own step. Keep focus and selection blue.
 
 ### Two equally designed appearances
 
@@ -354,7 +381,7 @@ No glass blur behind forms, body copy, tables, or document content.
 | Component                       | Required shared behaviour and appearance                                                                                                                                                                                                                                                                               |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Brand/header/footer             | Same wordmark spacing and header rhythm; existing family mark at 36×36px across landing, reading and editor headers, including tablet and phone. Never shrink the mark to fit chrome; retain at least a 44px interactive target. Compact neutral footer with product links, privacy, source, and version where useful. |
-| Buttons                         | Sans label; stable box; neutral secondary; monochrome primary; visible hover/press/focus; descriptive action verb; busy state preserves width.                                                                                                                                                                         |
+| Buttons                         | Sans label; stable box; neutral secondary; product-coloured primary; visible hover/press/focus; descriptive action verb; busy state preserves width.                                                                                                                                                                   |
 | Icon buttons                    | Accessible name, tooltip for unfamiliar meaning, 40px fine/44px touch target; selected and disabled semantics.                                                                                                                                                                                                         |
 | Text/number/date fields         | Visible persistent label; shared boundary, height, radius, focus; unit beside value; help/error beneath; correct input type and autocomplete.                                                                                                                                                                          |
 | Select/listbox                  | Native semantics or established accessible primitive; same field shell; arrow inset; wrapping long labels; keyboard navigation; viewport-aware menu.                                                                                                                                                                   |
@@ -443,7 +470,7 @@ No glass blur behind forms, body copy, tables, or document content.
 
 - Prefer the fewest decisions that accurately describe the task. A transactional
   tool has one visible **Cancel / Apply** pair, in that order: neutral secondary
-  Cancel, monochrome primary Apply. Use text labels by default; the canvas-first
+  Cancel, product-coloured primary Apply. Use text labels by default; the canvas-first
   touch composition below permits an explicitly named X / tick pair. Never add an
   ambiguous Done action. Place the pair in the shared `air-editor-actions` region outside scrolling
   controls on phones/tablets. Never repeat the same commit in the header, panel
@@ -452,7 +479,7 @@ No glass blur behind forms, body copy, tables, or document content.
 - **Compact tool completion:** PDF and IMG phone/tablet editing use one X / tick
   pair in the fixed tool-panel header beside its title. X means Cancel; tick means
   Apply. Accessible names and keyboard/hover tooltips state those verbs. Use
-  `air-editor-actions--compact`, neutral secondary/monochrome primary materials
+  `air-editor-actions--compact`, neutral secondary/product-coloured primary materials
   and 48px targets. Desktop controls retain text labels. Inspection/output panels
   use labelled Close; autosaved writing uses Close without inventing a transaction.
   Keep errors in the reachable scrolling body, announced and associated with the
@@ -462,7 +489,7 @@ No glass blur behind forms, body copy, tables, or document content.
   enclosure. Place the home mark at the leading edge; Export and More actions are
   the trailing actions. In the compact header, Export uses the quiet download icon
   with an accessible name, a 44px target and a visible keyboard focus ring.
-  The desktop header keeps its monochrome primary Export action. More actions
+  The desktop header keeps its product-coloured primary Export action. More actions
   opens the shared Actions dialog/sheet. Use `air-editor-menu` and its rows/zoom
   composition with shared 18px/1.6 icons. Task-specific navigation or history may
   use the remaining space; secondary commands remain available in Actions.
@@ -1124,7 +1151,7 @@ Public shell content follows the same recipe across the family:
 - Keyboard focus remains an immediate 2px shared-blue outline, with sufficient
   offset; active navigation may keep its blue marker/underline. These indicators
   do not recolour the link text. Forced colours respect system LinkText/VisitedText
-  and focus colours. Button-styled links retain their neutral button hierarchy.
+  and focus colours. A link styled as a button follows the same action hierarchy.
 - Check every link in page content as well as navigation, including nested text,
   inline help, compact menus and all light/dark responsive states. Verify hover,
   keyboard focus and enlarged text. Run the portable `test:air-links` command
@@ -1359,9 +1386,12 @@ Public shell content follows the same recipe across the family:
 - Use a compact, fixed bottom-right popup at the toast level, below dialogs. It
   must not consume editor/canvas height. Width is 384px capped at viewport minus
   32px; bottom/right clearance is at least 16px plus applicable safe areas. On
-  phones it keeps the same inset, opaque surface and 18px corners, not a full-width
-  banner. Use 16px inline/bottom and 12px top padding, 20px leading icon, 14px/500
-  heading, 14px/1.5 copy and 8px gaps. Cap height at 45dvh; enlarged copy scrolls
+  phones retain the inset and opaque surface. Air Glass uses floating dialog
+  corners (24px compact, 26px otherwise), the dialog rim and an 8px top and
+  trailing inset for the 44px close target. Align its centre with the first
+  title line and 20px leading icon. Use a 20px leading margin, 16px bottom,
+  14px/500 heading and 14px/1.5 copy. The base Air panel keeps its 18px
+  corners. Cap height at 45dvh. Enlarged copy scrolls
   with all actions keyboard-reachable. Do not elevate notices above modal controls.
 - In editors with a bottom tool dock or preview controls, mark the visible canvas
   or document preview with `data-air-notice-preview`. Render the notice after the
@@ -1375,6 +1405,14 @@ Public shell content follows the same recipe across the family:
   Later. The single primary action is **Update and reload**; busy **Updating…**,
   failed **Try again**. Keep the busy dismissal focusable but inactive; preserve
   disabled reload and its explanation when work must first be saved.
+  A guarded action uses a neutral face even under a full-strength focus ring.
+  The available, applying and retry states retain the primary fill.
+- Reserve space above the Resume landing page for its transient cache status.
+  Keep editor notices clear of the controls. Never open a modal on arrival.
+  A user-initiated update review can use the shared dialog header, one close
+  control, a short consequence and one action. Closing keeps the draft and
+  returns focus to the invoking control. A native updater owns its window,
+  permission prompts, progress, errors and signature verification.
 - Announce status politely and errors assertively; arrival never steals focus.
   Keep focused busy actions reachable and restore prior connected focus on dismiss.
   Pause offline auto-dismiss while hovered/focused. Pending updates do not expire.
@@ -1619,9 +1657,10 @@ pages use the product artwork and chapter behaviour in section 5.
 
 ## 8. Scope exceptions
 
-- Native macOS software keeps SwiftUI, SF Symbols, system materials, system fonts,
-  native navigation, and platform conventions. Its website follows Air. Shared
-  brand assets do not justify replacing native controls with web imitations.
+- Air Glass applies to websites and installed web apps only. Native software
+  follows Apple’s Human Interface Guidelines for Liquid Glass. Use SwiftUI,
+  SF Symbols, system fonts, materials and navigation. Keep Sparkle’s native
+  update windows. Finder supplies the installer icons, labels and selection.
 - KERR's application is excluded. Only its listing on the family home changes.
 - User-created PDF, image, and résumé content retains its chosen appearance and
   export fidelity. Document themes, image pixels, colour-picker gradients,

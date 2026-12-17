@@ -1,3 +1,4 @@
+import { createPresenceMotion } from "../../../../../design/air/presence.mjs";
 import { refract } from "./refraction.mjs";
 
 const $ = (selector) => document.querySelector(selector);
@@ -327,13 +328,25 @@ function update() {
   const apply = $("#updateNow"),
     detail = $("#explain"),
     ready = detail.textContent;
+  // Leave the editor available on arrival. Only a request to review opens a dialog.
+  document.body.append(note);
   let saved = draft.value;
+  let accepted = false;
+  const surface = note.querySelector("[data-air-surface]");
+  const show = createPresenceMotion(note, "dialog", () => {
+    note.close();
+    if (accepted) {
+      back.hidden = true;
+      draft.focus();
+      announce("Sample reopened with your saved entry.");
+    } else {
+      announce("Update deferred.");
+    }
+  });
   function reflect() {
     const dirty = saved !== draft.value;
     $("#saved").textContent = dirty ? "Unsaved changes" : "Saved";
-    detail.textContent = dirty
-      ? "Save your entry before updating. You can also update later."
-      : ready;
+    detail.textContent = dirty ? "Close this dialog and save your entry before updating." : ready;
     apply.disabled = dirty;
     save.disabled = !dirty;
   }
@@ -345,27 +358,32 @@ function update() {
     saved = draft.value;
     reflect();
     announce("Saved for this session.");
-    (note.hidden ? back : apply).focus();
+    (back.hidden ? draft : back).focus();
   };
-  $("#later").onclick = () => {
-    note.hidden = true;
-    back.hidden = false;
-    draft.focus();
-    announce("Update deferred.");
-  };
+  function finish(update) {
+    if (!note.open || surface.inert || (update && saved !== draft.value)) return;
+    accepted = update;
+    surface.inert = true;
+    show.update(false);
+  }
   back.onclick = () => {
-    note.hidden = false;
-    back.hidden = true;
-    note.querySelector("h2").focus();
     announce("");
+    surface.inert = false;
+    note.removeAttribute("data-air-presence");
+    note.showModal();
+    surface.scrollTop = 0;
+    show.update(true);
   };
-  apply.onclick = () => {
-    if (saved !== draft.value) return;
-    note.hidden = true;
-    draft.value = saved;
-    draft.focus();
-    announce("Sample reopened with your saved entry.");
+  note.oncancel = (event) => {
+    event.preventDefault();
+    finish(false);
   };
+  note.onkeydown = (event) => {
+    if (event.key === "Escape" && (event.repeat || event.isComposing || event.keyCode === 229))
+      event.preventDefault();
+  };
+  $("#later").onclick = note.querySelector("[data-air-backdrop]").onclick = () => finish(false);
+  apply.onclick = () => finish(true);
 }
 const examples = { writing, drawing, search, privacy, update };
 examples[flow]();

@@ -1,6 +1,6 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.12.0 is enabled on seven web review builds. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.13.0 is enabled on seven web review builds. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
 
 ### Air Glass for web · design review
 
@@ -71,6 +71,9 @@ Status: **active — Air 1.12.0 is enabled on seven web review builds. Physical-
 - [x] Fix IMG keyboard focus, Resume nested dismissal and PDF click-through. Repeat the original paths in Chromium.
 - [x] Check preset cancellation, adjustment recovery and nested export in the editor study. Verify the PDF modal suite with generated fixtures.
 - [x] Correct the tab highlight in [desktop WebKitGTK](docs/air/validation.md#air-glass-in-webkit). Recheck the seven landing pages, three editor handoffs, cached reopening and export contents.
+- [x] Give each website a [product-coloured glass action](design/air/contract.md#the-air-glass-action-palette) and compare actions at four widths in both themes. Try the [interactive export example](design/air/glass-web.md#liquid-glass-first).
+- [x] Unify web update notices and demonstrate a user-opened review dialog. Check [installed Chromium recovery and the seven web sharing cards](docs/air/validation.md#web-updates-and-sharing).
+- [ ] Render the three Finder backgrounds with AppKit and inspect mounted disks at 1× and 2×. Check standard Sparkle windows on macOS with system accessibility settings.
 - [ ] Repeat the [device checks](docs/air/validation.md#physical-device-checks) on iPhone, iPad and Android, including installed mode, soft keyboards, accessibility, motion and scroll.
 - [ ] Confirm product output, platform behaviour and release metadata with each owner before shipping.
 

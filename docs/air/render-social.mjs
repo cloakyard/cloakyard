@@ -86,7 +86,30 @@ try {
       height: Math.ceil(Math.max(...boxes.map((box) => box.bottom)) + scrollY + 16 - y),
     };
   }, config.artwork);
-  const artwork = Buffer.from(await page.screenshot({ clip, captureBeyondViewport: true }));
+  // Use the transparent resting image itself. A screenshot would bake the page
+  // background into the glass edge. The directory mobile is composed in HTML.
+  const poster = await page.$eval(config.artwork, (node) => node.querySelector("img")?.currentSrc);
+  let artwork;
+  if (
+    poster &&
+    new URL(poster).origin === origin &&
+    new URL(poster).pathname.endsWith("-opening-light.webp")
+  ) {
+    const file = resolve(dist, "." + new URL(poster).pathname);
+    assert(file.startsWith(dist + sep));
+    artwork = "data:image/webp;base64," + (await readFile(file)).toString("base64");
+  } else {
+    assert.equal(config.name, "Cloakyard", "Expected a static product poster");
+    await page.addStyleTag({
+      content: "html,body,main,section,#root { background: transparent !important; }",
+    });
+    const mobile = await page.screenshot({
+      clip,
+      captureBeyondViewport: true,
+      omitBackground: true,
+    });
+    artwork = "data:image/png;base64," + Buffer.from(mobile).toString("base64");
+  }
   const manifest = JSON.parse(await readFile(resolve(bundle, "bundle.json")));
   const stylesheet = await readFile(resolve(root, manifest.stylesheet), "utf8");
   const logo = await readFile(resolve(root, config.logo));
@@ -104,7 +127,16 @@ try {
     ART_ALT: escape(config.artAlt),
     AIR_CSS: stylesheet,
     LOGO: `data:${types[extname(config.logo)]};base64,${logo.toString("base64")}`,
-    ARTWORK: `data:image/png;base64,${artwork.toString("base64")}`,
+    ARTWORK: artwork,
+    TINT:
+      {
+        CloakDrop: "#348fa8",
+        CloakRoll: "#8f7dcf",
+        CloakTools: "#5d8dda",
+        CloakPDF: "#3975f6",
+        CloakResume: "#18a079",
+        CloakIMG: "#ef9e63",
+      }[config.name] || "#5285ee",
   };
   const html = (await readFile(resolve(bundle, "social.html"), "utf8")).replace(
     /__([A-Z_]+)__/g,

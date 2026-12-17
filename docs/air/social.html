@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-air-theme="light">
+<html lang="en" data-air-theme="light" data-air-glass>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,43 +20,87 @@
         overflow: hidden;
       }
       body {
-        background: var(--air-page);
+        background:
+          radial-gradient(
+            ellipse 54% 84% at 90% 69%,
+            color-mix(in srgb, __TINT__ 14%, transparent),
+            transparent 86%
+          ),
+          radial-gradient(ellipse 66% 58% at 50% 112%, #e0ebf9, transparent 90%),
+          linear-gradient(115deg, #fff 0%, #f7faff 65%, #ecf4ff);
         color: var(--air-ink);
         font-family: var(--air-font);
       }
+      /* The edge runs off the crop. It never encloses the copy or reads as a control. */
+      body::before,
+      body::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        transform: rotate(-31deg);
+        border: 1px solid #ffffffbd;
+      }
+      body::before {
+        width: 1160px;
+        height: 670px;
+        left: 504px;
+        top: 214px;
+        background: linear-gradient(170deg, #ffffffab, #ffffff0a 32%, #ffffff44 70%);
+        box-shadow:
+          inset 0 2px 1px white,
+          inset 0 6px 12px #7091ae1c,
+          inset 0 18px 32px #ffffffb5,
+          0 -3px 8px #8099af12;
+      }
+      body::after {
+        width: 1160px;
+        height: 610px;
+        left: 414px;
+        top: 418px;
+        background: linear-gradient(200deg, #ffffff77, #ffffff14 36%, #ffffff6b);
+        box-shadow:
+          inset 0 1px 1px white,
+          inset 0 5px 9px #6389aa20,
+          inset 0 22px 30px #ffffff94;
+      }
+      header,
+      main,
+      footer {
+        z-index: 1;
+      }
       header {
         position: absolute;
-        inset: 48px 56px auto;
+        inset: 48px 64px auto;
         display: flex;
         align-items: center;
         gap: 12px;
-        font-size: 24px;
+        font-size: 28px;
         font-weight: 500;
         letter-spacing: -0.03em;
       }
       header img {
-        width: 36px;
-        height: 36px;
+        width: 48px;
+        height: 48px;
       }
       header span {
         margin-left: auto;
         color: var(--air-ink-secondary);
-        font-size: 18px;
+        font-size: 19px;
         font-weight: 400;
         letter-spacing: 0;
       }
       main {
         position: absolute;
-        inset: 148px 56px auto;
+        inset: 148px 64px auto;
         height: 352px;
         display: grid;
-        grid-template-columns: 544px 480px;
-        gap: 64px;
+        grid-template-columns: 540px 512px;
+        gap: 20px;
         align-items: center;
       }
       h1 {
-        margin: 0 0 28px;
-        font-size: 64px;
+        margin: 0 0 24px;
+        font-size: 66px;
         font-weight: 400;
         line-height: 1.08;
         letter-spacing: -0.055em;
@@ -74,17 +118,15 @@
       }
       .artwork {
         display: block;
-        width: 480px;
-        height: 328px;
+        width: 512px;
+        height: 384px;
         object-fit: contain;
       }
       footer {
         position: absolute;
-        inset: auto 56px 40px;
-        padding-top: 24px;
-        border-top: 1px solid var(--air-line);
+        inset: auto 64px 48px;
         color: var(--air-ink-secondary);
-        font-size: 18px;
+        font-size: 19px;
       }
     </style>
   </head>

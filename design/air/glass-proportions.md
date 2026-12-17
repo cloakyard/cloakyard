@@ -17,7 +17,7 @@ across 44px.
 Use the available window in CSS pixels, including split views. Recalculate
 when the window or available input devices change. Choose the first matching
 row. Use one column of measurements for the entire task, including its
-menus, dialog and recovery states. [Air 1.12.0](contract.md) lists the shared
+menus, dialog and recovery states. [Air 1.13.0](contract.md) lists the shared
 web controls and their compact sizes.
 
 | Profile        | When to use it                            | Example                                      |
@@ -422,7 +422,7 @@ repeated parts wherever the control appears.
 | Canvas / document chrome         | Tool rail               | Flush or Panel                   | Keep zoom and compare controls at UI scale while the page zooms. Maintain target spacing around edge handles.                                           |
 | Search / template / icon library | Search input            | Field and Row                    | Align filter triggers and clear actions with the field. Use the same selected mark on filters and 20 or 22px checks on multi-select tiles.              |
 | AI / privacy / recovery          | Settings and progress   | Panel and Full round             | Reuse full consent rows and the measured bar for known byte totals. Keep phase, size and retry readable at enlarged text.                               |
-| PWA / install / update           | Notice actions          | Popup                            | Hide Install in standalone. Fit Update, Later and Close above the bottom inset without covering actions.                                                |
+| PWA / install / update           | Notice actions          | Popup                            | Hide Install in standalone. Fit Update and reload and a single dismiss control above the bottom inset.                                                  |
 | Landing / reading / footer       | Standard actions        | Flush and Full round             | Match platform links to footer actions. Keep the two faces equal and each hanging mark’s target at least 44×44px. Keep inline links in the text rhythm. |
 
 ## Where to compare the proposal

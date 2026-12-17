@@ -309,7 +309,7 @@ press response on an opaque face. Forced colours use the system palette.
 
 The [interactive study](glass-motion.md#verification) uses inset shadows
 and a 4px reflection on button faces. Compare the flat interior 16px in
-from the left at half height. Light Apply goes from `#222831` to `#0e141d`.
+from the left at half height. The pre-1.13 base Air reference is preserved here for comparison. The current [web actions](contract.md#the-air-glass-action-palette) use each product’s pigment. Light Apply goes from `#222831` to `#0e141d`.
 Dark Apply goes from `#e9eef7` to `#fdffff`. These samples check the face
 colour only. Compare the reflection around the curve visually against
 the shader. Browsers without relative RGB use a simpler tint on press.

@@ -46,7 +46,19 @@ export async function pack(mode = "") {
   const template = await read(example === "study" ? "index.html" : example + ".html");
   const page =
     example === "landing" ? await (await import("./pack-landing.mjs")).landing(template) : template;
+  const product =
+    {
+      study: "cloakimg",
+      colour: "cloakimg",
+      layers: "cloakimg",
+      review: "cloakimg",
+      writing: "cloakpdf",
+      drawing: "cloakpdf",
+      search: "cloakresume",
+      intake: "cloakdrop",
+    }[key] || "cloakyard";
   const html = page
+    .replace('<html lang="en">', () => `<html lang="en" data-air-glass="${product}">`)
     .replace('data-flow="writing"', () => `data-flow="${key}"`)
     .replace("<body>", recovery ? '<body data-example="recovery">' : "<body>")
     .replace(

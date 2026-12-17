@@ -254,7 +254,7 @@ export function frame(id, s) {
       );
     case "update":
       return example(
-        heading("Update ready") +
+        heading("Update available", true) +
           note(
             pick(
               "A new version is available.",
@@ -262,8 +262,8 @@ export function frame(id, s) {
               "Draft saved. You can restart now.",
             ),
           ) +
-          pair("Later", s === 1 ? "Save draft" : "Update"),
-        "solid",
+          `<div class="actions"><button class="face ${s === 1 ? "" : "primary"}"${s === 1 ? " disabled" : ""}>Update and reload</button></div>`,
+        "modal solid",
       );
     case "reading":
       return example(

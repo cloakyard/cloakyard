@@ -7,7 +7,14 @@ implementation history and evidence. Older “Next” suggestions are historical
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
 
-### Air Glass web controls · 1.12.0
+### Air Glass web controls · 1.13.0
+
+Start with [Liquid Glass first](../../design/air/glass-web.md#liquid-glass-first). The seven sites opt into the same material with their own action colours.
+Review [web updates and sharing](validation.md#web-updates-and-sharing).
+Use **App update → Review update** in the guide for the modal interaction.
+Air Glass applies to websites and installed web apps. Native Mac apps use
+Apple’s Liquid Glass conventions and the standard Sparkle updater. Re-render
+the Finder artwork with AppKit on macOS before validating the mounted disks.
 
 The seven `spec/air-glass-web` branches opt in to the shared web controls.
 [All 21 families](../../design/air/glass-states.md#five-workflows) have working
@@ -19,7 +26,7 @@ the limits of the browser runs and the next physical-device checks.
 The [WebKitGTK review](validation.md#air-glass-in-webkit) fixed a fractional
 offset in the guide’s selected tab. It covers all seven landing pages,
 three editor handoffs, download contents and cached reopening. Safari,
-installed mode and assistive technology still need device checks.
+mobile standalone mode and assistive technology still need device checks.
 
 The dated design reviews below describe the earlier baselines. Use the
 current contract for implementation. No release or native UI change is included.

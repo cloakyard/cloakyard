@@ -7,9 +7,11 @@ The renderer captures only the existing landing artwork at its reduced-motion re
 pose. It never opens user files or captures editor state. README/PWA screenshots
 remain separate real application captures.
 
-The Air Glass web material plates are design references. Keep the landing
-composition and the current product screenshots as the sources for social
-cards and install previews respectively.
+Use the transparent resting artwork over the Air Glass web template. Keep
+the wordmark and copy on the clear side of the composition. The two curved
+edges sit behind the artwork. Keep type, brand marks and the artwork sharp
+at sharing sizes. Install screenshots still show the running product.
+Native Mac windows and Finder artwork follow Apple’s platform conventions.
 
 Build the website first, then run from the repository root:
 

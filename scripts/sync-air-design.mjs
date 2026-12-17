@@ -93,7 +93,12 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
       const dmg = resolve(product, "apps/macos/scripts/dmg");
       const badge = "cloakyard-light.webp";
       await sync(resolve(dmg, badge), await readFile(resolve(web, badge)));
-      for (const file of ["background.swift", "guide-icon.swift", "install-guide.svg"]) {
+      for (const file of [
+        "background.swift",
+        "finder.svg",
+        "guide-icon.swift",
+        "install-guide.svg",
+      ]) {
         await sync(resolve(dmg, file), await readFile(resolve(installer, file), "utf8"));
       }
     }

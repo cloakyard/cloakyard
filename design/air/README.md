@@ -1,5 +1,6 @@
 # Air — the Cloakyard family design system
 
+Start with [Liquid Glass first](glass-web.md#liquid-glass-first) and the [web action palette](contract.md#the-air-glass-action-palette).
 The [Air contract](contract.md) gives the current version and update date.
 The original direction was locked
 after the user-authorized review on 2026-10-13. Product adoption and feature/device
@@ -36,7 +37,7 @@ Start with the [component guide](glass-states.md),
 [export picker](glass-web.md#popups-menus-and-modals) and [recovery example](glass-web.md#recovering-an-export).
 The [coverage checklist](glass-coverage.md) connects all 21 families to their
 shared styles. The [app scenarios](glass-scenarios.md) trace individual tools,
-utilities, writing sections and site interactions. See the [rendering study](glass-rendering.md) for measurements. [Air 1.12.0](contract.md) enables the web profile in the gallery and the seven
+utilities, writing sections and site interactions. See the [rendering study](glass-rendering.md) for measurements. [Air 1.13.0](contract.md) enables the web profile in the gallery and the seven
 review builds. See the [browser and device checks](../../docs/air/validation.md#air-glass-web-controls).
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
@@ -47,7 +48,7 @@ the [first screen](glass-landing.md#the-first-screen) into the
 [touch and keyboard choices](glass-landing.md#compare-by-touch) and
 try the [scroll study](glass-landing.md#try-the-scroll-study).
 
-The [Finder installer sources](installer/guidance.md) provide the shared Air background and document icon for the three Mac products. `node scripts/sync-air-design.mjs --bundle` puts editable copies in each native checkout; each product supplies its own installer configuration and app icon.
+The [Finder installer sources](installer/guidance.md) provide the native background and document icon for the three Mac products. `node scripts/sync-air-design.mjs --bundle` puts editable copies in each native checkout; each product supplies its own installer configuration and app icon.
 
 This directory in **cloakyard/cloakyard is the canonical source** for every Air web
 app and landing page. Other repositories derive pinned, standalone copies from it.

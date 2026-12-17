@@ -1,9 +1,54 @@
 # Air Glass for web
 
-**[Air 1.12.0](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-web-controls)**
+**[Air 1.13.0](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-web-controls)**
 
-Let the colour of the work run through the controls. Keep the edges clear
-enough to catch a moving ridge and the centre soft enough to read a value.
+## Liquid Glass first
+
+The direction is **70% Liquid Glass and 30% Air**. The balance describes
+what each system contributes. Set transparency according to the content
+under the glass and the contrast the control needs.
+
+[![Alpine Lake with a refractive export inspector, coral download action and seven product choices.](../../docs/air/evidence/air-glass/experience/desktop.webp)](../../docs/air/evidence/air-glass/experience/phone.webp)
+
+[Phone](../../docs/air/evidence/air-glass/experience/phone.webp) ·
+[Tablet](../../docs/air/evidence/air-glass/experience/tablet.webp) ·
+[Update sheet](../../docs/air/evidence/air-glass/experience/update.webp) ·
+[All seven actions](../../docs/air/evidence/air-glass/experience/actions.webp)
+
+**Liquid Glass supplies the shape, light and movement.** Float the tools
+over the work. Bend the image at the edge of one shared panel and soften
+it beneath text. Place a clear moving face inside a shallow track. Use
+directional light at the leading edge and a softer reflection below. Let
+a press change the light and bring the shadow closer. A format change
+moves the same face to an equal-width slot in 180ms.
+
+**Air supplies the reading order.** Keep the quiet type scale, familiar
+spacing, persistent labels and aligned targets. Let the work fill the canvas.
+Keep inputs, long copy and consequential decisions clear. One brand-coloured
+action is enough. Give navigation room on the page without a floating top bar.
+
+**Try the material.** Build the offline example from the repository root.
+
+```sh
+node docs/air/evidence/air-glass/experience/build.mjs /tmp/Air-Glass.html
+```
+
+Choose any of the seven marks to change the action pigment in place. Switch
+appearances, try a different file format, halve the output and download the
+sample. The circular arrows open a simulated update. The overlapping
+circles switch to solid surfaces. The example shares the web CSS, entry
+artwork and Glassloom-inspired displacement study. The exported file
+contains only the landscape.
+
+**Production boundary.** The web branches implement the material through
+CSS and the [product action palette](contract.md#the-air-glass-action-palette).
+The standalone example also demonstrates optical refraction on supported
+Chromium builds. Other engines can show the same composition with blur.
+Use solid surfaces when the platform asks for more contrast or less
+transparency. Reduced motion removes travel. Preserve operating-system
+colours in forced-colour mode.
+
+## Component and layout references
 
 [All 21 families at phone scale](../../docs/air/evidence/air-glass/guide-controls.webp) · [Component guide](glass-states.md) · [What you can try](glass-coverage.md#what-the-guide-demonstrates) · [When states overlap](glass-states.md#when-states-overlap) · [Offline studies](glass-states.md#review-the-examples)
 
@@ -19,8 +64,8 @@ enough to catch a moving ridge and the centre soft enough to read a value.
 Follow the colour behind **Adjust** down to **Preview**. The entire
 inspector shares [one lens](glass-rendering.md#one-lens-per-surface).
 The selected tab and Cancel let that colour through. The two numeric
-fields keep the minus sign as sharp as the digits. Reserve the stronger
-blue for a decision or an active value. **Vivid** and **Light** keep the
+fields keep the minus sign as sharp as the digits. Use product colour for the main
+decision and blue for the active value. **Vivid** and **Light** keep the
 same short mark and full-size targets.
 
 **Follow the edge of × down the page.** It lines up with the tabs
@@ -46,7 +91,11 @@ This proposal covers the Cloakyard web family, including product sites, installe
 web apps, custom controls and third-party adapters. The [Air contract](contract.md),
 [shared styles](air.css) and product appendices remain authoritative. The reference gallery and seven web builds
 opt in with `data-air-glass`. Keep this attribute on the web interface only.
-Native apps, KERR, brand artwork and user documents remain outside its scope.
+Use the same visual language for [web sharing cards](social-previews.md).
+Keep brand marks, KERR and user documents unchanged. Native apps follow
+[Apple’s Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
+and the system’s Liquid Glass appearance. Finder owns the
+[Mac installer](installer/guidance.md) and Sparkle owns native update windows.
 
 ## One language across the interface
 
@@ -305,7 +354,7 @@ are proposed additions. Product styles continue to consume the family values.
 | Icons and space | Use 16–18px Lucide icons at 1.6 stroke. [Corner actions](glass-rendering.md#panels-and-button-faces) use 20px symbols at 2.2. Start with 8px inside, 12px between controls, 24px between tasks and 16px button side padding. On phones use 6px beside units and 4–6px between adjustment rows. |
 | Corners         | Use the [corner scale](glass-proportions.md#corner-radii) for checks, rows, fields, popups, panels and dialogs. Round only the upper corners of a sheet. Leave edges attached to the viewport square.                                                                                          |
 | Targets         | 40px normal. Reserve 32px for dense fine-pointer controls. Provide at least 44×44px on coarse input at every width, including secondary actions. Keep 48px compact editor Cancel and Apply targets. Centre a 32px circular dismiss face in a 44px target.                                      |
-| State colour    | Use the [blue glass action](glass-rendering.md#one-lens-per-surface) for the main decision. Keep `action` with `on-action` for opaque mode, `accent` for focus and selection, `paper-accent` on white paper and semantic colours with icons or explicit text.                                  |
+| State colour    | Use the [product action palette](contract.md#the-air-glass-action-palette) for the main decision. Keep `action` with `on-action` for opaque mode, `accent` for focus and selection, `paper-accent` on white paper and semantic colours with icons or explicit text.                            |
 | Selection       | Centre an 18×2px mark on compact layouts or 20×3px on larger ones. Rotate it on the leading edge of vertical rails. Options use a trailing check.                                                                                                                                              |
 | Depth           | Use `shadow-surface`, `shadow-menu` or `shadow-dialog` once at the corresponding elevation. Keep `line` for separation. Use `glass-line` where a boundary communicates a control.                                                                                                              |
 
@@ -656,7 +705,7 @@ contract, shared classes and product-specific variations.
 
 | Component                        | Current Air reference                                                                    | Air Glass treatment                                                                                                                                                                                                                             |
 | -------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Buttons / icon actions           | [Actions](components.html#action-study), `.air-button`, `.air-icon-button`               | Give the primary action a blue glass face. On solid surfaces use the Air action pair. Keep secondary actions neutral and danger explicit. Name icon actions and explain unfamiliar ones.                                                        |
+| Buttons / icon actions           | [Actions](components.html#action-study), `.air-button`, `.air-icon-button`               | Give the primary action a product-coloured glass face. Keep its pigment in solid mode. Keep secondary actions neutral and danger explicit. Name icon actions and explain unfamiliar ones.                                                       |
 | Text / multiline fields          | [Fields](components.html#field-study), [compound fields](components.html#compound-study) | Recessed face, continuous 1px boundary, persistent label and one replacement focus contour. Keep clear and stepper actions inside. Reserve a 20px slot beside a precision field for its unit. Preserve caret, composition, undo and validation. |
 | Select                           | [Select](components.html#select-study), [collection picker](collections.tsx)             | A recessed trigger with a reserved chevron opens a raised option list. Keep selection, active option and hover distinct. Preserve form value, typeahead, disabled choices and nesting.                                                          |
 | Checkbox / radio                 | [Choices](components.html#choice-study), `.air-check`                                    | Use a 20 or 22px glyph, 12px gap and 44px label target. Use an accent fill and a surface tick, dot or dash for checked, radio or mixed. Keep native inputs. Group with a legend.                                                                |
@@ -967,6 +1016,29 @@ the list is open, reposition it and keep the active option in view.
   sheet with 16px clearance above and safe-area padding below. Keep the heading
   and actions outside the scrolling body. Verify a short screen, a software
   keyboard, a nested picker, long validation and a rapid dismiss and reopen.
+
+### Reviewing an update
+
+An arriving update should leave the cursor, selection and scroll position alone.
+Use the [shared notice](update-notice.tsx) with the same floating corners as a
+compact dialog (24px on compact layouts, 26px elsewhere). Set the trailing
+dismiss target 8px inside the panel and line up its centre with the first line
+of the title. The 32px face and 44px target serve different purposes. Align
+the action with the body gutter and let long text wrap. Leave editor actions
+reachable. Suppress the notice while a modal is open.
+
+When a user explicitly opens **Review update**, use the same header and opaque
+reading surface as Export. Centre the title, align the leading Close face with
+the body and use one scrim. In this larger layout the corner follows the face
+radius plus the gutter (36px on a sheet, 40px floating, 32px in short windows).
+The [guide](glass-states.md#five-workflows) demonstrates this optional step.
+The three editors offer a direct action in the notice.
+
+Explain how to finish a pending save or export. While blocked, keep **Update
+and reload** neutral, labelled and inert. Keep the same width while busy. On
+failure preserve the work and offer a retry. A worker becoming ready never
+authorizes a reload. Dismissal returns to the opener. After a deliberate
+restart, restore the saved work or offer the appropriate recovery step.
 
 ### Browsing a long list
 

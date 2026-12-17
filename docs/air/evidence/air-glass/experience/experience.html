@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-air-glass="cloakimg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Air Glass · Alpine Lake</title>
+    <style>
+      /* style */
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" hidden>
+      <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" /></symbol>
+      <symbol id="save" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+      </symbol>
+    </svg>
+    <img id="lake" src="alpine.webp" alt="A sailboat on a mountain lake at sunset" />
+    <header>
+      <div class="wordmark">Air Glass <span id="brand">CloakIMG</span></div>
+      <div class="tools">
+        <button
+          id="material"
+          class="lens"
+          aria-label="Reduce transparency"
+          aria-pressed="false"
+          title="Reduce transparency"
+        >
+          <svg viewBox="0 0 24 24">
+            <circle cx="9" cy="12" r="7" />
+            <circle cx="15" cy="12" r="7" />
+          </svg>
+        </button>
+        <button
+          id="theme"
+          class="lens"
+          aria-label="Dark appearance"
+          aria-pressed="false"
+          title="Dark appearance"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M20.3 13.6A8.6 8.6 0 0 1 10.4 3.7a8.6 8.6 0 1 0 9.9 9.9Z" />
+          </svg>
+        </button>
+        <button
+          id="updates"
+          class="lens"
+          aria-label="Review update"
+          title="Review update"
+          aria-haspopup="dialog"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6m-5 3a8 8 0 0 0 14 4l3-3m0 6v-6h-6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="panel" class="lens raised" aria-labelledby="title">
+        <div class="heading">
+          <button
+            id="close"
+            class="air-icon-button air-button--quiet air-dismiss"
+            aria-label="Close export"
+          >
+            <svg><use href="#x" /></svg>
+          </button>
+          <h1 id="title">Export image</h1>
+        </div>
+        <div class="file"><strong>Alpine Lake</strong><span id="dimensions"></span></div>
+        <div id="formats" role="group" aria-label="File format" class="air-segments">
+          <button aria-pressed="true">JPEG</button><button aria-pressed="false">PNG</button
+          ><button aria-pressed="false">WebP</button>
+        </div>
+        <div class="adjust">
+          <label for="quality">Quality</label><output for="quality" id="value">90%</output>
+          <input type="range" id="quality" min="10" max="100" value="90" />
+        </div>
+        <label class="row" for="half"
+          >Half size<input type="checkbox" id="half" class="air-switch"
+        /></label>
+        <button id="download" class="air-button air-button--primary">
+          <svg><use href="#save" /></svg>Download image
+        </button>
+      </section>
+      <button id="restore" class="air-button air-button--primary" hidden>Export image</button>
+    </main>
+    <footer>
+      <div id="palette" class="lens raised" role="group" aria-label="App colour"
+        ><!-- palette --></div
+      >
+    </footer>
+    <div id="status" role="status"></div>
+    <dialog id="update" aria-labelledby="question" aria-describedby="details" class="air-dialog">
+      <div class="heading">
+        <button
+          autofocus
+          id="later"
+          class="air-icon-button air-button--quiet air-dismiss"
+          aria-label="Dismiss update"
+        >
+          <svg><use href="#x" /></svg>
+        </button>
+        <h2 id="question">Update available</h2>
+      </div>
+      <p id="details">
+        Your export settings will be kept. This preview simulates an update on this device.
+      </p>
+      <button class="air-button air-button--primary" id="apply">Update and reload</button>
+    </dialog>
+    <script type="module">
+      /* code */
+    </script>
+  </body>
+</html>
