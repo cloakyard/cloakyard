@@ -12,6 +12,15 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 57 connects the directory to [six interactive visits](../../design/air/glass-landing.md#follow-an-app).
+[Watch the film](evidence/air-glass/landing/family.mp4), compare the
+[phone examples](evidence/air-glass/landing/visits.webp) and
+[tablet layouts](evidence/air-glass/landing/visit-tablet.webp), or
+[build the offline file](../../design/air/glass-landing.md#try-the-scroll-study).
+The [checks](validation.md#air-glass-connected-pages) cover short
+sample visits. Repeat the same gestures on physical devices before
+adoption. Leave production pickers, editors and releases unchanged.
+
 Review 56 adds the [landing blueprint](../../design/air/glass-landing.md).
 Compare the [browser apps](evidence/air-glass/landing/web.webp) and
 [Mac sites](evidence/air-glass/landing/mac.webp), then

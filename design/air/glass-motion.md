@@ -13,6 +13,15 @@ Use the [seven page sequences](glass-landing.md#scroll-choreography)
 to distinguish reversible drawings from completed examples. Text
 settles by the middle of the viewport even on a fast scroll.
 
+[Follow a mark into a product](glass-landing.md#follow-an-app).
+For touch, leave vertical pan and pinch zoom to the browser. Wait for
+a tap or a clear sideways pull before changing the selection. Keep the
+rim on the painted disc as it moves. Once a visitor changes an example,
+let the control own the drawing for the rest of that visit. The glass
+highlight travels between equal positions over 260ms. The drawing can
+take up to 320ms to settle. Reduced motion shows the new state directly.
+[Watch the page order and filmstrip change](../../docs/air/evidence/air-glass/landing/family.mp4).
+
 [![The same image adjustment on a desktop and phone, with the value and thumb aligned.](../../docs/air/evidence/air-glass/motion.webp)](../../docs/air/evidence/air-glass/motion.mp4)
 
 [Watch the phone inspector over a moving image](../../docs/air/evidence/air-glass/liquid-pan.mp4).

@@ -210,9 +210,16 @@ main:has(.air-hero) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.paper-grip[aria-pressed="true"] {
-  outline: 2px solid var(--air-accent);
+.paper-grip {
+  touch-action: pan-y pinch-zoom;
   border-radius: 50%;
+}
+.site-shell :is([data-paper-piece], [data-paper-transit], .tool-paper) {
+  border-radius: 50%;
+  --rim: calc(var(--chosen, 0) * var(--rim-scale, 1));
+  box-shadow:
+    0 0 0 calc(2px * var(--rim)) var(--air-page),
+    0 0 0 calc(4px * var(--rim)) var(--air-accent);
 }
 .paper-grip[aria-pressed="true"]:focus-visible {
   box-shadow:
@@ -222,7 +229,7 @@ main:has(.air-hero) {
 @container (width < 24rem) {
   .paper-mobile .paper-caption {
     display: flex;
-    min-height: 5rem;
+    min-height: 4rem;
   }
   .destination > * {
     padding: 0.625rem 1rem;

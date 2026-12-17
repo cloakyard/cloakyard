@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { productivityTools } from "../../../../../src/data/tools";
 import { refract } from "../motion/refraction.mjs";
 
@@ -21,11 +21,15 @@ function Label({ app }) {
     <>
       <span>
         <strong>
-          {web ? "Open" : "View"} {app.name}
+          {__FAMILY__ ? "Explore" : web ? "Open" : "View"} {app.name}
         </strong>
         <small>{web ? "In your browser" : app.platform}</small>
       </span>
-      <ArrowUpRight size={18} aria-hidden="true" />
+      {__FAMILY__ ? (
+        <ArrowRight size={18} aria-hidden="true" />
+      ) : (
+        <ArrowUpRight size={18} aria-hidden="true" />
+      )}
     </>
   );
 }
@@ -33,6 +37,26 @@ function Label({ app }) {
 // The piece that moves is never a link. Select above and follow from a stable place.
 export function Destination({ active }) {
   const caption = useRef(null);
+  useEffect(() => {
+    if (!active) return;
+    // The selection follows the painted disc. The touch rectangle can be
+    // larger than the art and can shift sideways on a narrow device.
+    const slug = CSS.escape(active.slug);
+    const style = document.createElement("style");
+    style.textContent =
+      `:is([data-paper-piece="` +
+      slug +
+      `"],[data-paper-transit="` +
+      slug +
+      `"],[data-paper-slot="` +
+      slug +
+      `"] .tool-paper) { --chosen: 1; }
+      #tool-` +
+      slug +
+      ` .tool-name { color:var(--air-accent); }`;
+    document.head.append(style);
+    return () => style.remove();
+  }, [active]);
   useEffect(() => {
     const node = caption.current;
     const mobile = node.closest("figure");
@@ -58,12 +82,13 @@ export function Destination({ active }) {
           </span>
         ))}
         {active ? (
-          <a href={active.href}>
+          <a href={__FAMILY__ ? "#visit-" + active.slug : active.href}>
             <Label app={active} />
           </a>
         ) : (
           <a href="#web-title">
-            Scroll to follow the apps <ArrowDown size={16} aria-hidden="true" />
+            {__FAMILY__ ? "Choose a mark or scroll" : "Scroll to follow the apps"}{" "}
+            <ArrowDown size={16} aria-hidden="true" />
           </a>
         )}
       </div>

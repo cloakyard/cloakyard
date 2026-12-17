@@ -1,0 +1,73 @@
+site,width,height,appearance,root_text_percent,motion,opening_at_capture,example_width_css_px,example_height_css_px,initial_example_top_css_px,after_jump_example_top_css_px,control_and_return_checks
+cloakpdf,390,844,light,100,normal,complete,329,203,874,187,pass
+cloakresume,390,844,light,100,normal,complete,329,272,839,152,pass
+cloakimg,390,844,light,100,normal,complete,329,192,865,178,pass
+cloakdrop,390,844,light,100,normal,complete,329,201,903,178,pass
+cloakroll,390,844,light,100,normal,complete,329,210,938,213,pass
+cloaktools,390,844,light,100,normal,complete,329,183,903,178,pass
+cloakpdf,390,844,dark,100,normal,complete,329,203,874,187,pass
+cloakresume,390,844,dark,100,normal,complete,329,272,839,152,pass
+cloakimg,390,844,dark,100,normal,complete,329,192,865,178,pass
+cloakdrop,390,844,dark,100,normal,complete,329,201,903,178,pass
+cloakroll,390,844,dark,100,normal,complete,329,210,938,213,pass
+cloaktools,390,844,dark,100,normal,complete,329,183,903,178,pass
+cloakpdf,820,1112,light,100,normal,complete,416,256,986,361,pass
+cloakresume,820,1112,light,100,normal,complete,336,277,986,375,pass
+cloakimg,820,1112,light,100,normal,complete,416,242,1011,374,pass
+cloakdrop,820,1112,light,100,normal,complete,416,254,905,316,pass
+cloakroll,820,1112,light,100,normal,complete,416,265,931,387,pass
+cloaktools,820,1112,light,100,normal,complete,336,187,905,465,pass
+cloakpdf,820,1112,dark,100,normal,complete,416,256,986,361,pass
+cloakresume,820,1112,dark,100,normal,complete,336,277,986,375,pass
+cloakimg,820,1112,dark,100,normal,complete,416,242,1011,374,pass
+cloakdrop,820,1112,dark,100,normal,complete,416,254,905,316,pass
+cloakroll,820,1112,dark,100,normal,complete,416,265,931,387,pass
+cloaktools,820,1112,dark,100,normal,complete,336,187,905,465,pass
+cloakpdf,1280,800,light,100,normal,complete,400,246,803,78,pass
+cloakresume,1280,800,light,100,normal,complete,336,277,790,112,pass
+cloakimg,1280,800,light,100,normal,complete,400,233,797,97,pass
+cloakdrop,1280,800,light,100,normal,complete,400,244,815,68,pass
+cloakroll,1280,800,light,100,normal,complete,400,255,812,112,pass
+cloaktools,1280,800,light,100,normal,complete,336,187,821,172,pass
+cloakpdf,1280,800,dark,100,normal,complete,400,246,803,78,pass
+cloakresume,1280,800,dark,100,normal,complete,336,277,790,112,pass
+cloakimg,1280,800,dark,100,normal,complete,400,233,797,97,pass
+cloakdrop,1280,800,dark,100,normal,complete,400,244,815,68,pass
+cloakroll,1280,800,dark,100,normal,complete,400,255,812,112,pass
+cloaktools,1280,800,dark,100,normal,complete,336,187,821,172,pass
+cloakpdf,1440,900,light,100,normal,complete,400,246,831,144,pass
+cloakresume,1440,900,light,100,normal,complete,336,277,812,189,pass
+cloakimg,1440,900,light,100,normal,complete,400,233,823,166,pass
+cloakdrop,1440,900,light,100,normal,complete,400,244,840,136,pass
+cloakroll,1440,900,light,100,normal,complete,400,255,840,183,pass
+cloaktools,1440,900,light,100,normal,complete,336,187,846,246,pass
+cloakpdf,1440,900,dark,100,normal,complete,400,246,831,144,pass
+cloakresume,1440,900,dark,100,normal,complete,336,277,812,189,pass
+cloakimg,1440,900,dark,100,normal,complete,400,233,823,166,pass
+cloakdrop,1440,900,dark,100,normal,complete,400,244,840,136,pass
+cloakroll,1440,900,dark,100,normal,complete,400,255,840,183,pass
+cloaktools,1440,900,dark,100,normal,complete,336,187,846,246,pass
+cloakpdf,740,360,light,100,reduced,not captured,,,,,pass
+cloakresume,740,360,light,100,reduced,not captured,,,,,pass
+cloakimg,740,360,light,100,reduced,not captured,,,,,pass
+cloakdrop,740,360,light,100,reduced,not captured,,,,,pass
+cloakroll,740,360,light,100,reduced,not captured,,,,,pass
+cloaktools,740,360,light,100,reduced,not captured,,,,,pass
+cloakpdf,740,360,dark,100,reduced,not captured,,,,,pass
+cloakresume,740,360,dark,100,reduced,not captured,,,,,pass
+cloakimg,740,360,dark,100,reduced,not captured,,,,,pass
+cloakdrop,740,360,dark,100,reduced,not captured,,,,,pass
+cloakroll,740,360,dark,100,reduced,not captured,,,,,pass
+cloaktools,740,360,dark,100,reduced,not captured,,,,,pass
+cloakpdf,320,568,light,200,reduced,not captured,,,,,pass
+cloakresume,320,568,light,200,reduced,not captured,,,,,pass
+cloakimg,320,568,light,200,reduced,not captured,,,,,pass
+cloakdrop,320,568,light,200,reduced,not captured,,,,,pass
+cloakroll,320,568,light,200,reduced,not captured,,,,,pass
+cloaktools,320,568,light,200,reduced,not captured,,,,,pass
+cloakpdf,320,568,dark,200,reduced,not captured,,,,,pass
+cloakresume,320,568,dark,200,reduced,not captured,,,,,pass
+cloakimg,320,568,dark,200,reduced,not captured,,,,,pass
+cloakdrop,320,568,dark,200,reduced,not captured,,,,,pass
+cloakroll,320,568,dark,200,reduced,not captured,,,,,pass
+cloaktools,320,568,dark,200,reduced,not captured,,,,,pass

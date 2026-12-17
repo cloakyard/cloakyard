@@ -1,14 +1,35 @@
 # Air Glass landing pages
 
-**Review 56 · 17 December 2026 · Web proposal**
+**Review 57 · 17 December 2026 · Web proposal**
 
-[Watch the directory scroll](../../docs/air/evidence/air-glass/landing/scroll.mp4) · [Phone](../../docs/air/evidence/air-glass/landing/phones.webp) · [Tablet](../../docs/air/evidence/air-glass/landing/tablets.webp) · [Build the study](#try-the-scroll-study) · [Audit](../../docs/air/validation.md#air-glass-landing-blueprint)
+[Watch two visits](../../docs/air/evidence/air-glass/landing/family.mp4) · [Try all six](#try-the-scroll-study) · [Phone](../../docs/air/evidence/air-glass/landing/visits.webp) · [Tablet](../../docs/air/evidence/air-glass/landing/visit-tablet.webp) · [Audit](../../docs/air/validation.md#air-glass-connected-pages)
 
 **Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
 
 The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Keep [Air 1.11.4](contract.md#landing-pages) in production until adoption is approved.
 
-![The proposed blue PDF sleeve and green résumé, coral print and teal tray, violet filmstrip and cobalt tools. Each has a clear first action outside the illustration.](../../docs/air/evidence/air-glass/landing/overview.webp)
+## Follow an app
+
+[![A tap selects CloakPDF in the directory. The sleeve opens on the product page. The reader puts the photograph first.](../../docs/air/evidence/air-glass/landing/visit.webp)](../../docs/air/evidence/air-glass/landing/family.mp4)
+
+**Try the same gesture twice.** On a phone, start a vertical swipe on the PDF mark. The page should follow your thumb and leave your selection alone. Come back and tap the mark. A fine rim follows the paper down to the shelf. The caption stays still so the next tap has a reliable target. A sideways pull moves the paper. Keep pinch zoom available.
+
+Choose **Explore CloakPDF** or follow its name on the shelf. Watch the photograph emerge from the sleeve. Scroll until the photograph and notes meet. Choose **Photo first**. Now reverse the scroll. The page order should still be yours. Use **All apps**, Escape or Back to return to your place. The app name on the shelf and its mark share a destination and a single Tab stop.
+
+The [connected study](../../docs/air/evidence/air-glass/landing/Family.jsx) gives each product one short, working example. **Explore** stays in the study. An outward arrow opens the real product, release information, Privacy or Source. These visits use sample content. Keep the actual picker, draft and download paths in the production layouts described below.
+
+| Product     | What scrolling shows                            | What the visitor controls                                              |
+| ----------- | ----------------------------------------------- | ---------------------------------------------------------------------- |
+| CloakPDF    | Two sheets settle into a binding.               | Put the notes or photograph first. Page numbers stay in reading order. |
+| CloakResume | The same work history separates into two files. | Compare a PDF to share with JSON to reopen. Keep both in view.         |
+| CloakIMG    | Four copies align on the print sheet.           | Show or hide the cut guides without moving the portraits.              |
+| CloakDrop   | A receipt meets the file and the check settles. | Inspect either sample hash in full. Keep the completed check.          |
+| CloakRoll   | The still and the short movie enter one folder. | Step through three moments. Keep the still frame and both names fixed. |
+| CloakTools  | A smaller copy separates from the original.     | Compare the two files without implying that the original changed.      |
+
+Use one set of equal segments with a single moving highlight. Reserve room for the longest response. Stack the options at very large text sizes. Announce the result once. After a choice, retire that drawing’s scroll animation for the rest of the visit. The controls, their labels and the reader’s position stay put. On short screens let the reader continue down to the controls. Never pin the illustration over them.
+
+[Compare the six examples on a phone](../../docs/air/evidence/air-glass/landing/visits.webp) · [Inspect two tablet layouts](../../docs/air/evidence/air-glass/landing/visit-tablet.webp) · [Compare the original six proposals](../../docs/air/evidence/air-glass/landing/overview.webp)
 
 ## Page structure
 
@@ -119,7 +140,7 @@ Use the [existing reveal observer](../../docs/air/landing-reveal.mjs) and [timin
 
 ## Layout and material
 
-- **Phone.** At 390px keep 16px gutters, then heading, task, assistance and art in that order. Let buttons wrap before text shrinks. Use at least 44px touch targets and the [compact visible faces](glass-proportions.md). Preserve native vertical panning outside actual handles. At 320px and 200% text let the caption grow, hold its largest label and delay release if focusing the first mark scrolls the art into view.
+- **Phone.** At 390px keep 16px gutters, then heading, task, assistance and art in that order. Let buttons wrap before text shrinks. Use at least 44px touch targets and the [compact visible faces](glass-proportions.md). Preserve native vertical panning even on a hanging mark. At 320px and 200% text let the caption grow, hold its largest label and delay release if focusing the first mark scrolls the art into view.
 - **Tablet.** At 820px keep 24px gutters. Stack the three browser app illustrations so the picker or start choices have room. Keep the Mac hero split when both columns fit. The directory can use a split opening and single listings with an open artwork track on the right. Reflow by available width in split view.
 - **Laptop and desktop.** At 1280px use 40px gutters. Retain the existing bounded frame at greater widths. Put the illustration opposite the action with a clear gap. Keep three listings aligned per row where they fit. In short landscape windows reduce artwork and empty space first. Respect safe areas and installed-window insets.
 - **Type.** Use the [system type roles](glass-web.md#typography). The study tries a heading at `clamp(2.5rem, 5.25vw, 4.25rem)` with 1.065 line height and weight 450 where supported. At a 16px root this gives 40px on a phone, 43px at 820px, 67px at 1280px and a 68px ceiling. Keep body copy at 1rem, left aligned and legible without the light. Preserve document and screenshot typography.
@@ -135,6 +156,15 @@ Start with the complete scene, real links and stable controls. Reduced motion, f
 
 With this branch’s pinned dependencies installed, run the following from the repository root. Choose a fresh output filename. Verification uses Playwright and Chromium, with optional `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` overrides.
 
+**Directory and six product visits.** Put the [six product revisions](../../docs/air/validation.md#air-glass-landing-blueprint) in one folder under their repository names. Pass that folder as the final argument. The builder reads only the opening artwork from those checkouts. It takes both palettes, the frame sheets and the [chapter drawings](../../docs/air/evidence/air-glass/landing/chapters.html) into one offline file. Try `#visit-roll` to start directly at CloakRoll.
+
+```sh
+node docs/air/evidence/air-glass/landing/build.mjs ../air-glass-family.html --family /path/to/checkouts
+node docs/air/evidence/air-glass/landing/verify-family.mjs ../air-glass-family.html
+```
+
+**Directory only.** This smaller version retains the outward links and the playful shelf nudge. It needs only the Cloakyard checkout.
+
 ```sh
 node docs/air/evidence/air-glass/landing/build.mjs ../air-glass-scroll.html
 node docs/air/evidence/air-glass/landing/verify.mjs ../air-glass-scroll.html
@@ -142,4 +172,4 @@ node docs/air/evidence/air-glass/landing/verify.mjs ../air-glass-scroll.html
 
 Open the file, scroll slowly, stop between the shelves and reverse. Jump straight to Mac apps, go Back and select a mark with the keyboard. Then scroll through the principles and the closing mark. The study packages both palettes and the motion sheets for offline review. External links still require a connection. Its bundle size is not a production loading strategy.
 
-The [study stylesheet](../../docs/air/evidence/air-glass/landing/scene.css) also supplies the six product comparisons. They are render studies against current web builds. Their chapter drawings and scroll ranges come from those products. The directory is the full interactive prototype. See the [coverage ledger and adoption checks](../../docs/air/validation.md#air-glass-landing-blueprint) before changing production pages.
+The [study stylesheet](../../docs/air/evidence/air-glass/landing/scene.css) also supplies the six product comparisons. Those show full landing pages from the audited builds. The connected study uses shorter visits to test the movement and controls together. See the [coverage ledger and adoption checks](../../docs/air/validation.md#air-glass-landing-blueprint) before changing production pages.

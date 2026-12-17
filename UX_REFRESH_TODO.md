@@ -60,6 +60,7 @@ Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and insta
 - [x] Verify the [colour picker](design/air/glass-web.md#choosing-a-colour) against [decoded source pixels](docs/air/validation.md#air-glass-colour-picker). Check corner samples, partial hex entry, opacity, rotation, cancellation and Undo.
 - [x] Review the [landing page](design/air/glass-web.md#finding-an-app) across phone, tablet, laptop and desktop. Check [platform jumps, targets, registry links and reading return](docs/air/validation.md#air-glass-landing-page).
 - [x] Compare [seven local landing builds and Air Glass proposals](design/air/glass-landing.md). Restore the scroll journey in a review file. Record [device coverage and limits](docs/air/validation.md#air-glass-landing-blueprint).
+- [x] Connect the directory to [six short product visits](design/air/glass-landing.md#follow-an-app). Check [touch intent, sample controls, focus and Back](docs/air/validation.md#air-glass-connected-pages) in both appearances.
 - [ ] Before adoption, reconcile the directory release labels and Mac requirements with each product owner. Verify the scroll sequence on real touch hardware with motion enabled and reduced.
 - [ ] Check the installed design on physical iOS and Android devices with enlarged text, soft keyboards and system gestures.
 - [ ] Obtain approval to refresh the existing reference controls.

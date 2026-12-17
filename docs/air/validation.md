@@ -1,5 +1,63 @@
 # Air refresh — validation evidence
 
+## Air Glass connected pages
+
+Review 57 · 17 December 2026 · [Direction and build](../../design/air/glass-landing.md#follow-an-app) ·
+[Walkthrough](evidence/air-glass/landing/family.mp4) ·
+[Phone journey](evidence/air-glass/landing/visit.webp) ·
+[All six examples](evidence/air-glass/landing/visits.webp) ·
+[Tablet](evidence/air-glass/landing/visit-tablet.webp) ·
+[72 visits](evidence/air-glass/landing/visits.csv)
+
+The optional family build combines the directory with the six products’
+opening posters and frame sheets from the [revisions below](#air-glass-landing-blueprint).
+It shares the original artwork lifecycle and the illustrations and
+timelines in [chapters.html](evidence/air-glass/landing/chapters.html).
+The product visits are shorter than the reviewed landing pages. The film
+uses frames from the prototype at edited pacing. It shows CloakPDF and
+CloakRoll, including a change of page order and three moments from one
+Live Photo. Use the interactive build to judge how it feels to stop and
+reverse.
+
+**Chromium with emulated viewports.** The
+[family verifier](evidence/air-glass/landing/verify-family.mjs) follows
+the six shelf links in light and dark at 390×844, 820×1112, 1280×800
+and 1440×900. It repeats the visits with reduced motion at 740×360
+and 320×568, with 200% root text in the narrowest case. The ledger uses
+CSS pixels from the top of the viewport to the drawing before and after
+**Try the example**. Blank geometry means a reduced-motion interaction
+check without a screenshot. The 72 visits
+check page width, unique visit IDs, primary link targets, the example
+jump, radio targets of at least 44×44 CSS pixels, keyboard changes,
+stable control and document dimensions, choice retention, focus and
+return position. Measure departure at activation because the shelf ink
+can still be rising when it first enters view.
+
+- A vertical touch trace beginning on the first mark scrolled without
+  selecting it or leaving it held. Tapping the mark and the stationary
+  caption entered the PDF visit. Escape returned focus to the caption.
+- Captured the openings and both example states in the 48 standard
+  visits. Checked the original frame sheets reached completion in
+  both appearances. At 820px the browser openings stack while the Mac
+  openings share a row. The example gets a separate centred drawing.
+- A separate mobile pass started at `#visit-pdf`, returned to the
+  directory and sampled each drawing before, during and after scroll.
+  PDF, Resume, IMG and Tools returned to the starting pose. Drop and
+  Roll held the result. Forward reopened Tools. Changing to reduced
+  motion retired the running timeline.
+- Checked a sample choice with forced colours, Save Data and a reported
+  4 GiB of memory. The [directory verifier](evidence/air-glass/landing/verify.mjs)
+  still checks both appearances at all six sizes, travel in both
+  directions, platform jumps, static links and the no-script fallback.
+
+Chromium policy blocked direct `file:` navigation here. Playwright served
+the generated HTML from memory with the network disabled. The studies
+made no additional requests. External product, release and source links
+were left unopened. This pass does not exercise real file operations,
+installed PWAs, hardware gestures, VoiceOver, Safari or Firefox. Check
+those separately before rollout. The Mac release copy still needs the
+reconciliation described below.
+
 ## Air Glass landing blueprint
 
 Review 56 · 17 December 2026 · [Direction](../../design/air/glass-landing.md) ·
