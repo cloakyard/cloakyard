@@ -1,0 +1,275 @@
+/* Visual study only. Scope the light to artwork. Leave the native document and
+   the app's composition, animation timelines and tap targets in charge. */
+main:has(.air-hero) {
+  overflow-x: clip;
+}
+.air-hero {
+  --spectrum: url("./light.webp");
+  --glint: inset 0 1px 1px #ffffff6b, inset 0 -1px 1px #56719626;
+  --lift: 0 1px 3px #15233b20, 0 5px 14px -4px #142d511f;
+}
+@media (prefers-color-scheme: dark) {
+  .air-hero {
+    --spectrum: url("./dark.webp");
+    --lift: 0 1px 4px #04082444, 0 5px 14px -4px #02061966;
+  }
+}
+.air-hero h1 {
+  font-size: clamp(2.5rem, 5.25vw, 4.25rem);
+  font-weight: 450;
+  line-height: 1.065;
+  letter-spacing: -0.05em;
+}
+.air-hero h1 span {
+  color: light-dark(#485771, #bac9e9);
+}
+.air-hero .air-hero-lead {
+  letter-spacing: -0.012em;
+}
+.air-hero .air-button {
+  border-radius: 999px;
+}
+.air-hero .air-button--primary {
+  box-shadow: var(--glint), var(--lift);
+}
+.air-hero .air-file-drop {
+  border-radius: 24px;
+}
+.air-hero .air-file-drop:not([data-dragging]) {
+  border-color: light-dark(#afbdd1, #627086);
+  box-shadow:
+    inset 0 1px 0 #ffffff29,
+    0 10px 32px -19px #203b6c36;
+}
+.hero .hero-actions a[href="#macos-title"] {
+  background: light-dark(#f5f9ff, #252d3b);
+  border-color: light-dark(#dae4f3, #414f64);
+  box-shadow: var(--glint), var(--lift);
+}
+.hero .hero-actions a[href="#macos-title"]:hover {
+  background: var(--air-surface-hover);
+}
+.hero .hero-actions a {
+  min-inline-size: min(8rem, 100%);
+}
+.tool-group-heading h2 {
+  scroll-margin-block-start: 2rem;
+}
+.paper-mobile {
+  position: relative;
+  isolation: isolate;
+}
+.air-hero .paper-mobile::before {
+  opacity: calc(0.36 + 0.64 * var(--paper-rig-opacity, 1));
+}
+.paper-stage {
+  background: none;
+}
+.air-hero .paper-mobile::before,
+.air-hero:has(.air-composer)::after {
+  content: "";
+  position: absolute;
+  inset: -13% -40% -15% -34%;
+  background: var(--spectrum) center / 100% 100% no-repeat;
+  mask-image:
+    radial-gradient(ellipse 51% 49% at 55% 51%, black 45%, #0009 72%, transparent 98%),
+    linear-gradient(90deg, transparent 10%, #0008 24%, #000 39%);
+  mask-composite: intersect;
+  z-index: -1;
+  pointer-events: none;
+  filter: hue-rotate(var(--tint, 0deg));
+}
+/* In the six comparison renders, follow the real illustration even when
+   it drops a row. Keep the original art intact in non-anchor browsers. */
+.air-hero:has(.air-composer) {
+  position: relative;
+  isolation: isolate;
+}
+.air-hero:has(.air-composer)::after {
+  display: none;
+}
+@supports (position-anchor: --art) {
+  .air-hero .air-composer {
+    anchor-name: --art;
+  }
+  .air-hero:has(.air-composer)::after {
+    display: block;
+    position-anchor: --art;
+    inset: auto;
+    width: calc(anchor-size(width) * 1.94);
+    height: calc(anchor-size(height) * 1.52);
+    top: anchor(center);
+    left: anchor(center);
+    translate: -50% -50%;
+    mask-image:
+      radial-gradient(ellipse 49% 49% at 52% 51%, black 35%, #0009 65%, transparent 98%),
+      linear-gradient(90deg, transparent 11%, #000 34%);
+  }
+}
+.air-hero:has(.resume-story) {
+  --tint: -82deg;
+}
+.air-hero:has(.img-landscape) {
+  --tint: 149deg;
+}
+.air-hero:has(.drop-artwork) {
+  --tint: -42deg;
+}
+.air-hero:has(.roll-artwork) {
+  --tint: 44deg;
+}
+.air-hero:has(.tools-artwork) {
+  --tint: 9deg;
+}
+/* Only the light recedes. Do not give the art a second transform. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .air-hero:has(.air-composer) {
+      view-timeline-name: --first-scene;
+    }
+    .air-hero:has(
+        .air-composer:is(
+          [data-art-state="playing"],
+          [data-art-state="complete"],
+          [data-art-state="offscreen"]
+        )
+      )::after {
+      animation: release-light auto linear both;
+      animation-timeline: --first-scene;
+      animation-range: exit 0% exit 80%;
+    }
+  }
+}
+@keyframes release-light {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.36;
+  }
+}
+.paper-mobile .paper-caption {
+  padding: 0;
+  min-height: 4rem;
+  margin-top: 0.5rem;
+  color: var(--air-ink);
+}
+.paper-caption:focus-within {
+  opacity: 1;
+}
+.paper-caption[inert] {
+  pointer-events: none;
+}
+.destination {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.destination::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: light-dark(#f7fcff8f, #152033b5);
+  backdrop-filter: var(--lens-filter, blur(14px) saturate(1.12));
+  box-shadow:
+    inset 0 1px 1px #fffd,
+    inset 0 -1px 1px #ffffff94,
+    inset 0 0 2px #355b9a66,
+    0 1px 3px #14296229,
+    0 8px 22px -3px #14296240;
+}
+.destination > * {
+  grid-area: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+}
+.destination > [aria-hidden] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.destination strong {
+  font-weight: 550;
+}
+.destination small {
+  display: block;
+  font-size: 0.8125rem;
+  margin-top: 2px;
+}
+.destination a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.paper-grip[aria-pressed="true"] {
+  outline: 2px solid var(--air-accent);
+  border-radius: 50%;
+}
+.paper-grip[aria-pressed="true"]:focus-visible {
+  box-shadow:
+    0 0 0 5px var(--air-page),
+    0 0 0 7px var(--air-ink);
+}
+@container (width < 24rem) {
+  .paper-mobile .paper-caption {
+    display: flex;
+    min-height: 5rem;
+  }
+  .destination > * {
+    padding: 0.625rem 1rem;
+    gap: 0.5rem;
+  }
+  .air-hero h1 {
+    letter-spacing: -0.045em;
+  }
+}
+@container (width < 15em) {
+  .destination {
+    text-align: center;
+  }
+  .destination > * {
+    padding-inline: 0.5rem;
+  }
+  .destination svg {
+    display: none;
+  }
+  .destination::before,
+  .destination a {
+    border-radius: 24px;
+  }
+}
+@media (max-width: 735px) {
+  .air-hero .paper-mobile::before {
+    inset: -13% -47% -15% -48%;
+    mask-image: radial-gradient(ellipse 56% 49% at 53% 51%, black 45%, #0009 72%, transparent 98%);
+  }
+}
+@media print,
+  (forced-colors: active),
+  (prefers-contrast: more),
+  (prefers-reduced-transparency: reduce) {
+  .air-hero .paper-mobile::before,
+  .air-hero:has(.air-composer)::after {
+    display: none;
+  }
+  .destination::before {
+    backdrop-filter: none;
+    background: var(--air-surface);
+    box-shadow: none;
+    outline: 1px solid;
+  }
+}
+@media print {
+  main:has(.air-hero) {
+    overflow: visible;
+  }
+}

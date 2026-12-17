@@ -243,6 +243,11 @@ text, links, page count and the downloaded file separately.
 
 ## Sites and recovery
 
+Compare the [seven current openings and proposed layouts](glass-landing.md).
+Follow the artwork into each chapter, reverse and jump directly to the
+last action. Preserve any field value, sample selection and release
+details while the artwork settles.
+
 Use the same controls for common tasks across all seven public sites.
 Review Home, Privacy and the missing-page route on each. Test a working
 anchor, a deep link, return navigation and a page with scripts unavailable.

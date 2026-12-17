@@ -7,6 +7,12 @@ to the pointer even as the glass changes shape. Open Export and press Escape
 before the sheet arrives. It should turn back from where you saw it last.
 These two moments are the tests for the rest of the family.
 
+For landing pages, [watch the directory fill and empty](../../docs/air/evidence/air-glass/landing/scroll.mp4).
+Download the [six interactive chapter drawings](../../docs/air/evidence/air-glass/landing/chapters.html) for offline review.
+Use the [seven page sequences](glass-landing.md#scroll-choreography)
+to distinguish reversible drawings from completed examples. Text
+settles by the middle of the viewport even on a fast scroll.
+
 [![The same image adjustment on a desktop and phone, with the value and thumb aligned.](../../docs/air/evidence/air-glass/motion.webp)](../../docs/air/evidence/air-glass/motion.mp4)
 
 [Watch the phone inspector over a moving image](../../docs/air/evidence/air-glass/liquid-pan.mp4).
@@ -576,6 +582,11 @@ node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-intake.html --in
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-colour.html --colour
 node docs/air/evidence/air-glass/motion/pack.mjs /tmp/air-glass-landing.html --landing
 ```
+
+For the full page, [build the separate scroll study](glass-landing.md#try-the-scroll-study).
+Stop in mid-flight, reverse and jump straight to a platform. Continue
+through the folio to the closing mark. Keep the following selection
+check in the component guide as well.
 
 In [Landing page](glass-web.md#finding-an-app), move between the marks
 using the arrow keys. A selection updates the destination immediately.

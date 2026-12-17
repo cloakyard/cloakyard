@@ -1,0 +1,2138 @@
+<!doctype html>
+<html lang="en">
+  <!-- Review 56. The settled SVG drawings come from the six builds in views.csv.
+     All artwork is inline. The reduced and unsupported paths need no script. -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Six scroll examples · Air Glass</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: light dark;
+      --page: light-dark(#f1f4f9, #0c1018);
+      --ink: light-dark(#1b2435, #e7f0ff);
+      --quiet: light-dark(#515e73, #b9c6de);
+      --line: light-dark(#ccd6e6, #384256);
+      --action: light-dark(#1b51a7, #93baff);
+      --face: light-dark(#fafcff, #1e2635);
+      --air-ink-muted: var(--quiet);
+    }
+    body {
+      background: var(--page);
+      margin: auto;
+      color: var(--ink);
+      font:
+        400 1rem/1.55 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+      max-width: 78rem;
+      padding-inline: clamp(16px, 4vw, 60px);
+      overflow-wrap: anywhere;
+    }
+    header,
+    footer {
+      padding-block: clamp(22px, 3.5vw, 56px);
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+    h1 {
+      font-weight: 500;
+      font-size: clamp(2.3rem, 4.8vw, 4.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.054em;
+      margin: 0.32em 0;
+    }
+    h2,
+    h3 {
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.043em;
+      margin: 0.32em 0;
+    }
+    h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.95rem);
+    }
+    h3 {
+      font-size: clamp(1.6rem, 2.65vw, 2.15rem);
+    }
+    p {
+      color: var(--quiet);
+      max-width: 61ch;
+    }
+    header p {
+      font-size: 1.14rem;
+    }
+    .name,
+    .label {
+      color: var(--action);
+      font-weight: 540;
+      letter-spacing: 0.015em;
+      font-size: 0.925rem;
+      text-decoration: none;
+    }
+    .note,
+    footer {
+      font-size: 0.9rem;
+      margin-top: 1.1em;
+    }
+    .proof {
+      width: min(100%, 25rem);
+      margin: auto;
+    }
+    .proof > svg:not(.tools-material, .glass-pigment) {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 8px 9px #15294714);
+    }
+    #resume .proof,
+    #tools .proof {
+      max-width: 21rem;
+    }
+    .tools-material,
+    .glass-pigment {
+      position: absolute;
+    }
+    .checksum-proof text {
+      fill: #24494c;
+    }
+    .slip-title {
+      font:
+        12px Georgia,
+        serif;
+    }
+    .receipt-title {
+      font:
+        25px Georgia,
+        serif;
+    }
+    .digest {
+      font:
+        600 12px ui-monospace,
+        monospace;
+    }
+    .format {
+      font:
+        600 9px ui-monospace,
+        monospace;
+      letter-spacing: 0.09em;
+    }
+    .file-name {
+      font:
+        600 10px ui-monospace,
+        monospace;
+      letter-spacing: 0.035em;
+      fill: #483b50;
+    }
+    [data-exposure]:not([data-exposure="lifting"]),
+    [data-marker]:not([data-marker="lifting"]) {
+      display: none;
+    }
+    @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      @supports (animation-timeline: view()) and (animation-range: entry) {
+        .proof {
+          view-timeline: --part block;
+        }
+        body:not(.static)
+          .proof:not(.rest)
+          :is(
+            [data-merge-leaf],
+            [data-merge-binding],
+            [data-merge-cover],
+            [data-export-copy],
+            .print-copy,
+            .checksum-receipt,
+            .receipt-check,
+            .pair-still,
+            .pair-motion,
+            .image-result
+          ) {
+          animation: var(--move, arrive) auto linear both;
+          animation-timeline: --part;
+          animation-range: var(--range, cover 17% cover 45%);
+        }
+        [data-merge-leaf],
+        .print-copy,
+        .image-result {
+          transform-origin: center;
+          transform-box: fill-box;
+        }
+        [data-merge-cover] {
+          --move: appear;
+        }
+        [data-merge-binding] {
+          --move: spine;
+        }
+        [data-merge-leaf="1"] {
+          --start: translate(-21px, -7px) rotate(-9deg);
+        }
+        [data-merge-leaf="2"] {
+          --start: translate(23px, -10px) rotate(10deg);
+        }
+        [data-export-copy] {
+          --range: cover 18% cover 44%;
+        }
+        [data-export-copy="pdf"] {
+          --start: translateX(48px);
+        }
+        [data-export-copy="json"] {
+          --start: translateX(-48px);
+        }
+        .print-copy {
+          --range: cover 14% cover 43%;
+          --alpha: 0.12;
+        }
+        .print-copy.first {
+          --start: translate(-76px, 31px) scale(0.72);
+        }
+        .print-copy.second {
+          --start: translate(-130px, 39px) scale(0.72);
+        }
+        .print-copy.third {
+          --start: translate(-76px, -28px) scale(0.72);
+        }
+        .print-copy.fourth {
+          --start: translate(-129px, -25px) scale(0.72);
+        }
+        .checksum-receipt {
+          --range: entry 45% entry 76%;
+          --start: translate(14px, -12px) rotate(2deg);
+        }
+        .receipt-check {
+          --range: entry 76% entry 94%;
+          --move: appear;
+          animation-timing-function: ease-out !important;
+        }
+        .pair-still {
+          --range: entry 30% entry 72%;
+          --start: translate(-12px, -14px) rotate(-3deg);
+        }
+        .pair-motion {
+          --range: entry 42% entry 92%;
+          --start: translate(12px, -17px) rotate(2deg);
+        }
+        .image-result {
+          --range: cover 14% cover 45%;
+          --start: translate(-82px, -7px) scale(1.19);
+          --alpha: 0.22;
+        }
+        @keyframes appear {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+        @keyframes spine {
+          0%,
+          50% {
+            opacity: 0;
+          }
+          100% {
+            opacity: 1;
+          }
+        }
+        @keyframes arrive {
+          from {
+            transform: var(--start);
+            opacity: var(--alpha, 1);
+          }
+          to {
+            transform: none;
+            opacity: 1;
+          }
+        }
+      }
+    }
+
+    header {
+      padding-block: clamp(44px, 10vh, 116px);
+    }
+    header p {
+      max-width: 54ch;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.5rem;
+      margin-top: 1.5rem;
+    }
+    a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      color: var(--action);
+      text-underline-offset: 0.2em;
+    }
+    section {
+      padding-block: clamp(40px, 9vh, 100px);
+      border-top: 1px solid var(--line);
+    }
+    .chapter {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(28px, 6vw, 88px);
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.65rem);
+    }
+    aside {
+      min-height: 43svh;
+      display: grid;
+      align-content: center;
+      border-top: 1px solid var(--line);
+      padding-block: 3rem;
+    }
+    @media (max-width: 44rem) {
+      .chapter {
+        grid-template-columns: 1fr;
+      }
+      .proof {
+        max-width: min(94%, 22rem);
+      }
+    }
+    @media print {
+      section {
+        break-inside: avoid;
+      }
+      nav,
+      aside a {
+        display: none;
+      }
+    }
+  </style>
+  <body id="top">
+    <header>
+      <div class="name">Cloakyard &nbsp; / &nbsp; Air Glass for web</div>
+      <h1>Six scroll examples</h1>
+      <p>
+        Scroll down to see how each product works. Scroll back to compare the results. The receipt
+        and the two originals stay together once they arrive.
+      </p>
+      <p class="note">
+        Each drawing shows its finished state if your browser lacks view timelines or you prefer
+        reduced motion.
+      </p>
+      <nav aria-label="Examples">
+        <a href="#pdf">CloakPDF</a><a href="#resume">CloakResume</a><a href="#img">CloakIMG</a
+        ><a href="#drop">CloakDrop</a><a href="#roll">CloakRoll</a><a href="#tools">CloakTools</a>
+      </nav>
+    </header>
+    <main>
+      <section id="pdf" tabindex="-1">
+        <div class="chapter">
+          <div class="description">
+            <div class="label">CloakPDF</div>
+            <h2>Two pages, one binding</h2>
+            <p>
+              The loose leaves meet and the spine appears as Combine & convert comes into view.
+              Farther down, ink lands on the approval sheet and a signed page slips into a sleeve.
+            </p>
+            <p class="note">
+              Keep search and tool links usable throughout. This example never reads a file.
+            </p>
+          </div>
+          <div class="proof" aria-hidden="true">
+            <svg
+              viewBox="63 30 452 278"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="combine-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fffef9" stop-opacity="1"></stop>
+                  <stop offset="48%" stop-color="#faf8f1" stop-opacity="1"></stop>
+                  <stop offset="100%" stop-color="#e9e6d9" stop-opacity="1"></stop>
+                </linearGradient>
+                <linearGradient id="combine-glassback" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop
+                    offset="0%"
+                    stop-color="#c1ddf0"
+                    stop-opacity="0.88"
+                    class="combine-tone-1"
+                  ></stop>
+                  <stop
+                    offset="33%"
+                    stop-color="#c1ddf0"
+                    stop-opacity="0.7"
+                    class="combine-tone-1"
+                  ></stop>
+                  <stop
+                    offset="75%"
+                    stop-color="#367cc8"
+                    stop-opacity="0.8"
+                    class="combine-tone-2"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#234d83"
+                    stop-opacity="0.92"
+                    class="combine-tone-3"
+                  ></stop>
+                </linearGradient>
+                <linearGradient id="combine-satin" x1="2%" y1="0%" x2="88%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.43"></stop>
+                  <stop
+                    offset="28%"
+                    stop-color="#c1ddf0"
+                    stop-opacity="0.38"
+                    class="combine-tone-1"
+                  ></stop>
+                  <stop offset="61%" stop-color="#e7eff1" stop-opacity="0.26"></stop>
+                  <stop
+                    offset="84%"
+                    stop-color="#c1ddf0"
+                    stop-opacity="0.39"
+                    class="combine-tone-1"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#367cc8"
+                    stop-opacity="0.37"
+                    class="combine-tone-2"
+                  ></stop>
+                </linearGradient>
+                <linearGradient id="combine-bodyedge" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fcffff" stop-opacity="0.98"></stop>
+                  <stop
+                    offset="23%"
+                    stop-color="#c1ddf0"
+                    stop-opacity="0.83"
+                    class="combine-tone-1"
+                  ></stop>
+                  <stop
+                    offset="46%"
+                    stop-color="#234d83"
+                    stop-opacity="0.56"
+                    class="combine-tone-3"
+                  ></stop>
+                  <stop
+                    offset="70%"
+                    stop-color="#367cc8"
+                    stop-opacity="0.84"
+                    class="combine-tone-2"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#234d83"
+                    stop-opacity="0.89"
+                    class="combine-tone-3"
+                  ></stop>
+                </linearGradient>
+                <linearGradient id="combine-glasskey" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop
+                    offset="0%"
+                    stop-color="#c1ddf0"
+                    stop-opacity="0.1"
+                    class="combine-tone-1"
+                  ></stop>
+                  <stop offset="18%" stop-color="#ffffff" stop-opacity="0.86"></stop>
+                  <stop offset="42%" stop-color="#ffffff" stop-opacity="1"></stop>
+                  <stop offset="71%" stop-color="#ffffff" stop-opacity="0.73"></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#c1ddf0"
+                    stop-opacity="0.13"
+                    class="combine-tone-1"
+                  ></stop>
+                </linearGradient>
+                <linearGradient id="combine-grainfall" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff" stop-opacity="0.08"></stop>
+                  <stop offset="27%" stop-color="#fff" stop-opacity="0.2"></stop>
+                  <stop offset="37%" stop-color="#fff" stop-opacity="0.92"></stop>
+                  <stop offset="58%" stop-color="#fff" stop-opacity="0.32"></stop>
+                  <stop offset="100%" stop-color="#fff" stop-opacity="0.13"></stop>
+                </linearGradient>
+                <filter
+                  id="combine-etch"
+                  filterUnits="userSpaceOnUse"
+                  x="0"
+                  y="0"
+                  width="48"
+                  height="48"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency=".71"
+                    numOctaves="2"
+                    seed="8"
+                    stitchTiles="stitch"
+                  ></feTurbulence>
+                  <feColorMatrix type="saturate" values="0"></feColorMatrix>
+                </filter>
+                <pattern id="combine-texture" width="48" height="48" patternUnits="userSpaceOnUse">
+                  <rect width="48" height="48" filter="url(#combine-etch)"></rect>
+                </pattern>
+                <filter
+                  id="combine-soft"
+                  x="-12%"
+                  y="-14%"
+                  width="124%"
+                  height="128%"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feGaussianBlur stdDeviation="4.1"></feGaussianBlur>
+                </filter>
+                <filter id="combine-contact" x="-18%" y="-20%" width="142%" height="154%">
+                  <feGaussianBlur stdDeviation="3.4"></feGaussianBlur>
+                </filter>
+                <linearGradient id="combine-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#4d85b1" stop-opacity="1"></stop>
+                  <stop offset="55%" stop-color="#b5d3d9" stop-opacity="1"></stop>
+                  <stop offset="100%" stop-color="#f1e5d0" stop-opacity="1"></stop>
+                </linearGradient>
+                <clipPath id="combine-glass-cut">
+                  <path d="M279 69q18 4 35 0v208q-8 0-16 4-10-4-19-3Z" fill="white"></path>
+                </clipPath>
+                <mask
+                  id="combine-glass-texture"
+                  maskContentUnits="objectBoundingBox"
+                  x="0"
+                  y="0"
+                  width="100%"
+                  height="100%"
+                >
+                  <rect
+                    x="0"
+                    y="0"
+                    width="1"
+                    height="1"
+                    rx="0"
+                    fill="url(#combine-grainfall)"
+                  ></rect>
+                </mask>
+                <mask
+                  id="combine-glass-lip"
+                  maskUnits="userSpaceOnUse"
+                  x="-100"
+                  y="-100"
+                  width="1000"
+                  height="1000"
+                >
+                  <path
+                    d="M280.5 71v204"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="4.784999999999999"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </mask>
+                <style>
+                  @media (prefers-color-scheme: dark) {
+                    .combine-tone-1 {
+                      stop-color: #c4e3f2;
+                    }
+                    .combine-tone-2 {
+                      stop-color: #4d91cf;
+                    }
+                    .combine-tone-3 {
+                      stop-color: #28486d;
+                    }
+                    .combine-tone-4 {
+                      stroke: #4d91cf;
+                    }
+                    .combine-tone-5 {
+                      stroke: #28486d;
+                    }
+                  }
+                </style>
+              </defs>
+              <g transform="rotate(-5 292 177)">
+                <g id="combine-pair">
+                  <g data-merge-cover="">
+                    <g transform="translate(2 4)">
+                      <path
+                        d="M97 72q0-7 8-7l183 4q6 0 11 4 5-4 13-4l166-3q7 0 7 7v205q0 7-8 7l-166 1q-8 0-13 3-5-3-14-3l-179-1q-8 0-8-7Z"
+                        fill="#182b35"
+                        opacity="0.2"
+                        filter="url(#combine-contact)"
+                      ></path>
+                    </g>
+                    <path
+                      d="M97 72q0-7 8-7l183 4q6 0 11 4 5-4 13-4l166-3q7 0 7 7v205q0 7-8 7l-166 1q-8 0-13 3-5-3-14-3l-179-1q-8 0-8-7Z"
+                      fill="url(#combine-glassback)"
+                    ></path>
+                  </g>
+                  <g data-merge-leaf="1">
+                    <rect
+                      x="110"
+                      y="72"
+                      width="182"
+                      height="204"
+                      rx="2"
+                      fill="url(#combine-paper)"
+                    ></rect>
+                    <text
+                      x="129"
+                      y="115"
+                      fill="#263f5a"
+                      font-family="Georgia, serif"
+                      font-size="29"
+                      font-weight="400"
+                    >
+                      Tide study
+                    </text>
+                    <text
+                      x="130"
+                      y="143"
+                      fill="#263f5a"
+                      font-family="Arial, sans-serif"
+                      font-size="13"
+                      font-weight="400"
+                    >
+                      Field notes
+                    </text>
+                    <path
+                      d="M130 156h128"
+                      fill="none"
+                      stroke="#aab6b0"
+                      stroke-width="0.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                    <text
+                      x="130"
+                      y="189"
+                      fill="#263f5a"
+                      font-family="Georgia, serif"
+                      font-size="21"
+                      font-weight="400"
+                    >
+                      18 May
+                    </text>
+                    <path
+                      d="M130 204h63"
+                      fill="none"
+                      stroke="#367cc8"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="combine-tone-4"
+                    ></path>
+                    <text
+                      x="254"
+                      y="254"
+                      fill="#263f5a"
+                      font-family="Arial, sans-serif"
+                      font-size="12"
+                      font-weight="400"
+                    >
+                      01
+                    </text>
+                  </g>
+                  <g data-merge-leaf="2">
+                    <rect
+                      x="302"
+                      y="73"
+                      width="176"
+                      height="203"
+                      rx="2"
+                      fill="url(#combine-paper)"
+                    ></rect>
+                    <g transform="translate(319 101) scale(0.8875 0.9444444444444444)">
+                      <rect
+                        x="0"
+                        y="0"
+                        width="160"
+                        height="108"
+                        rx="0"
+                        fill="url(#combine-sky)"
+                      ></rect>
+                      <circle cx="122" cy="26" r="9.2" fill="#f8e9b7"></circle>
+                      <path d="M0 71Q26 59 45 55t48-3q16-1 29-5t38-5v66H0Z" fill="#76999e"></path>
+                      <path d="M0 76q24-11 48-10t38-6q20-7 39-3t35-1v52H0Z" fill="#517b84"></path>
+                      <path d="M0 88q39-19 68-16t55-8q17-4 37-7v51H0Z" fill="#bfbda3"></path>
+                      <path
+                        d="M74 66q40-1 25 6-9 4-26 7-17 3-11 6 9 4 42 5 43 2 45 18H79q29-7 2-11-39-5-42-10-4-6 25-12 17-4 24-6 4-2-14-3Z"
+                        fill="#dce6dc"
+                      ></path>
+                      <path d="M0 98q23-8 41-9t32 1q-36-1-62 18H0Z" fill="#8e9c87"></path>
+                    </g>
+                    <text
+                      x="319"
+                      y="230"
+                      fill="#263f5a"
+                      font-family="Georgia, serif"
+                      font-size="18"
+                      font-weight="400"
+                    >
+                      Estuary
+                    </text>
+                    <text
+                      x="438"
+                      y="254"
+                      fill="#263f5a"
+                      font-family="Arial, sans-serif"
+                      font-size="12"
+                      font-weight="400"
+                    >
+                      02
+                    </text>
+                  </g>
+                </g>
+                <g data-merge-binding="">
+                  <g clip-path="url(#combine-glass-cut)">
+                    <use
+                      href="#combine-pair"
+                      transform="translate(0.6525 1.595)"
+                      filter="url(#combine-soft)"
+                    ></use>
+                  </g>
+                  <g clip-path="url(#combine-glass-cut)">
+                    <g mask="url(#combine-glass-lip)">
+                      <use
+                        href="#combine-pair"
+                        transform="translate(2.3924999999999996 -1.305)"
+                        opacity=".77"
+                      ></use>
+                    </g>
+                  </g>
+                  <path
+                    d="M279 69q18 4 35 0v208q-8 0-16 4-10-4-19-3Z"
+                    fill="url(#combine-satin)"
+                  ></path>
+                  <path
+                    d="M279 69q18 4 35 0v208q-8 0-16 4-10-4-19-3Z"
+                    fill="url(#combine-texture)"
+                    opacity=".13"
+                    mask="url(#combine-glass-texture)"
+                  ></path>
+                  <path
+                    d="M279 69q18 4 35 0v208q-8 0-16 4-10-4-19-3Z"
+                    fill="none"
+                    stroke="url(#combine-bodyedge)"
+                    stroke-width="1.2615"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M280.5 71v204"
+                    fill="none"
+                    stroke="#234d83"
+                    stroke-width="2.32"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    opacity=".27"
+                    transform="translate(0 1.595)"
+                    class="combine-tone-5"
+                  ></path>
+                  <path
+                    d="M280.5 71v204"
+                    fill="none"
+                    stroke="url(#combine-glasskey)"
+                    stroke-width="2.175"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M298 77v202"
+                    fill="none"
+                    stroke="#234d83"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    opacity=".63"
+                    class="combine-tone-5"
+                  ></path>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section id="resume" tabindex="-1">
+        <div class="chapter">
+          <div class="description">
+            <div class="label">CloakResume</div>
+            <h2>One résumé, two uses</h2>
+            <p>
+              As Keep a copy enters, the sample parts into a finished PDF and editable JSON. Both
+              keep the same role history. Scroll back to see how the two copies relate.
+            </p>
+            <p class="note">
+              A sample role never replaces a draft. Export requires an explicit choice.
+            </p>
+          </div>
+          <div class="proof" aria-hidden="true">
+            <svg
+              viewBox="119 18 367 303"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="export-copies-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fffef9" stop-opacity="1"></stop>
+                  <stop offset="48%" stop-color="#faf8f1" stop-opacity="1"></stop>
+                  <stop offset="100%" stop-color="#e9e6d9" stop-opacity="1"></stop>
+                </linearGradient>
+                <linearGradient id="export-copies-satin" x1="2%" y1="0%" x2="88%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.43"></stop>
+                  <stop
+                    offset="28%"
+                    stop-color="#cae5d7"
+                    stop-opacity="0.38"
+                    class="export-tone-1"
+                  ></stop>
+                  <stop offset="61%" stop-color="#e7eff1" stop-opacity="0.26"></stop>
+                  <stop
+                    offset="84%"
+                    stop-color="#cae5d7"
+                    stop-opacity="0.39"
+                    class="export-tone-1"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#248665"
+                    stop-opacity="0.37"
+                    class="export-tone-2"
+                  ></stop>
+                </linearGradient>
+                <linearGradient id="export-copies-bodyedge" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fcffff" stop-opacity="0.98"></stop>
+                  <stop
+                    offset="23%"
+                    stop-color="#cae5d7"
+                    stop-opacity="0.83"
+                    class="export-tone-1"
+                  ></stop>
+                  <stop
+                    offset="46%"
+                    stop-color="#235b49"
+                    stop-opacity="0.56"
+                    class="export-tone-3"
+                  ></stop>
+                  <stop
+                    offset="70%"
+                    stop-color="#248665"
+                    stop-opacity="0.84"
+                    class="export-tone-2"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#235b49"
+                    stop-opacity="0.89"
+                    class="export-tone-3"
+                  ></stop>
+                </linearGradient>
+                <linearGradient id="export-copies-glasskey" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop
+                    offset="0%"
+                    stop-color="#cae5d7"
+                    stop-opacity="0.1"
+                    class="export-tone-1"
+                  ></stop>
+                  <stop offset="18%" stop-color="#ffffff" stop-opacity="0.86"></stop>
+                  <stop offset="42%" stop-color="#ffffff" stop-opacity="1"></stop>
+                  <stop offset="71%" stop-color="#ffffff" stop-opacity="0.73"></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#cae5d7"
+                    stop-opacity="0.13"
+                    class="export-tone-1"
+                  ></stop>
+                </linearGradient>
+                <linearGradient id="export-copies-grainfall" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff" stop-opacity="0.08"></stop>
+                  <stop offset="27%" stop-color="#fff" stop-opacity="0.2"></stop>
+                  <stop offset="37%" stop-color="#fff" stop-opacity="0.92"></stop>
+                  <stop offset="58%" stop-color="#fff" stop-opacity="0.32"></stop>
+                  <stop offset="100%" stop-color="#fff" stop-opacity="0.13"></stop>
+                </linearGradient>
+                <filter
+                  id="export-copies-etch"
+                  filterUnits="userSpaceOnUse"
+                  x="0"
+                  y="0"
+                  width="48"
+                  height="48"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency=".71"
+                    numOctaves="2"
+                    seed="8"
+                    stitchTiles="stitch"
+                  ></feTurbulence>
+                  <feColorMatrix type="saturate" values="0"></feColorMatrix>
+                </filter>
+                <pattern
+                  id="export-copies-texture"
+                  width="48"
+                  height="48"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="48" height="48" filter="url(#export-copies-etch)"></rect>
+                </pattern>
+                <filter
+                  id="export-copies-soft"
+                  x="-12%"
+                  y="-14%"
+                  width="124%"
+                  height="128%"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feGaussianBlur stdDeviation="4.1"></feGaussianBlur>
+                </filter>
+                <filter id="export-copies-contact" x="-18%" y="-20%" width="142%" height="154%">
+                  <feGaussianBlur stdDeviation="3.4"></feGaussianBlur>
+                </filter>
+                <clipPath id="export-copies-glass-cut">
+                  <path
+                    d="M286 222q0-5 4-6l68-21q5-1 5 4v52q0 5-5 7l-67 16q-5 1-5-4Z"
+                    fill="white"
+                  ></path>
+                </clipPath>
+                <mask
+                  id="export-copies-glass-texture"
+                  maskContentUnits="objectBoundingBox"
+                  x="0"
+                  y="0"
+                  width="100%"
+                  height="100%"
+                >
+                  <rect
+                    x="0"
+                    y="0"
+                    width="1"
+                    height="1"
+                    rx="0"
+                    fill="url(#export-copies-grainfall)"
+                  ></rect>
+                </mask>
+                <mask
+                  id="export-copies-glass-lip"
+                  maskUnits="userSpaceOnUse"
+                  x="-100"
+                  y="-100"
+                  width="1000"
+                  height="1000"
+                >
+                  <path
+                    d="M289 217.5 359 196.5"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="4.784999999999999"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </mask>
+                <style>
+                  @media (prefers-color-scheme: dark) {
+                    .export-tone-1 {
+                      stop-color: #c4e3d5;
+                    }
+                    .export-tone-2 {
+                      stop-color: #389773;
+                    }
+                    .export-tone-3 {
+                      stop-color: #275845;
+                    }
+                    .export-tone-4 {
+                      stroke: #389773;
+                    }
+                    .export-tone-5 {
+                      fill: #389773;
+                    }
+                    .export-tone-6 {
+                      fill: #275845;
+                    }
+                    .export-tone-7 {
+                      stroke: #275845;
+                    }
+                  }
+                </style>
+              </defs>
+              <g id="export-copies-copies">
+                <g data-export-copy="pdf">
+                  <g transform="translate(158 47) rotate(-7 95 124) scale(0.96)">
+                    <g transform="translate(2.3 3)">
+                      <path
+                        d="M3 0h184q3 0 3 3v243q0 3-3 3h-184q-3 0-3-3v-243q0-3 3-3Z"
+                        fill="#182b35"
+                        opacity="0.2"
+                        filter="url(#export-copies-contact)"
+                      ></path>
+                    </g>
+                    <path
+                      d="M3 0h184q3 0 3 3v243q0 3-3 3h-184q-3 0-3-3v-243q0-3 3-3Z"
+                      fill="url(#export-copies-paper)"
+                      stroke="#a2ada9"
+                      stroke-width=".84"
+                    ></path>
+                    <text
+                      x="22"
+                      y="44"
+                      fill="#254c3b"
+                      font-family="Georgia, serif"
+                      font-size="30"
+                      font-weight="400"
+                    >
+                      John Doe
+                    </text>
+                    <text
+                      x="23"
+                      y="68"
+                      fill="#254c3b"
+                      font-family="Arial, sans-serif"
+                      font-size="13"
+                      font-weight="400"
+                    >
+                      Product designer
+                    </text>
+                    <path
+                      d="M22 84h143"
+                      fill="none"
+                      stroke="#a8b9aa"
+                      stroke-width="0.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                    <path
+                      d="M29 108v93"
+                      fill="none"
+                      stroke="#248665"
+                      stroke-width="1.15"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="export-tone-4"
+                    ></path>
+                    <circle cx="29" cy="110" r="3.1" fill="#248665" class="export-tone-5"></circle>
+                    <text
+                      x="42"
+                      y="114"
+                      fill="#254c3b"
+                      font-family="Georgia, serif"
+                      font-size="13.7"
+                      font-weight="400"
+                    >
+                      Fieldwork Studio
+                    </text>
+                    <path
+                      d="M42 123h61"
+                      fill="none"
+                      stroke="#a1afa5"
+                      stroke-width="1.65"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                    <circle cx="29" cy="151" r="3.1" fill="#248665" class="export-tone-5"></circle>
+                    <text
+                      x="42"
+                      y="155"
+                      fill="#254c3b"
+                      font-family="Georgia, serif"
+                      font-size="13.7"
+                      font-weight="400"
+                    >
+                      Northline
+                    </text>
+                    <path
+                      d="M42 164h61"
+                      fill="none"
+                      stroke="#a1afa5"
+                      stroke-width="1.65"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                    <circle cx="29" cy="192" r="3.1" fill="#248665" class="export-tone-5"></circle>
+                    <text
+                      x="42"
+                      y="196"
+                      fill="#254c3b"
+                      font-family="Georgia, serif"
+                      font-size="13.7"
+                      font-weight="400"
+                    >
+                      Arc Press
+                    </text>
+                    <path
+                      d="M42 205h61"
+                      fill="none"
+                      stroke="#a1afa5"
+                      stroke-width="1.65"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                    <text
+                      x="160"
+                      y="227"
+                      fill="#254c3b"
+                      font-family="Arial, sans-serif"
+                      font-size="10.5"
+                      font-weight="400"
+                    >
+                      01
+                    </text>
+                  </g>
+                </g>
+                <g data-export-copy="json">
+                  <g transform="translate(321 129) rotate(7 66 76)">
+                    <g transform="translate(2.3 3)">
+                      <path
+                        d="M5 0h123q5 0 5 5v142q0 5-5 5h-123q-5 0-5-5v-142q0-5 5-5Z"
+                        fill="#182b35"
+                        opacity="0.2"
+                        filter="url(#export-copies-contact)"
+                      ></path>
+                    </g>
+                    <path
+                      d="M5 0h123q5 0 5 5v142q0 5-5 5h-123q-5 0-5-5v-142q0-5 5-5Z"
+                      fill="url(#export-copies-paper)"
+                      stroke="#a2ada9"
+                      stroke-width=".84"
+                    ></path>
+                    <text
+                      x="14"
+                      y="37"
+                      fill="#235b49"
+                      font-family="Georgia, serif"
+                      font-size="23"
+                      font-weight="400"
+                      class="export-tone-6"
+                    >
+                      { }
+                    </text>
+                    <text
+                      x="14"
+                      y="62"
+                      fill="#254c3b"
+                      font-family="Arial, sans-serif"
+                      font-size="16"
+                      font-weight="700"
+                    >
+                      JSON
+                    </text>
+                    <text
+                      x="14"
+                      y="94"
+                      fill="#254c3b"
+                      font-family="Arial, sans-serif"
+                      font-size="13"
+                      font-weight="400"
+                    >
+                      John Doe
+                    </text>
+                    <path
+                      d="M15 109h80m-80 8h62"
+                      fill="none"
+                      stroke="#93a59b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </g>
+                </g>
+              </g>
+              <g clip-path="url(#export-copies-glass-cut)">
+                <use
+                  href="#export-copies-copies"
+                  transform="translate(0.6525 1.595)"
+                  filter="url(#export-copies-soft)"
+                ></use>
+              </g>
+              <g clip-path="url(#export-copies-glass-cut)">
+                <g mask="url(#export-copies-glass-lip)">
+                  <use
+                    href="#export-copies-copies"
+                    transform="translate(2.3924999999999996 -1.305)"
+                    opacity=".77"
+                  ></use>
+                </g>
+              </g>
+              <path
+                d="M286 222q0-5 4-6l68-21q5-1 5 4v52q0 5-5 7l-67 16q-5 1-5-4Z"
+                fill="url(#export-copies-satin)"
+              ></path>
+              <path
+                d="M286 222q0-5 4-6l68-21q5-1 5 4v52q0 5-5 7l-67 16q-5 1-5-4Z"
+                fill="url(#export-copies-texture)"
+                opacity=".13"
+                mask="url(#export-copies-glass-texture)"
+              ></path>
+              <path
+                d="M286 222q0-5 4-6l68-21q5-1 5 4v52q0 5-5 7l-67 16q-5 1-5-4Z"
+                fill="none"
+                stroke="url(#export-copies-bodyedge)"
+                stroke-width="1.2615"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                d="M289 217.5 359 196.5"
+                fill="none"
+                stroke="#235b49"
+                stroke-width="2.32"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                opacity=".27"
+                transform="translate(0 1.595)"
+                class="export-tone-7"
+              ></path>
+              <path
+                d="M289 217.5 359 196.5"
+                fill="none"
+                stroke="url(#export-copies-glasskey)"
+                stroke-width="2.175"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section id="img" tabindex="-1">
+        <div class="chapter">
+          <div class="description">
+            <div class="label">CloakIMG</div>
+            <h2>From a portrait to a sheet</h2>
+            <p>
+              The single portrait stays put. Four copies line up on the sheet as Ready for paper
+              enters. Reverse to trace each copy back to its original.
+            </p>
+            <p class="note">
+              Cut guides remain a separate choice. Leave image colours and crop geometry intact.
+            </p>
+          </div>
+          <div class="proof" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 350 204"
+              width="350"
+              height="204"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="print-glass" x1=".06" x2=".91" y2="1">
+                  <stop stop-color="#fff5ec"></stop>
+                  <stop offset=".3" stop-color="#ded1cc"></stop>
+                  <stop offset=".56" stop-color="#f9eee6"></stop>
+                  <stop offset="1" stop-color="#c99c91"></stop>
+                </linearGradient>
+                <linearGradient id="print-backdrop" x2=".8" y2="1">
+                  <stop stop-color="#edeae0"></stop>
+                  <stop offset="1" stop-color="#d5d8d3"></stop>
+                </linearGradient>
+                <symbol id="print-portrait" viewBox="0 0 49 63">
+                  <rect width="49" height="63" fill="url(#print-backdrop)"></rect>
+                  <path d="M0 63v-4q2-10 16-14l3-2h11l3 2q14 4 16 14v4Z" fill="#495b66"></path>
+                  <path d="m19 35-1 9q2 7 7 7t6-7l-2-9" fill="#b77d60"></path>
+                  <path
+                    d="M13 22q0-13 12-14 14 1 13 16l-2 9q-4 9-11 10-8-2-11-11Z"
+                    fill="#d59d79"
+                  ></path>
+                  <path
+                    d="M13 29q-3-6-2-13 1-10 9-11 6-4 12 1 9 0 8 13l-4 10-1-9q-8 0-12-7-3 6-9 8Z"
+                    fill="#413c39"
+                  ></path>
+                  <path
+                    d="m17 25 4-.6m7 0 4 .6m-8 3-.9 4 2 .8m-4 3q3.5 2 7 0"
+                    fill="none"
+                    stroke="#7b5144"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                  ></path>
+                  <path d="m16 45 8 7-4 5-6-10m18-2-7 7 4 5 6-10" fill="#75838b"></path>
+                </symbol>
+              </defs>
+              <g transform="translate(10 38) rotate(-6 48 61)">
+                <rect x="2" y="3" width="99" height="129" rx="8" fill="#b89f97"></rect>
+                <rect
+                  width="99"
+                  height="129"
+                  rx="8"
+                  fill="url(#print-glass)"
+                  stroke="#beaaa4"
+                ></rect>
+                <use href="#print-portrait" x="10" y="9" width="79" height="101.57"></use>
+                <path
+                  d="M8 22V8h14m55 0h14v14m0 76v14H77m-55 0H8V98"
+                  fill="none"
+                  stroke="var(--coastal-pigment, #c05a43)"
+                  stroke-width="2.3"
+                ></path>
+                <path
+                  d="M3 37V10q0-7 8-7h54"
+                  fill="none"
+                  stroke="#fffcf9"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                ></path>
+                <text
+                  x="49.5"
+                  y="123"
+                  text-anchor="middle"
+                  fill="#50433e"
+                  font-family="ui-monospace,monospace"
+                  font-size="8"
+                >
+                  35 × 45 mm
+                </text>
+              </g>
+              <path
+                d="M126 102h27m-6-5 6 5-6 5"
+                fill="none"
+                stroke="var(--air-ink-muted)"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <g transform="translate(177 6) rotate(5 73 91)">
+                <rect x="2" y="3" width="146" height="182" rx="1" fill="#b5afa4"></rect>
+                <rect width="146" height="182" rx="1" fill="#faf9f4" stroke="#cbc8be"></rect>
+                <g class="print-copy first">
+                  <use href="#print-portrait" x="20" y="16" width="49" height="63"></use>
+                </g>
+                <g class="print-copy second">
+                  <use href="#print-portrait" x="77" y="16" width="49" height="63"></use>
+                </g>
+                <g class="print-copy third">
+                  <use href="#print-portrait" x="20" y="87" width="49" height="63"></use>
+                </g>
+                <g class="print-copy fourth">
+                  <use href="#print-portrait" x="77" y="87" width="49" height="63"></use>
+                </g>
+                <g data-cut-guides="" fill="none" stroke="#776e65" stroke-width=".85">
+                  <path
+                    d="M20 8v5m49-5v5m8-5v5m49-5v5M20 153v5m49-5v5m8-5v5m49-5v5M11 16h6m-6 63h6m-6 8h6m-6 63h6m112-134h6m-6 63h6m-6 8h6m-6 63h6"
+                  ></path>
+                </g>
+                <text
+                  x="73"
+                  y="173"
+                  text-anchor="middle"
+                  fill="#695d56"
+                  font-family="ui-monospace,monospace"
+                  font-size="8"
+                  letter-spacing="1"
+                >
+                  300 DPI
+                </text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section id="drop" tabindex="-1">
+        <div class="chapter">
+          <div class="description">
+            <div class="label">CloakDrop</div>
+            <h2>Match file and receipt</h2>
+            <p>
+              A receipt lines up with the sample file. The check appears last. Leave the pair
+              together when the reader returns to inspect the digest.
+            </p>
+            <p class="note">
+              This digest is illustrative. The release notes, checksum and signing information
+              belong with the download.
+            </p>
+          </div>
+          <div class="proof" aria-hidden="true">
+            <svg class="glass-pigment" width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="drop-paper" x2=".85" y2="1">
+                  <stop stop-color="#fffef7"></stop>
+                  <stop offset=".6" stop-color="#f8f6eb"></stop>
+                  <stop offset="1" stop-color="#e2e2d8"></stop>
+                </linearGradient>
+                <linearGradient id="drop-water" x1=".12" y1="0" x2=".88" y2="1">
+                  <stop stop-color="#ecfffc" stop-opacity=".70"></stop>
+                  <stop offset=".30" stop-color="#c5e9e4" stop-opacity=".77"></stop>
+                  <stop offset=".70" stop-color="#99ccca" stop-opacity=".81"></stop>
+                  <stop offset="1" stop-color="#67a3a9" stop-opacity=".90"></stop>
+                </linearGradient>
+                <linearGradient id="drop-edge" x2=".85" y2=".8">
+                  <stop stop-color="#ebfffb"></stop>
+                  <stop offset=".26" stop-color="#a5d4cf"></stop>
+                  <stop offset=".6" stop-color="#579596"></stop>
+                  <stop offset="1" stop-color="#285d68"></stop>
+                </linearGradient>
+                <filter id="drop-soft" x="-.1" y="-.1" width="1.2" height="1.2">
+                  <feGaussianBlur stdDeviation="1.8"></feGaussianBlur>
+                </filter>
+                <filter id="drop-contact" x="-.15" y="-.16" width="1.32" height="1.38">
+                  <feDropShadow
+                    dx="1"
+                    dy="3"
+                    stdDeviation="2.5"
+                    flood-color="#193c44"
+                    flood-opacity=".20"
+                  ></feDropShadow>
+                </filter>
+                <filter id="drop-grain" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency=".84"
+                    numOctaves="2"
+                    stitchTiles="stitch"
+                  ></feTurbulence>
+                  <feColorMatrix type="saturate" values="0"></feColorMatrix>
+                  <feComposite in2="SourceGraphic" operator="in"></feComposite>
+                </filter>
+                <path
+                  id="drop-file-stock"
+                  d="M4 0h82l20 20v111q0 4-4 4H4q-4 0-4-4V4q0-4 4-4Z"
+                ></path>
+                <g id="drop-ticket-stock">
+                  <use
+                    href="#drop-file-stock"
+                    fill="url(#drop-paper)"
+                    stroke="#b6beb4"
+                    stroke-width=".9"
+                  ></use>
+                  <path
+                    d="m86 0 20 20H89q-3 0-3-3Z"
+                    fill="#bfd9d4"
+                    stroke="#9abdb7"
+                    stroke-width=".7"
+                  ></path>
+                  <path d="M9 9h22" stroke="#3b8986" stroke-width="2.8"></path>
+                  <path d="M9 31h85" stroke="#c5ccc0" stroke-width=".75"></path>
+                </g>
+              </defs></svg
+            ><svg
+              class="checksum-proof"
+              viewBox="0 0 360 220"
+              role="img"
+              aria-labelledby="checksum-title checksum-description"
+              focusable="false"
+            >
+              <title id="checksum-title">An ISO file with its matching checksum receipt</title>
+              <desc id="checksum-description">
+                The two paper slips show the same illustrative SHA-256 fragment, 62d1…6d0d.
+              </desc>
+              <g filter="url(#drop-contact)">
+                <g transform="translate(29 21) rotate(-7 70 86) scale(1.25)">
+                  <use href="#drop-ticket-stock"></use>
+                  <text x="10" y="23" class="slip-title">Atlas</text>
+                  <text x="76" y="23" text-anchor="end" class="format">ISO</text>
+                  <path
+                    d="M27 3h2.3v2.3h-2.3zM30 3h2.3v2.3h-2.3zM33 3h2.3v2.3h-2.3zM36 3h2.3v2.3h-2.3zM39 3h2.3v2.3h-2.3zM42 3h2.3v2.3h-2.3zM21 6h2.3v2.3h-2.3zM24 6h2.3v2.3h-2.3zM27 6h2.3v2.3h-2.3zM30 6h2.3v2.3h-2.3zM33 6h2.3v2.3h-2.3zM36 6h2.3v2.3h-2.3zM39 6h2.3v2.3h-2.3zM42 6h2.3v2.3h-2.3zM45 6h2.3v2.3h-2.3zM48 6h2.3v2.3h-2.3zM15 9h2.3v2.3h-2.3zM18 9h2.3v2.3h-2.3zM21 9h2.3v2.3h-2.3zM24 9h2.3v2.3h-2.3zM45 9h2.3v2.3h-2.3zM48 9h2.3v2.3h-2.3zM51 9h2.3v2.3h-2.3zM54 9h2.3v2.3h-2.3zM12 12h2.3v2.3h-2.3zM15 12h2.3v2.3h-2.3zM18 12h2.3v2.3h-2.3zM51 12h2.3v2.3h-2.3zM54 12h2.3v2.3h-2.3zM57 12h2.3v2.3h-2.3zM9 15h2.3v2.3h-2.3zM12 15h2.3v2.3h-2.3zM15 15h2.3v2.3h-2.3zM54 15h2.3v2.3h-2.3zM57 15h2.3v2.3h-2.3zM60 15h2.3v2.3h-2.3zM9 18h2.3v2.3h-2.3zM12 18h2.3v2.3h-2.3zM57 18h2.3v2.3h-2.3zM60 18h2.3v2.3h-2.3zM6 21h2.3v2.3h-2.3zM9 21h2.3v2.3h-2.3zM60 21h2.3v2.3h-2.3zM63 21h2.3v2.3h-2.3zM6 24h2.3v2.3h-2.3zM9 24h2.3v2.3h-2.3zM60 24h2.3v2.3h-2.3zM63 24h2.3v2.3h-2.3zM3 27h2.3v2.3h-2.3zM6 27h2.3v2.3h-2.3zM33 27h2.3v2.3h-2.3zM36 27h2.3v2.3h-2.3zM63 27h2.3v2.3h-2.3zM66 27h2.3v2.3h-2.3zM3 30h2.3v2.3h-2.3zM6 30h2.3v2.3h-2.3zM30 30h2.3v2.3h-2.3zM33 30h2.3v2.3h-2.3zM36 30h2.3v2.3h-2.3zM39 30h2.3v2.3h-2.3zM63 30h2.3v2.3h-2.3zM66 30h2.3v2.3h-2.3zM3 33h2.3v2.3h-2.3zM6 33h2.3v2.3h-2.3zM27 33h2.3v2.3h-2.3zM30 33h2.3v2.3h-2.3zM39 33h2.3v2.3h-2.3zM42 33h2.3v2.3h-2.3zM63 33h2.3v2.3h-2.3zM66 33h2.3v2.3h-2.3zM3 36h2.3v2.3h-2.3zM6 36h2.3v2.3h-2.3zM27 36h2.3v2.3h-2.3zM30 36h2.3v2.3h-2.3zM39 36h2.3v2.3h-2.3zM42 36h2.3v2.3h-2.3zM63 36h2.3v2.3h-2.3zM66 36h2.3v2.3h-2.3zM3 39h2.3v2.3h-2.3zM6 39h2.3v2.3h-2.3zM30 39h2.3v2.3h-2.3zM33 39h2.3v2.3h-2.3zM36 39h2.3v2.3h-2.3zM39 39h2.3v2.3h-2.3zM63 39h2.3v2.3h-2.3zM66 39h2.3v2.3h-2.3zM3 42h2.3v2.3h-2.3zM6 42h2.3v2.3h-2.3zM33 42h2.3v2.3h-2.3zM36 42h2.3v2.3h-2.3zM63 42h2.3v2.3h-2.3zM66 42h2.3v2.3h-2.3zM6 45h2.3v2.3h-2.3zM9 45h2.3v2.3h-2.3zM60 45h2.3v2.3h-2.3zM63 45h2.3v2.3h-2.3zM6 48h2.3v2.3h-2.3zM9 48h2.3v2.3h-2.3zM60 48h2.3v2.3h-2.3zM63 48h2.3v2.3h-2.3zM9 51h2.3v2.3h-2.3zM12 51h2.3v2.3h-2.3zM57 51h2.3v2.3h-2.3zM60 51h2.3v2.3h-2.3zM9 54h2.3v2.3h-2.3zM12 54h2.3v2.3h-2.3zM15 54h2.3v2.3h-2.3zM54 54h2.3v2.3h-2.3zM57 54h2.3v2.3h-2.3zM60 54h2.3v2.3h-2.3zM12 57h2.3v2.3h-2.3zM15 57h2.3v2.3h-2.3zM18 57h2.3v2.3h-2.3zM51 57h2.3v2.3h-2.3zM54 57h2.3v2.3h-2.3zM57 57h2.3v2.3h-2.3zM15 60h2.3v2.3h-2.3zM18 60h2.3v2.3h-2.3zM21 60h2.3v2.3h-2.3zM24 60h2.3v2.3h-2.3zM45 60h2.3v2.3h-2.3zM48 60h2.3v2.3h-2.3zM51 60h2.3v2.3h-2.3zM54 60h2.3v2.3h-2.3zM21 63h2.3v2.3h-2.3zM24 63h2.3v2.3h-2.3zM27 63h2.3v2.3h-2.3zM30 63h2.3v2.3h-2.3zM33 63h2.3v2.3h-2.3zM36 63h2.3v2.3h-2.3zM39 63h2.3v2.3h-2.3zM42 63h2.3v2.3h-2.3zM45 63h2.3v2.3h-2.3zM48 63h2.3v2.3h-2.3zM27 66h2.3v2.3h-2.3zM30 66h2.3v2.3h-2.3zM33 66h2.3v2.3h-2.3zM36 66h2.3v2.3h-2.3zM39 66h2.3v2.3h-2.3zM42 66h2.3v2.3h-2.3z"
+                    transform="translate(24 37) scale(.78)"
+                    fill="#387075"
+                  ></path>
+                  <path d="M8 105h90" stroke="#c5ccc0"></path>
+                  <text x="53" y="120" text-anchor="middle" class="digest">62d1…6d0d</text>
+                </g>
+                <g class="checksum-receipt">
+                  <g transform="translate(165 40) rotate(4 73 73)">
+                    <path
+                      d="M4 0h143q4 0 4 4v152l-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-6-3-6 3-7-3V4q0-4 4-4Z"
+                      fill="url(#drop-paper)"
+                      stroke="#bdc4b9"
+                    ></path>
+                    <text x="15" y="34" class="receipt-title">Receipt</text>
+                    <path d="M15 47h120m-120 56h120" stroke="#c7cabe"></path>
+                    <text x="15" y="69" class="format">SHA-256</text>
+                    <text x="15" y="91" class="digest">62d1…6d0d</text>
+                    <text x="15" y="128" class="slip-title">Verified</text>
+                    <g transform="translate(119 123)">
+                      <circle
+                        r="14"
+                        fill="url(#drop-water)"
+                        stroke="url(#drop-edge)"
+                        stroke-width="1.7"
+                      ></circle>
+                      <path
+                        class="receipt-check"
+                        d="m-6 0 4 4 8-9"
+                        stroke="#255e61"
+                        stroke-width="2.2"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section id="roll" tabindex="-1">
+        <div class="chapter">
+          <div class="description">
+            <div class="label">CloakRoll</div>
+            <h2>Keep the two originals</h2>
+            <p>
+              Watch the still and motion files enter the folder at different times. Both names
+              remain legible. Preserve that finished pair on the way back.
+            </p>
+            <p class="note">
+              Next frame stays a deliberate action on the product page. Scrolling never starts a
+              backup.
+            </p>
+          </div>
+          <div class="proof" aria-hidden="true">
+            <svg class="glass-pigment" width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="roll-stock" x1="0" y1="0" x2=".75" y2="1">
+                  <stop stop-color="#c69a76"></stop>
+                  <stop offset=".32" stop-color="#a87878"></stop>
+                  <stop offset=".62" stop-color="#866a8f"></stop>
+                  <stop offset="1" stop-color="#594d6e"></stop>
+                </linearGradient>
+                <linearGradient id="roll-rim" x2=".82" y2="1">
+                  <stop stop-color="#ffecd7"></stop>
+                  <stop offset=".3" stop-color="#e2c9ca"></stop>
+                  <stop offset=".7" stop-color="#866e96"></stop>
+                  <stop offset="1" stop-color="#443a58"></stop>
+                </linearGradient>
+                <linearGradient id="roll-paper" x2=".75" y2="1">
+                  <stop stop-color="#fffdf6"></stop>
+                  <stop offset=".58" stop-color="#f8f3e8"></stop>
+                  <stop offset="1" stop-color="#dedaca"></stop>
+                </linearGradient>
+                <linearGradient id="roll-pocket" x2=".92" y2="1">
+                  <stop stop-color="#f8f3fb" stop-opacity=".77"></stop>
+                  <stop offset=".55" stop-color="#d7cce4" stop-opacity=".83"></stop>
+                  <stop offset="1" stop-color="#a898bc" stop-opacity=".94"></stop>
+                </linearGradient>
+                <linearGradient id="roll-light" x2=".73" y2="1">
+                  <stop stop-color="#fff" stop-opacity=".22"></stop>
+                  <stop offset=".57" stop-color="#fff" stop-opacity="0"></stop>
+                  <stop offset="1" stop-color="#372034" stop-opacity=".07"></stop>
+                </linearGradient>
+                <filter id="roll-contact" x="-.16" y="-.18" width="1.32" height="1.4">
+                  <feDropShadow
+                    dx="1"
+                    dy="3"
+                    stdDeviation="2.5"
+                    flood-color="#44384a"
+                    flood-opacity=".22"
+                  ></feDropShadow>
+                </filter>
+                <filter id="roll-grain" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency=".8"
+                    numOctaves="2"
+                    stitchTiles="stitch"
+                  ></feTurbulence>
+                  <feColorMatrix type="saturate" values="0"></feColorMatrix>
+                  <feComposite in2="SourceGraphic" operator="in"></feComposite>
+                </filter>
+                <mask
+                  id="roll-perforations"
+                  maskUnits="userSpaceOnUse"
+                  x="0"
+                  y="0"
+                  width="112"
+                  height="110"
+                >
+                  <rect width="112" height="110" rx="3.5" fill="white"></rect>
+                  <g fill="black">
+                    <rect x="8" y="4" width="14" height="5" rx="1.3"></rect>
+                    <rect x="8" y="101" width="14" height="5" rx="1.3"></rect>
+                  </g>
+                  <g fill="black">
+                    <rect x="32" y="4" width="14" height="5" rx="1.3"></rect>
+                    <rect x="32" y="101" width="14" height="5" rx="1.3"></rect>
+                  </g>
+                  <g fill="black">
+                    <rect x="56" y="4" width="14" height="5" rx="1.3"></rect>
+                    <rect x="56" y="101" width="14" height="5" rx="1.3"></rect>
+                  </g>
+                  <g fill="black">
+                    <rect x="80" y="4" width="14" height="5" rx="1.3"></rect>
+                    <rect x="80" y="101" width="14" height="5" rx="1.3"></rect>
+                  </g>
+                </mask>
+              </defs></svg
+            ><svg
+              class="live-pair"
+              viewBox="0 0 380 242"
+              role="img"
+              aria-labelledby="pair-title pair-description"
+              focusable="false"
+            >
+              <title id="pair-title">The two originals in a Live Photo</title>
+              <desc id="pair-description">
+                One HEIC holds a harbor bird lifting off. Its MOV companion shows the bird perched,
+                lifting and gliding. Both sit in the same archive sleeve.
+              </desc>
+              <defs>
+                <path
+                  id="roll-folder-front"
+                  d="M20 173q0-4 5-4l143 5q10 0 15 4l7 4q4 2 9 1l153-20q5-1 5 4l-3 46q0 6-7 7l-307 9q-11 0-12-9Z"
+                ></path>
+                <clipPath id="roll-folder-lip"><use href="#roll-folder-front"></use></clipPath>
+              </defs>
+              <g filter="url(#roll-contact)">
+                <path
+                  d="M22 203 21 77q0-6 6-7l82-4q5 0 9 4l9 9 216-10q9 0 10 9l4 113-8 19-315 13Z"
+                  fill="url(#roll-pocket)"
+                  stroke="url(#roll-rim)"
+                  stroke-width="1.5"
+                ></path>
+                <g id="roll-companions">
+                  <g class="pair-still">
+                    <g transform="translate(38 18) rotate(-6 78 72)">
+                      <svg
+                        class="film-cell"
+                        x="0"
+                        y="0"
+                        width="156"
+                        height="151"
+                        viewBox="0 0 112 110"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <rect
+                          x=".7"
+                          y=".7"
+                          width="110.6"
+                          height="108.6"
+                          rx="2"
+                          fill="url(#roll-paper)"
+                          stroke="#bdb5a7"
+                          stroke-width=".9"
+                        ></rect>
+                        <svg
+                          x="6"
+                          y="6"
+                          width="100"
+                          height="83"
+                          viewBox="0 0 100 100"
+                          preserveAspectRatio="none"
+                        >
+                          <image
+                            data-scene="harbor"
+                            data-moment="lifting"
+                            href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+CiAgPHRpdGxlPkhhcmJvciBiaXJkIGxpZnRpbmc8L3RpdGxlPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZlMWFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWVhZDhlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9IndhdGVyIiB4Mj0iLjciIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYTdhNGI5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzE2Zjk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHBhdGggZD0iTTAgMGgxMDB2MTAwSDB6IiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI3NCIgY3k9IjI0IiByPSIxNCIgZmlsbD0iI2ZmZjFjNyIvPgogIDxwYXRoIGQ9Ik0wIDU0IDIzIDM4cTMtMiA2IDFsMTggMTQgMjMtMTdxMy0yIDcgMWwyMyAxMnYyMkgwWiIgZmlsbD0iI2I2OWJiMSIvPgogIDxwYXRoIGQ9Ik0wIDU0cTE3LTEwIDI4IDB0MzItMnExMS02IDIzLTJsMTcgNHYxMkgwWiIgZmlsbD0iIzhjNzg5OCIvPgogIDxwYXRoIGQ9Ik0wIDU4cTI0LTIgNDUgMHQ1NS0xdjQzSDBaIiBmaWxsPSJ1cmwoI3dhdGVyKSIvPgogIDxwYXRoIGQ9Im01NCA2NSAyMi0uNW0tMTcgNSAxMiAuMW0tOSA1IDctLjJtLTU4LTkgMTktLjdtOCAyMyAyNS0xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGRhYmUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzQiLz4KICA8cGF0aCBkPSJtMCA3OCAzNi00IDExIDMtNiAzLTQxIDZaIiBmaWxsPSIjZDliOWE3Ii8+PHBhdGggZD0ibTAgODUgNDEtNXY0TDAgOTFabTI1IDAgNi0xdjE2aC02WiIgZmlsbD0iIzUwNDc1OCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ5IDUzKSBzY2FsZSgxLjAzKSI+CiAgICA8cGF0aCBkPSJNLTE4IDBRLTgtMiAxLThRNS0xNCAxMS0xMlExNC0xMSAxNS04bDcgMi04IDJRNiA1LTYgNWwtMTcgNSA1LTEwWiIgZmlsbD0iIzc1NGM0YyIgc3Ryb2tlPSIjNjg0NjU5IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS02IDFRLTE0LTE0LTE1LTM0US0zLTI4IDItMTZMNS03UTEwLTE4IDIzLTIzUTE4LTcgNi0yWiIgZmlsbD0iI2ZmZTZhZSIgc3Ryb2tlPSIjODc1YjU4IiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS04LTJRLTEtNCA1LTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZTJjNiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg=="
+                            width="100"
+                            height="100"
+                          ></image>
+                          <rect width="100" height="100" fill="url(#roll-light)"></rect>
+                        </svg>
+                        <text
+                          x="8"
+                          y="102"
+                          font-size="8"
+                          font-family="Georgia, serif"
+                          fill="#433744"
+                        >
+                          IMG_0142.HEIC
+                        </text>
+                      </svg>
+                    </g>
+                  </g>
+                  <g class="pair-motion">
+                    <g transform="translate(184 9) rotate(5 77 78)">
+                      <rect
+                        x=".5"
+                        y=".5"
+                        width="157"
+                        height="174"
+                        rx="3"
+                        fill="url(#roll-paper)"
+                        stroke="#bdb5a7"
+                      ></rect>
+                      <svg
+                        x="10"
+                        y="9"
+                        width="138"
+                        height="93"
+                        viewBox="0 0 100 100"
+                        preserveAspectRatio="none"
+                      >
+                        <image
+                          data-exposure="perched"
+                          href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+CiAgPHRpdGxlPkhhcmJvciBiaXJkIHBlcmNoZWQ8L3RpdGxlPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZlMWFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWVhZDhlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9IndhdGVyIiB4Mj0iLjciIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYTdhNGI5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzE2Zjk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHBhdGggZD0iTTAgMGgxMDB2MTAwSDB6IiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI3NCIgY3k9IjI0IiByPSIxNCIgZmlsbD0iI2ZmZjFjNyIvPgogIDxwYXRoIGQ9Ik0wIDU0IDIzIDM4cTMtMiA2IDFsMTggMTQgMjMtMTdxMy0yIDcgMWwyMyAxMnYyMkgwWiIgZmlsbD0iI2I2OWJiMSIvPgogIDxwYXRoIGQ9Ik0wIDU0cTE3LTEwIDI4IDB0MzItMnExMS02IDIzLTJsMTcgNHYxMkgwWiIgZmlsbD0iIzhjNzg5OCIvPgogIDxwYXRoIGQ9Ik0wIDU4cTI0LTIgNDUgMHQ1NS0xdjQzSDBaIiBmaWxsPSJ1cmwoI3dhdGVyKSIvPgogIDxwYXRoIGQ9Im01NCA2NSAyMi0uNW0tMTcgNSAxMiAuMW0tOSA1IDctLjJtLTU4LTkgMTktLjdtOCAyMyAyNS0xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGRhYmUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzQiLz4KICA8cGF0aCBkPSJtMCA3OCAzNi00IDExIDMtNiAzLTQxIDZaIiBmaWxsPSIjZDliOWE3Ii8+PHBhdGggZD0ibTAgODUgNDEtNXY0TDAgOTFabTI1IDAgNi0xdjE2aC02WiIgZmlsbD0iIzUwNDc1OCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3IDY3KSBzY2FsZSguODUpIj4KICAgIDxwYXRoIGQ9Ik0tNSA1djVtNi03IDIgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg0ODQ5IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNLTE1IDBRLTEwLTExLTItMTRRNS0xNyA4LTEybDEgMyA3IDItNyAzUTcgNS05IDZsLTEzIDEgNy03WiIgZmlsbD0iIzc1NGM0YyIgc3Ryb2tlPSIjNjg0NjU5IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS0xNCAwcTMtMTEgMTYtMTFRLTEtMy0xMyAzWiIgZmlsbD0iI2ZmZTZhZSIgc3Ryb2tlPSIjODc1YjU4IiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS04LTJRLTEtNCA1LTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZTJjNiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg=="
+                          width="100"
+                          height="100"
+                        ></image>
+                        <image
+                          data-exposure="lifting"
+                          href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+CiAgPHRpdGxlPkhhcmJvciBiaXJkIGxpZnRpbmc8L3RpdGxlPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZlMWFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWVhZDhlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9IndhdGVyIiB4Mj0iLjciIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYTdhNGI5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzE2Zjk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHBhdGggZD0iTTAgMGgxMDB2MTAwSDB6IiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI3NCIgY3k9IjI0IiByPSIxNCIgZmlsbD0iI2ZmZjFjNyIvPgogIDxwYXRoIGQ9Ik0wIDU0IDIzIDM4cTMtMiA2IDFsMTggMTQgMjMtMTdxMy0yIDcgMWwyMyAxMnYyMkgwWiIgZmlsbD0iI2I2OWJiMSIvPgogIDxwYXRoIGQ9Ik0wIDU0cTE3LTEwIDI4IDB0MzItMnExMS02IDIzLTJsMTcgNHYxMkgwWiIgZmlsbD0iIzhjNzg5OCIvPgogIDxwYXRoIGQ9Ik0wIDU4cTI0LTIgNDUgMHQ1NS0xdjQzSDBaIiBmaWxsPSJ1cmwoI3dhdGVyKSIvPgogIDxwYXRoIGQ9Im01NCA2NSAyMi0uNW0tMTcgNSAxMiAuMW0tOSA1IDctLjJtLTU4LTkgMTktLjdtOCAyMyAyNS0xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGRhYmUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzQiLz4KICA8cGF0aCBkPSJtMCA3OCAzNi00IDExIDMtNiAzLTQxIDZaIiBmaWxsPSIjZDliOWE3Ii8+PHBhdGggZD0ibTAgODUgNDEtNXY0TDAgOTFabTI1IDAgNi0xdjE2aC02WiIgZmlsbD0iIzUwNDc1OCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ5IDUzKSBzY2FsZSgxLjAzKSI+CiAgICA8cGF0aCBkPSJNLTE4IDBRLTgtMiAxLThRNS0xNCAxMS0xMlExNC0xMSAxNS04bDcgMi04IDJRNiA1LTYgNWwtMTcgNSA1LTEwWiIgZmlsbD0iIzc1NGM0YyIgc3Ryb2tlPSIjNjg0NjU5IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS02IDFRLTE0LTE0LTE1LTM0US0zLTI4IDItMTZMNS03UTEwLTE4IDIzLTIzUTE4LTcgNi0yWiIgZmlsbD0iI2ZmZTZhZSIgc3Ryb2tlPSIjODc1YjU4IiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS04LTJRLTEtNCA1LTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZTJjNiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg=="
+                          width="100"
+                          height="100"
+                        ></image>
+                        <image
+                          data-exposure="gliding"
+                          href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+CiAgPHRpdGxlPkhhcmJvciBiaXJkIGdsaWRpbmc8L3RpdGxlPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZlMWFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWVhZDhlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9IndhdGVyIiB4Mj0iLjciIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYTdhNGI5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzE2Zjk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHBhdGggZD0iTTAgMGgxMDB2MTAwSDB6IiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI3NCIgY3k9IjI0IiByPSIxNCIgZmlsbD0iI2ZmZjFjNyIvPgogIDxwYXRoIGQ9Ik0wIDU0IDIzIDM4cTMtMiA2IDFsMTggMTQgMjMtMTdxMy0yIDcgMWwyMyAxMnYyMkgwWiIgZmlsbD0iI2I2OWJiMSIvPgogIDxwYXRoIGQ9Ik0wIDU0cTE3LTEwIDI4IDB0MzItMnExMS02IDIzLTJsMTcgNHYxMkgwWiIgZmlsbD0iIzhjNzg5OCIvPgogIDxwYXRoIGQ9Ik0wIDU4cTI0LTIgNDUgMHQ1NS0xdjQzSDBaIiBmaWxsPSJ1cmwoI3dhdGVyKSIvPgogIDxwYXRoIGQ9Im01NCA2NSAyMi0uNW0tMTcgNSAxMiAuMW0tOSA1IDctLjJtLTU4LTkgMTktLjdtOCAyMyAyNS0xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGRhYmUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzQiLz4KICA8cGF0aCBkPSJtMCA3OCAzNi00IDExIDMtNiAzLTQxIDZaIiBmaWxsPSIjZDliOWE3Ii8+PHBhdGggZD0ibTAgODUgNDEtNXY0TDAgOTFabTI1IDAgNi0xdjE2aC02WiIgZmlsbD0iIzUwNDc1OCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzIDM1KSBzY2FsZSguOTIpIj4KICAgIDxwYXRoIGQ9Ik0tMTkgMVEtNSAxIDQtOVExMC0xNSAxNC0xMGwxIDIgOCAxLTkgNFE2IDQtNSA0bC0xOSA1WiIgZmlsbD0iIzc1NGM0YyIgc3Ryb2tlPSIjNjg0NjU5IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS02IDJRLTE0LTEtMzktMThRLTE4LTE4LTQtMTBsNyA0UTE3LTEzIDM2LTEyUTIzLTMgNyAxWiIgZmlsbD0iI2ZmZTZhZSIgc3Ryb2tlPSIjODc1YjU4IiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS04LTJRLTEtNCA1LTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZTJjNiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg=="
+                          width="100"
+                          height="100"
+                        ></image>
+                      </svg>
+                      <g>
+                        <svg
+                          class="film-cell"
+                          x="10"
+                          y="108"
+                          width="45"
+                          height="41"
+                          viewBox="0 0 112 110"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <g mask="url(#roll-perforations)">
+                            <rect
+                              x=".6"
+                              y=".6"
+                              width="110.8"
+                              height="108.8"
+                              rx="3"
+                              fill="url(#roll-stock)"
+                              stroke="url(#roll-rim)"
+                              stroke-width="1.4"
+                            ></rect>
+                            <rect
+                              width="112"
+                              height="110"
+                              rx="3"
+                              filter="url(#roll-grain)"
+                              opacity=".075"
+                            ></rect>
+                            <path
+                              d="M2 12h108M2 98h108"
+                              stroke="#faece5"
+                              stroke-opacity=".44"
+                              stroke-width=".7"
+                            ></path>
+                          </g>
+                          <svg
+                            x="4"
+                            y="14"
+                            width="104"
+                            height="81"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                          >
+                            <image
+                              data-scene="harbor"
+                              data-moment="perched"
+                              href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+CiAgPHRpdGxlPkhhcmJvciBiaXJkIHBlcmNoZWQ8L3RpdGxlPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZlMWFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWVhZDhlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9IndhdGVyIiB4Mj0iLjciIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYTdhNGI5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzE2Zjk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHBhdGggZD0iTTAgMGgxMDB2MTAwSDB6IiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI3NCIgY3k9IjI0IiByPSIxNCIgZmlsbD0iI2ZmZjFjNyIvPgogIDxwYXRoIGQ9Ik0wIDU0IDIzIDM4cTMtMiA2IDFsMTggMTQgMjMtMTdxMy0yIDcgMWwyMyAxMnYyMkgwWiIgZmlsbD0iI2I2OWJiMSIvPgogIDxwYXRoIGQ9Ik0wIDU0cTE3LTEwIDI4IDB0MzItMnExMS02IDIzLTJsMTcgNHYxMkgwWiIgZmlsbD0iIzhjNzg5OCIvPgogIDxwYXRoIGQ9Ik0wIDU4cTI0LTIgNDUgMHQ1NS0xdjQzSDBaIiBmaWxsPSJ1cmwoI3dhdGVyKSIvPgogIDxwYXRoIGQ9Im01NCA2NSAyMi0uNW0tMTcgNSAxMiAuMW0tOSA1IDctLjJtLTU4LTkgMTktLjdtOCAyMyAyNS0xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGRhYmUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzQiLz4KICA8cGF0aCBkPSJtMCA3OCAzNi00IDExIDMtNiAzLTQxIDZaIiBmaWxsPSIjZDliOWE3Ii8+PHBhdGggZD0ibTAgODUgNDEtNXY0TDAgOTFabTI1IDAgNi0xdjE2aC02WiIgZmlsbD0iIzUwNDc1OCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3IDY3KSBzY2FsZSguODUpIj4KICAgIDxwYXRoIGQ9Ik0tNSA1djVtNi03IDIgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg0ODQ5IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNLTE1IDBRLTEwLTExLTItMTRRNS0xNyA4LTEybDEgMyA3IDItNyAzUTcgNS05IDZsLTEzIDEgNy03WiIgZmlsbD0iIzc1NGM0YyIgc3Ryb2tlPSIjNjg0NjU5IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS0xNCAwcTMtMTEgMTYtMTFRLTEtMy0xMyAzWiIgZmlsbD0iI2ZmZTZhZSIgc3Ryb2tlPSIjODc1YjU4IiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS04LTJRLTEtNCA1LTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZTJjNiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg=="
+                              width="100"
+                              height="100"
+                            ></image>
+                            <rect width="100" height="100" fill="url(#roll-light)"></rect>
+                          </svg>
+                        </svg>
+                        <path
+                          data-marker="perched"
+                          d="M15 153h34"
+                          stroke="#756186"
+                          stroke-width="2.6"
+                          stroke-linecap="round"
+                        ></path>
+                      </g>
+                      <g>
+                        <svg
+                          class="film-cell"
+                          x="56"
+                          y="108"
+                          width="45"
+                          height="41"
+                          viewBox="0 0 112 110"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <g mask="url(#roll-perforations)">
+                            <rect
+                              x=".6"
+                              y=".6"
+                              width="110.8"
+                              height="108.8"
+                              rx="3"
+                              fill="url(#roll-stock)"
+                              stroke="url(#roll-rim)"
+                              stroke-width="1.4"
+                            ></rect>
+                            <rect
+                              width="112"
+                              height="110"
+                              rx="3"
+                              filter="url(#roll-grain)"
+                              opacity=".075"
+                            ></rect>
+                            <path
+                              d="M2 12h108M2 98h108"
+                              stroke="#faece5"
+                              stroke-opacity=".44"
+                              stroke-width=".7"
+                            ></path>
+                          </g>
+                          <svg
+                            x="4"
+                            y="14"
+                            width="104"
+                            height="81"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                          >
+                            <image
+                              data-scene="harbor"
+                              data-moment="lifting"
+                              href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+CiAgPHRpdGxlPkhhcmJvciBiaXJkIGxpZnRpbmc8L3RpdGxlPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZlMWFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWVhZDhlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9IndhdGVyIiB4Mj0iLjciIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYTdhNGI5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzE2Zjk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHBhdGggZD0iTTAgMGgxMDB2MTAwSDB6IiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI3NCIgY3k9IjI0IiByPSIxNCIgZmlsbD0iI2ZmZjFjNyIvPgogIDxwYXRoIGQ9Ik0wIDU0IDIzIDM4cTMtMiA2IDFsMTggMTQgMjMtMTdxMy0yIDcgMWwyMyAxMnYyMkgwWiIgZmlsbD0iI2I2OWJiMSIvPgogIDxwYXRoIGQ9Ik0wIDU0cTE3LTEwIDI4IDB0MzItMnExMS02IDIzLTJsMTcgNHYxMkgwWiIgZmlsbD0iIzhjNzg5OCIvPgogIDxwYXRoIGQ9Ik0wIDU4cTI0LTIgNDUgMHQ1NS0xdjQzSDBaIiBmaWxsPSJ1cmwoI3dhdGVyKSIvPgogIDxwYXRoIGQ9Im01NCA2NSAyMi0uNW0tMTcgNSAxMiAuMW0tOSA1IDctLjJtLTU4LTkgMTktLjdtOCAyMyAyNS0xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGRhYmUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzQiLz4KICA8cGF0aCBkPSJtMCA3OCAzNi00IDExIDMtNiAzLTQxIDZaIiBmaWxsPSIjZDliOWE3Ii8+PHBhdGggZD0ibTAgODUgNDEtNXY0TDAgOTFabTI1IDAgNi0xdjE2aC02WiIgZmlsbD0iIzUwNDc1OCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ5IDUzKSBzY2FsZSgxLjAzKSI+CiAgICA8cGF0aCBkPSJNLTE4IDBRLTgtMiAxLThRNS0xNCAxMS0xMlExNC0xMSAxNS04bDcgMi04IDJRNiA1LTYgNWwtMTcgNSA1LTEwWiIgZmlsbD0iIzc1NGM0YyIgc3Ryb2tlPSIjNjg0NjU5IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS02IDFRLTE0LTE0LTE1LTM0US0zLTI4IDItMTZMNS03UTEwLTE4IDIzLTIzUTE4LTcgNi0yWiIgZmlsbD0iI2ZmZTZhZSIgc3Ryb2tlPSIjODc1YjU4IiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS04LTJRLTEtNCA1LTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZTJjNiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg=="
+                              width="100"
+                              height="100"
+                            ></image>
+                            <rect width="100" height="100" fill="url(#roll-light)"></rect>
+                          </svg>
+                        </svg>
+                        <path
+                          data-marker="lifting"
+                          d="M61 153h34"
+                          stroke="#756186"
+                          stroke-width="2.6"
+                          stroke-linecap="round"
+                        ></path>
+                      </g>
+                      <g>
+                        <svg
+                          class="film-cell"
+                          x="102"
+                          y="108"
+                          width="45"
+                          height="41"
+                          viewBox="0 0 112 110"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <g mask="url(#roll-perforations)">
+                            <rect
+                              x=".6"
+                              y=".6"
+                              width="110.8"
+                              height="108.8"
+                              rx="3"
+                              fill="url(#roll-stock)"
+                              stroke="url(#roll-rim)"
+                              stroke-width="1.4"
+                            ></rect>
+                            <rect
+                              width="112"
+                              height="110"
+                              rx="3"
+                              filter="url(#roll-grain)"
+                              opacity=".075"
+                            ></rect>
+                            <path
+                              d="M2 12h108M2 98h108"
+                              stroke="#faece5"
+                              stroke-opacity=".44"
+                              stroke-width=".7"
+                            ></path>
+                          </g>
+                          <svg
+                            x="4"
+                            y="14"
+                            width="104"
+                            height="81"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                          >
+                            <image
+                              data-scene="harbor"
+                              data-moment="gliding"
+                              href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+CiAgPHRpdGxlPkhhcmJvciBiaXJkIGdsaWRpbmc8L3RpdGxlPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZlMWFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWVhZDhlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9IndhdGVyIiB4Mj0iLjciIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYTdhNGI5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzE2Zjk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHBhdGggZD0iTTAgMGgxMDB2MTAwSDB6IiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI3NCIgY3k9IjI0IiByPSIxNCIgZmlsbD0iI2ZmZjFjNyIvPgogIDxwYXRoIGQ9Ik0wIDU0IDIzIDM4cTMtMiA2IDFsMTggMTQgMjMtMTdxMy0yIDcgMWwyMyAxMnYyMkgwWiIgZmlsbD0iI2I2OWJiMSIvPgogIDxwYXRoIGQ9Ik0wIDU0cTE3LTEwIDI4IDB0MzItMnExMS02IDIzLTJsMTcgNHYxMkgwWiIgZmlsbD0iIzhjNzg5OCIvPgogIDxwYXRoIGQ9Ik0wIDU4cTI0LTIgNDUgMHQ1NS0xdjQzSDBaIiBmaWxsPSJ1cmwoI3dhdGVyKSIvPgogIDxwYXRoIGQ9Im01NCA2NSAyMi0uNW0tMTcgNSAxMiAuMW0tOSA1IDctLjJtLTU4LTkgMTktLjdtOCAyMyAyNS0xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGRhYmUiIHN0cm9rZS13aWR0aD0iMS4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzQiLz4KICA8cGF0aCBkPSJtMCA3OCAzNi00IDExIDMtNiAzLTQxIDZaIiBmaWxsPSIjZDliOWE3Ii8+PHBhdGggZD0ibTAgODUgNDEtNXY0TDAgOTFabTI1IDAgNi0xdjE2aC02WiIgZmlsbD0iIzUwNDc1OCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzIDM1KSBzY2FsZSguOTIpIj4KICAgIDxwYXRoIGQ9Ik0tMTkgMVEtNSAxIDQtOVExMC0xNSAxNC0xMGwxIDIgOCAxLTkgNFE2IDQtNSA0bC0xOSA1WiIgZmlsbD0iIzc1NGM0YyIgc3Ryb2tlPSIjNjg0NjU5IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS02IDJRLTE0LTEtMzktMThRLTE4LTE4LTQtMTBsNyA0UTE3LTEzIDM2LTEyUTIzLTMgNyAxWiIgZmlsbD0iI2ZmZTZhZSIgc3Ryb2tlPSIjODc1YjU4IiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTS04LTJRLTEtNCA1LTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZTJjNiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg=="
+                              width="100"
+                              height="100"
+                            ></image>
+                            <rect width="100" height="100" fill="url(#roll-light)"></rect>
+                          </svg>
+                        </svg>
+                        <path
+                          data-marker="gliding"
+                          d="M107 153h34"
+                          stroke="#756186"
+                          stroke-width="2.6"
+                          stroke-linecap="round"
+                        ></path>
+                      </g>
+                      <text x="10" y="165" class="file-name">IMG_0142.MOV</text>
+                    </g>
+                  </g>
+                </g>
+                <g clip-path="url(#roll-folder-lip)">
+                  <use href="#roll-folder-front" fill="#cfbfd9" fill-opacity=".5"></use>
+                  <use href="#roll-companions" transform="translate(1 2)" opacity=".33"></use>
+                  <use href="#roll-folder-front" fill="url(#roll-pocket)"></use>
+                  <use href="#roll-folder-front" filter="url(#roll-grain)" opacity=".08"></use>
+                </g>
+                <use
+                  href="#roll-folder-front"
+                  fill="none"
+                  stroke="url(#roll-rim)"
+                  stroke-width="1.5"
+                ></use>
+                <path
+                  d="m26 171 140 5q11 0 17 4l7 4q4 3 9 1l150-19"
+                  stroke="#fcf9ff"
+                  stroke-width="2"
+                  fill="none"
+                ></path>
+                <path d="m38 223 307-9" stroke="#ede4f4" stroke-width="1.8"></path>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section id="tools" tabindex="-1">
+        <div class="chapter">
+          <div class="description">
+            <div class="label">CloakTools</div>
+            <h2>Show the result beside its source</h2>
+            <p>
+              Here the prepared image separates from its original. The other two examples unfold a
+              file from a template and trace a link to a matching browser.
+            </p>
+            <p class="note">
+              Keep Inspect the sample rule independent. No rule runs and no installer downloads on
+              scroll.
+            </p>
+          </div>
+          <div class="proof" aria-hidden="true">
+            <svg
+              class="tools-material"
+              xmlns="http://www.w3.org/2000/svg"
+              width="0"
+              height="0"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <linearGradient id="tray-interior" x2=".16" y2="1">
+                  <stop stop-color="#d9e8ff"></stop>
+                  <stop offset=".44" stop-color="#769fdc"></stop>
+                  <stop offset="1" stop-color="#345c9d"></stop>
+                </linearGradient>
+                <linearGradient id="tray-face" x1=".08" x2=".93" y2=".74">
+                  <stop stop-color="#d6e4f4" stop-opacity=".89"></stop>
+                  <stop offset=".32" stop-color="#92b0da" stop-opacity=".9"></stop>
+                  <stop offset=".7" stop-color="#7d9fd0" stop-opacity=".92"></stop>
+                  <stop offset="1" stop-color="#c4d8ee" stop-opacity=".9"></stop>
+                </linearGradient>
+                <linearGradient id="sample-paper" x2=".85" y2="1">
+                  <stop stop-color="#fffffc"></stop>
+                  <stop offset=".68" stop-color="#f8f5ee"></stop>
+                  <stop offset="1" stop-color="#eae5da"></stop>
+                </linearGradient>
+                <linearGradient id="sample-glass" x1=".06" x2=".85" y2="1">
+                  <stop stop-color="#eef6ff"></stop>
+                  <stop offset=".32" stop-color="#c9d9ed"></stop>
+                  <stop offset=".65" stop-color="#e3edf8"></stop>
+                  <stop offset="1" stop-color="#a8c2e4"></stop>
+                </linearGradient>
+                <linearGradient id="proof-sky" x2=".28" y2="1">
+                  <stop stop-color="#fdf0d9"></stop>
+                  <stop offset="1" stop-color="#f7c68f"></stop>
+                </linearGradient>
+                <pattern id="tray-etch" width="6" height="7" patternUnits="userSpaceOnUse">
+                  <path
+                    d="m1 2 .6-.2m3 4 .6-.2"
+                    stroke="white"
+                    stroke-opacity=".38"
+                    stroke-width=".65"
+                    stroke-linecap="round"
+                  ></path>
+                </pattern>
+                <path
+                  id="tray-lip"
+                  d="M38 141q0-5 7-5h378q7 0 6 6l-4 25q-1 8-10 8H52q-8 0-9-8Z"
+                ></path>
+                <symbol id="tool-blank" viewBox="0 0 87 111">
+                  <path
+                    d="M10 4h43q3 0 6 3l20 20q2 2 2 5v69q0 6-6 6H11q-6 0-6-6V10q0-6 5-6Z"
+                    fill="#b5b1ab"
+                  ></path>
+                  <path
+                    d="M9 2h45l25 25v73q0 5-5 5H10q-6 0-6-6V9q0-7 5-7Z"
+                    fill="url(#sample-paper)"
+                    stroke="#aaa8a4"
+                  ></path>
+                  <path
+                    d="m54 3 .5 17q0 7 7 7h17Z"
+                    fill="url(#sample-glass)"
+                    stroke="#92a8c1"
+                  ></path>
+                  <path
+                    d="M7 39V10q0-5 5-5h34"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  ></path>
+                </symbol>
+                <symbol id="tool-sample-create" viewBox="0 0 87 111">
+                  <use href="#tool-blank" width="87" height="111"></use>
+                  <path
+                    d="m29 41-11 10 11 10m23-20 11 10-11 10m-8-25-7 29"
+                    fill="none"
+                    stroke="#3262a4"
+                    stroke-width="2.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <text
+                    x="42"
+                    y="85"
+                    text-anchor="middle"
+                    font-family="ui-monospace,monospace"
+                    font-size="11"
+                    fill="#364252"
+                  >
+                    hello.rs
+                  </text>
+                </symbol>
+                <symbol id="tool-photo-slide" viewBox="0 0 87 66">
+                  <rect x="3" y="4" width="81" height="59" rx="4" fill="#aa9f94"></rect>
+                  <rect
+                    x="2"
+                    y="2"
+                    width="81"
+                    height="59"
+                    rx="4"
+                    fill="url(#sample-paper)"
+                    stroke="#bfb6a7"
+                  ></rect>
+                  <rect x="8" y="8" width="69" height="43" rx="1" fill="url(#proof-sky)"></rect>
+                  <circle cx="60" cy="20" r="7.5" fill="#f4a33c"></circle>
+                  <path d="m8 39 20-18 16 15 10-8 23 13v10H8Z" fill="#ae87a2"></path>
+                  <path d="m8 45 19-11 16 8 14-7 20 10v6H8Z" fill="#665b78"></path>
+                </symbol>
+                <symbol id="tool-sample-image" viewBox="0 0 106 111">
+                  <g transform="rotate(-6 47 55)">
+                    <use href="#tool-photo-slide" x="1" y="21" width="87" height="66"></use>
+                  </g>
+                  <g transform="rotate(5 78 77)">
+                    <use href="#tool-photo-slide" x="53" y="58" width="51" height="39"></use>
+                  </g>
+                </symbol>
+                <symbol id="tool-url-strip" viewBox="0 0 100 33">
+                  <rect x="2" y="4" width="95" height="25" rx="10" fill="#8ea3bc"></rect>
+                  <rect
+                    x="1.5"
+                    y="2"
+                    width="95"
+                    height="25"
+                    rx="10"
+                    fill="url(#sample-glass)"
+                    stroke="#a4b5cb"
+                  ></rect>
+                  <path
+                    d="M5 12q1-7 8-7h60"
+                    stroke="#f5f9fd"
+                    stroke-width="1.4"
+                    fill="none"
+                    stroke-linecap="round"
+                  ></path>
+                  <text
+                    x="49"
+                    y="18.7"
+                    text-anchor="middle"
+                    fill="#30445f"
+                    font-family="ui-monospace,monospace"
+                    font-size="10.6"
+                  >
+                    example.org
+                  </text>
+                </symbol>
+                <symbol id="tool-browser" viewBox="0 0 79 59">
+                  <rect x="3" y="4" width="73" height="52" rx="6" fill="#94a2b3"></rect>
+                  <rect
+                    x="1.5"
+                    y="1.5"
+                    width="73"
+                    height="52"
+                    rx="6"
+                    fill="url(#sample-paper)"
+                    stroke="#9ba9b9"
+                  ></rect>
+                  <path d="M2 15h72" stroke="#bbc3cc"></path>
+                  <g fill="#8396ad">
+                    <circle cx="10" cy="9" r="1.6"></circle>
+                    <circle cx="16" cy="9" r="1.6"></circle>
+                    <circle cx="22" cy="9" r="1.6"></circle>
+                  </g>
+                  <circle
+                    cx="38"
+                    cy="34"
+                    r="12"
+                    fill="url(#sample-glass)"
+                    stroke="#839bb9"
+                  ></circle>
+                  <path d="m44.5 26.5-4 10-9 5 4-10Z" fill="#3767a9"></path>
+                </symbol>
+                <symbol id="tool-sample-link" viewBox="0 0 107 111">
+                  <use href="#tool-browser" x="20" y="20" width="83" height="62"></use>
+                  <use href="#tool-url-strip" x="1" y="67" width="93" height="31"></use>
+                </symbol>
+              </defs></svg
+            ><svg
+              class="action-study"
+              viewBox="0 0 245 136"
+              role="img"
+              aria-label="A smaller copy of the sample photo sits beside its preserved original."
+              focusable="false"
+            >
+              <g transform="rotate(-5 65 68)">
+                <use href="#tool-photo-slide" x="9" y="25" width="100" height="77"></use>
+              </g>
+              <path
+                d="M115 68h24m-6-5 7 5-7 5"
+                fill="none"
+                stroke="var(--air-ink-muted)"
+                stroke-width="1.3"
+                stroke-linecap="round"
+              ></path>
+              <g class="sample-result image-result">
+                <g transform="rotate(7 189 76)">
+                  <use href="#tool-photo-slide" x="157" y="49" width="70" height="54"></use>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </main>
+    <aside>
+      <h2>Keep the decision in the reader’s hands</h2>
+      <p>
+        These examples use sample artwork. Scrolling never opens a file, changes a setting, starts
+        an export or verifies a real download.
+      </p>
+      <a href="#top">Back to top ↑</a>
+    </aside>
+    <script>
+      const items = document.querySelectorAll("#roll .proof,#drop .proof");
+      if (
+        navigator.connection?.saveData ||
+        navigator.deviceMemory <= 4 ||
+        !window.IntersectionObserver
+      )
+        document.body.classList.add("static");
+      else {
+        const once = new IntersectionObserver(
+          (es) => {
+            for (let e of es)
+              if (e.intersectionRatio >= 0.94 || e.boundingClientRect.bottom < 0) {
+                e.target.classList.add("rest");
+                once.unobserve(e.target);
+              }
+          },
+          { threshold: [0, 0.94] },
+        );
+        for (let el of items) once.observe(el);
+      }
+    </script>
+  </body>
+</html>

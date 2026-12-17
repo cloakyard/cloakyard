@@ -1,5 +1,92 @@
 # Air refresh — validation evidence
 
+## Air Glass landing blueprint
+
+Review 56 · 17 December 2026 · [Direction](../../design/air/glass-landing.md) ·
+[All 56 view pairs](evidence/air-glass/landing/views.csv) ·
+[Scroll film](evidence/air-glass/landing/scroll.mp4) ·
+[Six frames](evidence/air-glass/landing/story.webp)
+
+The public domains were unreachable from this environment. Built the
+seven home routes from isolated copies of the GitHub revisions below.
+Each repository’s `main` and `dev` tips agreed at capture. The Mac rows
+cover `apps/site`. These are local production builds, with no assertion
+about the revision currently deployed. The [earlier component study](#air-glass-landing-page)
+remains a separate test of selection and keyboard interaction.
+
+| Landing route | Revision | Reveal blocks | Positions sampled | Current behaviour to preserve |
+| --- | --- | ---: | ---: | --- |
+| [Cloakyard](https://github.com/cloakyard/cloakyard/tree/5e11b15243e332696faa7cc5f0e900ab2bea05da/src) | `5e11b15` | 11 | 136 | Moving marks, directory ink, KERR, folio and closing assembly |
+| [CloakPDF](https://github.com/cloakyard/cloakpdf/tree/cc0fbca6b1346ef9d134461e4029c37670f44165/src) | `cc0fbca` | 4 | 56 | Binding, signature, answer and filing |
+| [CloakResume](https://github.com/cloakyard/cloakresume/tree/94b77089510c80b85313a46fa8c1a40c2ac8bcac/src) | `94b7708` | 7 | 56 | Sample career and split outputs |
+| [CloakIMG](https://github.com/cloakyard/cloakimg/tree/090bd9795bec8a105dace86c1f040c7478296512/src) | `090bd97` | 8 | 68 | Loupe, manual saturation and print copies |
+| [CloakDrop](https://github.com/cloakyard/cloakdrop/tree/dbd2c4cd99c15149d3c9c6d84415de55738367c0/apps/site/src) | `dbd2c4c` | 11 | 90 | Align the receipt and finish the check |
+| [CloakRoll](https://github.com/cloakyard/cloakroll/tree/c2c2448d86ac02f8852d2c0bdf56b47691896cad/apps/site/src) | `c2c2448` | 13 | 110 | File the still and motion originals |
+| [CloakTools](https://github.com/cloakyard/cloaktools/tree/7dd9d7bc6d650bf1bee9878b784aa8aa7709ce1c/apps/site/src) | `7dd9d7b` | 13 | 96 | Resolve each sample action locally |
+
+**Current pages.** In Chromium, exercise 390×844 and 820×1112 with
+emulated touch, then 1280×800 and 1440×900 with a pointer. Repeat in
+light and dark. Sample the top, chapter approaches, end and return for
+612 positions. After three animation frames, no visible pending or
+entering block had its top past the middle of the window. Changing
+to reduced motion cleared every pending reveal. No horizontal overflow
+or page exception appeared. Sampling establishes poses and reading
+order. It does not measure frame rate or continuous gesture quality.
+
+**Design comparisons.** [Directory](evidence/air-glass/landing/directory.webp) ·
+[Browser apps](evidence/air-glass/landing/web.webp) ·
+[Mac sites](evidence/air-glass/landing/mac.webp) ·
+[Dark phones](evidence/air-glass/landing/phones.webp) ·
+[Light tablets](evidence/air-glass/landing/tablets.webp).
+Apply the [study styles](evidence/air-glass/landing/scene.css) only to
+the rendered builds. Use the [offline build](evidence/air-glass/landing/build.mjs)
+for the directory. Capture the six product openings in their settled
+state, and the interactive directory with the scroll cue. The current
+stills show the reduced-motion state. Test motion separately before
+settling. All 56 study views fit their widths. The first pass let the
+light extend past the document edge. Clipping at the main content
+boundary fixed the excess while leaving the travel layer independent.
+
+The last CSV column lists observed animations in the product pages.
+For the directory it records moving copies during descent, after
+docking, during reverse and at the top. All eight sequences read
+`6>0>6>0`. The receipt and the file pair retired their timelines
+on the first completed pass. The film uses sampled browser frames
+at an edited pace. Use the interactive study for actual timing.
+
+**Directory regression check.** [Run the verifier](../../design/air/glass-landing.md#try-the-scroll-study)
+in both themes at those four sizes plus 740×360 and 320×568 with 200%
+text on the latter. At high magnification a wrapped caption moved
+the shelves by up to 35px. Reserve the widest and tallest labels
+in a shared grid. Focusing the first mark also sent the two farthest
+marks into flight too early. When the artwork begins below the fold,
+start release at 22% of viewport height from the top instead of 40%.
+All six destinations were then reachable in order without a change
+in document height. Tab reached the chosen link. Both platform jumps
+focused their headings. Back returned to the recorded position,
+including when the action started below the fold. Reducing motion
+mid-flight cleared the travel layer. Forced colours, 4 GiB memory
+and Save Data kept the six links, and the script-free fallback kept
+nine product, exploration, source and privacy links.
+
+**Touch and chapters.** In a 390×844 light viewport and an 820×1112
+dark viewport at 2× density, direct touch at each mark’s measured
+centre chose the right destination. All twelve targets measured at
+least 44px in each direction. A swipe outside the handles launched
+six marks and the return swipe restored them. In the standalone
+[chapter examples](evidence/air-glass/landing/chapters.html), check
+the approach, complete drawing and reverse at 320×568, 390×844,
+820×1112 and 1280×860. Four drawings reverse and two stay settled.
+Reduced motion clears the animation timelines. These examples use
+the original drawings with shorter captions for review.
+
+**Before adoption.** Resolve Drop’s RC versus directory Beta label
+and the shared macOS 27 copy. Check real Safari, Firefox, iOS and
+Android hardware, installed windows, slow loading, live releases,
+clipboard and file errors, restore and download flows. These checks
+cover the home routes and a design prototype. No editor, app binary,
+native UI or production controller changed.
+
 ## Air Glass landing page
 
 Review 55 · 17 December 2026 · [Laptop and phone](evidence/air-glass/landing.webp) ·

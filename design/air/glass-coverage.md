@@ -8,6 +8,11 @@ plain background with transparency off. If the button loses its curved face,
 a field looks raised or every item in a rail has its own outline, revise it
 before adding the image.
 
+Check the [landing sequence](glass-landing.md) as well as the controls in
+isolation. A caption that works at rest can obstruct a moving mark.
+Repeat selection, platform jumps and Back with enlarged text, then
+check the [same pages with motion reduced](../../docs/air/validation.md#air-glass-landing-blueprint).
+
 Use the [component guide](glass-states.md#component-guide) to compare
 three illustrated states per family. Repeat the check with the solid
 surface, then with keyboard focus in the corresponding study or app.

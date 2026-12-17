@@ -12,6 +12,15 @@ resolve them against the latest checkpoint and source before repeating work.
 Use the [web direction](../../design/air/glass-web.md), [rendering evidence](../../design/air/glass-rendering.md)
 and [coverage checklist](../../design/air/glass-coverage.md) together.
 
+Review 56 adds the [landing blueprint](../../design/air/glass-landing.md).
+Compare the [browser apps](evidence/air-glass/landing/web.webp) and
+[Mac sites](evidence/air-glass/landing/mac.webp), then
+[watch the directory](evidence/air-glass/landing/scroll.mp4) or
+[build its scroll study](../../design/air/glass-landing.md#try-the-scroll-study).
+The [ledger](validation.md#air-glass-landing-blueprint) distinguishes
+current builds, proposed first screens and interactive coverage.
+Resolve the Mac release copy before rollout. Production adoption is still open.
+
 Review 55 adds the [landing page](../../design/air/glass-web.md#finding-an-app)
 to **Reading & links**. Compare [the two routes](evidence/air-glass/landing.webp)
 and [the Mac listing](evidence/air-glass/landing-reading.webp). Build the

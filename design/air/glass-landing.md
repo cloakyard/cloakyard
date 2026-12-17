@@ -1,0 +1,145 @@
+# Air Glass landing pages
+
+**Review 56 · 17 December 2026 · Web proposal**
+
+[Watch the directory scroll](../../docs/air/evidence/air-glass/landing/scroll.mp4) · [Phone](../../docs/air/evidence/air-glass/landing/phones.webp) · [Tablet](../../docs/air/evidence/air-glass/landing/tablets.webp) · [Build the study](#try-the-scroll-study) · [Audit](../../docs/air/validation.md#air-glass-landing-blueprint)
+
+**Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
+
+The seven current pages already have that structure. The earlier [platform and selection study](glass-web.md#finding-an-app) explored the first decision but left out much of the journey. Bring its shorter routes and glass caption into the existing scroll sequence. Keep [Air 1.11.4](contract.md#landing-pages) in production until adoption is approved.
+
+![The proposed blue PDF sleeve and green résumé, coral print and teal tray, violet filmstrip and cobalt tools. Each has a clear first action outside the illustration.](../../docs/air/evidence/air-glass/landing/overview.webp)
+
+## Page structure
+
+| In reading order      | What the visitor needs            | What changes in Air Glass                                                                                                                                                                        |
+| --------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Header                | Where am I and where can I go?    | Keep brand, skip link, real section links, Privacy and Source where offered. Fold navigation into an in-flow Menu when it cannot fit. Close it before measuring the jump.                        |
+| First screen          | Can I do my task now?             | A short heading, one sentence, a primary action and a quieter route. Keep requirements and file limits here. Give the illustration one pool of light.                                            |
+| First scroll          | What happens next?                | Follow a recognisable object from the opening. Let the light recede as the first useful section enters. Keep the heading visible without waiting for the art.                                    |
+| Product detail        | Will it work for me?              | Show real tools, a working sample or a faithful screenshot. Give each example its own reading space. Use fine dividers and whitespace between chapters.                                          |
+| Trust and next action | What stays local? What do I need? | State limits alongside the claim. Return to the picker, draft, release or directory. Keep the actual version, source, licence, installation help and recovery links readable on a solid surface. |
+
+Use three layouts. A **directory** groups by platform. A **browser app** lets the visitor start work before explaining the tools. A **Mac product** lets the visitor inspect the app and its requirements before downloading. The comparison images below show the current local build on the left and the proposed first screen on the right. They use the existing marks, illustrations and text.
+
+## Cloakyard
+
+![Cloakyard changes from Explore the apps and Our approach to Web apps and Mac apps, with a glass link under the mobile.](../../docs/air/evidence/air-glass/landing/directory.webp)
+
+**Current.** Explore the apps starts at the browser group. A Mac visitor passes three unrelated entries. The caption and group description say macOS 27 even where the [app registry](../../src/data/tools.ts) specifies 26+. The six marks can already travel into the directory and back.
+
+**Proposed.** Keep the two groups in reading order. Web apps and Mac apps jump to focusable headings. Preserve `#tools`, Curiosity, Our approach and the footer. Let the caption invite scrolling until someone taps a mark or uses the arrow keys. Then offer **Open** for the browser or **View** for a Mac product site. Keep the destination still and reserve the largest wrapped label. The shelf always carries the actual requirement, source and release state. Opening a product requires a separate activation.
+
+1. **Release.** Start from the real mark positions. The caption clears before a mark crosses it. Let the wire and light fade together. Release the pieces travelling farthest first. The moving copies are decorative and inert.
+2. **Land.** Measure each shelf after fonts and images settle. Route the marks through the space between listings on wide screens or down the artwork side on a narrow screen. The local image takes over on arrival. Reverse at the same point, including halfway through a flight. A fast jump goes straight to the corresponding pose.
+3. **Explore.** The KERR disc changes viewing angle through 15–85% of its passage. Keep the experiment link separate from the six apps. The folio turns when a principle reaches the middle of the window. An explicit choice wins until the reader moves on. Preserve every explanation in the document.
+4. **Close.** Start assembling the family mark when 60% is visible. Let it finish once, then hold the final image. A reader returning to the end sees the completed mark. Keep the invitation and footer interactive throughout.
+
+[![Six moments in the scroll, from the mobile through the directory to KERR, the folio and the finished family mark.](../../docs/air/evidence/air-glass/landing/story.webp)](../../docs/air/evidence/air-glass/landing/scroll.mp4)
+
+The [motion study](../../docs/air/evidence/air-glass/landing/build.mjs) runs the real [travel path](../../src/components/mobile/paper-transit.ts), [folio](../../src/components/Principles.tsx) and [closing sequence](../../src/components/GlassMark.tsx). It retains the current shelf nudge and principle buttons. The earlier [selection study](glass-web.md#finding-an-app) covers the reciprocal platform links, shared shelf link and disclosure focus. Keep those interaction checks when combining both studies. Resolve the release mismatch below before publishing product copy.
+
+## Browser apps
+
+![From top to bottom, CloakPDF, CloakResume and CloakIMG. Compare the file picker or first action with the matching illustration.](../../docs/air/evidence/air-glass/landing/web.webp)
+
+### CloakPDF
+
+**Current.** The single-PDF picker sits before a searchable toolkit, with a second route to explore it. The photograph and loose sheet open around a fixed report over 1,450ms. The privacy chapter returns to the picker.
+
+**Proposed.** Keep the blue front sheet anchored opposite the picker. Put Browse files, one-file guidance, keyboard focus and any rejection in the same stable area. Leave search, keyboard shortcuts and individual tool links usable throughout. As Combine & convert arrives, two loose sheets meet and the binding appears. At Secure & sign the seal follows the ink. At On-device AI the source precedes its answer. At privacy the signed sheet slips into its sleeve. Explain optional OCR and model downloads beside the local-file promise. Preserve tier and device guidance.
+
+### CloakResume
+
+**Current.** Start blank and Explore options precede blank, sample and saved résumé paths. The green insert settles in 1,050ms. Visitors can step through three example roles. Later, Keep a copy separates the outputs.
+
+**Proposed.** Keep the role selector next to the illustration, with a stable baseline as the year and employer change. Give a returning draft a clear resume action. Keep template preview, JSON import, restore and replacement decisions explicit. At export, separate the same career history into a PDF to send and JSON to edit. Keep both endpoints visible together. A scroll or sample choice can never overwrite a draft.
+
+### CloakIMG
+
+**Current.** Browse files, Paste and Open editor precede a working saturation example, tool groups and print preparation. A circular loupe follows a harbour scene for 2,300ms.
+
+**Proposed.** Confine coral light to the frame. Preserve the actual colours beneath the loupe. Keep clipboard failure, blank canvas, draft and recent work paths close to intake. The saturation slider and Reset belong to the visitor. Scroll leaves their values alone. At Ready for paper, keep one portrait fixed while four copies line up on the sheet. Cut guides remain an independent toggle. Preserve privacy and the route into the editor.
+
+## Mac product sites
+
+![From top to bottom, CloakDrop, CloakRoll and CloakTools. Keep the Apple silicon requirement and action ahead of the real product demonstration.](../../docs/air/evidence/air-glass/landing/mac.webp)
+
+Each opening action goes to the release section. Keep the actual download as a second, explicit action. On phones the same page helps someone evaluate a Mac app. Keep the Mac requirement visible there. Show the real screenshot in its own colours, with a readable caption. Avoid putting a simulated glass window over native chrome.
+
+### CloakDrop
+
+**Current.** PKG, ZIP and ISO arrive in the teal tray over 1,630ms. The queue shows transfer progress. The verification example matches a digest. The release block offers **RC 5**, while the directory currently groups Drop under **Beta**.
+
+**Proposed.** Carry the ISO into verification. Let the receipt line up before the check appears. Keep both illustrative fragments and their disclosure readable after the first pass. The example cannot certify a real download. Keep resume limits, the release index, checksums, local signing and notarization status with the appropriate actions. Show Apple silicon and macOS 26+. Reconcile the directory label with the release owner before adoption.
+
+### CloakRoll
+
+**Current.** A five-frame filmstrip forms over 2,660ms. The real library view leads into the Live Photo pair and a beta release. The visitor can choose the next frame.
+
+**Proposed.** Keep the violet edge on the strip. Follow one bird into the HEIC and MOV originals. Stagger their arrivals and leave both names exposed in the folder. Next frame changes only the sample exposure. Keep the cable, destination folder, cloud-only limitations, verification and safe handling of originals in the reading flow. Preserve the beta release index and signing guidance for Apple silicon and macOS 26+.
+
+### CloakTools
+
+**Current.** A template, image and link fan into a cobalt tray over 2,460ms. A Mac screenshot leads into Finder tasks. Get CloakTools leads to a public beta installer.
+
+**Proposed.** Unfold the template into a file, separate a prepared image from its original, then trace a link to its matching browser. Let each result move only within its own example. Keep Inspect the sample rule, the installer, checksums and setup help separate. Preserve Finder scope, signing status and the higher macOS 27+ Apple silicon requirement. Leave enough content after the final example for its motion to finish on a tall phone.
+
+## Scroll choreography
+
+[Download the six scroll examples](../../docs/air/evidence/air-glass/landing/chapters.html)
+and open the file in a browser. Follow a pair of loose pages into
+the binding, then try the same gesture on the receipt. Scroll up
+again. The pages come apart while the completed check stays put.
+The examples use the current product drawings and their local
+timelines. The controls and file operations remain on the product sites.
+
+**One action owns each movement.** Native scrolling controls position. A clock controls a short introduction. A click, key or tap controls a decision. Never snap to a chapter, lock the reader in a scene or let the page change a field, open a picker, download a file or enter a workspace on scroll.
+
+| Behaviour                | Trigger and end                                                                                                                                   | On return                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Opening illustration     | Start once when visible and ready. Keep its footprint from first paint. Pause offscreen or hidden.                                                | Resume from the held frame. At rest only explicit replay restarts it.                                                    |
+| Light behind the artwork | In the proposal take the light from 100% to 36% opacity across the first 80% of the hero’s exit. On Cloakyard use the wire opacity as the driver. | Restore with scroll. Never dim text, focus, a real sample or a screenshot.                                               |
+| Reading block            | Keep the existing 4px rise, 0.6 to full ink and feathered edge over 520ms. Only simultaneous siblings stagger by 240ms.                           | Settle by the viewport midpoint or immediately on focus, skip, anchor or fast passage. Already-read copy stays visible.  |
+| Reversible demonstration | Let the subject’s own view timeline drive the drawing. Aim to show the outcome before the visitor reads past it.                                  | Reverse with the reader. Retain any manual setting.                                                                      |
+| Completed example        | For Drop and Roll, retire the timeline at 94% visibility or after passing the scene. Entering directly shows the result.                          | Hold the check or file pair. Scrolling back should never imply that verification failed or that an original disappeared. |
+
+Retain these ranges from the current implementations. **Cover** measures from the subject’s leading edge entering to its trailing edge leaving. **Entry** covers only its arrival until it fits or fills the viewport. Both are local to the subject. A percentage of the whole document would drift whenever copy wraps.
+
+| Chapter | Timeline and active interval                                                                                      |
+| ------- | ----------------------------------------------------------------------------------------------------------------- |
+| PDF     | Cover 17–45% to bind, 12–36% for ink, 29–43% for seal, 27–43% for answer. Entry 10–100% to file the signed sheet. |
+| Resume  | Cover 18–44% for the two outputs.                                                                                 |
+| IMG     | Cover 14–43% for the four copies.                                                                                 |
+| Drop    | Entry 45–76% to align, then 76–94% for the check.                                                                 |
+| Roll    | Entry 30–72% for the still and 42–92% for motion.                                                                 |
+| Tools   | Cover 14–45% separately for each task.                                                                            |
+
+Use the [existing reveal observer](../../docs/air/landing-reveal.mjs) and [timing tokens](../../docs/air/landing-reveal.css). On transparent shelves mask only the ink. A page-coloured wipe would hide passing marks. Link the exit light to existing progress or a CSS view timeline. Cache landing positions, read geometry before writing transforms, remeasure after resize, type changes or menu reflow, and stop drawing after docking. Avoid a second scroll loop, full-window blur or a separate shader for every app.
+
+## Layout and material
+
+- **Phone.** At 390px keep 16px gutters, then heading, task, assistance and art in that order. Let buttons wrap before text shrinks. Use at least 44px touch targets and the [compact visible faces](glass-proportions.md). Preserve native vertical panning outside actual handles. At 320px and 200% text let the caption grow, hold its largest label and delay release if focusing the first mark scrolls the art into view.
+- **Tablet.** At 820px keep 24px gutters. Stack the three browser app illustrations so the picker or start choices have room. Keep the Mac hero split when both columns fit. The directory can use a split opening and single listings with an open artwork track on the right. Reflow by available width in split view.
+- **Laptop and desktop.** At 1280px use 40px gutters. Retain the existing bounded frame at greater widths. Put the illustration opposite the action with a clear gap. Keep three listings aligned per row where they fit. In short landscape windows reduce artwork and empty space first. Respect safe areas and installed-window insets.
+- **Type.** Use the [system type roles](glass-web.md#typography). The study tries a heading at `clamp(2.5rem, 5.25vw, 4.25rem)` with 1.065 line height and weight 450 where supported. At a 16px root this gives 40px on a phone, 43px at 820px, 67px at 1280px and a 68px ceiling. Keep body copy at 1rem, left aligned and legible without the light. Preserve document and screenshot typography.
+- **Back to front.** Page colour, bounded light, original art and inert moving copies, then sharp text and live controls. Keep visible focus above the selected face. Use [one lens](glass-rendering.md#one-lens-per-surface) on the floating caption. Keep the intake surface quiet, the main action solid and the [overlay order](glass-layers.md) intact. No travelling object takes a hit or enters the accessibility tree twice.
+
+[All seven phones in dark appearance](../../docs/air/evidence/air-glass/landing/phones.webp) · [All seven tablets in light appearance](../../docs/air/evidence/air-glass/landing/tablets.webp)
+
+## When motion is unavailable
+
+Start with the complete scene, real links and stable controls. Reduced motion, forced colours, Save Data, a reported memory of 4 GiB or less, unsupported timelines or a failed asset must leave the relevant content usable. Missing memory information is safe for lightweight artwork. Respect live changes. Prefer a solid caption with increased contrast or reduced transparency. Disable decorative light for print. Preserve direct fragments, Back, keyboard focus and the reading position. Test a missing image, denied clipboard, invalid file, interrupted restore and unavailable release independently of the animation.
+
+## Try the scroll study
+
+With this branch’s pinned dependencies installed, run the following from the repository root. Choose a fresh output filename. Verification uses Playwright and Chromium, with optional `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` overrides.
+
+```sh
+node docs/air/evidence/air-glass/landing/build.mjs ../air-glass-scroll.html
+node docs/air/evidence/air-glass/landing/verify.mjs ../air-glass-scroll.html
+```
+
+Open the file, scroll slowly, stop between the shelves and reverse. Jump straight to Mac apps, go Back and select a mark with the keyboard. Then scroll through the principles and the closing mark. The study packages both palettes and the motion sheets for offline review. External links still require a connection. Its bundle size is not a production loading strategy.
+
+The [study stylesheet](../../docs/air/evidence/air-glass/landing/scene.css) also supplies the six product comparisons. They are render studies against current web builds. Their chapter drawings and scroll ranges come from those products. The directory is the full interactive prototype. See the [coverage ledger and adoption checks](../../docs/air/validation.md#air-glass-landing-blueprint) before changing production pages.

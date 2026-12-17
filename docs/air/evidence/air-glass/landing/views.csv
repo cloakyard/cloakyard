@@ -1,0 +1,57 @@
+site,commit,width,height,appearance,document_height,reveal_blocks,scroll_samples,late_blocks,baseline_overflow,study_overflow,study_errors,study_reduced_motion,chapter_or_travel
+cloakyard,5e11b15,390,844,light,3466,11,21,0,0,0,0,flying=0,6>0>6>0
+cloakyard,5e11b15,390,844,dark,3466,11,21,0,0,0,0,flying=0,6>0>6>0
+cloakyard,5e11b15,820,1112,light,3173,11,20,0,0,0,0,flying=0,6>0>6>0
+cloakyard,5e11b15,820,1112,dark,3173,11,20,0,0,0,0,flying=0,6>0>6>0
+cloakyard,5e11b15,1280,800,light,2903,11,14,0,0,0,0,flying=0,6>0>6>0
+cloakyard,5e11b15,1280,800,dark,2903,11,14,0,0,0,0,flying=0,6>0>6>0
+cloakyard,5e11b15,1440,900,light,2981,11,13,0,0,0,0,flying=0,6>0>6>0
+cloakyard,5e11b15,1440,900,dark,2981,11,13,0,0,0,0,flying=0,6>0>6>0
+cloakpdf,cc0fbca,390,844,light,4042,4,7,0,0,0,0,reduced,pdf-bind-cover pdf-bind-leaves pdf-sew-spine pdf-reveal-ink pdf-press-seal pdf-set-answer pdf-file-folio
+cloakpdf,cc0fbca,390,844,dark,4042,4,7,0,0,0,0,reduced,pdf-bind-cover pdf-bind-leaves pdf-sew-spine pdf-reveal-ink pdf-press-seal pdf-set-answer pdf-file-folio
+cloakpdf,cc0fbca,820,1112,light,3130,4,7,0,0,0,0,reduced,pdf-bind-cover pdf-bind-leaves pdf-sew-spine pdf-reveal-ink pdf-press-seal pdf-set-answer pdf-file-folio
+cloakpdf,cc0fbca,820,1112,dark,3130,4,7,0,0,0,0,reduced,pdf-bind-cover pdf-bind-leaves pdf-sew-spine pdf-reveal-ink pdf-press-seal pdf-set-answer pdf-file-folio
+cloakpdf,cc0fbca,1280,800,light,2722,4,7,0,0,0,0,reduced,pdf-bind-cover pdf-bind-leaves pdf-sew-spine pdf-reveal-ink pdf-press-seal pdf-set-answer pdf-file-folio
+cloakpdf,cc0fbca,1280,800,dark,2722,4,7,0,0,0,0,reduced,pdf-bind-cover pdf-bind-leaves pdf-sew-spine pdf-reveal-ink pdf-press-seal pdf-set-answer pdf-file-folio
+cloakpdf,cc0fbca,1440,900,light,2726,4,7,0,0,0,0,reduced,pdf-bind-cover pdf-bind-leaves pdf-sew-spine pdf-reveal-ink pdf-press-seal pdf-set-answer pdf-file-folio
+cloakpdf,cc0fbca,1440,900,dark,2726,4,7,0,0,0,0,reduced,pdf-bind-cover pdf-bind-leaves pdf-sew-spine pdf-reveal-ink pdf-press-seal pdf-set-answer pdf-file-folio
+cloakresume,94b7708,390,844,light,3490,7,10,0,0,0,0,reduced,resume-separate-copies
+cloakresume,94b7708,390,844,dark,3490,7,10,0,0,0,0,reduced,resume-separate-copies
+cloakresume,94b7708,820,1112,light,2466,7,6,0,0,0,0,reduced,resume-separate-copies
+cloakresume,94b7708,820,1112,dark,2466,7,6,0,0,0,0,reduced,resume-separate-copies
+cloakresume,94b7708,1280,800,light,2032,7,6,0,0,0,0,reduced,resume-separate-copies
+cloakresume,94b7708,1280,800,dark,2032,7,6,0,0,0,0,reduced,resume-separate-copies
+cloakresume,94b7708,1440,900,light,2043,7,6,0,0,0,0,reduced,resume-separate-copies
+cloakresume,94b7708,1440,900,dark,2043,7,6,0,0,0,0,reduced,resume-separate-copies
+cloakimg,090bd97,390,844,light,3590,8,12,0,0,0,0,reduced,arrange-print
+cloakimg,090bd97,390,844,dark,3590,8,12,0,0,0,0,reduced,arrange-print
+cloakimg,090bd97,820,1112,light,2824,8,8,0,0,0,0,reduced,arrange-print
+cloakimg,090bd97,820,1112,dark,2824,8,8,0,0,0,0,reduced,arrange-print
+cloakimg,090bd97,1280,800,light,2247,8,7,0,0,0,0,reduced,arrange-print
+cloakimg,090bd97,1280,800,dark,2247,8,7,0,0,0,0,reduced,arrange-print
+cloakimg,090bd97,1440,900,light,2273,8,7,0,0,0,0,reduced,arrange-print
+cloakimg,090bd97,1440,900,dark,2273,8,7,0,0,0,0,reduced,arrange-print
+cloakdrop,dbd2c4c,390,844,light,4442,11,14,0,0,0,0,reduced,align-receipt sign-receipt
+cloakdrop,dbd2c4c,390,844,dark,4442,11,14,0,0,0,0,reduced,align-receipt sign-receipt
+cloakdrop,dbd2c4c,820,1112,light,3415,11,9,0,0,0,0,reduced,align-receipt sign-receipt
+cloakdrop,dbd2c4c,820,1112,dark,3415,11,9,0,0,0,0,reduced,align-receipt sign-receipt
+cloakdrop,dbd2c4c,1280,800,light,3359,11,11,0,0,0,0,reduced,align-receipt sign-receipt
+cloakdrop,dbd2c4c,1280,800,dark,3359,11,11,0,0,0,0,reduced,align-receipt sign-receipt
+cloakdrop,dbd2c4c,1440,900,light,3385,11,11,0,0,0,0,reduced,align-receipt sign-receipt
+cloakdrop,dbd2c4c,1440,900,dark,3385,11,11,0,0,0,0,reduced,align-receipt sign-receipt
+cloakroll,c2c2448,390,844,light,4963,13,17,0,0,0,0,reduced,file-still file-motion
+cloakroll,c2c2448,390,844,dark,4963,13,17,0,0,0,0,reduced,file-still file-motion
+cloakroll,c2c2448,820,1112,light,4052,13,12,0,0,0,0,reduced,file-still file-motion
+cloakroll,c2c2448,820,1112,dark,4052,13,12,0,0,0,0,reduced,file-still file-motion
+cloakroll,c2c2448,1280,800,light,3960,13,13,0,0,0,0,reduced,file-still file-motion
+cloakroll,c2c2448,1280,800,dark,3960,13,13,0,0,0,0,reduced,file-still file-motion
+cloakroll,c2c2448,1440,900,light,3974,13,13,0,0,0,0,reduced,file-still file-motion
+cloakroll,c2c2448,1440,900,dark,3974,13,13,0,0,0,0,reduced,file-still file-motion
+cloaktools,7dd9d7b,390,844,light,5551,13,16,0,0,0,0,reduced,resolve-tool-action
+cloaktools,7dd9d7b,390,844,dark,5551,13,16,0,0,0,0,reduced,resolve-tool-action
+cloaktools,7dd9d7b,820,1112,light,4148,13,10,0,0,0,0,reduced,resolve-tool-action
+cloaktools,7dd9d7b,820,1112,dark,4148,13,10,0,0,0,0,reduced,resolve-tool-action
+cloaktools,7dd9d7b,1280,800,light,4004,13,11,0,0,0,0,reduced,resolve-tool-action
+cloaktools,7dd9d7b,1280,800,dark,4004,13,11,0,0,0,0,reduced,resolve-tool-action
+cloaktools,7dd9d7b,1440,900,light,4018,13,11,0,0,0,0,reduced,resolve-tool-action
+cloaktools,7dd9d7b,1440,900,dark,4018,13,11,0,0,0,0,reduced,resolve-tool-action

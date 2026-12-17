@@ -1,13 +1,13 @@
 # Air Glass for web
 
-**Web design direction · Review 55 · [Air 1.11.4](contract.md) remains the implementation baseline**
+**Web design direction · Review 56 · [Air 1.11.4](contract.md) remains the implementation baseline**
 
 Let the colour of the work run through the controls. Keep the edges clear
 enough to catch a moving ridge and the centre soft enough to read a value.
 
 [All 21 families at phone scale](../../docs/air/evidence/air-glass/guide-controls.webp) · [Component guide](glass-states.md) · [What you can try](glass-coverage.md#what-the-guide-demonstrates) · [When states overlap](glass-states.md#when-states-overlap) · [Offline studies](glass-states.md#review-the-examples)
 
-[Find an app on the new landing page](#finding-an-app) · [Laptop and phone](../../docs/air/evidence/air-glass/landing.webp) · [Watch the app preview](../../docs/air/evidence/air-glass/landing.mp4)
+[Seven landing pages](glass-landing.md) · [Watch the scroll sequence](../../docs/air/evidence/air-glass/landing/scroll.mp4) · [Find an app](#finding-an-app) · [Watch the app preview](../../docs/air/evidence/air-glass/landing.mp4)
 
 [![The floating Adjust inspector picks up the warm ridge at the top and cool water below. The active preset, tab and actions catch the same narrow highlight.](../../docs/air/evidence/air-glass/liquid-editor.webp)](../../docs/air/evidence/air-glass/liquid-night.webp)
 
@@ -250,7 +250,9 @@ in both themes, including the pressed state.
   reading. Respect local number formats. While typing, leave the draft and
   caret alone until the user commits the value.
 - **Reading and writing.** Keep the [Air display scale](contract.md#type)
-  for landing and reading pages. Body prose stays at 1–1.125rem with 1.6
+  for current landing and reading pages. The proposed
+  [landing study](glass-landing.md#layout-and-material) tests a 68px
+  heading ceiling at default text size. Body prose stays at 1–1.125rem with 1.6
   line height on an opaque surface. Apply the control roles to the toolbar.
   Preserve the author’s fonts, line breaks, signatures and exported pixels.
 
@@ -671,6 +673,12 @@ contract, shared classes and product-specific variations.
 | Landing / reading / footer       | [Reading shell](reading.html), `.air-page-header`, `.air-page-footer`                    | Keep copy, navigation, links, disclosures and skip targets clear on solid backgrounds. Confine product colours and decorative light to artwork.                                                                                                 |
 
 ### Finding an app
+
+Use this study for selection and navigation. Pair it with the
+[landing blueprint](glass-landing.md#cloakyard) for the complete scroll.
+Keep the flight to the shelves, KERR, the page turns and the final
+assembly. Across the six products, carry a detail of the opening
+illustration into a [chapter that responds to scroll](glass-landing.md#scroll-choreography).
 
 Give people who know their platform a short path. **Web apps** and
 **Mac apps** lead straight to their headings. Keep both groups in the
