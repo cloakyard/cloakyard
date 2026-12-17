@@ -1,6 +1,14 @@
 # Air Glass landing pages
 
-**Review 62 · 17 December 2026 · Web proposal**
+**Air 1.14 · 17 December 2026 · [Current build checks](../../docs/air/validation.md#air-glass-114-on-the-web)**
+
+The seven builds keep each page’s links and artwork. At rest the header shares
+the page background. Over the first 48 CSS pixels of scroll its backdrop
+fades in, leaving text and icons in place. Opening the compact menu gives
+navigation a solid background. Under 320px wide or 544px tall at default
+text size, or without a scroll timeline, navigation leaves with the page.
+Reserve the top safe area and enough space to show a focused heading.
+The following studies illustrate the wider landing concepts.
 
 [Watch the header on scroll](../../docs/air/evidence/air-glass/landing/navigation.mp4) · [Try the study](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/navigation-layouts.webp) · [Audit](../../docs/air/validation.md#air-glass-product-headers)
 

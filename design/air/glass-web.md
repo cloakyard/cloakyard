@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**[Air 1.13.0](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-web-controls)**
+**[Air 1.14.0](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-114-on-the-web)**
 
 ## Glass where surfaces overlap
 
@@ -88,10 +88,17 @@ moving the panel or covering a new decision.
 
 [Interaction checks and device coverage](../../docs/air/validation.md#alpine-lake-export)
 
-**Production boundary.** The web branches implement the material through
-CSS and the [product action palette](contract.md#the-air-glass-action-palette).
-The standalone example also demonstrates optical refraction on supported
-Chromium builds. Other engines can show the same composition with blur.
+**In the seven web builds.** Keep the [product action colour](contract.md#the-air-glass-action-palette)
+even across the label. A single edge and press feedback give it depth. Use one
+moving face for two to five equal choices. Keep focus and selection visible
+when movement is disabled. Give menus, pickers and update dialogs a solid
+reading surface, even when they open above another panel.
+
+[Home navigation](glass-landing.md#product-navigation) softens as content slides
+under it. Supported Chromium builds can displace a narrow band at the edge
+before blurring the backdrop. The map contains geometry alone. The CSS
+fallback uses diffusion, with a solid fill when filters are unavailable.
+The tint control and export inspector in Alpine Lake remain examples.
 Use solid surfaces when the platform asks for more contrast or less
 transparency. Reduced motion removes travel. Preserve operating-system
 colours in forced-colour mode.

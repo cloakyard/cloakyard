@@ -8,7 +8,7 @@ Air Glass is the web direction under review. Start with
 [the component map](design/air/glass-web.md#component-map) and the
 [rendering study](design/air/glass-rendering.md). Its offline renderer reads
 pinned Glassloom sources for the documentation plates only. Production has
-no dependency on the study or on another checkout. The control refresh awaits approval.
+no dependency on the study or on another checkout. Air 1.14 implements the approved control refresh on the web review branches.
 
 ## Commands
 
@@ -24,6 +24,7 @@ Shared design commands:
 - `node scripts/sync-air-design.mjs --bundle --check` verifies synchronized copies.
 - `node scripts/check-air-glass.mjs` checks the draft against the component matrix, contract names, motion timings, text roles, Air classes and [app scenarios](design/air/glass-scenarios.md). It verifies export layout examples at fine and coarse input sizes. Add `--family /path/to/checkouts` to compare the recorded source lists and view registries with the seven pinned trees. The [offline renderer](design/air/glass-rendering.md#reproduce-the-plates) measures text fit in Chromium. The [motion check](design/air/glass-motion.md#verification) exercises the isolated study.
 - `node scripts/test-air-layer-handoffs.mjs` records keyboard and pointer behaviour in three local editor builds. See the [setup and interpretation](docs/air/validation.md#air-glass-product-layer-audit).
+- Run `node scripts/test-air-glass-surfaces.mjs` against seven local production builds with `AIR_FAMILY_URLS` in family order, `CHROME_PATH` and `PLAYWRIGHT_MODULE`. Set `AIR_EVIDENCE_DIR` to save the public layout report and screenshots.
 - [Build and verify the Air Glass guide](design/air/glass-states.md#review-the-examples) after changing the component states, reference tables or embedded studies.
 - `node scripts/check-air-design.mjs` checks tokens, provenance and migrated sources.
 - `node scripts/check-air-portability.mjs` checks the independent bundle.

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Cloakyard Air — refined design study</title>
-    <link rel="stylesheet" href="../../src/styles/air.css?air=8435587aeae2" />
+    <link rel="stylesheet" href="../../src/styles/air.css?air=812515ba4904" />
     <style>
       * {
         box-sizing: border-box;
@@ -3320,7 +3320,7 @@
       const controlValues = {};
       function slider(label, id, value, unit = "%", min = 0, max = 100, step = 1) {
         value = escapeValue(String(controlValues[id] ?? value));
-        return `<div class="field-group field-group--numeric"><div class="field-title"><label for="${id}">${label}</label><div class="numeric-value"><input class="air-field" id="${id}-value" type="number" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label} value" aria-describedby="${id}-error" data-range="${id}"/><span>${unit}</span></div></div><div class="range-track">${min < 0 ? '<span class="range-neutral" aria-hidden="true"></span>' : ""}<input class="air-range" id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-valuetext="${value}${unit ? " " + unit : ""}" data-unit="${unit}"/></div><p class="air-help air-help--error" id="${id}-error" hidden>Enter a value from ${min} to ${max}, in steps of ${step}.</p></div>`;
+        return `<div class="field-group field-group--numeric"><div class="field-title"><label for="${id}">${label}</label><div class="numeric-value"><input class="air-field" id="${id}-value" type="number" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label} value" aria-describedby="${id}-error" data-range="${id}"/><span>${unit}</span></div></div><div class="range-track">${min < 0 ? '<span class="range-neutral" aria-hidden="true"></span>' : ""}<input class="air-range" style="--range-progress:${((Number(value) - min) * 100) / (max - min)}%" id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-valuetext="${value}${unit ? " " + unit : ""}" data-unit="${unit}"/></div><p class="air-help air-help--error" id="${id}-error" hidden>Enter a value from ${min} to ${max}, in steps of ${step}.</p></div>`;
       }
       const adjustNames = [
         "Contrast",
@@ -3350,7 +3350,15 @@
       function imageScope() {
         return field(
           "Apply to",
-          '<div class="air-segments" aria-label="Adjustment scope"><button aria-pressed="true">Whole</button><button aria-pressed="false" disabled title="Requires a subject mask in the app">Subject</button><button aria-pressed="false" disabled title="Requires a subject mask in the app">Background</button></div><p class="air-help">Subject/background need a local mask.</p>',
+          '<div class="air-segments air-segments--track" aria-label="Adjustment scope"><button aria-pressed="true">Whole</button><button aria-pressed="false" disabled title="Requires a subject mask in the app">Subject</button><button aria-pressed="false" disabled title="Requires a subject mask in the app">Background</button></div><p class="air-help">Subject/background need a local mask.</p>',
+        );
+      }
+      function fillRange(range) {
+        const min = Number(range.min);
+        const span = Number(range.max) - min;
+        range.style.setProperty(
+          "--range-progress",
+          ((range.valueAsNumber - min) * 100) / span + "%",
         );
       }
       function constrainLevels() {
@@ -3364,6 +3372,7 @@
           if (!range) continue;
           range.min = value.min = min;
           range.max = value.max = max;
+          fillRange(range);
           document.getElementById(id + "-error").textContent =
             `Enter a whole number from ${min} to ${max}. Input black must stay below input white.`;
         }
@@ -3513,7 +3522,7 @@
           content =
             field(
               "Source",
-              '<div class="air-segments" aria-label="Signature source"><button aria-pressed="true" data-signature-source="draw">Draw</button><button aria-pressed="false" data-signature-source="choose">Choose</button></div>',
+              '<div class="air-segments air-segments--track" aria-label="Signature source"><button aria-pressed="true" data-signature-source="draw">Draw</button><button aria-pressed="false" data-signature-source="choose">Choose</button></div>',
             ) +
             '<div id="signature-draw"><svg class="signature-pad" id="signature-pad" viewBox="0 0 260 120" role="img" aria-label="Signature drawing preview"><path id="signature-stroke" d="M30 83C68 18 89 24 65 62S115 89 101 50C95 28 132 93 160 70S176 52 193 69L229 64"/></svg><button class="air-button air-button--quiet" id="clear-signature">Clear drawing</button><label class="air-switch-row"><span>Realistic ink<small>A softer pen-like edge</small></span><input type="checkbox" role="switch" class="air-switch" id="signature-ink"/></label></div>' +
             '<div id="signature-choose" hidden><button class="air-button" id="signature-browse">Choose signature image</button><input id="signature-file" type="file" accept="image/png,image/jpeg" hidden/><img id="signature-image" alt="Chosen signature preview" hidden/><p class="air-help">PNG or JPEG, kept in this tab.</p></div>' +
@@ -3522,7 +3531,7 @@
           content =
             field(
               "Mask style",
-              '<div class="air-segments" aria-label="Redaction style"><button aria-pressed="true">Black</button><button aria-pressed="false">White</button></div>',
+              '<div class="air-segments air-segments--track" aria-label="Redaction style"><button aria-pressed="true">Black</button><button aria-pressed="false">White</button></div>',
             ) +
             '<p class="air-help">Actual redaction permanently removes the selected content in the exported PDF.</p><div class="panel-separator"></div><button class="air-button" id="preview-mask" aria-pressed="false">Preview mask</button><p class="panel-tip">' +
             icon("info") +
@@ -3531,7 +3540,7 @@
           content =
             field(
               "Page selection",
-              '<div class="air-segments" aria-label="Document pages"><button aria-pressed="true">Page 1</button><button aria-pressed="false">Page 2</button></div>',
+              '<div class="air-segments air-segments--track" aria-label="Document pages"><button aria-pressed="true">Page 1</button><button aria-pressed="false">Page 2</button></div>',
             ) +
             field(
               "Arrange",
@@ -3544,7 +3553,7 @@
           content =
             field(
               "Aspect ratio",
-              '<div class="air-segments" aria-label="Crop ratio"><button aria-pressed="true" data-ratio="1.2">Original</button><button aria-pressed="false" data-ratio="1">Square</button></div>',
+              '<div class="air-segments air-segments--track" aria-label="Crop ratio"><button aria-pressed="true" data-ratio="1.2">Original</button><button aria-pressed="false" data-ratio="1">Square</button></div>',
             ) +
             slider("Rotation", "straighten", 0, "°", -45, 45) +
             '<label class="air-check-label"><input class="air-check" type="checkbox" checked/>Keep aspect ratio</label><p class="panel-tip">' +
@@ -3912,6 +3921,7 @@
         const target = event.target;
         if (target.matches("input[type=range]")) {
           controlValues[target.id] = target.value;
+          fillRange(target);
           if (target.id.startsWith("levels-")) constrainLevels();
           target.setAttribute(
             "aria-valuetext",
@@ -3938,6 +3948,7 @@
             number <= Number(range.max)
           ) {
             range.value = target.value;
+            fillRange(range);
             target.setAttribute("aria-invalid", "false");
             controlValues[range.id] = range.value;
             if (range.id.startsWith("levels-")) constrainLevels();

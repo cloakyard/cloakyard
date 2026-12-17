@@ -213,5 +213,98 @@ export function mountLandingReveals(
     },
     options,
   );
-  return stop;
+  const releaseLens = navigationLens(root);
+  return () => {
+    releaseLens?.();
+    stop();
+  };
+}
+
+// The open header has only two horizontal edges. A single column of
+// displacement values stretches to any width, including a resized iPad
+// window. It contains geometry only. No content pixels leave the compositor.
+function navigationLens(root) {
+  const doc = root.ownerDocument;
+  const win = doc.defaultView;
+  const bar = root.closest(".air-safe-frame")?.querySelector("[data-air-navigation]");
+  const id = "air-navigation-lens";
+  // Some engines accept a URL in CSS but render an unfiltered backdrop.
+  const chromium =
+    win.navigator.userAgentData?.brands.some((b) => b.brand === "Chromium") ??
+    /\b(?:Chrome|Chromium)\/\d+/.test(win.navigator.userAgent);
+  if (
+    !bar ||
+    !chromium ||
+    !win.SVGFEDisplacementMapElement ||
+    !win.CSS?.supports("animation-timeline:scroll(root)") ||
+    !win.CSS.supports("backdrop-filter:url(#lens)") ||
+    doc.getElementById(id)
+  )
+    return;
+
+  const map = doc.createElement("canvas");
+  map.width = 1;
+  map.height = 80;
+  const ctx = map.getContext("2d");
+  if (!ctx) return;
+  for (let y = 0; y < 80; y++) {
+    // The Glassloom shoulder reaches the flat centre with zero slope.
+    const t = Math.min(1, Math.min(y, 79 - y) / 12);
+    const bend = (1 - Math.sqrt(t * (2 - t))) * Math.sign(40 - y);
+    ctx.fillStyle = "rgb(128," + Math.round(127.5 * (1 + bend)) + ",0)";
+    ctx.fillRect(0, y, 1, 1);
+  }
+  let data;
+  try {
+    data = map.toDataURL();
+  } catch {
+    return;
+  }
+  function svg(name, attrs) {
+    const node = doc.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  }
+  const host = svg("svg", { width: 0, height: 0, "aria-hidden": "true" });
+  host.style.position = "absolute";
+  const filter = svg("filter", {
+    id,
+    x: 0,
+    y: 0,
+    width: "100%",
+    height: "100%",
+    "color-interpolation-filters": "sRGB",
+  });
+  filter.append(
+    svg("feImage", { href: data, preserveAspectRatio: "none", result: "offset" }),
+    svg("feDisplacementMap", {
+      in: "SourceGraphic",
+      in2: "offset",
+      xChannelSelector: "R",
+      yChannelSelector: "G",
+      scale: 16,
+      result: "bent",
+    }),
+    svg("feGaussianBlur", { in: "bent", stdDeviation: 10, edgeMode: "duplicate", result: "soft" }),
+    svg("feComposite", { in: "soft", in2: "bent", operator: "over" }),
+  );
+  host.append(filter);
+  const image = new win.Image();
+  image.src = data;
+  let disposed = false;
+  image.decode().then(
+    () => {
+      if (disposed || !bar.isConnected) return;
+      bar.append(host);
+      bar.style.setProperty("--air-lens-filter", "url(#" + id + ")");
+    },
+    () => {
+      /* A blocked image keeps the CSS blur. */
+    },
+  );
+  return () => {
+    disposed = true;
+    bar.style.removeProperty("--air-lens-filter");
+    host.remove();
+  };
 }

@@ -1,19 +1,19 @@
 ---
 name: Cloakyard — Cloakyard Air
-version: 1.13.0
+version: 1.14.0
 status: approved
 date: 2026-12-17
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: c2f6f3a3ef4d4e724dc689fc4e8c5464d9d63f47f94f95a12891190b96d67f4c
+family-contract-sha256: 88358ec8601737e5ce7cd8d06af08e40033f6eb4beb616d5583ba37bd61cdb66
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
 
 # Cloakyard Air design contract
 
-Version: **1.13.0 — Air Glass web controls** · Direction: **Air** · Updated: **2026-12-17**
+Version: **1.14.0 — Air Glass for web** · Direction: **Air** · Updated: **2026-12-17**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -23,8 +23,22 @@ conformance. Each adopted surface still passes its own feature and device gates.
 **Air Glass for web.** Opt in with `data-air-glass` on the root of the web
 interface. This profile takes precedence over the base dimensions below for
 the named roles. Keep the reading surface, fields, dialog body and all output
-opaque. Apply one backing to a detached picker. Disable backdrop work inside
-dialogs, on solid surfaces and when the system requests reduced transparency.
+opaque. Menus, pickers, dialogs, notices, recovery and update decisions use
+a solid fill and a single quiet edge. Give an overlapping tool or navigation
+group one shared backdrop. Keep labels and icons sharp. Disable backdrop
+work on solid surfaces and when the system requests reduced transparency,
+more contrast or forced colours.
+
+On landing pages `data-air-navigation` marks the header. At the top leave
+it open. Diffuse passing content over the first 48px of scroll, with one
+soft lower edge. Keep short or narrow windows in normal flow and leave
+room for anchored headings and keyboard focus. Browsers without scroll
+timelines retain static navigation. The effect never changes exported files.
+
+Short single-choice rows use `air-segments--track` with `air-segments`.
+Move one equal-width face over 180ms. Keep the marker and focus tied to the
+actual value. Wrapping collections, grids and multi-select tools keep local
+selection cues. Reduced motion settles the new value immediately.
 Preserve a visible focus outline, control names and native keyboard behaviour.
 Keep the existing hit areas. Round the button faces, use 14px field corners,
 18px menu corners and 26px dialog corners (24px on compact layouts). Attached
@@ -218,8 +232,8 @@ Cloakyard blue. The base Air palette below still applies outside this profile.
 The primary control carries the mark’s hue at a value that supports white
 labels in light mode and dark ink in dark mode. Use `air-button--primary`
 for the single commit action in a group. Keep the fill behind the label
-opaque. Concentrate the brightest light in the top 6px and the reflected
-edge in the lower 5px. On press, lower the contact shadow and deepen the
+opaque. Use a single fine upper edge and a short contact shadow.
+On press, remove the shadow and deepen the
 fill in place. Reserve product colour for intent. Secondary controls stay
 neutral, Close stays quiet, and destructive actions keep their own wording,
 icon and danger treatment. For a coral action beside a destructive choice,

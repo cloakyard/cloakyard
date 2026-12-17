@@ -1,4 +1,4 @@
-/* Cloakyard Air 1.13.0 — portable family foundations and opt-in component shells.
+/* Cloakyard Air 1.14.0 — portable family foundations and opt-in component shells.
  * Source: cloakyard/design/air/air.css. Never override --air-* in product styles.
  * Document templates, image pixels and PDF content keep their own styles. */
 :root {
@@ -2839,11 +2839,9 @@ header.air-editor-header--compact {
     --air-action: light-dark(#2456c4, #8caeff);
   }
   :root[data-air-glass] {
-    --air-glass-edge:
-      inset 0 1px 1px light-dark(#ffffffed, #ffffff47),
-      inset 0 -1px 1px light-dark(#18284213, #ffffff0f);
+    --air-glass-edge: inset 0 0 0 1px light-dark(#1924410b, #ffffff12);
     --air-glass-float:
-      0 2px 5px light-dark(#14213718, #0004), 0 12px 30px light-dark(#1421371c, #0003);
+      0 1px 3px light-dark(#18243907, #0002), 0 10px 36px light-dark(#1824390e, #0002);
     --air-glass-track: 48px;
     --air-glass-thumb: 22px;
     --air-glass-progress: 10px;
@@ -2949,28 +2947,17 @@ header.air-editor-header--compact {
 @media screen and (forced-colors: none) {
   :root[data-air-glass] {
     --air-shadow-dialog: var(--air-glass-edge), var(--air-glass-float);
+    --air-glass-contact: 0 1px 3px light-dark(#1421371c, #0004);
+    --air-glass-choice: light-dark(#fff, #494c53);
   }
-  :root[data-air-glass] {
-    /* Reflected light falls off before it reaches the text. */
-    --air-glass-glint:
-      radial-gradient(ellipse 70% 6px at 28% 0, #fff6, transparent),
-      radial-gradient(ellipse 56% 5px at 76% 100%, #fff4, transparent),
-      linear-gradient(180deg, #ffffff14, transparent 36%, transparent 65%, #0717330b);
-    --air-glass-rim:
-      inset 0 1px 1px #ffffffad, inset 0 -1px 1px #ffffff47, inset 0 0 0 1px #ffffff1f,
-      inset 0 -2px 4px #0d244512;
-    --air-glass-contact: 0 1px 2px #0d254518, 0 4px 9px light-dark(#122b5310, #0003);
-    --air-glass-colour-shadow:
-      0 1px 2px #07163026, 0 4px 10px color-mix(in srgb, var(--air-action) 19%, transparent);
-    --air-glass-well: inset 0 1px 3px light-dark(#132c5517, #0004), inset 0 -1px #ffffff26;
-  }
-  /* Keep text, icons and focus rings above the optical surface. */
+  /* Keep the pigment behind the label constant across the whole face. */
   [data-air-glass] .air-button--primary:not(.air-button--danger, [aria-pressed="true"]) {
-    background-color: var(--air-action);
-    background-image: var(--air-glass-glint);
-    border-color: color-mix(in srgb, var(--air-action) 88%, #05152c);
+    background: var(--air-action);
+    border-color: transparent;
     color: var(--air-on-action);
-    box-shadow: var(--air-glass-rim), var(--air-glass-colour-shadow);
+    box-shadow:
+      inset 0 1px 0 #ffffff21,
+      0 1px 2px #0c152011;
   }
   [data-air-glass]
     .air-button--primary:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
@@ -2988,7 +2975,6 @@ header.air-editor-header--compact {
         [aria-pressed="true"]
       ) {
       background-color: color-mix(in srgb, var(--air-action) 92%, #061940);
-      background-image: var(--air-glass-glint);
     }
   }
   [data-air-glass]
@@ -2999,9 +2985,7 @@ header.air-editor-header--compact {
       [aria-pressed="true"]
     ) {
     background-color: color-mix(in srgb, var(--air-action) 86%, #061940);
-    box-shadow:
-      var(--air-glass-rim),
-      0 1px 3px #06112525;
+    box-shadow: none;
   }
   [data-air-glass]
     :is(.air-button, .air-icon-button):not(
@@ -3011,42 +2995,31 @@ header.air-editor-header--compact {
       :disabled,
       [aria-pressed="true"]
     ) {
-    background-image: var(--air-glass-glint);
-    border-color: color-mix(in srgb, var(--air-line-control) 35%, transparent);
-    box-shadow: var(--air-glass-edge), var(--air-glass-contact);
+    border-color: var(--air-line);
+    box-shadow: 0 1px 2px light-dark(#1529390b, #0002);
   }
-  [data-air-glass] :is(.air-segments, .air-file-progress) {
-    box-shadow: var(--air-glass-well);
+  [data-air-glass] .air-segments {
+    background: light-dark(#151c310e, #ffffff11);
   }
   [data-air-glass]
     .air-segments
     > :is([aria-pressed="true"], [aria-selected="true"], .air-segment:has(input:checked)) {
-    background-image: var(--air-glass-glint);
-    box-shadow: var(--air-glass-edge), var(--air-glass-contact);
-  }
-  [data-air-glass] :is(.air-file-progress > span, .air-switch::before) {
-    background-image: linear-gradient(#13245412, transparent 44%, #ffffff18);
+    background-color: var(--air-glass-choice);
+    border-color: transparent;
+    box-shadow: var(--air-glass-contact);
   }
   [data-air-glass] .air-switch::after {
-    background-image: radial-gradient(ellipse at 36% 15%, #ffffff99, transparent 65%);
+    background: #fff;
     box-shadow:
-      inset 0 1px 1px #ffffffb3,
-      inset 0 -1px 2px #18345e33,
-      0 2px 4px #0c204838;
+      0 0 0 1px #17274014,
+      0 1px 4px #11263a26;
   }
+  /* Decisions and lists always have a single opaque reading surface. */
   [data-air-glass]
     :is(.air-dialog, .air-modal, .air-update, .air-menu, .air-popover, .air-select-popup) {
-    background-image: radial-gradient(
-      ellipse 70% 8px at 32% 0,
-      light-dark(#fff, #ffffff20),
-      transparent
-    );
-    box-shadow:
-      var(--air-glass-edge),
-      inset 0 0 0 1px #ffffff0f,
-      var(--air-glass-float);
+    background: var(--air-surface);
+    box-shadow: var(--air-shadow-dialog);
   }
-  /* Keep the visible 32px circle centred within the 44px hit area. */
   [data-air-glass] .air-dismiss.air-icon-button {
     background: radial-gradient(
       circle,
@@ -3054,67 +3027,270 @@ header.air-editor-header--compact {
       var(--air-line) 15.5px,
       transparent 16.5px
     );
+    box-shadow: none;
   }
   [data-air-glass] .air-dismiss.air-icon-button:is(:hover, :active):not(:disabled) {
     background: radial-gradient(circle, var(--air-line) 15.5px, transparent 16.5px);
   }
-  :where([data-air-glass]) .air-switch::before {
-    background: var(--air-line-control);
-  }
-  :where([data-air-glass]) .air-switch::after {
-    background: #fff;
-    box-shadow:
-      0 1px 3px #08173b42,
-      inset 0 0 1px #09163050;
-  }
-  :where([data-air-glass]) .air-switch:checked::after {
-    background-color: var(--air-on-action);
-  }
-  :where([data-air-glass])
-    :is(.air-button, .air-icon-button):not(.air-button--quiet, .air-button--primary, :disabled),
-  :where([data-air-glass])
-    .air-segments
-    > :is([aria-pressed="true"], [aria-selected="true"], .air-segment:has(input:checked)) {
-    box-shadow:
-      var(--air-glass-edge),
-      0 2px 5px light-dark(#14213718, #0003);
-  }
-  :where([data-air-glass])
-    :is(.air-button, .air-icon-button):not(
-      .air-button--quiet,
-      .air-button--primary,
-      :disabled
-    ):active {
-    box-shadow:
-      var(--air-glass-edge),
-      0 1px 2px light-dark(#14213729, #0004);
-  }
-  :where([data-air-glass]) :is(.air-menu, .air-popover, .air-select-popup, .air-modal) {
-    box-shadow: var(--air-glass-edge), var(--air-glass-float);
-  }
 }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
-    :where([data-air-glass]:not([data-solid]))
-      :is(.air-menu, .air-popover, .air-select-popup):not(.air-modal *) {
-      background-color: color-mix(in srgb, var(--air-surface) 84%, transparent);
-      backdrop-filter: blur(22px) saturate(155%);
-      -webkit-backdrop-filter: blur(22px) saturate(155%);
+
+/* Native and custom ranges share the same reading scale. A spectrum or
+   colour well supplies its own track and never takes this treatment. */
+@media screen and (forced-colors: none) {
+  :root[data-air-glass] {
+    --air-range-fill: light-dark(#535d6d, #d5d9df);
+    --air-range-rail: light-dark(#0c1e361d, #ffffff29);
+    --air-thumb-shadow: 0 0 0 1px #17274029, 0 1px 4px #11263a26;
+  }
+  [data-air-glass] .air-range {
+    appearance: none;
+    --air-direction: 90deg;
+    --air-range-paint: linear-gradient(
+      var(--air-direction),
+      var(--air-range-fill) 0 var(--range-progress, 0%),
+      var(--air-range-rail) var(--range-progress, 0%) 100%
+    );
+    background: transparent;
+  }
+  [data-air-glass] .air-range:dir(rtl) {
+    --air-direction: 270deg;
+  }
+  [data-air-glass] .air-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 99px;
+    background: var(--air-range-paint);
+  }
+  [data-air-glass] .air-range::-moz-range-track {
+    height: 4px;
+    border-radius: 99px;
+    background: var(--air-range-paint);
+  }
+  [data-air-glass] .air-range-track {
+    height: 4px;
+    background: var(--air-range-rail);
+  }
+  [data-air-glass] .air-range-fill {
+    background: var(--air-range-fill);
+  }
+  [data-air-glass] .air-range::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: calc((4px - var(--air-glass-thumb)) / 2);
+    width: var(--air-glass-thumb);
+    height: var(--air-glass-thumb);
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    box-shadow: var(--air-thumb-shadow);
+  }
+  [data-air-glass] .air-range::-moz-range-thumb {
+    width: var(--air-glass-thumb);
+    height: var(--air-glass-thumb);
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    box-shadow: var(--air-thumb-shadow);
+  }
+  [data-air-glass] .air-range-thumb {
+    width: var(--air-glass-thumb);
+    height: var(--air-glass-thumb);
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    box-shadow: var(--air-thumb-shadow);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-air-glass] .air-range::-webkit-slider-thumb {
+      transition: scale var(--air-motion-press) var(--air-ease-out);
+    }
+    [data-air-glass] .air-range::-moz-range-thumb {
+      transition: scale var(--air-motion-press) var(--air-ease-out);
+    }
+    [data-air-glass] .air-range-thumb {
+      transition: scale var(--air-motion-press) var(--air-ease-out);
+    }
+    [data-air-glass] .air-range:active:not(:disabled)::-webkit-slider-thumb {
+      scale: 1.13 1;
+    }
+    [data-air-glass] .air-range:active:not(:disabled)::-moz-range-thumb {
+      scale: 1.13 1;
+    }
+    [data-air-glass] [role="slider"]:active:not([aria-disabled="true"]) .air-range-thumb {
+      scale: 1.13 1;
+    }
+  }
+  @media (prefers-contrast: more) {
+    :root[data-air-glass] {
+      --air-range-rail: var(--air-line-control);
+      --air-thumb-shadow: 0 0 0 2px var(--air-accent);
     }
   }
 }
-@media screen and (prefers-reduced-transparency: reduce), screen and (prefers-contrast: more) {
-  :root[data-air-glass] {
-    --air-glass-glint: none;
-    --air-glass-rim: none;
-    --air-glass-colour-shadow: none;
-  }
-  [data-air-glass] :is(.air-menu, .air-popover, .air-select-popup) {
-    background: var(--air-surface);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+
+/* The selected face occupies the first grid cell and moves by whole cells.
+   The label, focus target and native checked state stay in their own cells.
+   Collections, long lists and multi-row grids keep the wrapping layout. */
+@supports selector(:nth-child(2 of button, label)) {
+  @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+    [data-air-glass] .air-segments--track:not(:has(> :nth-child(6 of button, .air-segment))) {
+      --air-slot: 0;
+      --air-direction: 1;
+      position: relative;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(44px, 1fr);
+      grid-template-columns: minmax(44px, 1fr);
+      grid-template-rows: auto;
+      gap: 4px;
+      &:dir(rtl) {
+        --air-direction: -1;
+      }
+      &:has(
+        > :nth-child(2 of button, .air-segment):is([aria-pressed="true"], [aria-selected="true"]),
+        > :nth-child(2 of button, .air-segment) > input:checked
+      ) {
+        --air-slot: 1;
+      }
+      &:has(
+        > :nth-child(3 of button, .air-segment):is([aria-pressed="true"], [aria-selected="true"]),
+        > :nth-child(3 of button, .air-segment) > input:checked
+      ) {
+        --air-slot: 2;
+      }
+      &:has(
+        > :nth-child(4 of button, .air-segment):is([aria-pressed="true"], [aria-selected="true"]),
+        > :nth-child(4 of button, .air-segment) > input:checked
+      ) {
+        --air-slot: 3;
+      }
+      &:has(
+        > :nth-child(5 of button, .air-segment):is([aria-pressed="true"], [aria-selected="true"]),
+        > :nth-child(5 of button, .air-segment) > input:checked
+      ) {
+        --air-slot: 4;
+      }
+      & > :is(button, .air-segment) {
+        padding-inline: clamp(3px, 1vw, 10px);
+        flex-wrap: wrap;
+      }
+      &:has(
+          > [aria-pressed="true"],
+          > [aria-selected="true"],
+          > .air-segment > input:checked
+        )::before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        grid-area: 1 / 1 / 2 / 2;
+        inset: 0;
+        background: var(--air-glass-choice);
+        border-radius: 18px;
+        box-shadow: var(--air-glass-contact);
+        transform: translateX(calc((100% + 4px) * var(--air-direction) * var(--air-slot)));
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform var(--air-motion-popover) var(--air-ease-out);
+        }
+      }
+      & > :is([aria-selected="true"], [aria-pressed="true"], .air-segment:has(input:checked)) {
+        background: transparent;
+        box-shadow: none;
+      }
+    }
   }
 }
+
+@media screen and (forced-colors: none) {
+  [data-air-glass] .air-lens {
+    border-radius: 18px;
+    color: var(--air-ink);
+    background: var(--air-page);
+    box-shadow: var(--air-glass-edge), var(--air-glass-contact);
+  }
+}
+/* Leave the navigation unboxed at the top. Collect the background only
+   when the page scrolls underneath. Short windows keep normal flow. */
+@supports (animation-timeline: scroll(root)) {
+  @media screen and (min-width: 20rem) and (min-height: 34rem) {
+    :root[data-air-glass]:has([data-air-navigation]) {
+      scroll-padding-top: calc(var(--air-header) + 16px + env(safe-area-inset-top, 0px));
+    }
+    [data-air-glass] [data-air-navigation] {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: var(--air-z-navigation);
+    }
+    [data-air-glass] [data-air-navigation]::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      top: calc(0px - env(safe-area-inset-top, 0px));
+      bottom: -10px;
+      width: 100cqi;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--air-page);
+      mask-image: linear-gradient(black calc(100% - 10px), transparent);
+      /* Keep longhands so Astro cannot fold scroll(root) into the shorthand. */
+      animation-name: air-navigation-cover;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 48px;
+    }
+    @keyframes air-navigation-cover {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    [data-air-glass] [data-air-navigation] details[open] nav {
+      max-height: calc(
+        100dvh - 108px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+      );
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    [data-air-glass] [data-air-navigation]:has(details[open])::before {
+      animation: none;
+      background: var(--air-page);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    @media (prefers-reduced-motion: reduce),
+      (prefers-reduced-transparency: reduce),
+      (prefers-contrast: more),
+      (forced-colors: active) {
+      [data-air-glass] [data-air-navigation]::before {
+        animation: none;
+        mask-image: none;
+        bottom: 0;
+      }
+    }
+  }
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media screen and (forced-colors: none) and (prefers-contrast: no-preference) and (prefers-reduced-motion: no-preference) {
+    :root[data-air-glass]:not([data-solid]) [data-air-navigation]:not(:has(details[open]))::before,
+    :root[data-air-glass]:not([data-solid]) .air-lens {
+      background: color-mix(in srgb, var(--air-page) 84%, transparent);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: var(--air-lens-filter, blur(18px));
+    }
+  }
+}
+@media screen and (prefers-reduced-transparency: reduce),
+  screen and (prefers-contrast: more),
+  screen and (forced-colors: active) {
+  :root[data-air-glass]:not([data-solid]) [data-air-navigation]:not(:has(details[open]))::before,
+  :root[data-air-glass]:not([data-solid]) .air-lens {
+    background: var(--air-page);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   [data-air-glass]
     :is(.air-button, .air-icon-button):active:not(

@@ -7,7 +7,7 @@ implementation history and evidence. Older “Next” suggestions are historical
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
 
-### Air Glass web controls · 1.13.0
+### Air Glass web controls · 1.14.0
 
 Start with [Glass where surfaces overlap](../../design/air/glass-web.md#glass-where-surfaces-overlap). The seven sites opt into the same material with their own action colours.
 Try the [Alpine Lake example](../../design/air/glass-web.md#keep-the-subject-in-view).
@@ -15,7 +15,10 @@ Open the product name to change the action colour. Under **More actions**,
 adjust **Glass tint** or open **Review update**. Keep the page quiet and
 let one overlapping panel soften the photo. The
 [export checks](validation.md#alpine-lake-export) cover 14 sizes in both themes.
-This refinement is confined to the web examples and guidance.
+The tint comparison stays in the example. The [1.14 web checks](validation.md#air-glass-114-on-the-web)
+cover the real controls, navigation and editors. Recheck built CSS when changing
+the scroll transition. Combining the animation and its timeline in one shorthand
+can leave the header opaque at the top.
 
 Review [web updates and sharing](validation.md#web-updates-and-sharing).
 Use **App update → Review update** in the guide for the modal interaction.

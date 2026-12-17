@@ -95,7 +95,7 @@ The production site is a small client-rendered React app. There is no router, ba
 
 ## Design and assets
 
-[Air Glass for web](design/air/glass-web.md) is the next design direction for the family.
+[Air Glass for web](design/air/glass-web.md) is enabled on all seven web review builds. See the [current layouts and coverage](docs/air/validation.md#air-glass-114-on-the-web).
 Compare [all seven landing pages](design/air/glass-landing.md),
 [watch the product header on scroll](docs/air/evidence/air-glass/landing/navigation.mp4) or
 [try all six product examples](design/air/glass-landing.md#try-the-scroll-study).
@@ -110,7 +110,7 @@ controls. The [app scenarios](design/air/glass-scenarios.md) cover the seven
 web products and record the views checked. The [type study](design/air/glass-web.md#typography) shows how a
 phone sheet adapts to larger text. [Try the motion study](design/air/glass-motion.md#try-the-study)
 to compare dragging, interruption and reduced motion. The [material study](design/air/glass-rendering.md) explains the edges,
-pressed states and contrast limits. [Air 1.13.0](docs/air/validation.md#air-glass-web-controls) is enabled on the web review branches.
+pressed states and contrast limits. [Air 1.14.0](docs/air/validation.md#air-glass-web-controls) is enabled on the web review branches.
 [Try the adjustable glass panel](design/air/glass-web.md#glass-where-surfaces-overlap) and compare [primary actions](design/air/contract.md#the-air-glass-action-palette).
 [Web updates and sharing](docs/air/validation.md#web-updates-and-sharing) cover
 the editor notices and Open Graph cards. Native Mac apps follow Apple’s Liquid Glass guidelines.

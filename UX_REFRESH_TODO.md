@@ -1,8 +1,11 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.13.0 is enabled on seven web review builds. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.14.0 is enabled on seven web review builds. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
 
 ### Air Glass for web · design review
+
+- [x] Apply the [1.14 web profile](docs/air/validation.md#air-glass-114-on-the-web) to the seven review builds. Check the scroll transition in the built sites, equal-width highlights, primary contrast, menus, dialogs and installed update states.
+- [ ] Repeat the release checks on physical phones and tablets, including Safari, the standalone keyboard, reduced transparency, screen readers and split view.
 
 - [x] Limit [glass to overlapping tools](design/air/glass-web.md#glass-where-surfaces-overlap). Check tint, solid appearance, image framing and menus as the [export example](docs/air/validation.md#alpine-lake-export) resizes.
 - [x] Refine the [Alpine Lake export example](design/air/glass-web.md#keep-the-subject-in-view) around the photo. [Check all 14 layouts](docs/air/validation.md#alpine-lake-export) in both themes, drag cancellation, file sizes and update focus.

@@ -71,6 +71,8 @@ try {
     await target.waitFor();
     for (const theme of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme: theme, forcedColors: "none" });
+      // Reset focus left by the previous keyboard pass before capturing the idle face.
+      await page.evaluate(() => document.activeElement?.blur());
       for (const [width, height] of [
         [390, 844],
         [820, 1112],
@@ -86,14 +88,17 @@ try {
             return {
               fill: s.backgroundColor,
               ink: s.color,
-              glaze: s.backgroundImage !== "none",
+              quiet:
+                s.backgroundImage === "none" &&
+                s.boxShadow.includes("inset") &&
+                s.backdropFilter === "none",
               width: r.width,
               height: r.height,
               overflow: el.scrollWidth > el.clientWidth + 1,
             };
           });
         const m = await measure();
-        assert(m.glaze && !m.overflow && m.height >= 39.9, JSON.stringify({ app, width, m }));
+        assert(m.quiet && !m.overflow && m.height >= 39.9, JSON.stringify({ app, width, m }));
         let ratio = contrast(m.fill, m.ink);
         if (width === 1280) {
           if (output)

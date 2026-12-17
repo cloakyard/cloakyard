@@ -1,0 +1,142 @@
+Product,Type,View,Name,Chromium widths (CSS px),Appearance,Checks and limits
+cloakyard,Route,home,/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakyard,Route,privacy,/privacy/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakyard,Route,404,/404.html,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakyard,Home example,principle,principle,390 / 768 / 1280 / 1440,Light and dark,Keyboard changes the selected principle
+cloakdrop,Route,home,/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakdrop,Route,privacy,/privacy/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakdrop,Route,404,/404.html,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakdrop,Home example,digest,digest,390 / 768 / 1280 / 1440,Light and dark,Open checksum comparison and check both values fit
+cloakroll,Route,home,/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakroll,Route,privacy,/privacy/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakroll,Route,404,/404.html,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakroll,Home example,frame,frame,390 / 768 / 1280 / 1440,Light and dark,Keyboard cycles through three live frame labels
+cloaktools,Route,home,/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloaktools,Route,privacy,/privacy/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloaktools,Route,404,/404.html,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloaktools,Route,install,/install/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloaktools,Route,support,/support/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloaktools,Route,source,/source/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloaktools,Route,license,/license/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloaktools,Home example,rule,rule,390 / 768 / 1280 / 1440,Light and dark,Open rule disclosure and check both values fit
+cloakimg,Route,home,/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakimg,Route,privacy,/privacy/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakimg,Route,404,/404.html,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakimg,Workspace,editor,editor,390 / 820 / 1280 / 1440,Light and dark,Workspace controls and focus
+cloakimg,Workspace,export,export,390 / 820 / 1280 / 1440,Light and dark,Export dialog opened. File verification varies by product.
+cloakimg,Dialog,file-info,file-info,390 / 768 / 1280 / 1440,Light and dark,File information opened for a local image
+cloakimg,Batch,batch,batch,390 / 768 / 1280 / 1440,Light and dark,"Two-file recipe, disclosure animation, reduced motion and ZIP contents"
+cloakimg,Consent,relight-consent,Relight,390 / 768 / 1280 / 1440,Light and dark,Cancelled model consent without downloading
+cloakimg,Consent,bgblur-consent,Portrait blur,390 / 768 / 1280 / 1440,Light and dark,Cancelled model consent without downloading
+cloakimg,Image tool,move,Move,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,tapfix,Tap to fix,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,crop,Crop & rotate,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,perspective,Perspective,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,adjust,Adjust,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,tod,Time of day,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,relight,Relight,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,filter,Filters,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,levels,Levels,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,hsl,Selective color,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,spot,Spot heal,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,bgblur,Portrait blur,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,bgrm,Remove BG,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,redact,Redact,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,text,Text,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,shapes,Shapes,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,draw,Draw,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,emoji,Emoji,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,mark,Watermark,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,pen,Pen,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,image,Place image,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,color,Color picker,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,resize,Resize,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,idphoto,ID photo sheet,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,frame,Frame,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakimg,Image tool,border,Border,390 / 768 / 1280 / 1440,Light and dark,Inspector opened and control states exercised with a local image
+cloakpdf,Route,home,/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakpdf,Route,privacy,/privacy/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakpdf,Route,404,/404.html,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakpdf,Workspace,editor,editor,390 / 820 / 1280 / 1440,Light and dark,Workspace controls and focus
+cloakpdf,Workspace,export,export,390 / 820 / 1280 / 1440,Light and dark,Export dialog opened. File verification varies by product.
+cloakpdf,Dialog,proof,proof,390 / 768 / 1280 / 1440,Light and dark,Final PDF rendered on canvas
+cloakpdf,PDF tool,annotate-pdf,Annotate,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,signature,Signature,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,fill-pdf-form,Fill form,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,select-text,Select text,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,auto-fill,Auto-fill,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,organize-pages,Organize,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,redact-pdf,Redact,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,find-act,Find & Act,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,pdf-scrub,Scrub,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,metadata,Metadata,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,crop-pages,Crop,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,strip-furniture,Trim headers & footers,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,smart-erase,Erase,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,ocr,OCR,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,nup-pages,N-up,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,stamp-pdf,Stamp,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,add-page-numbers,Page numbers,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,header-footer,Header & footer,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,bates-numbering,Bates,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,qr-stamp,QR / barcode,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,add-bookmarks,Bookmarks,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF tool,file-attachment,Attach,390 / 768 / 1280 / 1440,Light and dark,"Command selection, tool focus, page and history preservation"
+cloakpdf,PDF search action,capture-table,Capture a table,390 / 768 / 1280 / 1440,Light and dark,Search and route to the correct tool
+cloakpdf,PDF search action,copy-figure,Copy a figure,390 / 768 / 1280 / 1440,Light and dark,Search and route to the correct tool
+cloakpdf,PDF search action,link-to-detail,Link to a detail,390 / 768 / 1280 / 1440,Light and dark,Search and route to the correct tool
+cloakpdf,PDF utility,merge,Merge PDFs,390 / 768 / 1280 / 1440,Light and dark,Entry layouts plus a separate functional workflow with local files
+cloakpdf,PDF utility,images-to-pdf,Images to PDF,390 / 768 / 1280 / 1440,Light and dark,Entry layouts plus a separate functional workflow with local files
+cloakpdf,PDF utility,extract-images,Extract images,390 / 768 / 1280 / 1440,Light and dark,Entry layouts plus a separate functional workflow with local files
+cloakpdf,PDF utility,pdf-password,PDF password,390 / 768 / 1280 / 1440,Light and dark,Entry layouts plus a separate functional workflow with local files
+cloakpdf,PDF utility,compare-pdf,Compare PDFs,390 / 768 / 1280 / 1440,Light and dark,Entry layouts plus a separate functional workflow with local files
+cloakpdf,PDF utility,digital-signature,Digital signature,390 / 768 / 1280 / 1440,Light and dark,Entry layouts plus a separate functional workflow with local files
+cloakpdf,PDF utility,ask-pdf,Ask your PDF,390 / 768 / 1280 / 1440,Light and dark,Entry only. No model download or generation.
+cloakpdf,PDF format,images,Images,390 / 768 / 1280 / 1440,Light and dark,Selected format and checked its radio state. No byte comparison for this format.
+cloakpdf,PDF format,contact,Contact sheet,390 / 768 / 1280 / 1440,Light and dark,Selected format and checked its radio state. No byte comparison for this format.
+cloakpdf,PDF format,split,Split pages (.zip),390 / 768 / 1280 / 1440,Light and dark,Selected format and checked its radio state. No byte comparison for this format.
+cloakpdf,PDF format,text,Text (.txt),390 / 768 / 1280 / 1440,Light and dark,Selected format and checked its radio state. No byte comparison for this format.
+cloakpdf,PDF format,markdown,Markdown (.md),390 / 768 / 1280 / 1440,Light and dark,Selected format and checked its radio state. No byte comparison for this format.
+cloakpdf,PDF format,pdf,PDF,390 / 768 / 1280 / 1440,Light and dark,Selected format and checked its radio state. No byte comparison for this format.
+cloakresume,Route,home,/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakresume,Route,privacy,/privacy/,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakresume,Route,404,/404.html,390 / 768 / 1280 / 1440,Light and dark,"Page width, visible main area and action treatment"
+cloakresume,Workspace,editor,editor,390 / 820 / 1280 / 1440,Light and dark,Workspace controls and focus
+cloakresume,Workspace,export,export,390 / 820 / 1280 / 1440,Light and dark,Grayscale preview where space permits and PDF download header verified
+cloakresume,Workspace,drafts,drafts,390 / 820 / 1280 / 1440,Light and dark,"Nested delete confirmation, cancellation and focus return"
+cloakresume,Library,templates,templates,390 / 768 / 1280 / 1440,Light and dark,"Gallery, filtered results, empty results and keyboard reachability"
+cloakresume,Review,scan,scan,390 / 768 / 1280 / 1440,Light and dark,Scan summary across three draft states
+cloakresume,Résumé section,profile,Profile,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,contact,Contact,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,experience,Experience,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,skills,Skills,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,projects,Projects,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,education,Education,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,certifications,Certifications,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,awards,Awards,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,languages,Languages,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,interests,Interests & tools,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,stats,Quick stats,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,custom,Custom,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Résumé section,jd,Job description,390 / 768 / 1280 / 1440,Light and dark,"Empty and populated fields, target sizes, typography and overflow"
+cloakresume,Template,classic-sidebar,Classic Sidebar,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,classic-impact,Classic Impact,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,ledger,Ledger,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,executive-serif,Executive Serif,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,monograph,Monograph,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,ats-professional,ATS Professional,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,ats-plain,ATS Plain,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,modern-minimal,Modern Minimal,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,aurora,Aurora,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,prism,Prism,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,horizon,Horizon,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,minimalist,Minimalist,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,compact-timeline,Compact Timeline,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,typographic,Typographic,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,bauhaus,Bauhaus,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,gradient-header,Gradient Header,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Template,academic,Academic CV,390 / 768 / 1280 / 1440,Light and dark,Present in the 17-card gallery. Fit and keyboard reachability checked at gallery level.
+cloakresume,Review tab,overview,Overview,390 / 768 / 1280 / 1440,Light and dark,"Tab opened for empty, short and populated drafts"
+cloakresume,Review tab,keywords,Job match,390 / 768 / 1280 / 1440,Light and dark,"Tab opened for empty, short and populated drafts"
+cloakresume,Review tab,insights,Insights,390 / 768 / 1280 / 1440,Light and dark,"Tab opened for empty, short and populated drafts"
+cloakresume,Review tab,parse,Parse,390 / 768 / 1280 / 1440,Light and dark,"Tab opened for empty, short and populated drafts"

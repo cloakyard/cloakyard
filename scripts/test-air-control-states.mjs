@@ -130,11 +130,84 @@ async function check(page, touch, forced, font, glass) {
   assert.equal(await page.getByRole("button", { name: "Working…", exact: true }).count(), 1);
 }
 
+// Verify the moving surface itself. Equal label widths alone do not
+// catch an absolutely positioned grid item stretching to the group edge.
+async function checkTracks(page) {
+  await page.setContent(`<style>${css}</style><main></main>`);
+  await page.evaluate(() => document.documentElement.setAttribute("data-air-glass", ""));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const cases = await page.evaluate(() => {
+    const rows = [];
+    for (const direction of ["ltr", "rtl"])
+      for (const count of [2, 3, 4, 5])
+        for (const role of ["radio", "pressed", "selected"]) {
+          const group = document.createElement(role === "pressed" ? "fieldset" : "div");
+          group.className = "air-segments air-segments--track";
+          group.dir = direction;
+          if (role === "pressed") {
+            const legend = document.createElement("legend");
+            legend.style.position = "absolute";
+            legend.textContent = "Paper size";
+            group.append(legend);
+          }
+          const choices = Array.from({ length: count }, (_, i) => {
+            const el = document.createElement(role === "radio" ? "label" : "button");
+            if (role === "radio") {
+              el.className = "air-segment";
+              const input = document.createElement("input");
+              input.type = "radio";
+              input.name = "format";
+              el.append(input);
+            }
+            el.append(["JPG", "PNG", "WebP", "AVIF", "HEIC"][i]);
+            group.append(el);
+            return el;
+          });
+          document.querySelector("main").replaceChildren(group);
+          for (const [i, choice] of choices.entries()) {
+            if (role === "radio") choice.firstChild.checked = true;
+            else choices.forEach((el, j) => el.setAttribute("aria-" + role, String(i === j)));
+            const face = getComputedStyle(group, "::before");
+            const travel = new DOMMatrix(face.transform).m41;
+            const origin = choices[0].getBoundingClientRect();
+            const current = choice.getBoundingClientRect();
+            rows.push({
+              direction,
+              count,
+              role,
+              i,
+              ok:
+                Math.abs(parseFloat(face.width) - current.width) < 0.2 &&
+                Math.abs(parseFloat(face.height) - current.height) < 0.2 &&
+                Math.abs(travel + origin.left - current.left) < 0.2 &&
+                group.scrollWidth <= group.clientWidth + 1 &&
+                face.transitionDuration === "0s",
+            });
+          }
+        }
+    return rows;
+  });
+  assert.deepEqual(
+    cases.filter((row) => !row.ok),
+    [],
+  );
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.equal(
+    await page
+      .locator("main > div")
+      .evaluate((el) => getComputedStyle(el, "::before").transitionDuration),
+    "0.18s",
+  );
+  console.log(cases.length, "segment positions with equal highlights and reduced motion passed");
+}
 const engine = process.env.AIR_BROWSER === "webkit" ? webkit : chromium;
 const browser = await engine.launch(
   engine === chromium ? { executablePath: process.env.CHROME_PATH } : {},
 );
 try {
+  const tracks = await browser.newPage({ viewport: { width: 320, height: 568 } });
+  await checkTracks(tracks);
+  await tracks.close();
   for (const hasTouch of [false, true]) {
     for (const font of [16, 32]) {
       for (const colorScheme of ["light", "dark"]) {

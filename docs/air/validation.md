@@ -1,5 +1,54 @@
 # Air refresh — validation evidence
 
+## Air Glass 1.14 on the web
+
+[Product layouts](evidence/air-glass/web-1.14.webp) · [Per-view checks](evidence/air-glass/web-1.14.csv) · [Control contract](../../design/air/contract.md)
+
+These results cover seven local production builds on the web review branches.
+The [public route test](../../scripts/test-air-glass-surfaces.mjs) checked
+25 pages in both themes at 390 × 844, 768 × 1024, 1280 × 720 and
+1440 × 900. All 200 layouts had visible main content and fit the viewport.
+The home header was clear at rest, halfway in at 24px and fully in at 244px.
+It released the viewport at 844 × 390. Increased contrast and reduced motion
+disabled filtering. Separate phone checks covered the menu, safe insets,
+skip link and return to the page.
+
+Astro's minifier combined the animation and scroll timeline in a shorthand
+that Chromium discarded. Explicit longhands preserve the scroll response
+in all seven builds. The optional displacement filter uses an 80-row map
+and no capture of documents or artwork. A browser may choose CSS blur.
+The scroll test checks the computed filter and opacity, not GPU performance.
+
+The [selector test](../../scripts/test-air-control-states.mjs) measured 84
+positions across two to five buttons, tabs and radio choices in both reading
+directions. An explicit first grid cell keeps the moving face one choice wide.
+It used to span the row and could extend the export dialog past its edge.
+The [installed test](../../scripts/test-air-installed.mjs) reopened each of
+the three editors offline twice and exercised the update notice in both
+themes at four widths. PDF and IMG protect open work. Resume restores a draft.
+
+The [ledger](evidence/air-glass/web-1.14.csv) records the scope of every view.
+The registry check now catches missing and out-of-order entries. The screens
+use local fixtures. Compact editor checks use an 820px tablet alongside the
+768px tablet used for tool reviews.
+
+| Workflow      | Observed coverage                                                                                                                                                                                                                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PDF           | All 22 tool selections in eight layouts preserved the source and history. Three additional search actions opened the expected tool. All six export formats were selected and the PDF proof rendered. All seven utility entry points fit. Six non-AI workflows ran with local files, including signature verification. |
+| IMG           | 26 inspectors in both themes at four widths, including 488 measured states. Tested file properties, failed decoding and cancelling model consent. Eight two-file batches produced valid ZIPs.                                                                                                                         |
+| Resume        | 208 empty and populated section layouts, 50 library checks including the gallery of 17 templates, and 120 scan states. Eight grayscale PDF downloads had a PDF header.                                                                                                                                                |
+| Site examples | Keyboard principle selection, all three filmstrip frames, the checksum disclosure and the sample rule were exercised in both themes at four widths.                                                                                                                                                                   |
+
+The AI checks stop before model download or inference. A successful gallery
+layout does not certify the printed output of each template. The public route
+test waits for theme-specific images to decode before taking screenshots.
+
+These are Chromium browser checks with emulated viewport, input and media
+settings. Repeat on Safari and installed iOS and iPadOS devices with a real
+keyboard, VoiceOver, reduced transparency and split view. Native windows,
+installers and the operating system updater are outside this web pass.
+Historical checks below retain their original scope.
+
 ## Product colour on glass
 
 [Export example](../../design/air/glass-web.md#glass-where-surfaces-overlap) · [Web actions](evidence/air-glass/experience/actions.webp)
@@ -9,7 +58,7 @@ control on each of seven local builds at 390, 820, 1280 and 1440 CSS pixels,
 in light and dark. Across 56 layouts the lowest text contrast against the
 computed base fill was 5.51 to 1. At 1280px the test also included hover,
 press, focus and hit area stability. The check excludes the decorative edge.
-Forced colours removed the gradient. The desktop preview used all seven
+Normal and forced colours both kept the action free of gradients. The desktop preview used all seven
 website palettes. The native apps retain Apple’s system colours.
 
 Run `node scripts/test-air-actions.mjs /path/to/checkouts` against sibling

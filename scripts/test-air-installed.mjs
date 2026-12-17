@@ -187,7 +187,10 @@ async function inspectNotice(page, app) {
           targets: d.width >= 44 && d.height >= 44 && a.height >= 40,
           reason: document.getElementById(action.getAttribute("aria-describedby"))?.innerText,
           highlighted: primary,
-          material: style.backgroundImage !== "none" && action.matches(".air-button--primary"),
+          material:
+            style.backgroundImage === "none" &&
+            style.boxShadow.includes("inset") &&
+            action.matches(".air-button--primary"),
           focus:
             style.outlineStyle === "solid" && style.outlineWidth === "2px" && style.opacity === "1",
         };

@@ -169,6 +169,23 @@ export function checkViews({ coverage, scenarios, rows, products, root }) {
   }
   assert.deepEqual(groups.sort(), Object.keys(registries).sort(), "Check all product registries");
   checkLayerLedger(layerViews);
+  // The first three columns use registry IDs without commas. The free-text
+  // evidence that follows them can include quoted punctuation.
+  const web = readFileSync(
+    new URL("../docs/air/evidence/air-glass/web-1.14.csv", import.meta.url),
+    "utf8",
+  )
+    .trim()
+    .split(/\r?\n/);
+  assert.match(web.shift(), /^Product,Type,View,/);
+  assert.deepEqual(
+    web.map((line) => {
+      const [repo, , id] = line.split(",", 3);
+      return [repo, id];
+    }),
+    layerViews,
+    "Record the web checks and limits for each registered view",
+  );
   const observations = count * views.viewports.length * views.themes.length;
   assert(
     scenarios.includes(observations.toLocaleString("en-US") + " view and profile combinations"),
