@@ -141,6 +141,11 @@ async function inspect(app) {
           if (s.applyFace) {
             fit("#discard");
             edge("#discard");
+            check(
+              rect("#discard").right <= rect("#heading").left &&
+                rect("#heading").right <= rect("#accept").left,
+              "Cancel and Apply flank the heading",
+            );
             check(face("#discard") === s.cornerFace, "cancel face");
           }
           check(face(action) === (s.applyFace ?? s.actionFace), "apply");

@@ -8,7 +8,8 @@ before the sheet arrives. It should turn back from where you saw it last.
 These two moments are the tests for the rest of the family.
 
 Keep [Close](glass-web.md#one-place-to-close) attached to its header
-through opening, reversal and dismissal. Animate the surface as a unit.
+through opening, reversal and dismissal. Keep Cancel and Apply in their
+original slots during validation and retry. Animate the surface as a unit.
 If resizing replaces a footer with compact actions, transfer focus by
 meaning and cancel any press in progress. With reduced motion, change
 state immediately and keep the same focus destination.

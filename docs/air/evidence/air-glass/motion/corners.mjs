@@ -150,8 +150,8 @@ async function inspect(s) {
       const heading = $("#panel .heading");
       for (const dir of ["ltr", "rtl"]) {
         heading.dir = dir;
-        cornerAction("#discard", s.panelGutter, s.compactAction);
-        cornerAction("#accept", s.panelGutter, s.compactAction, true);
+        cornerAction("#discard", s.panelGutter, s.compactAction, true);
+        cornerAction("#accept", s.panelGutter, s.compactAction);
       }
       heading.removeAttribute("dir");
     } else corners("#apply", "full", "::before");

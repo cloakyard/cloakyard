@@ -1289,7 +1289,7 @@ button.face.corner {
 button.face.corner:dir(rtl) {
   inset-inline-end: max(var(--gutter) - var(--halo), var(--safe-action-left, 0px));
 }
-#accept {
+#discard {
   inset-inline-end: auto;
   inset-inline-start: calc(var(--gutter) - var(--halo));
 }

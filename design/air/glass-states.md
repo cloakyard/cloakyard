@@ -37,10 +37,10 @@ scope on solid material. Start focus on the safe choice. Reserve the
 commit. Closing a read-only view, cancelling a draft and leaving an
 autosaved editor have different effects.
 
-**Sheet headers.** Align [Close](glass-web.md#one-place-to-close) with the trailing
+**Sheet headers.** Align a lone [Close](glass-web.md#one-place-to-close) with the trailing
 content edge. Centre the title over the whole body, even during
 recovery. In compact Adjust, keep Reset with Preview and leave
-the header to Apply, the title and Cancel. When the layout changes,
+the header to Cancel, the title and Apply. When the layout changes,
 preserve the draft, the selected section and keyboard focus.
 
 ## Component guide

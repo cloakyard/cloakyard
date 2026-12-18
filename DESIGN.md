@@ -1,19 +1,19 @@
 ---
 name: Cloakyard — Cloakyard Air
-version: 1.15.0
+version: 1.15.1
 status: approved
 date: 2026-12-18
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: 5637f8bcb083b10ac57fdb9274f4426cb1de6ef0d49233f8fe03a5a0d76da168
+family-contract-sha256: 72f27163139bdeffabe3e26d5be80e1389a4d74e34bef7c2470f908e8d347315
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
 
 # Cloakyard Air design contract
 
-Version: **1.15.0 — Air Glass for web** · Direction: **Air Glass** · Updated: **2026-12-18**
+Version: **1.15.1 — Air Glass for web** · Direction: **Air Glass** · Updated: **2026-12-18**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -28,15 +28,20 @@ use Air Glass on the web. Native apps follow their platform conventions.
 
 ### One place to close
 
-**Close is always at the upper right in left-to-right layouts.** Use the
-trailing edge of the active surface, mirrored with the whole layout in RTL.
-This includes dialogs, sheets, lightboxes, inspectors, popovers, the guide
-index, updates, alerts and nested confirmations. Only the active surface
-accepts input. Keep its header still when the body scrolls or the keyboard opens.
+**Give the right side to the primary header action.** In left-to-right
+layouts, use these two arrangements across dialogs, sheets, lightboxes,
+inspectors, popovers and nested surfaces. Mirror the whole row for RTL.
 
-- Use one named × for dismissal. In a compact edit, the × means Cancel and
-  restores the draft. Keep the tick before it in a group, or opposite it
-  when the heading is centred. Match visual and keyboard order.
+- **Paired actions** put the neutral Close or Cancel × at the left, the
+  title or reading between the actions and the product-coloured Apply or
+  Done at the right. In a staged edit, Cancel restores the checkpoint.
+  Keep the same order for keyboard navigation.
+- **Standalone dismissal** stays at the upper right. A primary action in
+  the body or footer does not occupy a header slot. This includes export
+  dialogs, update notices, previews and the component index.
+- Reserve both slots while a primary action is disabled, busy or awaiting
+  validation. Keep the header still as the body scrolls or the keyboard
+  opens. Only the active surface accepts input.
 - Back is a leading chevron for navigation within a task. It can coexist
   with Close. A return chevron, clearing a field or removing a row acts on
   its own context. Keep those meanings distinct.
@@ -514,15 +519,15 @@ No glass blur behind forms, body copy, tables, or document content.
 
 - Prefer the fewest decisions that accurately describe the task. A transactional
   tool has one visible completion pair. Labelled footers use neutral Cancel
-  followed by product-coloured Apply. Compact headers put the named tick
-  before the × so the dismissal stays on the trailing edge. Never add an
+  followed by product-coloured Apply. Compact headers put Cancel × first
+  and the Apply tick last, with the title between them. Never add an
   ambiguous Done action. Place the pair in the shared `air-editor-actions` region outside scrolling
   controls on phones/tablets. Never repeat the same commit in the header, panel
   body or canvas. Different operations (such as detecting, printing or downloading)
   retain their descriptive verbs and their real consent/output boundaries.
-- **Compact tool completion:** PDF and IMG phone/tablet editing use one tick / ×
-  pair in the fixed tool-panel header beside its title. The tick means Apply.
-  The trailing × means Cancel. Accessible names and keyboard/hover tooltips state those verbs. Use
+- **Compact tool completion:** PDF and IMG phone/tablet editing use one × / tick
+  pair in the fixed tool-panel header. The leading × means Cancel. The
+  trailing tick means Apply. Accessible names and keyboard/hover tooltips state those verbs. Use
   `air-editor-actions--compact`, neutral secondary/product-coloured primary materials
   and 48px targets. Desktop controls retain text labels. Inspection/output panels
   use labelled Close; autosaved writing uses Close without inventing a transaction.
@@ -671,7 +676,7 @@ a requirement to replace each editor's established panel ordering.
   Use 26px corners on the web, 24px in compact layouts and 20px in base Air. At 640px and below it becomes a full-width bottom sheet with safe-area
   padding. Keep 16px viewport clearance above it; never force a minimum body height
   that pushes actions off a short screen. Footer actions wrap at enlarged text.
-- Use the trailing quiet button for [header dismissal](#one-place-to-close).
+- Use the quiet button for [header dismissal](#one-place-to-close).
   Centre a 20px × on the neutral 32px web face inside a 44px target. Give
   the button a clear accessible name and show its outline on keyboard focus.
 - Scroll stays in the overlay, keyboard-focused content cannot hide behind sticky
@@ -1489,8 +1494,10 @@ scroll and reachable actions. At ≤640px, use the same content in a bottom shee
 with 20px upper corners and safe-area padding. Large/complex work may use a full
 screen dialog with an explicit close/back. Never hide essential actions on mobile.
 
-Dialog headers align their title with one quiet `air-dismiss` × at the top
-trailing corner. Reserve 44×44px in every input mode. Air Glass uses a 32px
+Follow [the header rule](#one-place-to-close). A lone `air-dismiss` ×
+sits at the top trailing corner. With a primary action in the header, the
+× moves to the leading corner and the primary stays at the trailing corner.
+Reserve at least 44×44px in every input mode. Air Glass uses a 32px
 face, a 20px symbol with a 2.2 stroke and a quiet hover treatment. Long filenames and detailed explanations
 belong in the scrollable body, not beside a vertically centred close control.
 Keep header and primary footer outside the body's scroll region, including short

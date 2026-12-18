@@ -4,7 +4,7 @@ The main Cloakyard repository owns these patterns. The portable contract is
 normative; this matrix records coverage, not separate appearance rules. A reference
 pass does not mean product adoption, cross-engine approval or user visual sign-off.
 Component coverage must include custom implementations inside every editor.
-For each dismissible surface, check [the trailing Close slot](glass-web.md#one-place-to-close)
+For each dismissible surface, check [paired and standalone header actions](glass-web.md#one-place-to-close)
 in the full and compact layouts, including when a nested decision is open.
 
 The [Air Glass component map](glass-web.md#component-map) follows the rows

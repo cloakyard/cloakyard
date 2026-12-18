@@ -50,8 +50,8 @@ async function measure(root, { zoom, sampling }) {
     const lens = box("#loupe");
     check(aim.bottom <= lens.top || aim.top >= lens.bottom, "visible target");
     check(
-      box("#apply").right <= box("#reading").left && box("#reading").right <= box("#cancel").left,
-      "dismiss at end",
+      box("#cancel").right <= box("#reading").left && box("#reading").right <= box("#apply").left,
+      "Cancel, reading, Apply",
     );
     for (const name of ["#cancel", "#apply"]) {
       const rect = box(name);

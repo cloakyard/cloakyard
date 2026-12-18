@@ -80,8 +80,8 @@ assert.deepEqual(
 );
 assert.deepEqual(
   guide.headers.map((row) => row[4]),
-  ["Apply at start, Cancel at end", "Close at end", "Close at end", "Close at end"],
-  "Keep the guide’s dismissal controls on the trailing edge",
+  ["Cancel at start, Apply at end", "Close at end", "Close at end", "Close at end"],
+  "Apply owns the trailing edge when present. Otherwise Close does.",
 );
 const dimensions = {
   "Tool group": (s) => s.bar,

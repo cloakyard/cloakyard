@@ -1,4 +1,4 @@
-/* Cloakyard Air 1.15.0 — portable family foundations and opt-in component shells.
+/* Cloakyard Air 1.15.1 — portable family foundations and opt-in component shells.
  * Source: cloakyard/design/air/air.css. Never override --air-* in product styles.
  * Document templates, image pixels and PDF content keep their own styles. */
 :root {
@@ -682,7 +682,7 @@ textarea.air-field {
   background: var(--air-success-soft);
   color: var(--air-success);
 }
-/* Last in its header, at the trailing edge of dialogs, popovers and notices. */
+/* A standalone dismissal owns the trailing slot. Paired editors use the action row below. */
 .air-dismiss {
   flex: none;
   justify-self: end;
@@ -2639,10 +2639,25 @@ header.air-editor-header--compact {
 
 /* Fixed tool-header variant for canvas-first touch editors. */
 .air-editor-actions--compact {
+  flex: 1 1 0;
+  min-inline-size: 0;
   padding: 0;
   border: 0;
   background: transparent;
   flex-wrap: nowrap;
+}
+/* Cancel, title, Apply. With a lone Close the heading stays start-aligned. */
+.air-editor-actions--compact > :is(h2, h3) {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.air-editor-actions--compact > button + :is(h2, h3) {
+  text-align: center;
+}
+.air-editor-actions--compact > .air-button--primary {
+  margin-inline-start: auto;
 }
 .air-editor-actions.air-editor-actions--compact > button {
   flex: 0 0 auto;

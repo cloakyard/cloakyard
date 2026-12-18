@@ -1,6 +1,6 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.15.0 is enabled on seven web review builds. Physical-device acceptance remains open** · Direction: **Air Glass for web** · Started: **2026-10-11**
+Status: **active — Air 1.15.1 is enabled on seven web review builds. Physical-device acceptance remains open** · Direction: **Air Glass for web** · Started: **2026-10-11**
 
 ### Air Glass for web · design review
 

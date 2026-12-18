@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**[Air 1.15.0](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-115-on-the-web)**
+**[Air 1.15.1](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-115-on-the-web)**
 
 ## Glass where surfaces overlap
 
@@ -125,7 +125,7 @@ decision and blue for the active value. **Vivid** and **Light** keep the
 same short mark and full-size targets.
 
 **Follow the edge of × down the page.** It lines up with the tabs
-in Adjust and the format field in Export. Both titles sit over the centre
+on the left in Adjust and the format field on the right in Export. Both titles sit over the centre
 of the content. The 32px circles have 16px of space around them in
 compact Adjust, 20px in a phone sheet and 24px in a floating dialog.
 Short windows use 16px. Each curve follows the visible face. Reset
@@ -155,21 +155,25 @@ and the system’s Liquid Glass appearance. Finder owns the
 
 ## One place to close
 
-Look at the top right of each surface. The × stays there as an inspector
-becomes a sheet, a picker opens or an update interrupts the task. Keep it
-neutral so the product colour belongs to the action that moves work forward.
-Mirror the entire header in a right-to-left interface.
+**Reserve the upper right for the primary header action.** When the header
+has Apply or Done, put the neutral × on the left and the product-coloured
+confirmation on the right. Centre the title or reading between them.
+If dismissal is the only header action, keep it on the right. Download
+or Update in the body or footer leaves that corner free for Close.
+Mirror the whole row in a right-to-left interface.
 
-![The export panel, quick adjustment, update sheet and component index share one corner for dismissal.](../../docs/air/evidence/air-glass/close-placement.webp)
+![Adjust pairs a left Cancel with a right Apply. Export, the index and updates keep a lone Close on the right.](../../docs/air/evidence/air-glass/close-placement.webp)
 
-| Context                     | Leading edge                              | Trailing edge                                           | On dismissal                                                                           |
-| --------------------------- | ----------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Inspector, preview or index | Title or Back                             | Close                                                   | Keep the selection, zoom and position.                                                 |
-| Export, update or recovery  | Title or space to balance a centred title | Close                                                   | Preserve the draft. Keep Download, Retry or Update explicit in the body or footer.     |
-| Compact staged edit         | Apply when actions flank a title          | Cancel ×, with Apply immediately before it when grouped | Restore the checkpoint. Give each icon a task-specific name.                           |
-| Navigation within a sheet   | Back                                      | Close                                                   | Back goes up one step. Close leaves the task through its usual safeguards.             |
-| Menu, picker or notice      | Label or status                           | Dismiss when present                                    | Return to the trigger. A transient list can rely on selection, outside tap and Escape. |
+| Context                     | Leading edge                              | Trailing edge        | On dismissal                                                                           |
+| --------------------------- | ----------------------------------------- | -------------------- | -------------------------------------------------------------------------------------- |
+| Inspector, preview or index | Title or Back                             | Close                | Keep the selection, zoom and position.                                                 |
+| Export, update or recovery  | Title or space to balance a centred title | Close                | Preserve the draft. Keep Download, Retry or Update explicit in the body or footer.     |
+| Compact staged edit         | Cancel ×                                  | Apply ✓ or Done      | Restore the checkpoint. Give each icon a task-specific name.                           |
+| Navigation within a sheet   | Back                                      | Close                | Back goes up one step. Close leaves the task through its usual safeguards.             |
+| Menu, picker or notice      | Label or status                           | Dismiss when present | Return to the trigger. A transient list can rely on selection, outside tap and Escape. |
 
+A disabled or busy primary keeps its slot. If Back is also needed, keep
+its chevron separate from Cancel and preserve the draft on navigation.
 Keep written **Cancel** then **Apply** in a footer. Reserve the
 [corner targets](glass-proportions.md#corner-actions) before laying out the
 first title line. Let titles wrap below that line without pushing Close down.
@@ -915,7 +919,7 @@ committed colour. Undo treats a completed drag as one edit.
 In [landscape](../../docs/air/evidence/air-glass/colour-landscape.webp),
 use spare width to place the wheel beside its controls. Keep the
 [exact values](glass-proportions.md#choosing-a-colour) reachable by
-keyboard when the wheel is small. In the sampler, put Apply on the left and Close on the right
+keyboard when the wheel is small. In the sampler, put Cancel on the left and Apply on the right
 above the whole image. Centre the magnified view on the source pixel.
 The [point and loupe](glass-layers.md#sampling-an-image) never enter the
 sample. Applying a pixel changes RGB and preserves opacity.
@@ -1236,7 +1240,7 @@ space. Target size follows input capability independently.
   by scrolling its settings region.
 - **Laptop and desktop.** Restore full rail and inspector density at 1024px.
   Keep the editor header and its primary Export action. Desktop staged tools
-  use labelled Cancel and Apply. Compact PDF and IMG use one named tick and ×
+  use labelled Cancel and Apply. Compact PDF and IMG use one named × and tick
   pair in the panel header. Inspection uses Close. Autosaved writing keeps its
   current save behaviour.
 - **Contrast.** Test final pixels in both themes on white, black, saturated

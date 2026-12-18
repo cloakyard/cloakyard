@@ -7,8 +7,8 @@ Opening Export leaves the adjustment visible but inactive. Opening Format
 gives the list first use of the keyboard and the next outside tap. A phone
 sheet follows exactly the same order.
 
-The [close action](glass-web.md#one-place-to-close) belongs to the upper
-trailing corner of its own surface. Keep the parent inert under a nested
+Choose the [close position](glass-web.md#one-place-to-close) from the
+actions in the active header. A parent action never changes a child’s layout. Keep the parent inert under a nested
 dialog. Escape dismisses only the active layer. Restore its opener before
 the parent can accept another action.
 

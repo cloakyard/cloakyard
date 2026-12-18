@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Cloakyard Air — refined design study</title>
-    <link rel="stylesheet" href="../../src/styles/air.css?air=d79975a4a869" />
+    <link rel="stylesheet" href="../../src/styles/air.css?air=89033516703b" />
     <style>
       * {
         box-sizing: border-box;
@@ -2755,7 +2755,6 @@
                 id="quality-actions-header"
                 style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"
               >
-                <h3 id="quality-tool-title" style="flex: 1" hidden>Image quality</h3>
                 <div
                   class="air-editor-actions"
                   role="group"
@@ -2784,6 +2783,7 @@
                       <path d="M18 6 6 18M6 6l12 12" />
                     </svg>
                   </button>
+                  <h3 id="quality-tool-title" hidden>Image quality</h3>
                   <button
                     class="air-button air-button--primary"
                     type="submit"
@@ -4832,9 +4832,6 @@
         const header = document.querySelector("#quality-actions-header");
         const form = document.querySelector("#number-study-form");
         actions.classList.toggle("air-editor-actions--compact", compact);
-        const cancel = document.querySelector("#quality-cancel");
-        if (compact) actions.append(cancel);
-        else actions.prepend(cancel);
         document.querySelector("#quality-tool-title").hidden = !compact;
         for (const button of actions.querySelectorAll("button")) {
           button.classList.toggle("air-icon-button", compact);

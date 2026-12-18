@@ -51,7 +51,7 @@ Remove cannot delete anything.
 - Keep a per-component/state inventory and evidence in `docs/air/`. Local tokens
   and this complete contract travel with the repository.
 - On phones and tablets, keep a single pair in the fixed panel header. Place
-  Apply (tick) before Cancel (×) so dismissal stays at the trailing edge.
+  Cancel (×) before the title and Apply (tick) at the trailing edge.
   Use accessible names, 48px targets and a scrolling tool body. Desktop
   retains labelled Cancel followed by Apply.
   Move, colour sampling and ID-photo output use labelled Close, retaining their

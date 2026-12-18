@@ -4,10 +4,22 @@
 
 18 December 2026 · [Current web spec](../../design/air/glass-web.md#one-place-to-close) · [Corner measurements](../../design/air/glass-proportions.md#corner-actions) · [Header examples](evidence/air-glass/close-placement.webp)
 
-The active web surface owns the upper trailing Close action. In left-to-right
-layouts it stays on the right. The compact edit header puts Apply before
-Cancel. A labelled footer keeps Cancel before Apply. Navigation, clearing
-a field and removing an item retain their own meanings.
+**1.15.1 header correction.** The primary header action takes the right
+slot. Place Cancel × to the left of the title when Apply ✓ is on the right.
+A standalone Close stays on the right, including when the primary action
+appears below the header. Mirror the whole row for RTL. A labelled footer
+keeps Cancel before Apply. This replaces the earlier fixed dismissal slot.
+
+The patch checks used Chromium. CloakIMG and CloakPDF kept the action
+order, keyboard sequence and standalone Export dismissal at 390, 820,
+1024, 1280 and 1440px in both themes. The [portable gallery](components.html)
+kept the same order in 32 combinations of compact and labelled actions,
+text size, reading direction and viewport. The [installed study](evidence/air-glass/motion/standalone.mjs)
+passed 62 layouts and hit areas. The 100 corner layouts include mirrored
+pairs and standalone dismissal with asymmetric safe areas.
+
+The table below records the broader 1.15 review and retains its original
+test scope.
 
 | Surface                                                         | Verified on the 1.15 review builds                                                                                                                                                                                                                                                                                                             |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
