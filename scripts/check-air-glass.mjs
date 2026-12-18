@@ -78,6 +78,11 @@ assert.deepEqual(
   ]),
   "Match the header table to the study and renderer",
 );
+assert.deepEqual(
+  guide.headers.map((row) => row[4]),
+  ["Apply at start, Cancel at end", "Close at end", "Close at end", "Close at end"],
+  "Keep the guide’s dismissal controls on the trailing edge",
+);
 const dimensions = {
   "Tool group": (s) => s.bar,
   "Selected face": (s) => s.segment,
@@ -293,8 +298,9 @@ for (const [width, height] of profiles) {
       check(
         plan.radius === gutter + plan.scale.cornerFace / 2 &&
           dismiss.y + dismiss.h / 2 === plan.radius &&
-          dismiss.x === Math.max(gutter - halo, needsSheet ? (inset?.left ?? 0) : 0) &&
-          dismiss.x + halo === viewport.x,
+          frame.w - right(dismiss) ===
+            Math.max(gutter - halo, needsSheet ? (inset?.right ?? 0) : 0) &&
+          right(dismiss) - halo === right(viewport),
         "Dismiss action misses its corner, body or safe inset",
       );
       const body = [plan.format, plan.quality, plan.slider, plan.metadata, plan.toggle];

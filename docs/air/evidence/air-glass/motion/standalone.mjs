@@ -174,7 +174,7 @@ async function inspect(app) {
           const close = rect("#close");
           check(
             close.top + close.height / 2 - surface.top === s.exportGutter + s.cornerFace / 2 &&
-              close.left + (close.width - s.cornerFace) / 2 === rect("#thumb").left,
+              close.right - (close.width - s.cornerFace) / 2 === rect("#settings").right,
             "close centre",
           );
           checkLabel("#download");

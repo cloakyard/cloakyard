@@ -8,7 +8,7 @@ Air Glass is the web direction under review. Start with
 [the component map](design/air/glass-web.md#component-map) and the
 [rendering study](design/air/glass-rendering.md). Its offline renderer reads
 pinned Glassloom sources for the documentation plates only. Production has
-no dependency on the study or on another checkout. Air 1.14 implements the approved control refresh on the web review branches.
+no dependency on the study or on another checkout. Air 1.15 implements the approved control refresh on the web review branches.
 
 ## Commands
 

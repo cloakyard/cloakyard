@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Cloakyard Air — refined design study</title>
-    <link rel="stylesheet" href="../../src/styles/air.css?air=812515ba4904" />
+    <link rel="stylesheet" href="../../src/styles/air.css?air=d79975a4a869" />
     <style>
       * {
         box-sizing: border-box;
@@ -1572,7 +1572,7 @@
         margin-top: 12px;
       }
       .dialog-close {
-        float: right;
+        float: inline-end;
       }
       @media (hover: hover) and (pointer: fine) {
         .product-entry:hover {
@@ -4832,6 +4832,9 @@
         const header = document.querySelector("#quality-actions-header");
         const form = document.querySelector("#number-study-form");
         actions.classList.toggle("air-editor-actions--compact", compact);
+        const cancel = document.querySelector("#quality-cancel");
+        if (compact) actions.append(cancel);
+        else actions.prepend(cancel);
         document.querySelector("#quality-tool-title").hidden = !compact;
         for (const button of actions.querySelectorAll("button")) {
           button.classList.toggle("air-icon-button", compact);

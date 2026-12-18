@@ -2,7 +2,9 @@
 
 [Web direction](glass-web.md) · [Control proportions](glass-proportions.md) · [Motion by component](glass-motion.md#component-review) · [Material study](glass-rendering.md) · [Air matrix](COMPONENTS.md)
 
-The original inventory uses Air 1.11.4. See [Air 1.14 checks](../../docs/air/validation.md#air-glass-114-on-the-web) and the [view ledger](../../docs/air/evidence/air-glass/web-1.14.csv) for the current builds. The [shared treatments](glass-web.md#one-language-across-the-interface)
+The original inventory uses Air 1.11.4. Use the [1.15 web checks](../../docs/air/validation.md#air-glass-115-on-the-web)
+for current placement and the [1.14 view ledger](../../docs/air/evidence/air-glass/web-1.14.csv)
+for the earlier product sweep. The [shared treatments](glass-web.md#one-language-across-the-interface)
 apply to a control wherever it appears. Start by checking the control on a
 plain background with transparency off. If the button loses its curved face,
 a field looks raised or every item in a rail has its own outline, revise it

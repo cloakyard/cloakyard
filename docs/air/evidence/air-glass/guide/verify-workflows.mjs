@@ -119,6 +119,13 @@ export async function verifyWorkflows(open) {
           await find("#draft").fill("Changes");
           await find("#reviewUpdate").click();
           await find("#upgrade[open] #later:focus").waitFor();
+          assert(
+            await find("#later").evaluate((button) => {
+              const surface = button.closest("[data-air-surface]").getBoundingClientRect();
+              const rect = button.getBoundingClientRect();
+              return Math.abs(surface.right - rect.right - (rect.top - surface.top)) < 1;
+            }),
+          );
           assert(await find("#updateNow").isDisabled());
           await find("#later").press("Escape");
           await find("#upgrade").waitFor({ state: "hidden" });

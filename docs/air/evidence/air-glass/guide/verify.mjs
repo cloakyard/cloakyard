@@ -180,9 +180,9 @@ function inspect({ components, zoom, scale }) {
           const title = rect($("#surface h2"));
           check(
             near(box.top + box.height / 2 - surface.top, center) &&
-              near(box.left - surface.left + box.width / 2, center) &&
+              near(surface.right - box.right + box.width / 2, center) &&
               near((title.left + title.right) / 2, (surface.left + surface.right) / 2) &&
-              near(box.left + (box.width - scale.cornerFace) / 2, title.left),
+              near(box.right - (box.width - scale.cornerFace) / 2, title.right),
             "corner centre",
           );
           check(

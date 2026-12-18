@@ -305,14 +305,13 @@ dialog {
 #close {
   position: absolute;
   inset-block-start: max(10px, var(--safe-top));
-  left: max(10px, var(--safe-left));
+  inset-inline-end: max(10px, var(--safe-right));
   width: 44px;
   height: 44px;
   padding: 0;
 }
 #close:dir(rtl) {
-  left: auto;
-  right: max(10px, var(--safe-right));
+  inset-inline-end: max(10px, var(--safe-left));
 }
 #close::before,
 #close::after {

@@ -49,6 +49,10 @@ async function measure(root, { zoom, sampling }) {
     const aim = box("#aim");
     const lens = box("#loupe");
     check(aim.bottom <= lens.top || aim.top >= lens.bottom, "visible target");
+    check(
+      box("#apply").right <= box("#reading").left && box("#reading").right <= box("#cancel").left,
+      "dismiss at end",
+    );
     for (const name of ["#cancel", "#apply"]) {
       const rect = box(name);
       const face = getComputedStyle($(name), "::before");

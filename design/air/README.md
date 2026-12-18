@@ -10,6 +10,7 @@ See [the review record](../../docs/air/DESIGN_FREEZE.md).
 **[Air Glass for web](glass-web.md)** is enabled on the seven web review branches.
 Start with the [component guide](glass-states.md),
 [paired controls](glass-web.md#one-language-across-the-interface),
+[dismissal and navigation](glass-web.md#one-place-to-close),
 [Close and Apply geometry](glass-proportions.md#corner-actions),
 [panel lighting study](glass-rendering.md#one-lens-per-surface),
 [Glassloom comparison](glass-rendering.md#matching-glassloom-regular),
@@ -37,8 +38,8 @@ Start with the [component guide](glass-states.md),
 [export picker](glass-web.md#popups-menus-and-modals) and [recovery example](glass-web.md#recovering-an-export).
 The [coverage checklist](glass-coverage.md) connects all 21 families to their
 shared styles. The [app scenarios](glass-scenarios.md) trace individual tools,
-utilities, writing sections and site interactions. See the [rendering study](glass-rendering.md) for measurements. [Air 1.14.0](contract.md) enables the web profile in the gallery and the seven
-review builds. See the [browser and device checks](../../docs/air/validation.md#air-glass-114-on-the-web).
+utilities, writing sections and site interactions. See the [rendering study](glass-rendering.md) for measurements. [Air 1.15.0](contract.md) enables the web profile in the gallery and the seven
+review builds. See the [browser and device checks](../../docs/air/validation.md#air-glass-115-on-the-web).
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).
 Compare the [seven Air Glass landing pages](glass-landing.md).

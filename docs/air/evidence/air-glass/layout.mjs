@@ -189,7 +189,7 @@ export function exportLayout(
     target,
     frame: rect(x, y, w, h + (sheet && !keyboard ? bottom : 0)),
     radius,
-    dismiss: rect(start - halo, pad - halo, sizes.touch, sizes.touch),
+    dismiss: rect(end + halo - sizes.touch, pad - halo, sizes.touch, sizes.touch),
     viewport: rect(start, header, span, viewportHeight),
     bodyHeight,
     preview: rect(start, header, previewWidth, previewHeight),

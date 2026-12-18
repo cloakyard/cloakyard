@@ -64,6 +64,12 @@ function inspect(insets) {
     title = rect(heading),
     shell = rect(dialog);
   const issues = [];
+  const gutter = parseFloat(getComputedStyle(heading).paddingInlineEnd);
+  if (
+    Math.abs(title.right - rect(close).right - gutter) > 1 ||
+    rect(close).left <= shell.left + shell.width / 2
+  )
+    issues.push("dismiss must stay at the trailing edge");
   const fits = (el) => {
     const b = rect(el);
     return (

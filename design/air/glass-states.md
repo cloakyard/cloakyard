@@ -37,10 +37,10 @@ scope on solid material. Start focus on the safe choice. Reserve the
 commit. Closing a read-only view, cancelling a draft and leaving an
 autosaved editor have different effects.
 
-**Sheet headers.** Align the visible edge of Close with the first
-content column. Centre the title over the whole body, even during
+**Sheet headers.** Align [Close](glass-web.md#one-place-to-close) with the trailing
+content edge. Centre the title over the whole body, even during
 recovery. In compact Adjust, keep Reset with Preview and leave
-the header to Cancel, the title and Apply. When the layout changes,
+the header to Apply, the title and Cancel. When the layout changes,
 preserve the draft, the selected section and keyboard focus.
 
 ## Component guide
@@ -51,7 +51,7 @@ right-hand example does not imply an automatic transition.
 
 | Component                        | Key        | Guide name           | First                                                                                                                   | Second                                                                                                                                 | Third                                                                                                                                |
 | -------------------------------- | ---------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Buttons / icon actions           | buttons    | Buttons & icons      | **Ready** Give Download the primary face. The neutral Close circle lines up with the start of the file preview.         | **Working** Keep the pending action focusable, block repeat activation and offer Stop. Announce progress outside the busy region.      | **Retry** A failed download keeps the source and format. Explain the failure and replace the action with Retry.                      |
+| Buttons / icon actions           | buttons    | Buttons & icons      | **Ready** Give Download the primary face. The neutral Close circle aligns with the right edge of the file preview.      | **Working** Keep the pending action focusable, block repeat activation and offer Stop. Announce progress outside the busy region.      | **Retry** A failed download keeps the source and format. Explain the failure and replace the action with Retry.                      |
 | Text / multiline fields          | fields     | Text fields          | **Editing** Keep a persistent label above the draft. A suffix stays in the same recess.                                 | **Invalid** Show one focus contour while editing. Keep the invalid draft, a correction and its association with the field.             | **Read-only** A fixed name remains selectable and readable. Explain the restriction and remove the edit affordances.                 |
 | Select                           | select     | Select               | **Closed** The trigger shows the committed format. Reserve space for the chevron and keep the field label visible.      | **Exploring** Arrow down to WebP. The outline follows the active row while the check and trigger still say JPEG. Escape keeps JPEG.    | **Committed** Enter accepts WebP once. Close the list, update the trigger and return focus to it.                                    |
 | Checkbox / radio                 | choices    | Checkboxes & radios  | **Mixed** A dash means only some editable items are selected. Expose the native indeterminate state.                    | **All** Selecting the parent checks all editable items. Keep locked rows unchanged and outside the count.                              | **None** Clear the same editable set. The locked item keeps its reason, name and original value.                                     |

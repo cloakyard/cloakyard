@@ -85,9 +85,9 @@ async function layout(p) {
         rect("#quality").bottom <= rect(".row").top && rect(".row").bottom <= rect("#download").top,
       equal: Math.max(...widths) - Math.min(...widths) < 0.1,
       inset:
-        Math.abs(close.left + close.width / 2 - panel.left - radius) < 0.2 &&
+        Math.abs(panel.right - close.right + close.width / 2 - radius) < 0.2 &&
         Math.abs(close.top + close.height / 2 - panel.top - radius) < 0.2 &&
-        Math.abs(close.left + 6 - text.left) < 0.2,
+        Math.abs(close.right - 6 - text.right) < 0.2,
       subject:
         panel.left > photo.left + photo.width * 0.55 || panel.top > photo.top + photo.height * 0.79,
       aspect: Math.abs(photo.width / photo.height - 1.5) < 0.01,
@@ -163,6 +163,12 @@ async function inspect(p) {
   await p.tap("#more");
   await p.tap("#updates");
   await ready(p);
+  const updateClose = await p.locator("#later").boundingBox();
+  const updateBody = await p.locator("#apply").boundingBox();
+  assert(
+    Math.abs(updateClose.x + updateClose.width - 6 - updateBody.x - updateBody.width) < 1,
+    "Align the update Close face with the trailing content gutter",
+  );
   await capture(p, "update");
   await p.keyboard.press("Escape");
   assert.equal(await active(), "more");

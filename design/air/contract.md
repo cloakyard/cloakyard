@@ -1,13 +1,43 @@
 # Cloakyard Air design contract
 
-Version: **1.14.0 — Air Glass for web** · Direction: **Air** · Updated: **2026-12-17**
+Version: **1.15.0 — Air Glass for web** · Direction: **Air Glass** · Updated: **2026-12-18**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
 complete. The reference remains an interactive design study, not proof of product
 conformance. Each adopted surface still passes its own feature and device gates.
 
-**Air Glass for web.** Opt in with `data-air-glass` on the root of the web
+## Air Glass for web
+
+The web apps, product sites and installed web apps use one control language.
+The base Air rules below describe the foundation. Where the profiles differ,
+use Air Glass on the web. Native apps follow their platform conventions.
+
+### One place to close
+
+**Close is always at the upper right in left-to-right layouts.** Use the
+trailing edge of the active surface, mirrored with the whole layout in RTL.
+This includes dialogs, sheets, lightboxes, inspectors, popovers, the guide
+index, updates, alerts and nested confirmations. Only the active surface
+accepts input. Keep its header still when the body scrolls or the keyboard opens.
+
+- Use one named × for dismissal. In a compact edit, the × means Cancel and
+  restores the draft. Keep the tick before it in a group, or opposite it
+  when the heading is centred. Match visual and keyboard order.
+- Back is a leading chevron for navigation within a task. It can coexist
+  with Close. A return chevron, clearing a field or removing a row acts on
+  its own context. Keep those meanings distinct.
+- For a written footer, preserve Cancel then Apply or the explicit action
+  verb. No additional × belongs in that footer. Keep a busy Close in place
+  and explain when leaving becomes possible.
+- Align the painted edge with the content gutter and the glyph centre with
+  the first line. Reserve the target before wrapping the title. Keep the
+  safe inset on the same side as the control and restore focus on dismissal.
+  Escape and the corner action must follow the same cancellation safeguards.
+
+### Material and controls
+
+Opt in with `data-air-glass` on the root of the web
 interface. This profile takes precedence over the base dimensions below for
 the named roles. Keep the reading surface, fields, dialog body and all output
 opaque. Menus, pickers, dialogs, notices, recovery and update decisions use
@@ -470,16 +500,16 @@ No glass blur behind forms, body copy, tables, or document content.
 ### Action states and stability
 
 - Prefer the fewest decisions that accurately describe the task. A transactional
-  tool has one visible **Cancel / Apply** pair, in that order: neutral secondary
-  Cancel, product-coloured primary Apply. Use text labels by default; the canvas-first
-  touch composition below permits an explicitly named X / tick pair. Never add an
+  tool has one visible completion pair. Labelled footers use neutral Cancel
+  followed by product-coloured Apply. Compact headers put the named tick
+  before the × so the dismissal stays on the trailing edge. Never add an
   ambiguous Done action. Place the pair in the shared `air-editor-actions` region outside scrolling
   controls on phones/tablets. Never repeat the same commit in the header, panel
   body or canvas. Different operations (such as detecting, printing or downloading)
   retain their descriptive verbs and their real consent/output boundaries.
-- **Compact tool completion:** PDF and IMG phone/tablet editing use one X / tick
-  pair in the fixed tool-panel header beside its title. X means Cancel; tick means
-  Apply. Accessible names and keyboard/hover tooltips state those verbs. Use
+- **Compact tool completion:** PDF and IMG phone/tablet editing use one tick / ×
+  pair in the fixed tool-panel header beside its title. The tick means Apply.
+  The trailing × means Cancel. Accessible names and keyboard/hover tooltips state those verbs. Use
   `air-editor-actions--compact`, neutral secondary/product-coloured primary materials
   and 48px targets. Desktop controls retain text labels. Inspection/output panels
   use labelled Close; autosaved writing uses Close without inventing a transaction.
@@ -624,12 +654,13 @@ a requirement to replace each editor's established panel ordering.
   a visible title, concise description, clear dismissal, scrollable content and
   one primary completion action. The background is inert. Choose initial focus
   according to the task; dangerous actions never receive automatic primary focus.
-- The 576px maximum reference dialog has 24px padding, 20px corners and shared
-  elevation. At 640px and below it becomes a full-width bottom sheet with safe-area
+- The 576px maximum reference dialog has 24px padding and shared elevation.
+  Use 26px corners on the web, 24px in compact layouts and 20px in base Air. At 640px and below it becomes a full-width bottom sheet with safe-area
   padding. Keep 16px viewport clearance above it; never force a minimum body height
   that pushes actions off a short screen. Footer actions wrap at enlarged text.
-- Header dismissal uses the quiet icon button: an 18px X, a clear accessible name,
-  a neutral hover surface and at least a 44px touch target; no resting outline.
+- Use the trailing quiet button for [header dismissal](#one-place-to-close).
+  Centre a 20px × on the neutral 32px web face inside a 44px target. Give
+  the button a clear accessible name and show its outline on keyboard focus.
 - Scroll stays in the overlay, keyboard-focused content cannot hide behind sticky
   actions, and long names/validation never widen it. Preserve entered values on
   viewport/theme changes. Nested selects use the top layer and close before the
@@ -1445,9 +1476,9 @@ scroll and reachable actions. At ≤640px, use the same content in a bottom shee
 with 20px upper corners and safe-area padding. Large/complex work may use a full
 screen dialog with an explicit close/back. Never hide essential actions on mobile.
 
-Dialog headers align their title and one quiet `air-dismiss` X at the top. The
-shared target is 44×44px for every input mode, with an 18px / 1.6-stroke icon,
-no resting border and neutral hover. Long filenames and detailed explanations
+Dialog headers align their title with one quiet `air-dismiss` × at the top
+trailing corner. Reserve 44×44px in every input mode. Air Glass uses a 32px
+face, a 20px symbol with a 2.2 stroke and a quiet hover treatment. Long filenames and detailed explanations
 belong in the scrollable body, not beside a vertically centred close control.
 Keep header and primary footer outside the body's scroll region, including short
 screens; give the body `min-block-size: 0` and `overflow: auto`. Never force a

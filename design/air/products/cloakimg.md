@@ -50,9 +50,10 @@ Remove cannot delete anything.
   unchanged or unavailable model paths are never described as exercised.
 - Keep a per-component/state inventory and evidence in `docs/air/`. Local tokens
   and this complete contract travel with the repository.
-- Phone/tablet tool completion uses the approved canvas-first composition: one
-  X / tick pair in the fixed panel header (accessible Cancel / Apply names), 48px
-  targets and a scrolling tool body. Desktop retains labelled Cancel / Apply.
+- On phones and tablets, keep a single pair in the fixed panel header. Place
+  Apply (tick) before Cancel (×) so dismissal stays at the trailing edge.
+  Use accessible names, 48px targets and a scrolling tool body. Desktop
+  retains labelled Cancel followed by Apply.
   Move, colour sampling and ID-photo output use labelled Close, retaining their
   specific layer, copy, print and download actions. No duplicate Done or panel
   expansion control. Cancel restores the tool-entry settings/history; Apply bakes

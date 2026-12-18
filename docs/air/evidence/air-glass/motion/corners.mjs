@@ -71,7 +71,11 @@ async function inspect(s) {
     const body = $(dialog ? ".export .file" : ".segments").getBoundingClientRect();
     const fields = dialog ? $("#settings").getBoundingClientRect() : body;
     const title = $(dialog ? "#title" : "#heading").getBoundingClientRect();
-    expect(left ? x - body.left : body.right - x, s.cornerFace / 2, selector + " body");
+    expect(
+      left ? x - Math.min(body.left, fields.left) : Math.max(body.right, fields.right) - x,
+      s.cornerFace / 2,
+      selector + " body",
+    );
     expect(
       (title.left + title.right) / 2,
       (Math.min(body.left, fields.left) + Math.max(body.right, fields.right)) / 2,
@@ -146,8 +150,8 @@ async function inspect(s) {
       const heading = $("#panel .heading");
       for (const dir of ["ltr", "rtl"]) {
         heading.dir = dir;
-        cornerAction("#discard", s.panelGutter, s.compactAction, true);
-        cornerAction("#accept", s.panelGutter, s.compactAction);
+        cornerAction("#discard", s.panelGutter, s.compactAction);
+        cornerAction("#accept", s.panelGutter, s.compactAction, true);
       }
       heading.removeAttribute("dir");
     } else corners("#apply", "full", "::before");
@@ -170,11 +174,11 @@ async function inspect(s) {
     const modal = $("[data-air-surface]");
     for (const dir of ["ltr", "rtl"]) {
       modal.dir = dir;
-      cornerAction("#close", s.exportGutter, s.touch, true);
+      cornerAction("#close", s.exportGutter, s.touch);
       if (innerWidth <= 640) {
         modal.style.setProperty("--safe-left", "44px");
         modal.style.setProperty("--safe-right", "22px");
-        cornerAction("#close", s.exportGutter, s.touch, true, dir === "rtl" ? 22 : 44);
+        cornerAction("#close", s.exportGutter, s.touch, false, dir === "rtl" ? 44 : 22);
         modal.style.removeProperty("--safe-left");
         modal.style.removeProperty("--safe-right");
       }

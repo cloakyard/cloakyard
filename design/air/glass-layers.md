@@ -7,6 +7,11 @@ Opening Export leaves the adjustment visible but inactive. Opening Format
 gives the list first use of the keyboard and the next outside tap. A phone
 sheet follows exactly the same order.
 
+The [close action](glass-web.md#one-place-to-close) belongs to the upper
+trailing corner of its own surface. Keep the parent inert under a nested
+dialog. Escape dismisses only the active layer. Restore its opener before
+the parent can accept another action.
+
 When ownership changes, follow the [state rules](glass-states.md#when-states-overlap)
 to determine which controls can respond and where focus returns.
 

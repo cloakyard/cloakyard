@@ -184,6 +184,9 @@ async function inspectNotice(page, app) {
           reachable: action.contains(
             document.elementFromPoint(a.x + a.width / 2, a.y + a.height / 2),
           ),
+          corner:
+            Math.abs(r.left + el.clientLeft + el.clientWidth - d.right - 8) <= 1 &&
+            Math.abs(d.top - r.top - el.clientTop - 8) <= 1,
           targets: d.width >= 44 && d.height >= 44 && a.height >= 40,
           reason: document.getElementById(action.getAttribute("aria-describedby"))?.innerText,
           highlighted: primary,
@@ -197,7 +200,7 @@ async function inspectNotice(page, app) {
       });
       const label = [app, theme, width].join("-");
       assert.ok(
-        metrics.fits && metrics.targets && metrics.reachable && metrics.focus,
+        metrics.fits && metrics.corner && metrics.targets && metrics.reachable && metrics.focus,
         label + " " + JSON.stringify(metrics),
       );
       assert.ok(metrics.reason);

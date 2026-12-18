@@ -317,7 +317,8 @@ try {
           pixel: (x, y) => Array.from(data.slice((y * W + x) * 4, (y * W + x) * 4 + 3)),
         };
       }
-      // Use the same foreground and surface colours as the Air baseline.
+      // Match the product action colour used by the interactive image study.
+      document.documentElement.dataset.airGlass = "cloakimg";
       const themes = ["light", "dark"].map((scheme) => {
         const sample = document.createElement("div");
         document.body.append(sample);
@@ -1123,7 +1124,7 @@ try {
           const radius = 24 + sizes.cornerFace / 2;
           await raised(0, 0, 384, 480, "dialog", radius);
           const left = (text, x, y, role = "label") => label(text, x, y, role, colors.ink, "left");
-          await dialogTitle("Export options", 192, radius, radius);
+          await dialogTitle("Export options", 192, radius, 384 - radius);
           left("File name", 24, 88);
           well(24, 106, 336, 40);
           left("Alpine lake", 38, 126, "body");

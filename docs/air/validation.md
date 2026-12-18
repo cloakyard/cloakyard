@@ -1,5 +1,37 @@
 # Air refresh — validation evidence
 
+## Air Glass 1.15 on the web
+
+18 December 2026 · [Current web spec](../../design/air/glass-web.md#one-place-to-close) · [Corner measurements](../../design/air/glass-proportions.md#corner-actions) · [Header examples](evidence/air-glass/close-placement.webp)
+
+The active web surface owns the upper trailing Close action. In left-to-right
+layouts it stays on the right. The compact edit header puts Apply before
+Cancel. A labelled footer keeps Cancel before Apply. Navigation, clearing
+a field and removing an item retain their own meanings.
+
+| Surface                                                         | Verified on the 1.15 review builds                                                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Seven public sites](../../scripts/test-air-glass-surfaces.mjs) | 200 layouts across 25 routes, two themes and four sizes from phone through desktop. Checked navigation during scroll and fallback preferences.                                                                                                                                                                                                 |
+| [Three editors](../../scripts/test-air-editors.mjs)             | 24 combinations at 390×844, 820×1180, 1280×720 and 1440×900 in light and dark. Checked PDF and IMG Export, Resume Actions and the template library. Measured the target against the usable panel width, excluding the scrollbar.                                                                                                               |
+| [Compact menus](../../scripts/test-air-compact-actions.mjs)     | 148 layouts, 74 animated and 12 static round trips. Checked the fixed trailing slot while scrolling and enlarging labels.                                                                                                                                                                                                                      |
+| Compact tools                                                   | Eight PDF journeys through download. All 26 IMG tools opened. The project and export dialog audit passed on phone and desktop. Crop & rotate, Watermark and Color picker passed 18 layout and theme combinations including enlarged text. Full PDF and IMG unit runs passed 491 and 510 tests. The two targeted Resume suites passed 51 tests. |
+| [Installed web apps](../../scripts/test-air-installed.mjs)      | Two offline restarts per editor and 24 update layouts. Checked the notice inset, forced-colour focus, pending work, draft recovery and explicit reload.                                                                                                                                                                                        |
+| [Offline guide](evidence/air-glass/guide/verify.mjs)            | 1,008 checks of 63 illustrated states across 21 families, plus 14 interactive studies. Checked 104 component indexes, 144 study headers, keyboard return, nested Escape, theme and contrast.                                                                                                                                                   |
+| [Alpine Lake](evidence/air-glass/experience/verify.mjs)         | 14 viewport sizes in both themes. Verified the update and export edges, resize, tint, draft preservation and JPEG, PNG and WebP downloads.                                                                                                                                                                                                     |
+| [Motion](evidence/air-glass/motion/verify.mjs)                  | 100 corner layouts, 168 text reflows, 56 proportion checks and 80 recovery layouts. Tested mirrored headers, asymmetric insets, interrupted actions and reduced motion. The standalone check covered 62 layouts and hit areas.                                                                                                                 |
+
+The [renderer](evidence/air-glass/render.mjs) reads CloakIMG's primary
+colour from the web profile. Its export title uses equal space on each
+side and wraps before reaching the hit area. The 136 geometry cases are
+separate from browser interaction tests. The interactive study also matched
+the [pressed colours](evidence/air-glass/press.png) at 1× and 2×.
+
+These checks used Chromium and emulated devices. Physical iPhone and iPad
+installation, VoiceOver, Safari and split view still need device review.
+The [1.14 ledger](evidence/air-glass/web-1.14.csv) records the earlier
+full inventory. This pass retested the shared surfaces and the workflows
+above. Native apps and installers use their own platform guidance.
+
 ## Air Glass 1.14 on the web
 
 [Product layouts](evidence/air-glass/web-1.14.webp) · [Per-view checks](evidence/air-glass/web-1.14.csv) · [Control contract](../../design/air/contract.md)

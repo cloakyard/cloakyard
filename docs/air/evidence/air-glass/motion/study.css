@@ -1282,16 +1282,16 @@ dialog .raised.export,
 button.face.corner {
   position: absolute;
   inset-block-start: calc(var(--gutter) - var(--halo));
-  inset-inline-start: max(var(--gutter) - var(--halo), var(--safe-action-left, 0px));
+  inset-inline-end: max(var(--gutter) - var(--halo), var(--safe-action-right, 0px));
   width: var(--corner-target);
   height: var(--corner-target);
 }
 button.face.corner:dir(rtl) {
-  inset-inline-start: max(var(--gutter) - var(--halo), var(--safe-action-right, 0px));
+  inset-inline-end: max(var(--gutter) - var(--halo), var(--safe-action-left, 0px));
 }
 #accept {
-  inset-inline-start: auto;
-  inset-inline-end: calc(var(--gutter) - var(--halo));
+  inset-inline-end: auto;
+  inset-inline-start: calc(var(--gutter) - var(--halo));
 }
 button.face.corner::before {
   inset: calc((var(--corner-target) - var(--corner-face)) / 2);

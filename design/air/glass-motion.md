@@ -7,6 +7,12 @@ to the pointer even as the glass changes shape. Open Export and press Escape
 before the sheet arrives. It should turn back from where you saw it last.
 These two moments are the tests for the rest of the family.
 
+Keep [Close](glass-web.md#one-place-to-close) attached to its header
+through opening, reversal and dismissal. Animate the surface as a unit.
+If resizing replaces a footer with compact actions, transfer focus by
+meaning and cancel any press in progress. With reduced motion, change
+state immediately and keep the same focus destination.
+
 For landing pages, [watch the directory fill and empty](../../docs/air/evidence/air-glass/landing/scroll.mp4).
 Download the [six interactive chapter drawings](../../docs/air/evidence/air-glass/landing/chapters.html) for offline review.
 Use the [seven page sequences](glass-landing.md#scroll-choreography)

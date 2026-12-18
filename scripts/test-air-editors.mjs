@@ -296,7 +296,12 @@ try {
             const panel = button.closest(".air-modal, .cloak-dialog, .pdf-dialog");
             const icon = button.querySelector("svg");
             const style = getComputedStyle(panel);
+            const frame = panel.getBoundingClientRect();
+            const target = button.getBoundingClientRect();
+            // The scroller may reserve a gutter inside the panel.
+            const inset = frame.left + panel.clientLeft + panel.clientWidth - target.right;
             return {
+              trailing: inset >= -1 && inset <= 32,
               top: style.borderTopLeftRadius,
               bottom: style.borderBottomLeftRadius,
               face: getComputedStyle(button).backgroundImage.includes("radial-gradient"),
@@ -307,6 +312,7 @@ try {
           assert.deepEqual(
             corner,
             {
+              trailing: true,
               top: radius,
               bottom: width <= 640 ? "0px" : radius,
               face: true,

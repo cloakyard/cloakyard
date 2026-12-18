@@ -17,7 +17,7 @@ across 44px.
 Use the available window in CSS pixels, including split views. Recalculate
 when the window or available input devices change. Choose the first matching
 row. Use one column of measurements for the entire task, including its
-menus, dialog and recovery states. [Air 1.14.0](contract.md) lists the shared
+menus, dialog and recovery states. [Air 1.15.0](contract.md) lists the shared
 web controls and their compact sizes.
 
 | Profile        | When to use it                            | Example                                      |
@@ -172,23 +172,23 @@ focused, pressed or invalid field keeps the same outer silhouette.
 ### Corner actions
 
 **Line the glass up with the content.** Drop a vertical line from the
-outer edge of ×. It should touch the first tab group or thumbnail.
+outer edge of ×. It should touch the trailing edge of the body.
 The far side of ✓ should meet the opposite edge of the group. Centre
 the title over the body, including when Close is the only icon. The
 first line shares the horizontal centre of both symbols.
 
 | Surface                       | Gutter | Radius |  Target | Actions                       |
 | ----------------------------- | -----: | -----: | ------: | ----------------------------- |
-| Compact Adjust                |   16px |   32px | 48×48px | Cancel at start, Apply at end |
-| Export below 500px high       |   16px |   32px | 44×44px | Close at start                |
-| Export sheet up to 640px wide |   20px |   36px | 44×44px | Close at start                |
-| Floating Export               |   24px |   40px | 44×44px | Close at start                |
+| Compact Adjust                |   16px |   32px | 48×48px | Apply at start, Cancel at end |
+| Export below 500px high       |   16px |   32px | 44×44px | Close at end                  |
+| Export sheet up to 640px wide |   20px |   36px | 44×44px | Close at end                  |
+| Floating Export               |   24px |   40px | 44×44px | Close at end                  |
 
 Use the first matching row. These are CSS pixels for web. At 390px
 wide, Adjust has a 358px panel with a 326px tab group. Relative to the
 panel, the circles span 16–48px and 310–342px. The title sits at 179px.
-For Export the sheet spans all 390px. Close starts at 20px, directly
-above the thumbnail. The title sits at 195px.
+For Export the sheet spans all 390px. Close spans 338–370px,
+20px from the right edge. The title sits at 195px.
 
 For a plain heading with no corner icons, align the title with the
 first field and match the top padding to the body gutter. Keep the
@@ -196,7 +196,7 @@ base dialog radius and reserve no icon slots. A table cell editor on
 a phone has 20px above and beside its heading. A short window uses
 16px and a floating dialog uses 24px.
 
-![The same phone before and after aligning the visible circles with the body.](../../docs/air/evidence/air-glass/header-spacing.webp)
+![The visible circles share the trailing content gutter on panels and sheets.](../../docs/air/evidence/air-glass/close-placement.webp)
 
 - **Shape.** Start with the body gutter. Add half the 32px face to get
   the outer radius and the button centre from the top and nearest side.
@@ -235,8 +235,10 @@ guidance places Cancel at the leading edge of a single-view sheet and
 Done at the trailing edge when present. In [Get to know the new design
 system](https://developer.apple.com/videos/play/wwdc2025/356/), Apple
 shows how shapes nest around a common centre and describes a separate
-tinted checkmark for Done. In Air Glass, use neutral × and blue ✓ for
-a reversible adjustment. Keep **Download** named below the Export
+tinted checkmark for Done. For the web, keep the common
+centre and use the product tint for ✓. Place the neutral × at the trailing
+edge across all surfaces so a change of task never swaps its position.
+Native apps retain their platform layout. Keep **Download** named below the Export
 settings. A tick would leave the file operation unclear. Use explicit
 verbs for destructive decisions.
 

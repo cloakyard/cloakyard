@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**[Air 1.14.0](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-114-on-the-web)**
+**[Air 1.15.0](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-115-on-the-web)**
 
 ## Glass where surfaces overlap
 
@@ -113,7 +113,7 @@ colours in forced-colour mode.
 
 [Dark appearance](../../docs/air/evidence/air-glass/liquid-night.webp) ·
 [Tablet](../../docs/air/evidence/air-glass/liquid-tablet.webp) ·
-[Phone](../../docs/air/evidence/air-glass/header-phone.webp) ·
+[Phone](../../docs/air/evidence/air-glass/corner-phone.webp) ·
 [Watch the glass move](../../docs/air/evidence/air-glass/liquid-pan.mp4)
 
 This optical study makes the effect easier to inspect. Follow the colour
@@ -125,17 +125,17 @@ decision and blue for the active value. **Vivid** and **Light** keep the
 same short mark and full-size targets.
 
 **Follow the edge of × down the page.** It lines up with the tabs
-in Adjust and the thumbnail in Export. Both titles sit over the centre
+in Adjust and the format field in Export. Both titles sit over the centre
 of the content. The 32px circles have 16px of space around them in
 compact Adjust, 20px in a phone sheet and 24px in a floating dialog.
 Short windows use 16px. Each curve follows the visible face. Reset
 sits beside Preview in compact Adjust.
 
-[![Previous and revised phone headers. The buttons move in to meet the edges of the content and both titles are centred.](../../docs/air/evidence/air-glass/header-spacing.webp)](../../docs/air/evidence/air-glass/header-phone.webp)
+[Compare Adjust and Export on a phone](../../docs/air/evidence/air-glass/corner-phone.webp) · [Dismissal patterns](#one-place-to-close)
 
 [Corner measurements](glass-proportions.md#corner-actions) ·
 [What we take from iOS](glass-proportions.md#what-we-take-from-ios) ·
-[Layout checks](../../docs/air/validation.md#air-glass-header-alignment)
+[Layout checks](../../docs/air/validation.md#air-glass-115-on-the-web)
 
 Earlier interaction and material comparisons preserve their original headers.
 
@@ -143,7 +143,7 @@ Earlier interaction and material comparisons preserve their original headers.
 [Layers](#layer-order) · [Motion](#motion) · [Interaction](#interaction-rules) · [Keyboard focus](#keyboard-focus) · [Table columns](#resizing-table-columns) · [Layer rows](#layer-rows) · [Layer commands](#layer-commands) · [Component map](#component-map) · [Coverage](glass-coverage.md) ·
 [Phone and tablet](#phone-and-tablet-layouts) · [Device checks](#device-and-accessibility-checks) · [App scenarios](glass-scenarios.md) · [Glassloom study](glass-rendering.md)
 
-This proposal covers the Cloakyard web family, including product sites, installed
+This specification covers the Cloakyard web family, including product sites, installed
 web apps, custom controls and third-party adapters. The [Air contract](contract.md),
 [shared styles](air.css) and product appendices remain authoritative. The reference gallery and seven web builds
 opt in with `data-air-glass`. Keep this attribute on the web interface only.
@@ -153,12 +153,41 @@ Keep brand marks, KERR and user documents unchanged. Native apps follow
 and the system’s Liquid Glass appearance. Finder owns the
 [Mac installer](installer/guidance.md) and Sparkle owns native update windows.
 
+## One place to close
+
+Look at the top right of each surface. The × stays there as an inspector
+becomes a sheet, a picker opens or an update interrupts the task. Keep it
+neutral so the product colour belongs to the action that moves work forward.
+Mirror the entire header in a right-to-left interface.
+
+![The export panel, quick adjustment, update sheet and component index share one corner for dismissal.](../../docs/air/evidence/air-glass/close-placement.webp)
+
+| Context                     | Leading edge                              | Trailing edge                                           | On dismissal                                                                           |
+| --------------------------- | ----------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Inspector, preview or index | Title or Back                             | Close                                                   | Keep the selection, zoom and position.                                                 |
+| Export, update or recovery  | Title or space to balance a centred title | Close                                                   | Preserve the draft. Keep Download, Retry or Update explicit in the body or footer.     |
+| Compact staged edit         | Apply when actions flank a title          | Cancel ×, with Apply immediately before it when grouped | Restore the checkpoint. Give each icon a task-specific name.                           |
+| Navigation within a sheet   | Back                                      | Close                                                   | Back goes up one step. Close leaves the task through its usual safeguards.             |
+| Menu, picker or notice      | Label or status                           | Dismiss when present                                    | Return to the trigger. A transient list can rely on selection, outside tap and Escape. |
+
+Keep written **Cancel** then **Apply** in a footer. Reserve the
+[corner targets](glass-proportions.md#corner-actions) before laying out the
+first title line. Let titles wrap below that line without pushing Close down.
+At 200% text or with the keyboard open, scroll the body independently. When
+the layout changes, move focus to the equivalent control and keep the draft.
+A field clear button, row removal and a leading return chevron have their own
+jobs. Never reuse a dismissal icon for navigation.
+
+Use the [web contract](contract.md#one-place-to-close) for current behaviour
+and the [checks](../../docs/air/validation.md#air-glass-115-on-the-web) for
+coverage. Earlier comparison images and motion recordings document individual
+experiments. Follow the current header and product colours for implementation.
+
 ## One language across the interface
 
-[![The same phone inspector before and after, in light and dark. The revised panel on the right carries the lake colour through its controls.](../../docs/air/evidence/air-glass/liquid-phone.webp)](../../docs/air/evidence/air-glass/liquid-pan.mp4)
+[![The phone inspector carries the lake colour through its controls in light and dark appearances.](../../docs/air/evidence/air-glass/liquid-phone.webp)](../../docs/air/evidence/air-glass/liquid-pan.mp4)
 
-The comparison above isolates the optics over an image. Check the same
-controls [on grey](../../docs/air/evidence/air-glass/liquid-neutral.webp).
+Check the controls over the lake and again against a plain background.
 The selection, thumb and confirmation button should keep their positions
 and remain legible when the material becomes solid.
 
@@ -184,13 +213,13 @@ Keep those meanings when the controls move into a sheet. The pictured
 values illustrate a draft. Preserve each product’s privacy defaults.
 
 **Keep the chosen appearance as the task opens.** Compare the curve
-above Close and follow its left edge down to the photo. Glass and solid
+above Close and follow its right edge down to the controls. Glass and solid
 share the same geometry. On a phone, the light stops where the sheet
 meets the screen. A detached panel catches light all the way around.
 
 [![Export recovery at phone scale. Glass and solid share the same field, focus contour and footer in light and dark appearances.](../../docs/air/evidence/air-glass/guide-finishes.webp)](glass-rendering.md#switching-between-glass-and-solid)
 
-[Before and after opening a study](../../docs/air/evidence/air-glass/guide-appearance.webp) ·
+[Earlier appearance comparison](../../docs/air/evidence/air-glass/guide-appearance.webp) ·
 [Try both finishes](glass-states.md#review-the-examples) ·
 [Appearance checks](../../docs/air/validation.md#air-glass-appearance)
 
@@ -886,7 +915,7 @@ committed colour. Undo treats a completed drag as one edit.
 In [landscape](../../docs/air/evidence/air-glass/colour-landscape.webp),
 use spare width to place the wheel beside its controls. Keep the
 [exact values](glass-proportions.md#choosing-a-colour) reachable by
-keyboard when the wheel is small. In the sampler, put Close and Apply
+keyboard when the wheel is small. In the sampler, put Apply on the left and Close on the right
 above the whole image. Centre the magnified view on the source pixel.
 The [point and loupe](glass-layers.md#sampling-an-image) never enter the
 sample. Applying a pixel changes RGB and preserves opacity.
@@ -1026,8 +1055,9 @@ If neither side fits, leave the optional hint out.
 ### Popups, menus and modals
 
 [Compare Export and its open picker](../../docs/air/evidence/air-glass/liquid-export.webp).
-The dialog takes a diffuse tint. The picker has a solid centre so the
-second layer cannot repeat the image or show controls through its rows.
+The study shows how much of the image a floating panel can pick up.
+In products, keep the dialog, picker and its rows opaque. Use one scrim
+for the decision and a single shadow for the anchored list.
 
 ![An Export image dialog with JPEG checked and WebP focused. On a 320px sheet the picker has closed and focus has returned to JPEG.](../../docs/air/evidence/air-glass/export.webp)
 
@@ -1061,7 +1091,7 @@ the list is open, reposition it and keep the active option in view.
   of mouse hover or immediately on keyboard focus. Keep required information
   visible and let the first tap perform the action.
 - **Modal.** Use the existing top layer or accessible primitive, named title,
-  [leading Close action](glass-proportions.md#corner-actions) and `scrim`.
+  [trailing Close action](glass-proportions.md#corner-actions) and `scrim`.
   Use 24px body gutters, 20px on sheets and 16px on short screens.
   Prefer 576px width, up to
   1040px for a wide review. Keep the background inert. Contain focus, start
@@ -1084,7 +1114,7 @@ the action with the body gutter and let long text wrap. Leave editor actions
 reachable. Suppress the notice while a modal is open.
 
 When a user explicitly opens **Review update**, use the same header and opaque
-reading surface as Export. Centre the title, align the leading Close face with
+reading surface as Export. Centre the title, align the trailing Close face with
 the body and use one scrim. In this larger layout the corner follows the face
 radius plus the gutter (36px on a sheet, 40px floating, 32px in short windows).
 The [guide](glass-states.md#five-workflows) demonstrates this optional step.
@@ -1099,13 +1129,13 @@ restart, restore the saved work or offer the appropriate recovery step.
 ### Browsing a long list
 
 Open **Components** from **Privacy & recovery**. The current row should
-already be in view. The left edge of Close lines up with Search. Both
+already be in view. The right edge of Close lines up with Search. Both
 stay put as the list scrolls. At 200% text the mark and icon follow the
 first line of a wrapped name.
 
-[![The previous phone drawer opens at Buttons. The revised sheet opens on Privacy and recovery at default and double text size.](../../docs/air/evidence/air-glass/guide-index.webp)](../../docs/air/evidence/air-glass/guide-index.mp4)
+[![The sheet opens on Privacy and recovery in both themes and at double text size.](../../docs/air/evidence/air-glass/guide-index.webp)](../../docs/air/evidence/air-glass/guide-index.webp)
 
-[Watch the transition](../../docs/air/evidence/air-glass/guide-index.mp4) ·
+[Earlier motion study](../../docs/air/evidence/air-glass/guide-index.mp4) ·
 [Tablet dialog](../../docs/air/evidence/air-glass/guide-index-tablet.webp) ·
 [Desktop sidebar](../../docs/air/evidence/air-glass/guide-desktop.webp)
 
@@ -1206,7 +1236,7 @@ space. Target size follows input capability independently.
   by scrolling its settings region.
 - **Laptop and desktop.** Restore full rail and inspector density at 1024px.
   Keep the editor header and its primary Export action. Desktop staged tools
-  use labelled Cancel and Apply. Compact PDF and IMG use one named X and tick
+  use labelled Cancel and Apply. Compact PDF and IMG use one named tick and ×
   pair in the panel header. Inspection uses Close. Autosaved writing keeps its
   current save behaviour.
 - **Contrast.** Test final pixels in both themes on white, black, saturated

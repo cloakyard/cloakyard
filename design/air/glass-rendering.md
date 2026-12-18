@@ -1,12 +1,16 @@
 # How Air Glass catches light
 
-[Air Glass for web](glass-web.md) · Material reference for review · 17 December 2026
+[Air Glass for web](glass-web.md) · Material reference for review · 18 December 2026
 
 For the web default, start with [Glass where surfaces overlap](glass-web.md#glass-where-surfaces-overlap).
 The studies below isolate the optics. In the Alpine Lake example a single
 panel samples the photo. The rim uses the bent sample to fill gaps left by
 the blur, so a light background stays light all the way to the edge.
 A tint over the sample protects the labels. Menus and dialogs stay opaque.
+Use a neutral [Close face](glass-web.md#one-place-to-close) over both.
+Keep the rim, icon and target concentric. Paint the icon above the optical
+layer so displacement cannot distort its strokes. Earlier optics comparisons
+show the material under study and may predate the current header layout.
 
 Look at the cream stripe where it meets the top of the capsule. It turns
 inwards, then straightens under the label. The rim picks up the blue on one
@@ -100,7 +104,7 @@ controls. In the [guide](glass-states.md#review-the-examples), select
 dark appearance on a light system, then open Image review. The sky should
 keep its colour. Only the panel and controls change.
 
-[![The earlier study opened light. The revised image review and export sheet open in the selected dark appearance with either a glass or a solid backing.](../../docs/air/evidence/air-glass/guide-appearance.webp)](../../docs/air/evidence/air-glass/guide-finishes.webp)
+![Export recovery in light and dark appearances with glass and solid finishes.](../../docs/air/evidence/air-glass/guide-finishes.webp)
 
 - **Solid panel.** Mix `surface` and `surface-soft` equally. Use
   `surface` for the raised secondary button and `action` with
@@ -257,7 +261,7 @@ symbol over it. Leave the SVG transparent. Use a 2.2-unit round stroke
 in a 24-unit view box rendered at 20px. Keep the parent lens continuous
 beneath the buttons. Derive the outer curve from the body gutter plus
 the 16px face radius. Use that same curve for the rim and displacement.
-Compare the [current spacing](../../docs/air/evidence/air-glass/header-spacing.webp)
+Compare the [current spacing](../../docs/air/evidence/air-glass/close-placement.webp)
 and the [earlier press and focus detail](../../docs/air/evidence/air-glass/corner-detail.webp).
 
 - **Panel.** Mix equal parts `surface` and `surface-soft`. The pictured
@@ -315,8 +319,9 @@ press response on an opaque face. Forced colours use the system palette.
 
 The [interactive study](glass-motion.md#verification) uses inset shadows
 and a 4px reflection on button faces. Compare the flat interior 16px in
-from the left at half height. The pre-1.13 base Air reference is preserved here for comparison. The current [web actions](contract.md#the-air-glass-action-palette) use each product’s pigment. Light Apply goes from `#222831` to `#0e141d`.
-Dark Apply goes from `#e9eef7` to `#fdffff`. These samples check the face
+from the left at half height. The [web actions](contract.md#the-air-glass-action-palette)
+use each product’s pigment. In the CloakIMG study, light Apply goes from
+`#bf3919` to `#ab2505`. Dark Apply goes from `#ff9977` to `#ffad8b`. These samples check the face
 colour only. Compare the reflection around the curve visually against
 the shader. Browsers without relative RGB use a simpler tint on press.
 

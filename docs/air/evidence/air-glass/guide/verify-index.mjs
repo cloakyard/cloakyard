@@ -23,8 +23,8 @@ function checkLayout(zoom) {
       (close.width - parseFloat(getComputedStyle($("#hide-index"), "::before").width)) / 2;
     require(document.activeElement.id === "hide-index", "opening requested the keyboard");
     require(close.width === 44 && close.height === 44 && inset === 6, "close target");
-    require(near(close.left + inset, field.left) &&
-      near(close.top + inset - panel.top, field.left - panel.left), "unequal gutters");
+    require(near(close.right - inset, field.right) &&
+      near(close.top + inset - panel.top, panel.right - field.right), "unequal gutters");
     require(near(title.left + title.width / 2, field.left + field.width / 2), "title axis");
     require(panel.top >= 0 && panel.bottom <= innerHeight + 1, "panel overflow");
     require((panel.width === innerWidth) === innerWidth <= 640, "sheet breakpoint");

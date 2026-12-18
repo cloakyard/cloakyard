@@ -119,6 +119,7 @@ async function checkReplacement(open) {
   await el("expand").tap();
   await frame.locator("dialog[open]").waitFor();
   assert(await focused("close"));
+  assert(await el("close").evaluate((node) => node.getBoundingClientRect().left > innerWidth / 2));
   await el("close").evaluate((node) => {
     const clipboardData = new DataTransfer();
     clipboardData.items.add(new File(["pdf"], "file.pdf"));
