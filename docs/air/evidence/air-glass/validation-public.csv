@@ -1,0 +1,162 @@
+product,route,width,height,appearance,root_px,scripts,visible_links,heading
+cloakyard,/,390,844,light,16,on,25,Your work. A little lighter.
+cloakyard,/,320,568,dark,32,on,25,Your work. A little lighter.
+cloakyard,/,844,390,dark,16,on,29,Your work. A little lighter.
+cloakyard,/,768,1024,dark,16,on,29,Your work. A little lighter.
+cloakyard,/,1280,720,light,16,on,29,Your work. A little lighter.
+cloakyard,/,1440,900,dark,16,on,29,Your work. A little lighter.
+cloakyard,/,390,844,forced,16,on,25,Your work. A little lighter.
+cloakyard,/privacy/,390,844,light,16,on,15,Privacy policy
+cloakyard,/privacy/,320,568,dark,32,on,15,Privacy policy
+cloakyard,/privacy/,844,390,dark,16,on,19,Privacy policy
+cloakyard,/privacy/,768,1024,dark,16,on,19,Privacy policy
+cloakyard,/privacy/,1280,720,light,16,on,19,Privacy policy
+cloakyard,/privacy/,1440,900,dark,16,on,19,Privacy policy
+cloakyard,/privacy/,390,844,forced,16,on,15,Privacy policy
+cloakyard,/404.html,390,844,light,16,on,9,Page not found.
+cloakyard,/404.html,320,568,dark,32,on,9,Page not found.
+cloakyard,/404.html,844,390,dark,16,on,13,Page not found.
+cloakyard,/404.html,768,1024,dark,16,on,13,Page not found.
+cloakyard,/404.html,1280,720,light,16,on,13,Page not found.
+cloakyard,/404.html,1440,900,dark,16,on,13,Page not found.
+cloakyard,/404.html,390,844,forced,16,on,9,Page not found.
+cloakyard,/privacy/,390,844,dark,16,off,15,Privacy policy
+cloakyard,/404.html,390,844,dark,16,off,9,Page not found.
+cloakpdf,/,390,844,light,16,on,12,Your PDF. Your space.
+cloakpdf,/,320,568,dark,32,on,12,Your PDF. Your space.
+cloakpdf,/,844,390,dark,16,on,15,Your PDF. Your space.
+cloakpdf,/,768,1024,dark,16,on,15,Your PDF. Your space.
+cloakpdf,/,1280,720,light,16,on,15,Your PDF. Your space.
+cloakpdf,/,1440,900,dark,16,on,15,Your PDF. Your space.
+cloakpdf,/,390,844,forced,16,on,12,Your PDF. Your space.
+cloakpdf,/privacy/,390,844,light,16,on,18,Privacy policy
+cloakpdf,/privacy/,320,568,dark,32,on,18,Privacy policy
+cloakpdf,/privacy/,844,390,dark,16,on,20,Privacy policy
+cloakpdf,/privacy/,768,1024,dark,16,on,20,Privacy policy
+cloakpdf,/privacy/,1280,720,light,16,on,20,Privacy policy
+cloakpdf,/privacy/,1440,900,dark,16,on,20,Privacy policy
+cloakpdf,/privacy/,390,844,forced,16,on,18,Privacy policy
+cloakpdf,/404.html,390,844,light,16,on,12,This page isn’t here.
+cloakpdf,/404.html,320,568,dark,32,on,12,This page isn’t here.
+cloakpdf,/404.html,844,390,dark,16,on,12,This page isn’t here.
+cloakpdf,/404.html,768,1024,dark,16,on,12,This page isn’t here.
+cloakpdf,/404.html,1280,720,light,16,on,12,This page isn’t here.
+cloakpdf,/404.html,1440,900,dark,16,on,12,This page isn’t here.
+cloakpdf,/404.html,390,844,forced,16,on,12,This page isn’t here.
+cloakpdf,/privacy/,390,844,dark,16,off,18,Privacy policy
+cloakpdf,/404.html,390,844,dark,16,off,12,This page isn’t here.
+cloakdrop,/,390,844,light,16,on,16,Your downloads. Under control.
+cloakdrop,/,320,568,dark,32,on,16,Your downloads. Under control.
+cloakdrop,/,844,390,dark,16,on,21,Your downloads. Under control.
+cloakdrop,/,768,1024,dark,16,on,21,Your downloads. Under control.
+cloakdrop,/,1280,720,light,16,on,21,Your downloads. Under control.
+cloakdrop,/,1440,900,dark,16,on,21,Your downloads. Under control.
+cloakdrop,/,390,844,forced,16,on,16,Your downloads. Under control.
+cloakdrop,/privacy/,390,844,light,16,on,25,Privacy policy
+cloakdrop,/privacy/,320,568,dark,32,on,25,Privacy policy
+cloakdrop,/privacy/,844,390,dark,16,on,30,Privacy policy
+cloakdrop,/privacy/,768,1024,dark,16,on,30,Privacy policy
+cloakdrop,/privacy/,1280,720,light,16,on,30,Privacy policy
+cloakdrop,/privacy/,1440,900,dark,16,on,30,Privacy policy
+cloakdrop,/privacy/,390,844,forced,16,on,25,Privacy policy
+cloakdrop,/404.html,390,844,light,16,on,9,This link went missing.
+cloakdrop,/404.html,320,568,dark,32,on,9,This link went missing.
+cloakdrop,/404.html,844,390,dark,16,on,14,This link went missing.
+cloakdrop,/404.html,768,1024,dark,16,on,14,This link went missing.
+cloakdrop,/404.html,1280,720,light,16,on,14,This link went missing.
+cloakdrop,/404.html,1440,900,dark,16,on,14,This link went missing.
+cloakdrop,/404.html,390,844,forced,16,on,9,This link went missing.
+cloakdrop,/privacy/,390,844,dark,16,off,25,Privacy policy
+cloakdrop,/404.html,390,844,dark,16,off,9,This link went missing.
+cloakresume,/,390,844,light,16,on,10,Your story. Taking shape.
+cloakresume,/,320,568,dark,32,on,10,Your story. Taking shape.
+cloakresume,/,844,390,dark,16,on,14,Your story. Taking shape.
+cloakresume,/,768,1024,dark,16,on,14,Your story. Taking shape.
+cloakresume,/,1280,720,light,16,on,14,Your story. Taking shape.
+cloakresume,/,1440,900,dark,16,on,14,Your story. Taking shape.
+cloakresume,/,390,844,forced,16,on,10,Your story. Taking shape.
+cloakresume,/privacy/,390,844,light,16,on,18,Privacy policy
+cloakresume,/privacy/,320,568,dark,32,on,18,Privacy policy
+cloakresume,/privacy/,844,390,dark,16,on,22,Privacy policy
+cloakresume,/privacy/,768,1024,dark,16,on,22,Privacy policy
+cloakresume,/privacy/,1280,720,light,16,on,22,Privacy policy
+cloakresume,/privacy/,1440,900,dark,16,on,22,Privacy policy
+cloakresume,/privacy/,390,844,forced,16,on,18,Privacy policy
+cloakresume,/404.html,390,844,light,16,on,12,Page not found.
+cloakresume,/404.html,320,568,dark,32,on,12,Page not found.
+cloakresume,/404.html,844,390,dark,16,on,12,Page not found.
+cloakresume,/404.html,768,1024,dark,16,on,12,Page not found.
+cloakresume,/404.html,1280,720,light,16,on,12,Page not found.
+cloakresume,/404.html,1440,900,dark,16,on,12,Page not found.
+cloakresume,/404.html,390,844,forced,16,on,12,Page not found.
+cloakresume,/privacy/,390,844,dark,16,off,18,Privacy policy
+cloakresume,/404.html,390,844,dark,16,off,12,Page not found.
+cloakroll,/,390,844,light,16,on,15,Your memories. In your hands.
+cloakroll,/,320,568,dark,32,on,15,Your memories. In your hands.
+cloakroll,/,844,390,dark,16,on,20,Your memories. In your hands.
+cloakroll,/,768,1024,dark,16,on,20,Your memories. In your hands.
+cloakroll,/,1280,720,light,16,on,20,Your memories. In your hands.
+cloakroll,/,1440,900,dark,16,on,20,Your memories. In your hands.
+cloakroll,/,390,844,forced,16,on,15,Your memories. In your hands.
+cloakroll,/privacy/,390,844,light,16,on,15,Privacy policy
+cloakroll,/privacy/,320,568,dark,32,on,15,Privacy policy
+cloakroll,/privacy/,844,390,dark,16,on,20,Privacy policy
+cloakroll,/privacy/,768,1024,dark,16,on,20,Privacy policy
+cloakroll,/privacy/,1280,720,light,16,on,20,Privacy policy
+cloakroll,/privacy/,1440,900,dark,16,on,20,Privacy policy
+cloakroll,/privacy/,390,844,forced,16,on,15,Privacy policy
+cloakroll,/404.html,390,844,light,16,on,9,This page isn’t here.
+cloakroll,/404.html,320,568,dark,32,on,9,This page isn’t here.
+cloakroll,/404.html,844,390,dark,16,on,14,This page isn’t here.
+cloakroll,/404.html,768,1024,dark,16,on,14,This page isn’t here.
+cloakroll,/404.html,1280,720,light,16,on,14,This page isn’t here.
+cloakroll,/404.html,1440,900,dark,16,on,14,This page isn’t here.
+cloakroll,/404.html,390,844,forced,16,on,9,This page isn’t here.
+cloakroll,/privacy/,390,844,dark,16,off,15,Privacy policy
+cloakroll,/404.html,390,844,dark,16,off,9,This page isn’t here.
+cloakimg,/,390,844,light,16,on,9,Your photos. Your way.
+cloakimg,/,320,568,dark,32,on,9,Your photos. Your way.
+cloakimg,/,844,390,dark,16,on,13,Your photos. Your way.
+cloakimg,/,768,1024,dark,16,on,13,Your photos. Your way.
+cloakimg,/,1280,720,light,16,on,13,Your photos. Your way.
+cloakimg,/,1440,900,dark,16,on,13,Your photos. Your way.
+cloakimg,/,390,844,forced,16,on,9,Your photos. Your way.
+cloakimg,/privacy/,390,844,light,16,on,17,Privacy policy
+cloakimg,/privacy/,320,568,dark,32,on,17,Privacy policy
+cloakimg,/privacy/,844,390,dark,16,on,19,Privacy policy
+cloakimg,/privacy/,768,1024,dark,16,on,19,Privacy policy
+cloakimg,/privacy/,1280,720,light,16,on,19,Privacy policy
+cloakimg,/privacy/,1440,900,dark,16,on,19,Privacy policy
+cloakimg,/privacy/,390,844,forced,16,on,17,Privacy policy
+cloakimg,/404.html,390,844,light,16,on,10,Page not found.
+cloakimg,/404.html,320,568,dark,32,on,10,Page not found.
+cloakimg,/404.html,844,390,dark,16,on,12,Page not found.
+cloakimg,/404.html,768,1024,dark,16,on,12,Page not found.
+cloakimg,/404.html,1280,720,light,16,on,12,Page not found.
+cloakimg,/404.html,1440,900,dark,16,on,12,Page not found.
+cloakimg,/404.html,390,844,forced,16,on,10,Page not found.
+cloakimg,/privacy/,390,844,dark,16,off,17,Privacy policy
+cloakimg,/404.html,390,844,dark,16,off,10,Page not found.
+cloaktools,/,390,844,light,16,on,17,Small tasks. Less friction.
+cloaktools,/,320,568,dark,32,on,17,Small tasks. Less friction.
+cloaktools,/,844,390,dark,16,on,22,Small tasks. Less friction.
+cloaktools,/,768,1024,dark,16,on,22,Small tasks. Less friction.
+cloaktools,/,1280,720,light,16,on,22,Small tasks. Less friction.
+cloaktools,/,1440,900,dark,16,on,22,Small tasks. Less friction.
+cloaktools,/,390,844,forced,16,on,17,Small tasks. Less friction.
+cloaktools,/privacy/,390,844,light,16,on,13,Privacy policy
+cloaktools,/privacy/,320,568,dark,32,on,13,Privacy policy
+cloaktools,/privacy/,844,390,dark,16,on,18,Privacy policy
+cloaktools,/privacy/,768,1024,dark,16,on,18,Privacy policy
+cloaktools,/privacy/,1280,720,light,16,on,18,Privacy policy
+cloaktools,/privacy/,1440,900,dark,16,on,18,Privacy policy
+cloaktools,/privacy/,390,844,forced,16,on,13,Privacy policy
+cloaktools,/404.html,390,844,light,16,on,9,This page isn’t here.
+cloaktools,/404.html,320,568,dark,32,on,9,This page isn’t here.
+cloaktools,/404.html,844,390,dark,16,on,14,This page isn’t here.
+cloaktools,/404.html,768,1024,dark,16,on,14,This page isn’t here.
+cloaktools,/404.html,1280,720,light,16,on,14,This page isn’t here.
+cloaktools,/404.html,1440,900,dark,16,on,14,This page isn’t here.
+cloaktools,/404.html,390,844,forced,16,on,9,This page isn’t here.
+cloaktools,/privacy/,390,844,dark,16,off,31,Privacy policy
+cloaktools,/404.html,390,844,dark,16,off,9,This page isn’t here.

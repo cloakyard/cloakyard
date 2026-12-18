@@ -3,6 +3,7 @@
     "scripts/**/*.mjs",
     "design/air/*.mjs",
     "design/air/*.tsx",
+    "design/air/dismiss.ts",
     "design/air/pwa-updates.ts",
     "design/air/visible-viewport.ts",
     "src/privacy-document.tsx",

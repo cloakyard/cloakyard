@@ -180,10 +180,15 @@ export function mountPaperTransit(root: HTMLElement): () => void {
       ...Array.from(heading?.children ?? [], (child) => child.getBoundingClientRect().right),
     );
     const directory = root.querySelector<HTMLElement>("#tools");
+    // Anchor navigation stops below both the sticky header and the section
+    // margin. Short windows use normal flow and report "auto" for padding.
+    const headerInset =
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const directoryTop = directory
       ? directory.getBoundingClientRect().top +
         scroll -
-        parseFloat(getComputedStyle(directory).scrollMarginTop)
+        parseFloat(getComputedStyle(directory).scrollMarginTop) -
+        headerInset
       : slotBoxes[0].y;
     const height = window.innerHeight;
     const settle = Math.min(56, height * 0.075);

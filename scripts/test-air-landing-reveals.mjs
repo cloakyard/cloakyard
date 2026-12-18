@@ -48,7 +48,9 @@ const product = process.env.AIR_PRODUCT || "cloakyard";
 const landing = pages[product];
 assert.ok(landing, "Unknown AIR_PRODUCT: " + product);
 const engine = process.env.AIR_BROWSER || "chromium";
-const browser = await playwright[engine].launch();
+const browser = await playwright[engine].launch(
+  engine === "chromium" ? { executablePath: process.env.CHROME_PATH } : {},
+);
 async function measureReadingLine(page, input) {
   await page.goto(base);
   await page.waitForSelector('[data-air-reveal="pending"]', { state: "attached" });

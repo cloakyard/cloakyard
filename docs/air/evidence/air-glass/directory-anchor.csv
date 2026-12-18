@@ -1,0 +1,15 @@
+width,height,theme,padding,top,docked,inView
+320,568,light,72px,96.375,True,True
+390,844,light,72px,95.53125,True,True
+430,932,light,72px,95.53125,True,True
+768,1024,light,88px,112.265625,True,True
+844,390,light,auto,24.15625,True,True
+1280,720,light,88px,112.390625,True,True
+1440,900,light,88px,112.1875,True,True
+320,568,dark,72px,96.375,True,True
+390,844,dark,72px,95.53125,True,True
+430,932,dark,72px,95.53125,True,True
+768,1024,dark,88px,112.265625,True,True
+844,390,dark,auto,24.15625,True,True
+1280,720,dark,88px,112.390625,True,True
+1440,900,dark,88px,112.1875,True,True

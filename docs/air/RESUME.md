@@ -21,8 +21,10 @@ Use the [header checks](../../scripts/test-air-mobile-headers.mjs) with local
 production builds. Repeat touch and safe-area checks on physical devices.
 
 Start with the [web review and remaining checks](validation.md#web-review-and-remaining-checks).
-All 401 web sources have review records. Review the 334 pending
-entries against the linked feature evidence and physical-device results.
+All 401 web sources have review records. The [decision log](evidence/air-glass/validation-review-1.15.3.csv)
+records 64 closures from the original 334. For the 270 open records, group
+the [live register](evidence/air-glass/validation-register.csv) by product and
+remaining check. Verify the result on the relevant device before accepting it.
 The [zoom check](../../scripts/test-air-web-zoom.mjs) exercises the three
 editors and public menus in a 1280 × 960 Chromium window. Keep the
 label above the focused field in the shortest layout.

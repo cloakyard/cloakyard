@@ -54,14 +54,36 @@ const rows = [
     "recorded_viewports",
     "evidence_files_or_directories",
     "inventory",
+    "checked_scope",
+    "remaining_check",
   ],
 ];
 for (const product of Object.keys(views.products)) {
   const root = join(family, product);
   const inventory = "docs/air/surfaces.json";
   const { surfaces } = JSON.parse(readFileSync(join(root, inventory), "utf8"));
+  const reports = new Map();
   for (const entry of surfaces) {
-    if (entry.validated || entry.path.startsWith("apps/macos/")) continue;
+    if (entry.path.startsWith("apps/macos/")) continue;
+    const reference = entry.evidence?.findLast((label) =>
+      /^docs\/air\/evidence\/validation-[0-9.]+\.json#/.test(label),
+    );
+    if (entry.validated && !reference) continue;
+    let scope = "",
+      remaining = "";
+    if (reference) {
+      const [report, section] = reference.split("#");
+      if (!reports.has(report))
+        reports.set(report, JSON.parse(readFileSync(join(root, report), "utf8")));
+      const data = reports.get(report);
+      assert.equal(data.product, product, report);
+      const group = data.groups[section];
+      assert(group?.checked?.trim(), product + " " + entry.path + " missing review scope");
+      scope = group.checked;
+      remaining = group.remaining ?? "";
+      if (!entry.validated)
+        assert(remaining.trim(), product + " " + entry.path + " needs a remaining check");
+    }
     const refs = entry.evidence.map((label) => {
       const name = label.split(" — ")[0].split("#")[0];
       const file = [root, join(root, "docs/air")]
@@ -73,6 +95,7 @@ for (const product of Object.keys(views.products)) {
     assert(refs.length, product + " " + entry.path + " has no recorded evidence");
     assert(entry.states?.length, product + " " + entry.path + " has no recorded states");
     assert(entry.viewports?.length, product + " " + entry.path + " has no recorded viewports");
+    if (entry.validated) continue;
     rows.push([
       product,
       entry.path,
@@ -81,6 +104,8 @@ for (const product of Object.keys(views.products)) {
       entry.viewports.join(" | "),
       [...new Set(refs)].join(" | "),
       inventory,
+      scope,
+      remaining,
     ]);
   }
 }

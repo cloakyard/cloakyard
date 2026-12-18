@@ -1,0 +1,50 @@
+{
+  "product": "cloakyard",
+  "version": "1.15.3",
+  "testedRevision": "669f7e9",
+  "date": "2026-12-18",
+  "environment": "Production build in Chromium on Linux. Touch is emulated. Physical device, OS keyboard, spoken assistive technology and native release checks require separate evidence.",
+  "coverage": "Read each result with the earlier state and viewport evidence on that source in surfaces.json. A group describes the tested part of a workflow. A remaining check keeps the source open.",
+  "checks": [
+    "Cloakyard scripts/test-air-public-journeys.mjs against the seven built sites. Checked home, privacy and 404 at 390×844 light and forced colours, 320×568 dark with double text, 844×390 dark, 768×1024 dark, 1280×720 light and 1440×900 dark. Repeated privacy and 404 without scripts at 390×844 and checked the fallback on home.",
+    "Cloakyard scripts/test-air-landing-reveals.mjs in Chromium. Tested 22 sizes in each appearance, anchor jumps, focus, reduced motion and privacy.",
+    "The tested revision is the starting point plus the paper-transit correction included in this review. Run scripts/test-air-public-journeys.mjs with AIR_PRODUCTS=cloakyard to check fragment landing in both appearances at seven sizes. The first logo must reach its button with sticky navigation or normal flow."
+  ],
+  "groups": {
+    "reading": {
+      "checked": "Opened the policy directly, followed its contents link and checked the target with scripting on and off, including the earlier enlarged-text and history evidence."
+    },
+    "directory": {
+      "checked": "Verified the opening links to Tools and Principles, six named tool links, the experiment destination and responsive group headings. Individual interactive demos have separate records."
+    },
+    "entry": {
+      "checked": "Loaded the application entry in Chromium, verified the production root and checked the readable fallback without scripts."
+    },
+    "links": {
+      "checked": "Checked the named home mark and visible navigation links on home, policy and recovery, including the earlier keyboard and enlarged-text matrix."
+    },
+    "navigation": {
+      "checked": "Verified the home, policy and recovery shells, menu traversal, Escape and focus return, simulated taps, visible link names, heading bounds, fragment targets and the route back home.",
+      "remaining": "On a phone and tablet, follow the compact menu with VoiceOver or TalkBack. Check the announced state, target, dismissal and focus after rotating."
+    },
+    "examples": {
+      "checked": "The demo groups and their links rendered across both themes and the narrow text matrix. Existing evidence covers keyboard and reduced-motion paths.",
+      "remaining": "Use touch and a screen reader to open each example, operate its controls, dismiss and return to the same item."
+    },
+    "paper": {
+      "checked": "Corrected the first logo landing at #tools by including root scroll padding. Checked native jumps at seven sizes in both themes and the reduced-motion presentation.",
+      "remaining": "Drag, reverse and release the paper mobile on hardware. Check interruption, motion reduction and frame pacing during scroll."
+    },
+    "assembly": {
+      "checked": "Checked both themes, text growth, the reading line on scroll, anchor navigation, reduced motion and fallback visibility.",
+      "remaining": "Replay the closing illustration by touch and with a screen reader. Confirm the announced action and final frame."
+    },
+    "artworkStyle": {
+      "checked": "Checked the closing illustration layout in both appearances with the existing constrained and static artwork evidence. Replay interaction is tracked separately."
+    },
+    "shell": {
+      "checked": "Verified the home, policy and recovery shells, menu traversal, Escape and focus return, simulated taps, visible link names, heading bounds, fragment targets and the route back home.",
+      "remaining": "Verify physical focus rings, menu layering at the cutout and reduced transparency in Safari with enlarged text."
+    }
+  }
+}

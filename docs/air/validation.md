@@ -79,12 +79,14 @@ spoken labels for [device checks](#physical-device-checks).
 
 ## Validation register
 
-The [open web entries](evidence/air-glass/validation-register.csv) link
-334 sources to their recorded states, viewports, local evidence and owning
-inventory. Paths are relative to the product repository. Nine records
-were missing a state or viewport. They now identify the exercised layouts.
-The register groups related work so a reviewer can check one workflow
-across its sources. A source can participate in several workflows.
+**64 of the 334 open web entries closed in this review.** The
+[decision log](evidence/air-glass/validation-review-1.15.3.csv) preserves the
+tested revision, checked scope and decision for each of the original 334.
+The [live register](evidence/air-glass/validation-register.csv) lists the
+270 remaining entries in 56 product workflows. Filter by product and
+`remaining_check` to run one workflow across the files it covers.
+The source paths and evidence paths start at each product root.
+A fragment in a validation JSON reference names a key under `groups`.
 
 | Suggested review                            | What to verify before accepting the relevant entries                                                                                          |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -98,8 +100,8 @@ Run `node scripts/air-validation-register.mjs --family /path/to/checkouts`
 with all seven review branches present. The check resolves evidence paths,
 requires recorded states and viewports and detects a stale register. Review
 the actual results in each product before changing its `validated` flag.
-Use `--write` to refresh the CSV after an inventory change. The
-[acceptance counts](#web-review-and-remaining-checks) remain unchanged.
+Use `--write` to refresh the live CSV after an inventory change. Keep the
+dated decision log unchanged. A test result never changes an inventory flag.
 
 ## Mobile headers
 
@@ -148,23 +150,106 @@ separate acceptance checks.
 
 18 December 2026 · [Zoom measurements](evidence/air-glass/web-zoom.csv) · [Editor screenshots](evidence/air-glass/web-zoom.webp) · [Physical device checks](#physical-device-checks)
 
-**All 401 web inventory entries have a source review and implementation
-or preservation record.** This pass resolved 27 missing reviews in
-CloakPDF, CloakRésumé, CloakDrop and CloakRoll. The 334 open validation
-records are a checklist for matching evidence to each applicable state.
-Several files can contribute to one workflow. These counts do not measure
-defects or user journeys. No validation flag was promoted by a source audit.
+All 401 web sources have a source review. **131 have completed their
+applicable validation.** These are file counts. Multiple files can share a
+single workflow. Open entries include checks that need devices, assistive
+technology or output inspection. An open entry alone does not indicate a defect.
 
-| Web product | Sources reviewed | Validation recorded | Pending validation |
-| ----------- | ---------------: | ------------------: | -----------------: |
-| Cloakyard   |               23 |                   3 |                 20 |
-| CloakIMG    |              106 |                   1 |                105 |
-| CloakPDF    |              111 |                   9 |                102 |
-| CloakRésumé |              103 |                  17 |                 86 |
-| CloakDrop   |               21 |                   8 |                 13 |
-| CloakRoll   |               15 |                   7 |                  8 |
-| CloakTools  |               22 |                  22 |                  0 |
-| **Total**   |          **401** |              **67** |            **334** |
+| Web product | Web sources | Open before | Closed this pass | Validated | Still open |
+| ----------- | ----------: | ----------: | ---------------: | --------: | ---------: |
+| Cloakyard   |          23 |          20 |                9 |        12 |         11 |
+| CloakIMG    |         106 |         105 |                4 |         5 |        101 |
+| CloakPDF    |         111 |         102 |                6 |        15 |         96 |
+| CloakRésumé |         103 |          86 |               30 |        47 |         56 |
+| CloakDrop   |          21 |          13 |                9 |        17 |          4 |
+| CloakRoll   |          15 |           8 |                6 |        13 |          2 |
+| CloakTools  |          22 |           0 |                0 |        22 |          0 |
+| **Total**   |     **401** |     **334** |           **64** |   **131** |    **270** |
+
+### Validation decisions for 1.15.3
+
+[Decision log](evidence/air-glass/validation-review-1.15.3.csv) · [Remaining checks](evidence/air-glass/validation-register.csv) · [Public measurements](evidence/air-glass/validation-public.csv) · [Screenshots](evidence/air-glass/validation-public.webp)
+
+The review combined new Chromium runs on Linux with the earlier state and
+viewport evidence listed in each product. The checked scope belongs to
+the named source only. For example, the PDF font record covers embedding
+and the résumé template records cover output. Their editing controls,
+the system file dialog and spoken feedback have separate checks.
+The 67 previously accepted records kept their status.
+
+- **Public pages.** All seven sites passed 161 checks of home, policy and
+  recovery layouts plus seven home fallbacks without scripts. Verified
+  text enlargement, forced colours, landscape, keyboard menu traversal,
+  Escape and focus return, simulated taps, policy fragments and the 404
+  return link. The scroll suite exercised 44 layouts per site. Reviewed the
+  screenshots at phone, tablet, laptop and desktop sizes. Drop and Roll
+  also loaded the correct mark in each theme. Drop's sample checksum
+  disclosure exposed matching hashes and its illustration matched both.
+  The phone artwork run covered 14 moving layouts, 30 fallback cases
+  and six animation lifecycle journeys.
+- **Cloakyard.** Jumping to Web apps left the first logo above its
+  button at widths of 320, 390, 430 and 768px. The animation now includes
+  the root scroll padding reserved for sticky navigation as well as the
+  section margin. The first logo reached its button in both appearances
+  at seven widths, including the short window without a sticky header.
+  [Review the measurements](evidence/air-glass/directory-anchor.csv) or
+  [compare the 390px views](evidence/air-glass/directory-anchor.webp)
+  with the original on the left and the correction on the right.
+  The directory link suite passed 340 layout and 122 keyboard checks.
+- **CloakPDF.** Six standalone tools passed, including real merge, image
+  conversion, extraction, comparison, password and independently verified
+  digital signature output. The mobile editor applied six tool changes
+  and exported Markdown. The font picker showed 14 families and an exported
+  PDF contained a Roboto subset. The command palette passed 192 cases.
+  The navigation suite verified 176 layouts and 176 tool selections,
+  including the “capture chart” shortcut to Copy a figure. See
+  `docs/air/evidence/registry-routes-1.15.3.csv` in CloakPDF. A waiting
+  service worker exercised 44 deferred-update layouts and two-tab recovery.
+- **CloakIMG.** The 26 tools produced 244 panel observations in light and
+  dark. The batch run covered 88 states and 22 real ZIPs. Each archive
+  contained two distinct JPEGs with the expected names, dimensions and
+  CRCs. Six PNG downloads preserved alpha. Unedited RGB matched an
+  independent Display P3 round trip and exposure changed the edited pixels.
+  Disposable workers exercised 132 notice layouts. See
+  `docs/air/evidence/download-checks-1.15.3.csv` in CloakIMG.
+- **CloakRésumé.** All 52 representative edits across 13 sections survived
+  reload in four layouts. The original bullets, template and paper size
+  remained intact. All 17 templates produced standard and compressed PDFs
+  on both A4 and Letter. Each of the 34 pairs passed page count, dimensions,
+  multilingual text, live links and size checks. The earlier print matrix
+  covers pagination, grouping and editor isolation. The update and
+  recovery suite passed 384 layouts. For busy-state measurements only,
+  the test holds the activation timeout callback until the layout sweep
+  finishes, then requires the retry action. The app still uses 15 seconds.
+  The separate entry and recovery suite passed 335 layouts and 14 journeys. See
+  `docs/air/evidence/section-edits-1.15.3.csv` and
+  `docs/air/evidence/application-exports-1.15.3.csv` in CloakRésumé.
+
+All 491 PDF unit cases passed. Of 510 image cases, four timed out
+under concurrent load. Rerunning the four affected files with one worker
+passed all 87 cases in those files. The résumé checks covered 170 unit
+cases and 53 selected browser cases. Two of the browser cases, rapid
+typing and jumping to a writing suggestion, passed in isolation after
+timing out under load. These reruns kept the original deadlines.
+
+For local reproduction set `AIR_FAMILY_URLS` to seven comma-separated
+production preview origins in Yard, PDF, Drop, Résumé, Roll, IMG and Tools
+order. Set `AIR_EVIDENCE_DIR` to a fresh directory. Use `CHROME_PATH`
+for a system Chromium and `PLAYWRIGHT_MODULE` for an external Playwright
+module. Run `node scripts/test-air-public-journeys.mjs`. For scroll checks,
+run `node scripts/test-air-landing-reveals.mjs` per product with
+`AIR_PRODUCT`, `SITE_URL` and separate output directories. For the artwork
+run use `AIR_SMOKE=1 AIR_BROWSER=chromium node scripts/test-air-artwork-browsers.mjs`.
+Run `scripts/test-air-links.mjs` on Cloakyard with `AIR_ROUTES=/,/privacy/,/404.html`.
+Product runs
+and limitations are recorded in `docs/air/evidence/validation-1.15.3.json`
+in each repository with reviewed entries.
+
+Keep physical touch, installed keyboard and IME behaviour, VoiceOver,
+TalkBack, printed barcode scans and device performance open until measured.
+The browser used synthetic files and emulated mobile input. No new AI
+model downloads, hardware approval, native release or deployment are
+included in these totals.
 
 Run `node scripts/check-air-glass.mjs --family /path/to/checkouts` to
 compare the inventories with the [view registry](evidence/air-glass/views.json).

@@ -41,7 +41,8 @@
         "docs/air/landing-reveals-2026-11-23.md",
         "docs/air/product-landing-reveals-2026-11-24.md",
         "docs/air/paper-mobile-2026-12-03.md",
-        "docs/air/evidence/2026-12-13-controls.md"
+        "docs/air/evidence/2026-12-13-controls.md",
+        "docs/air/evidence/validation-1.15.3.json#navigation"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed. Air 1.5.0 family phone/presence software audit passed; physical/assistive acceptance remains separate. 2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     },
@@ -50,7 +51,7 @@
       "kind": "app-surface",
       "sourceReviewed": true,
       "airImplemented": true,
-      "validated": false,
+      "validated": true,
       "states": [
         "light",
         "dark",
@@ -79,7 +80,8 @@
         "docs/air/validation.md",
         "docs/air/evidence/family-comparison-2026-10-25/",
         "evidence/storyline-family-2026-10-26/chrome.json.gz",
-        "docs/air/landing-glass-audit-2026-12-03.md"
+        "docs/air/landing-glass-audit-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#links"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed. 2026-10-25: Public family comparison: canonical type, gutter boundaries, focus, inline credits, 44px brand target and in-flow compact menu corrected. Chrome/Firefox 160 local layouts plus Safari spot review pass. Existing physical/assistive gates remain open. 2026-10-26: Air 1.2.0 public-shell/Storyline software audit passes; see current validation. Physical/assistive gates stay separate."
     },
@@ -88,7 +90,7 @@
       "kind": "app-surface",
       "sourceReviewed": true,
       "airImplemented": true,
-      "validated": false,
+      "validated": true,
       "states": [
         "light",
         "dark",
@@ -119,7 +121,8 @@
         "docs/air/hyperlinks-2026-10-19.md",
         "docs/air/landing-reveals-2026-11-23.md",
         "docs/air/product-landing-reveals-2026-11-24.md",
-        "docs/air/directory-app-marks-2026-12-03.md"
+        "docs/air/directory-app-marks-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#directory"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed."
     },
@@ -128,7 +131,7 @@
       "kind": "app-surface",
       "sourceReviewed": true,
       "airImplemented": true,
-      "validated": false,
+      "validated": true,
       "states": [
         "light",
         "dark",
@@ -164,7 +167,8 @@
         "evidence/privacy-2026-10-29/policies.json.gz",
         "docs/air/family-2026-10-29.md",
         "docs/air/family-landscape-2026-10-30.md",
-        "docs/air/family-motion-2026-11-03.md"
+        "docs/air/family-motion-2026-11-03.md",
+        "docs/air/evidence/validation-1.15.3.json#links"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed. 2026-10-25: Public family comparison: canonical type, gutter boundaries, focus, inline credits, 44px brand target and in-flow compact menu corrected. Chrome/Firefox 160 local layouts plus Safari spot review pass. Existing physical/assistive gates remain open. 2026-10-26: Air 1.2.0 public-shell/Storyline software audit passes; see current validation. Physical/assistive gates stay separate. Public header/footer content, spacing, rendering and navigation verified in Air 1.2.2; this evidence does not close unrelated product/device gates. Air 1.2.3 compares footer heights/content directly across products and uses the pinned PWA notice; current software checks pass. Separate product/device gates remain open. Air 1.2.5 public privacy/navigation software audit passes; policy meaning/dates and editor work preserved. Full product/device gates remain separate. Air 1.2.6 support link and footer software conformance pass across home/privacy/recovery; full product/device acceptance remains separate. Air 1.5.0 family phone/presence software audit passed; physical/assistive acceptance remains separate."
     },
@@ -178,7 +182,8 @@
       "viewports": ["phone", "landscape phone", "tablet", "laptop", "desktop"],
       "evidence": [
         "docs/air/landing-glass-audit-2026-12-03.md",
-        "docs/air/directory-app-marks-2026-12-03.md"
+        "docs/air/directory-app-marks-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#assembly"
       ],
       "notes": "Decorative landing artwork. Browser coverage and physical-device acceptance are recorded in the linked audit."
     },
@@ -225,7 +230,8 @@
         "docs/air/evidence/2026-12-13-refinement.md",
         "docs/air/evidence/2026-12-13-cleanup.md",
         "docs/air/evidence/2026-12-13-controls.md",
-        "docs/air/evidence/mobile-headers-1.15.2.md"
+        "docs/air/evidence/mobile-headers-1.15.2.md",
+        "docs/air/evidence/validation-1.15.3.json#navigation"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed. 2026-10-25: Public family comparison: canonical type, gutter boundaries, focus, inline credits, 44px brand target and in-flow compact menu corrected. Chrome/Firefox 160 local layouts plus Safari spot review pass. Existing physical/assistive gates remain open. 2026-10-26: Air 1.2.0 public-shell/Storyline software audit passes; see current validation. Physical/assistive gates stay separate. Public header/footer content, spacing, rendering and navigation verified in Air 1.2.2; this evidence does not close unrelated product/device gates. Air 1.2.5 public privacy/navigation software audit passes; policy meaning/dates and editor work preserved. Full product/device gates remain separate. Air 1.5.0 family phone/presence software audit passed; physical/assistive acceptance remains separate."
     },
@@ -234,7 +240,7 @@
       "kind": "app-surface",
       "sourceReviewed": true,
       "airImplemented": true,
-      "validated": false,
+      "validated": true,
       "states": [
         "light",
         "dark",
@@ -267,7 +273,8 @@
         "docs/air/growing-mark-2026-11-09.md",
         "docs/air/paper-mobile-2026-12-03.md",
         "docs/air/evidence/2026-12-12-motion.md",
-        "docs/air/evidence/2026-12-13-ui.md"
+        "docs/air/evidence/2026-12-13-ui.md",
+        "docs/air/evidence/validation-1.15.3.json#directory"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed. 2026-10-25: Public family comparison: canonical type, gutter boundaries, focus, inline credits, 44px brand target and in-flow compact menu corrected. Chrome/Firefox 160 local layouts plus Safari spot review pass. Existing physical/assistive gates remain open. Air 1.2.6 support link and footer software conformance pass across home/privacy/recovery; full product/device acceptance remains separate. 2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     },
@@ -324,7 +331,8 @@
         "docs/air/product-landing-reveals-2026-11-24.md",
         "docs/air/paper-mobile-2026-12-03.md",
         "docs/air/landing-glass-audit-2026-12-03.md",
-        "docs/air/directory-app-marks-2026-12-03.md"
+        "docs/air/directory-app-marks-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#examples"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed. 2026-10-25: Public family comparison: canonical type, gutter boundaries, focus, inline credits, 44px brand target and in-flow compact menu corrected. Chrome/Firefox 160 local layouts plus Safari spot review pass. Existing physical/assistive gates remain open. 2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     },
@@ -333,12 +341,13 @@
       "kind": "app-surface",
       "sourceReviewed": true,
       "airImplemented": true,
-      "validated": false,
+      "validated": true,
       "states": ["light", "dark", "normal text", "200% text", "keyboard navigation"],
       "viewports": ["320x568", "390x844", "768x1024", "1280x720", "1440x900"],
       "evidence": [
         "evidence/privacy-2026-10-29/policies.json.gz",
-        "docs/air/evidence/typography-1.15.3.md"
+        "docs/air/evidence/typography-1.15.3.md",
+        "docs/air/evidence/validation-1.15.3.json#reading"
       ],
       "notes": " Air 1.2.5 public privacy/navigation software audit passes; policy meaning/dates and editor work preserved. Full product/device gates remain separate."
     },
@@ -397,7 +406,8 @@
         "docs/air/product-landing-reveals-2026-11-24.md",
         "docs/air/paper-mobile-2026-12-03.md",
         "docs/air/landing-glass-audit-2026-12-03.md",
-        "docs/air/directory-app-marks-2026-12-03.md"
+        "docs/air/directory-app-marks-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#examples"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed. Real product marks verified at 36px in 22 size/theme cases. Air 1.2.6 support link and footer software conformance pass across home/privacy/recovery; full product/device acceptance remains separate. 2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     },
@@ -406,7 +416,7 @@
       "kind": "app-surface",
       "sourceReviewed": true,
       "airImplemented": true,
-      "validated": false,
+      "validated": true,
       "states": [
         "light",
         "dark",
@@ -434,7 +444,8 @@
         "docs/air/evidence/home-2026-10-13.json",
         "docs/air/validation.md",
         "docs/air/cloaktools-integration-2026-11-17.md",
-        "docs/air/paper-mobile-2026-12-03.md"
+        "docs/air/paper-mobile-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#directory"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed. 2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     },
@@ -450,7 +461,8 @@
         "docs/air/evidence/element-audit-2026-12-04/results.json",
         "docs/air/paper-mobile-2026-12-03.md",
         "docs/air/landing-glass-audit-2026-12-03.md",
-        "docs/air/directory-app-marks-2026-12-03.md"
+        "docs/air/directory-app-marks-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#paper"
       ],
       "notes": "2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     },
@@ -464,7 +476,8 @@
       "viewports": ["phone", "landscape phone", "tablet", "laptop", "desktop"],
       "evidence": [
         "docs/air/paper-mobile-2026-12-03.md",
-        "docs/air/landing-glass-audit-2026-12-03.md"
+        "docs/air/landing-glass-audit-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#paper"
       ],
       "notes": "2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     },
@@ -478,7 +491,8 @@
       "viewports": ["phone", "landscape phone", "tablet", "laptop", "desktop"],
       "evidence": [
         "docs/air/paper-mobile-2026-12-03.md",
-        "docs/air/landing-glass-audit-2026-12-03.md"
+        "docs/air/landing-glass-audit-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#paper"
       ],
       "notes": "2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     },
@@ -536,7 +550,8 @@
         "docs/air/landing-glass-audit-2026-12-03.md",
         "docs/air/evidence/2026-12-12-motion.md",
         "docs/air/evidence/2026-12-13-ui.md",
-        "docs/air/evidence/mobile-headers-1.15.2.md"
+        "docs/air/evidence/mobile-headers-1.15.2.md",
+        "docs/air/evidence/validation-1.15.3.json#shell"
       ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed. Real product marks verified at 36px in 22 size/theme cases. Actual shader activated; shared lifecycle and 22 production layout/theme cases pass. Physical power/thermal acceptance pending. 2026-10-19: app logo colour in both GPU and static artwork; 12 theme/viewport cases and both GPU themes pass. Physical GPU/battery acceptance remains open. 2026-10-25: Public family comparison: canonical type, gutter boundaries, focus, inline credits, 44px brand target and in-flow compact menu corrected. Chrome/Firefox 160 local layouts plus Safari spot review pass. Existing physical/assistive gates remain open. 2026-10-26: Air 1.2.0 public-shell/Storyline software audit passes; see current validation. Physical/assistive gates stay separate. Public header/footer content, spacing, rendering and navigation verified in Air 1.2.2; this evidence does not close unrelated product/device gates. Air 1.2.3 compares footer heights/content directly across products and uses the pinned PWA notice; current software checks pass. Separate product/device gates remain open. Air 1.2.6 support link and footer software conformance pass across home/privacy/recovery; full product/device acceptance remains separate. 2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     },
@@ -545,7 +560,7 @@
       "kind": "app-surface",
       "sourceReviewed": true,
       "airImplemented": true,
-      "validated": false,
+      "validated": true,
       "states": [
         "light",
         "dark",
@@ -569,7 +584,11 @@
         "1440x900",
         "1920x1080"
       ],
-      "evidence": ["docs/air/evidence/home-2026-10-13.json", "docs/air/validation.md"],
+      "evidence": [
+        "docs/air/evidence/home-2026-10-13.json",
+        "docs/air/validation.md",
+        "docs/air/evidence/validation-1.15.3.json#entry"
+      ],
       "notes": "AIR-04 implemented. Chromium matrix and Safari/Firefox spot checks pass. Physical touch and screen-reader interaction are still open; final acceptance is not claimed."
     },
     {
@@ -577,7 +596,7 @@
       "kind": "app-surface",
       "sourceReviewed": true,
       "airImplemented": true,
-      "validated": false,
+      "validated": true,
       "states": [
         "direct visit",
         "script disabled",
@@ -587,7 +606,10 @@
         "light and dark"
       ],
       "viewports": ["phone", "tablet", "laptop", "desktop"],
-      "evidence": ["evidence/public-policy-2026-12-04.json"],
+      "evidence": [
+        "evidence/public-policy-2026-12-04.json",
+        "docs/air/evidence/validation-1.15.3.json#reading"
+      ],
       "notes": "Public policy and shared shell verified in local browser builds. Physical-device and screen-reader checks remain open."
     },
     {
@@ -637,7 +659,8 @@
         "docs/air/evidence/2026-12-13-cleanup.md",
         "docs/air/evidence/2026-12-13-controls.md",
         "docs/air/evidence/mobile-headers-1.15.2.md",
-        "docs/air/evidence/typography-1.15.3.md"
+        "docs/air/evidence/typography-1.15.3.md",
+        "docs/air/evidence/validation-1.15.3.json#shell"
       ],
       "notes": "Air 1.3.3 source and rendered automated states reviewed; see dated action audit. Physical device, OS IME and spoken assistive acceptance remain separate and open. Air 1.5.0 family phone/presence software audit passed; physical/assistive acceptance remains separate."
     },
@@ -646,12 +669,13 @@
       "kind": "app-surface",
       "sourceReviewed": true,
       "airImplemented": true,
-      "validated": false,
+      "validated": true,
       "states": ["light", "dark", "reduced-motion", "constrained"],
       "viewports": ["phone", "landscape phone", "tablet", "laptop", "desktop"],
       "evidence": [
         "docs/air/landing-glass-audit-2026-12-03.md",
-        "docs/air/directory-app-marks-2026-12-03.md"
+        "docs/air/directory-app-marks-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#artworkStyle"
       ],
       "notes": "Decorative landing artwork. Browser coverage and physical-device acceptance are recorded in the linked audit."
     },
@@ -677,7 +701,8 @@
       "evidence": [
         "docs/air/paper-mobile-2026-12-03.md",
         "docs/air/landing-glass-audit-2026-12-03.md",
-        "docs/air/directory-app-marks-2026-12-03.md"
+        "docs/air/directory-app-marks-2026-12-03.md",
+        "docs/air/evidence/validation-1.15.3.json#examples"
       ],
       "notes": "2026-12-03: Paper mobile landing review and browser evidence. Physical device and screen reader acceptance remain open."
     }

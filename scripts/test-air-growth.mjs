@@ -934,10 +934,13 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
         // the actual landing before asking the driver to scroll a button into view.
         await page.waitForFunction(() => {
           const target = document.getElementById("tools");
+          const padding =
+            parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
           return (
             target === document.activeElement &&
             Math.abs(
               target.getBoundingClientRect().top -
+                padding -
                 parseFloat(getComputedStyle(target).scrollMarginTop),
             ) < 1
           );
@@ -1096,7 +1099,9 @@ export async function verifyPaperMobile(browser, url, out, matrix = sizes) {
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const driver = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
   const engine = process.env.AIR_BROWSER || "chromium";
-  const browser = await driver[engine].launch();
+  const browser = await driver[engine].launch(
+    engine === "chromium" ? { executablePath: process.env.CHROME_PATH } : {},
+  );
   try {
     const result = await verifyPaperMobile(
       browser,
