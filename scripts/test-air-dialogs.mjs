@@ -2,6 +2,7 @@
  * Supply PLAYWRIGHT_MODULE, AIR_DIALOG_URLS (PDF,IMG,Resume) and optionally AIR_PDF_FIXTURE.
  * AIR_BROWSER=chromium AIR_INSETS=1 also checks simulated display cutouts. */
 import assert from "node:assert/strict";
+import { controlScale } from "../docs/air/evidence/air-glass/layout.mjs";
 import { phoneInsets } from "./air-phone-insets.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -12,6 +13,9 @@ const urls = (
 ).split(",");
 const out = process.env.AIR_EVIDENCE_DIR || "/tmp/air-dialogs";
 await mkdir(out, { recursive: true });
+// Allow geometry-only runs on machines where encoding every large viewport
+// competes with keyboard, native scrollbar and focus tests.
+const screenshots = process.env.AIR_SCREENSHOTS !== "0";
 const sizes = [
   [320, 568],
   [375, 812],
@@ -99,7 +103,31 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
                 close = d.querySelector(".air-dismiss").getBoundingClientRect(),
                 s = d.querySelector(selector),
                 r = s?.getBoundingClientRect();
+              const title = d.querySelector(
+                ".pdf-dialog__title,.cloak-dialog__title,.resume-dialog-heading h2",
+              );
+              const style = getComputedStyle(title);
+              const line = parseFloat(style.lineHeight);
+              // A target can fit even when its command is broken in the middle.
+              const split = [];
+              const range = document.createRange();
+              for (const el of d.querySelectorAll(
+                ".cloak-dialog__footer button,.img-segments .air-segment,.privacy-audit-action",
+              )) {
+                const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                for (let word = walker.nextNode(); word; word = walker.nextNode()) {
+                  for (const found of word.data.matchAll(/\S+/g)) {
+                    range.setStart(word, found.index);
+                    range.setEnd(word, found.index + found[0].length);
+                    if (range.getClientRects().length > 1) split.push(found[0]);
+                  }
+                }
+              }
               return {
+                titleSize: parseFloat(style.fontSize),
+                titleOffset:
+                  title.getBoundingClientRect().top + line / 2 - close.top - close.height / 2,
+                split,
                 box: { x: q.x, y: q.y, width: q.width, height: q.height },
                 close: {
                   width: close.width,
@@ -121,7 +149,17 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
               };
             }, scrollSelector);
             const key = `${engine}-${app}-${width}-${theme}-${font}`;
-            await p.screenshot({ path: `${out}/${key}.png` });
+            if (screenshots) await p.screenshot({ path: `${out}/${key}.png` });
+            assert.equal(
+              initial.titleSize,
+              (controlScale(width, height, false).title * font) / 16,
+              key + " title size",
+            );
+            assert(
+              Math.abs(initial.titleOffset) <= 1,
+              key + " title alignment " + initial.titleOffset,
+            );
+            assert.deepEqual(initial.split, [], key + " split control labels");
             assert(
               !initial.overflow &&
                 initial.box.y >= -1 &&
@@ -192,7 +230,7 @@ for (const engine of process.env.AIR_BROWSER ? [process.env.AIR_BROWSER] : ["chr
                 (selector) => document.querySelector(selector).scrollTop > 0,
                 scrollSelector,
               );
-              await p.screenshot({ path: `${out}/${key}-scroll.png` });
+              if (screenshots) await p.screenshot({ path: `${out}/${key}-scroll.png` });
             }
             await scroll.evaluate((s) => (s.scrollTop = s.scrollHeight));
             const after = await close.boundingBox();

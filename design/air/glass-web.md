@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**[Air 1.15.2](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-115-on-the-web)**
+**[Air 1.15.3](contract.md) · Web controls on the review branches · [Type audit](../../docs/air/validation.md#web-typography) · [Validation](../../docs/air/validation.md#air-glass-115-on-the-web)**
 
 ## Glass where surfaces overlap
 
@@ -355,7 +355,7 @@ outline or colour sampled from the image. Switch from Light to Color.
 The glass moves beneath the labels. The new values and units appear at
 [full contrast](glass-rendering.md#panels-and-button-faces) on the first frame.
 
-Use Air’s native UI family with one proposed fallback change,
+Use the [portable web type scale](contract.md#type) with the native UI family,
 `-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif`.
 It lets the system choose the face on Android and Linux without downloading
 fonts. Some systems map 400 and 500 to the same face. The title, label and
@@ -364,14 +364,14 @@ value must still be distinct through size, position and space.
 | Text role | Size (rem) | Weight | Line height | Tracking (em) | Use                                                                                                                            |
 | --------- | ---------: | -----: | ----------: | ------------: | ------------------------------------------------------------------------------------------------------------------------------ |
 | Title     |      1.375 |    500 |        1.25 |        -0.025 | 22px on Pointer. Use 1.25rem (20px) on Touch and 1.125rem (18px) on Compact and Small or short.                                |
-| Action    |      0.875 |    500 |         1.4 |             0 | 14px for buttons, tabs, segments, rail tools and named commands.                                                               |
-| Label     |     0.8125 |    500 |         1.4 |             0 | 13px for captions above fields, group headings and menu sections.                                                              |
+| Action    |      0.875 |    500 |         1.4 |             0 | 14px for buttons, tabs, segments and named commands.                                                                           |
+| Label     |     0.8125 |    500 |         1.4 |             0 | 13px for field captions, dock and rail captions, group headings and menu sections.                                             |
 | Body      |      0.875 |    400 |         1.5 |             0 | 14px for inline setting names, values, menu options, rows, notices and progress.                                               |
 | Editable  |          1 |    400 |         1.5 |             0 | 16px minimum for fields and select triggers below 768px wide, below 500px high or with any coarse pointer. Use Body otherwise. |
 | Note      |     0.8125 |    400 |         1.5 |             0 | 13px for suffixes, shortcuts, dimensions, hints and inline corrections.                                                        |
 | Meta      |       0.75 |    400 |         1.5 |             0 | 12px floor for optional timestamps or provenance. Keep essential instructions at Note or larger.                               |
 
-Sizes in pixels assume a 16px root. Use Air’s relative `text-body`,
+Sizes in pixels assume a 16px root. Use Air’s relative `text-title`, `text-body`,
 `text-label`, `text-editable` and `text-meta` sizes. Line heights are
 unitless. Use the font’s kerning and automatic optical sizing where available.
 Keep sentence case and native spacing on controls. Tighten only the title,
@@ -379,6 +379,11 @@ where the script allows it. Keep
 `ink` for decisions and values, `ink-secondary` for context and `on-action`
 on the primary face. Use `#303847` or `#e0e7f1` for small secondary text on a glass panel. Check small text against the [actual backing](glass-rendering.md#the-label-sets-the-limit)
 in both themes, including the pressed state.
+
+[Review the built editor typography](../../docs/air/validation.md#web-typography).
+At a narrow width, let the footer stack before a verb breaks. If a row of
+formats no longer fits, give each choice an equal cell and keep its highlight
+inside that cell. Test at the window height as well as the width boundary.
 
 ### Reading the controls
 

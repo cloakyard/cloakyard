@@ -7,7 +7,12 @@ implementation history and evidence. Older “Next” suggestions are historical
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
 
-### Air Glass web controls · 1.15.2
+### Air Glass web controls · 1.15.3
+
+Review [web typography](validation.md#web-typography) at normal and doubled
+text size. The three editors share the title and first-line inset. Check
+the stacked image export actions at 320px. The [validation register](validation.md#validation-register)
+links each open web source to its current evidence and suggested workflow.
 
 Compare the [mobile headers](validation.md#mobile-headers) in both appearances.
 The seven sites use one native disclosure. The three editors retain their
@@ -16,8 +21,8 @@ Use the [header checks](../../scripts/test-air-mobile-headers.mjs) with local
 production builds. Repeat touch and safe-area checks on physical devices.
 
 Start with the [web review and remaining checks](validation.md#web-review-and-remaining-checks).
-All 401 web sources have review records. Reconcile the 334 pending
-validation entries with feature evidence and physical-device results.
+All 401 web sources have review records. Review the 334 pending
+entries against the linked feature evidence and physical-device results.
 The [zoom check](../../scripts/test-air-web-zoom.mjs) exercises the three
 editors and public menus in a 1280 × 960 Chromium window. Keep the
 label above the focused field in the shortest layout.

@@ -1,5 +1,106 @@
 # Air refresh — validation evidence
 
+## Web typography
+
+Air Glass 1.15.3 · 18 December 2026 · [Type contract](../../design/air/contract.md#type) · [Measurements](evidence/air-glass/web-type.csv) · [Validation register](#validation-register)
+
+**The title shares its first line with Close.** The title can wrap while
+the button stays beside the first line. In compact windows the title is
+18px at normal text size. At 768px wide and 500px tall or larger, use
+20px when a touch pointer is available and 22px for pointer-only input.
+The system picks the local UI face. The role sizes scale with user text.
+
+[![CloakIMG Export, CloakPDF Export and CloakRésumé Actions at 390px. Each row shows the previous header on the left and the current header on the right.](evidence/air-glass/type-titles.webp)](evidence/air-glass/type-titles.webp)
+
+Read each row from left to right. The previous headers used different
+title sizes and offsets. All three now use the same line height, weight
+and tracking. In the two-column PDF view, centring the whole heading
+added a second offset. The split view and preview now align the first
+line with the corner actions. The dismissal target stays 44px. Buttons and
+segments use 14px. Help, errors and units use 13px, leaving 12px for
+supplementary metadata. Fields use 16px in compact or touch layouts
+and 14px on larger pointer-only screens. The one-row PDF toolbar reserves
+space for one caption below the icon and remains 64px at normal text size.
+The two-row layout allows 44px per target. These sizes apply to the web
+interface. Paper, PDF content and image pixels retain their own styles.
+
+The [alignment measurements](evidence/air-glass/type-alignment.csv) use
+the vertical centre of the first line box minus the vertical centre of
+the button target, in CSS pixels. All 184 rows measured zero offset from Close.
+For the touch rows, open **Export → Preview final PDF**. Measure both
+Back and Close at 320 × 568, 390 × 844, 667 × 375 and 768 × 1024 in both
+appearances at normal and doubled text. All 16 preview rows also measured
+zero offset from Back. Back returns to the original export settings.
+
+### Keep short labels intact
+
+[![CloakIMG at 320 by 568 with doubled text. The left view breaks WebP and Download between letters. The right view keeps the full names and stacks the footer.](evidence/air-glass/type-reflow.webp)](evidence/air-glass/type-reflow.webp)
+
+Both views use enlarged type. The left view isolates a layout problem
+after the title correction. On the right, each format owns an equal cell
+and its selected background. The action row wraps before a word breaks.
+The Scan button moves below its explanation. Check the text inside each
+control as well as its outside bounds. A button can fit while its label
+splits into individual letters.
+
+### Reproduce the audit
+
+| Check                                                 | Coverage                                                                                                                                                                                         |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Type roles](../../scripts/test-air-typography.mjs)   | 15 samples across seven roles in 160 layouts. Checked the system fallback, size, weight, line height and tracking at normal and doubled text, with touch and mouse input in both appearances.    |
+| [Dialogs](../../scripts/test-air-dialogs.mjs)         | 168 layouts across the PDF and image exports and the résumé template chooser. Check first-line alignment within 1px, intact short labels, scrolling, dismissal and focus.                        |
+| [Editors](../../scripts/test-air-editors.mjs)         | 540 control states across 36 layouts matched the reference at rest, on hover and on focus. The three editors used widths of 320, 390, 844 (landscape), 768, 1280 and 1440px in both appearances. |
+| [Docks](../../scripts/test-air-docks.mjs)             | 28 layouts with simulated safe areas, checking 44px targets, single-row height and complete words at 100% and 200% text.                                                                         |
+| [Actions](../../scripts/test-air-compact-actions.mjs) | 148 phone and tablet menus. Check the same first line, focus return, motion and static states.                                                                                                   |
+| [Family](../../scripts/test-air-family.mjs)           | 840 home and 360 secondary layouts across the seven production builds. The shared public header keeps its wordmark scale.                                                                        |
+| [Public links](../../scripts/test-air-links.mjs)      | 2,924 layout and state checks plus 1,070 keyboard checks across 25 routes, including the additional CloakTools pages.                                                                            |
+| [Browser zoom](../../scripts/test-air-web-zoom.mjs)   | 100 layouts in Chromium at 200% and 400% across both appearances. Public menus remain keyboard accessible and the three editors keep a label above the focused field.                            |
+
+Run `node scripts/test-air-typography.mjs` with Playwright and Chromium.
+Set `AIR_EVIDENCE_DIR` to write the CSV. The 17 reference sizes include
+phones, tablets and desktops. The additional 767 × 800, 768 × 499 and
+768 × 500 windows straddle the width and height boundaries. The role
+test measures the portable stylesheet in isolation.
+
+For integration checks, serve the production builds locally. Set
+`AIR_EDITOR_URLS` and `AIR_DIALOG_URLS` to the same three comma-separated
+origins in PDF, IMG, Résumé order. Set `AIR_FAMILY_URLS` in the
+[family order](#mobile-headers) and `AIR_PDF_FIXTURE` to a local PDF.
+Use `AIR_BROWSER=chromium AIR_INSETS=1` for simulated cutouts in dialogs.
+
+The production résumé suite passed all 170 combinations of template,
+paper and content. An earlier development run with screenshot capture
+timed out entering Classic Sidebar on Letter. The production run kept
+the same content and layout assertions.
+See [print isolation](#résumé-print-isolation) for the separate output checks.
+
+The browser results leave native font rendering, software keyboards and
+spoken labels for [device checks](#physical-device-checks).
+
+## Validation register
+
+The [open web entries](evidence/air-glass/validation-register.csv) link
+334 sources to their recorded states, viewports, local evidence and owning
+inventory. Paths are relative to the product repository. Nine records
+were missing a state or viewport. They now identify the exercised layouts.
+The register groups related work so a reviewer can check one workflow
+across its sources. A source can participate in several workflows.
+
+| Suggested review                            | What to verify before accepting the relevant entries                                                                                          |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public navigation, reading and recovery     | Enter from a deep link. At enlarged text, open the menu, follow a link, return and recover from an invalid address.                           |
+| Shared interface, overlays, installed app   | Review focus order, nested dismissal, safe areas, the software keyboard and a deferred update with an edit in progress.                       |
+| Intake and batch, consent and review        | Start, cancel and retry a file or model operation. Check permission text, a late response and recovery without losing the working file.       |
+| PDF tools, image tools, writing and preview | Exercise each tool with a representative document, edit and undo, resize, switch input methods and return to the original selection.          |
+| PDF output, image output, résumé output     | Save and reopen the real result. Check text, pages, dimensions, chosen format, privacy settings and any excluded editor chrome as applicable. |
+
+Run `node scripts/air-validation-register.mjs --family /path/to/checkouts`
+with all seven review branches present. The check resolves evidence paths,
+requires recorded states and viewports and detects a stale register. Review
+the actual results in each product before changing its `validated` flag.
+Use `--write` to refresh the CSV after an inventory change. The
+[acceptance counts](#web-review-and-remaining-checks) remain unchanged.
+
 ## Mobile headers
 
 Air Glass 1.15.2 · 18 December 2026 · [Header contract](../../design/air/contract.md#mobile-headers) · [Measurements](evidence/air-glass/mobile-headers.csv)

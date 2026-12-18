@@ -1,4 +1,4 @@
-/* Cloakyard Air 1.15.2 — portable family foundations and opt-in component shells.
+/* Cloakyard Air 1.15.3 — portable family foundations and opt-in component shells.
  * Source: cloakyard/design/air/air.css. Never override --air-* in product styles.
  * Document templates, image pixels and PDF content keep their own styles. */
 :root {
@@ -35,6 +35,12 @@
   --air-checker-b: light-dark(#dce1e8, #363d48);
   --air-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --air-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --air-text-title: 1.5rem;
+  --air-title-font: 500 var(--air-text-title) / 1.25 var(--air-font);
+  --air-title-tracking: -0.025em;
+  /* Centre the first line on a 44px action without fixing the title height. */
+  --air-title-inset: max(0px, 22px - var(--air-text-title) * 0.625);
+  --air-title-action-inset: max(0px, var(--air-text-title) * 0.625 - 22px);
   --air-text-body: 0.875rem;
   --air-text-label: 0.8125rem;
   --air-text-meta: 0.75rem;
@@ -367,7 +373,7 @@ textarea.air-field {
   padding-inline-end: 12px;
   overflow-wrap: anywhere;
   color: var(--air-ink-secondary);
-  font: 400 var(--air-text-body)/1.5 var(--air-font);
+  font: 400 var(--air-text-label)/1.5 var(--air-font);
 }
 /* Precision controls reserve their unit beside the field, outside its contour. */
 .air-precision-value {
@@ -387,16 +393,17 @@ textarea.air-field {
   min-height: var(--air-control-compact);
   padding: 4px 8px;
   text-align: end;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .air-precision-value > span {
+  font-size: var(--air-text-label);
   min-inline-size: 20px;
   max-inline-size: 50%;
   overflow-wrap: anywhere;
 }
 .air-field-group > input[type="number"] {
   appearance: textfield;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .air-precision-value > input::-webkit-inner-spin-button,
 .air-precision-value > input::-webkit-outer-spin-button,
@@ -433,7 +440,7 @@ textarea.air-field {
 .air-help {
   margin: 8px 0 0;
   color: var(--air-ink-secondary);
-  font: 400 var(--air-text-meta)/1.5 var(--air-font);
+  font: 400 var(--air-text-label)/1.5 var(--air-font);
 }
 .air-help--error {
   color: var(--air-danger);
@@ -574,12 +581,12 @@ textarea.air-field {
   gap: 16px;
   min-height: 44px;
   margin: 12px 0;
-  font: 400 var(--air-text-label)/1.5 var(--air-font);
+  font: 400 var(--air-text-body)/1.5 var(--air-font);
 }
 .air-switch-row small {
   display: block;
   color: var(--air-ink-secondary);
-  font-size: var(--air-text-meta);
+  font-size: var(--air-text-label);
 }
 /* Geometry-only helpers for custom compositions; shared components own their skin. */
 .air-radius-control {
@@ -621,7 +628,7 @@ textarea.air-field {
   border-radius: var(--air-radius-chip);
   background: transparent;
   color: var(--air-ink-secondary);
-  font: 500 var(--air-text-label)/1.4 var(--air-font);
+  font: 500 var(--air-text-body)/1.4 var(--air-font);
   cursor: pointer;
 }
 .air-segments > button[aria-pressed="true"],
@@ -841,13 +848,13 @@ textarea.air-field {
 }
 .air-floating-title {
   margin: 0;
-  font: 500 1.25rem/1.3 var(--air-font);
-  letter-spacing: -0.02em;
+  font: var(--air-title-font);
+  letter-spacing: var(--air-title-tracking);
 }
 .air-menu-label {
   padding: 8px 12px;
   color: var(--air-ink-secondary);
-  font-size: var(--air-text-meta);
+  font: 500 var(--air-text-label)/1.4 var(--air-font);
 }
 .air-menu-item {
   display: flex;
@@ -1004,7 +1011,7 @@ textarea.air-field {
 .air-collection-count {
   color: var(--air-ink-muted);
   font-size: var(--air-text-label);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .air-collection-filters {
   display: grid;
@@ -2490,7 +2497,7 @@ header.air-editor-header--compact {
   white-space: normal;
   overflow-wrap: anywhere;
   color: var(--air-ink-secondary);
-  font: 500 var(--air-text-meta)/1.25 var(--air-font);
+  font: 500 var(--air-text-label)/1.25 var(--air-font);
 }
 .air-editor-shortcuts > [role="separator"] {
   width: 1px;
@@ -2542,15 +2549,18 @@ header.air-editor-header--compact {
   flex: none;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 16px 24px;
   border-bottom: 1px solid var(--air-line);
 }
+.air-editor-menu-heading > .air-dismiss {
+  margin-block-start: var(--air-title-action-inset);
+}
 .air-editor-menu-heading h2 {
-  margin: 0;
-  font: 500 1.5rem/1.25 var(--air-font);
-  letter-spacing: -0.025em;
+  margin: var(--air-title-inset) 0 0;
+  font: var(--air-title-font);
+  letter-spacing: var(--air-title-tracking);
   overflow-wrap: anywhere;
 }
 .air-editor-menu {
@@ -2565,9 +2575,6 @@ header.air-editor-header--compact {
 @media (max-height: 500px) {
   .air-editor-menu-heading {
     padding: 8px 16px;
-  }
-  .air-editor-menu-heading h2 {
-    font-size: 1.125rem;
   }
   .air-editor-menu {
     padding-top: 8px;
@@ -2587,6 +2594,7 @@ header.air-editor-header--compact {
 }
 .air-editor-menu__context {
   min-width: 0;
+  font: 400 var(--air-text-label)/1.5 var(--air-font);
   margin: 0 0 8px;
   overflow-wrap: anywhere;
 }
@@ -2832,6 +2840,27 @@ header.air-editor-header--compact {
 
 /* Air Glass. Surface treatment belongs to the UI and never to document output. */
 @media screen {
+  /* A narrow or shallow window stays compact even with a mouse attached.
+     A touch laptop uses the tablet scale while a keyboard is connected. */
+  :root[data-air-glass] {
+    --air-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --air-text-title: 1.375rem;
+  }
+  @media (any-pointer: coarse) {
+    :root[data-air-glass] {
+      --air-text-title: 1.25rem;
+    }
+  }
+  @media (width < 768px), (height < 500px) {
+    :root[data-air-glass] {
+      --air-text-title: 1.125rem;
+    }
+  }
+  @media (width < 768px), (height < 500px), (any-pointer: coarse) {
+    [data-air-glass] .air-field {
+      font-size: var(--air-text-editable);
+    }
+  }
   /* Pigments are adjusted for text contrast, independently of the artwork. */
   :root[data-air-glass] {
     --air-action: light-dark(#205edb, #8fc4ff);

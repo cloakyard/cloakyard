@@ -64,6 +64,21 @@ function inspect(insets) {
     title = rect(heading),
     shell = rect(dialog);
   const issues = [];
+  const label = heading.querySelector("h2");
+  const titleStyle = getComputedStyle(label);
+  const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const titleSize = innerWidth < 768 || innerHeight < 500 ? 1.125 : 1.25;
+  if (Math.abs(parseFloat(titleStyle.fontSize) - titleSize * root) > 0.1)
+    issues.push("Actions heading size");
+  if (
+    Math.abs(
+      rect(label).top +
+        parseFloat(titleStyle.lineHeight) / 2 -
+        rect(close).top -
+        rect(close).height / 2,
+    ) > 1
+  )
+    issues.push("Actions first line and Close");
   const gutter = parseFloat(getComputedStyle(heading).paddingInlineEnd);
   if (
     Math.abs(title.right - rect(close).right - gutter) > 1 ||

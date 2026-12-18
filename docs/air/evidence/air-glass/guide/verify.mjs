@@ -41,7 +41,8 @@ async function open(width, height, theme, options = {}) {
     errors.push("Unexpected request " + route.request().url().slice(0, 80));
     return route.abort();
   });
-  await page.goto(origin + "#select/2");
+  // Loading the self-contained artwork can outlast a control interaction.
+  await page.goto(origin + "#select/2", { timeout: 30000 });
   await page.locator("#surface > *").first().waitFor();
   return page;
 }

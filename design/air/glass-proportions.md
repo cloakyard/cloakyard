@@ -17,7 +17,7 @@ across 44px.
 Use the available window in CSS pixels, including split views. Recalculate
 when the window or available input devices change. Choose the first matching
 row. Use one column of measurements for the entire task, including its
-menus, dialog and recovery states. [Air 1.15.2](contract.md) lists the shared
+menus, dialog and recovery states. [Air 1.15.3](contract.md) lists the shared
 web controls and their compact sizes.
 
 | Profile        | When to use it                            | Example                                      |

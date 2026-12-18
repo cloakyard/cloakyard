@@ -196,6 +196,7 @@ try {
           return {
             glass: document.documentElement.hasAttribute("data-air-glass"),
             coarse: matchMedia("(pointer: coarse)").matches,
+            touch: matchMedia("(any-pointer: coarse)").matches,
             tokens,
             shell: val(document.querySelector(sel.shell)),
             header: val(document.querySelector(sel.header)),
@@ -217,7 +218,7 @@ try {
         assert.equal(control.shadow, "none", `${app} field shadow`);
         assert.equal(
           control.size,
-          metrics.coarse || width <= 640 ? "16px" : "14px",
+          metrics.touch || width < 768 || height < 500 ? "16px" : "14px",
           `${app} field text`,
         );
         assert(control.rect.height >= (metrics.coarse ? 44 : 32), `${app} field target`);

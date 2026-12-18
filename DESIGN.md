@@ -1,19 +1,19 @@
 ---
 name: Cloakyard — Cloakyard Air
-version: 1.15.2
+version: 1.15.3
 status: approved
 date: 2026-12-18
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: 54dbc8737e43fbc279087d7d1cfc2beff1e80c481df247b74e20e834b415ddd4
+family-contract-sha256: 8a57cbd1c00644fc7db9c933102114d17256b7f3973852bd692ee13bf8fea1f2
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
 
 # Cloakyard Air design contract
 
-Version: **1.15.2 — Air Glass for web** · Direction: **Air Glass** · Updated: **2026-12-18**
+Version: **1.15.3 — Air Glass for web** · Direction: **Air Glass** · Updated: **2026-12-18**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -69,6 +69,14 @@ it open. Diffuse passing content over the first 48px of scroll, with one
 soft lower edge. Keep short or narrow windows in normal flow and leave
 room for anchored headings and keyboard focus. Browsers without scroll
 timelines retain static navigation. The effect never changes exported files.
+
+### Web typography
+
+Apply the seven [text roles](#type) on screen. A title follows the available
+window and input hardware. A dialog filling the bottom of the window still
+uses the same scale as its launcher. Text stays opaque and stationary as
+the material, selected face or progress indicator moves behind it. Preserve
+the type and layout of documents, signatures, artwork and exported files.
 
 ### Mobile headers
 
@@ -362,15 +370,47 @@ It never changes author content or exported colours.
 
 ### Type
 
-- UI and display: `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`.
-  This reproduces Air's native, light typography without remote font requests.
+Use `--air-font` for web controls and display text. Air Glass uses
+`-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif`
+on screen. Request no remote UI fonts. Keep the native fallback at normal
+width and let the platform choose glyphs, kerning and optical size.
+
+| Role     | Size at a 16px root | Weight | Line height | Use                                                  |
+| -------- | ------------------- | ------ | ----------- | ---------------------------------------------------- |
+| Title    | 18, 20 or 22px      | 500    | 1.25        | Dialog, sheet, Actions or popover heading            |
+| Action   | 14px                | 500    | 1.4         | Button, tab, segment or command                      |
+| Label    | 13px                | 500    | 1.4         | Caption above a field, menu section or group heading |
+| Body     | 14px                | 400    | 1.5         | Setting beside a control, row, value or notice       |
+| Editable | 16px                | 400    | 1.5         | Field or select in compact and touch layouts         |
+| Note     | 13px                | 400    | 1.5         | Hint, correction, unit, shortcut or filename context |
+| Meta     | 12px                | 400    | 1.5         | Optional timestamps, counts or provenance            |
+
+Start with window size in CSS pixels. Below 768px wide or 500px high use
+an 18px title and 16px editable text. In larger windows use 20px and 16px
+when any pointer is coarse, including a touch laptop with a mouse. With only
+a fine pointer use 22px and Body for editing. Keep `--air-text-title` in rem.
+Use `--air-title-font` and `--air-title-tracking` for titles. Align the first
+line with the 44px corner action using `--air-title-inset`. Preserve space
+for that action on subsequent lines. A compact tool header within an editor
+uses Action. An icon with a small caption in a dock or rail uses Label.
+A public page, document heading and update notice keep their own hierarchy.
+
+Use native spacing for controls, with −0.025em on titles where the script
+permits. Selection must leave the label's width and weight unchanged.
+Use lining tabular figures for changing measurements. Reserve space for
+the sign, decimal and unit. Show complete words at 200% text size. Move
+an adjacent action below its explanation, wrap footer actions in reading
+order and change a crowded segment row to equal-width rows. A multirow
+choice keeps the selected face in its own cell. Avoid clipping or splitting
+a short command to keep it beside another one.
+
 - Code and machine identifiers only: `ui-monospace, "SFMono-Regular", Consolas,
   monospace`. Button labels, navigation, ordinary status, and headings use UI sans.
 - Weight 400 for body and display; 500 for labels/workspace headings; 600 for limited emphasis.
   No 700–900 display or control weights. Logos and document output are exempt.
 - Hero: `clamp(2.5rem, 5.5vw, 4.5rem)`, weight 400, line-height 1.05, tracking
   `-0.045em`. Section title: `clamp(1.75rem, 3vw, 2.75rem)`, 400, 1.15,
-  `-0.03em`. Workspace/dialog heading: 20–24px, 500, 1.25.
+  `-0.03em`. Use the Title role above for web dialogs.
 - Page prose 16–18px/1.6; UI body 14px/1.5; labels 13px/1.4; metadata minimum
   12px/1.5. Mobile editable text remains at least 16px to avoid focus zoom.
 - Shared component sizes use relative tokens: `text-body` .875rem, `text-label`
@@ -383,6 +423,10 @@ It never changes author content or exported colours.
   into arbitrary letter breaks. Never shrink text to conceal overflow.
 
 ### Geometry
+
+The table and corner tokens below describe base Air. On the web apply
+[Air Glass controls](#selection-and-feedback) first. Public page structure,
+gutters and reading measures remain shared.
 
 | Primitive              | Normative value                                   |
 | ---------------------- | ------------------------------------------------- |
@@ -481,7 +525,8 @@ No glass blur behind forms, body copy, tables, or document content.
 - One persistent label, 8px gap to the field, then help/error 8px below. Related
   fields share a 12–24px gap. Use the shared relative label/body/help typography;
   do not force equal-height error areas or truncate long assistance text.
-- The single contour uses 10px corners and 8px block/12px inline padding. Height
+- The single contour uses 14px corners on glass and 10px in base Air, with
+  8px block/12px inline padding. Height
   is at least 40px fine / 44px coarse and grows with its content. Editable text is
   at least 1rem on coarse pointers and narrow screens, independent of layout mode.
   A multiline field starts at 7.5rem and permits vertical resizing.
@@ -1270,11 +1315,11 @@ Public shell content follows the same recipe across the family:
   unrelated hero columns. Body copy wraps naturally; avoid forced desktop breaks.
 - Interpret UI type sizes as the 16px-root reference: author text with rem/em so
   user font preferences are respected. Preserve fixed document/canvas output as
-  an explicit exception. Fields and labels must eventually follow the same rule;
-  the current landing study does not certify all editor controls at enlarged text.
+  an explicit exception. Apply the same relative scale to fields and labels.
+  Inspect the focused control inside the editor at enlarged text.
 - Test both container bounds and actual text bounds, with menus open/closed.
-  At 200% root font, let actions wrap and groups grow. A long product name may
-  wrap at a deliberate word boundary; never reduce its type to hide overflow.
+  At 200% root font, let actions wrap and groups grow. Use the compact mark fallback
+  for a narrow header. Allow prose to wrap at a deliberate word boundary.
 
 ### Reading and recovery pages
 
