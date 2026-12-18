@@ -9,6 +9,13 @@ resolve them against the latest checkpoint and source before repeating work.
 
 ### Air Glass web controls · 1.15.1
 
+Start with the [web review and remaining checks](validation.md#web-review-and-remaining-checks).
+All 401 web sources have review records. Reconcile the 334 pending
+validation entries with feature evidence and physical-device results.
+The [zoom check](../../scripts/test-air-web-zoom.mjs) exercises the three
+editors and public menus in a 1280 × 960 Chromium window. Keep the
+label above the focused field in the shortest layout.
+
 Start with [Glass where surfaces overlap](../../design/air/glass-web.md#glass-where-surfaces-overlap). The seven sites opt into the same material with their own action colours.
 Try the [Alpine Lake example](../../design/air/glass-web.md#keep-the-subject-in-view).
 Open the product name to change the action colour. Under **More actions**,

@@ -555,6 +555,9 @@ They do not exercise browser zoom or a complete translated product.
 
 Before release, check product controls in Chromium and WebKit.
 Test 200% text and 200% zoom separately.
+The [Chromium zoom review](../../docs/air/validation.md#high-zoom-and-short-editors)
+covers 25 public routes and three editor handoffs at 200% and 400%.
+Repeat the short cases on Safari and with a software keyboard.
 Check accents and joining scripts, right-to-left control order, selection,
 composition, caret position and suffix alignment. Repeat with user text
 spacing, font substitution, combined insets, keyboard, focus return and
@@ -628,7 +631,10 @@ many products while its review location stays the same.
 Run `node scripts/check-air-glass.mjs` from the repository root. It compares
 the proposal with the component matrix, contract rows, shared CSS and
 recorded views. Add `--family /path/to/checkouts` to compare the
-[product sources](glass-scenarios.md#review-evidence) too. A new control
+[product sources](glass-scenarios.md#review-evidence) too. The family
+check flags web entries missing review, implementation or preservation
+evidence. It reports [pending validation by product](../../docs/air/validation.md#web-review-and-remaining-checks)
+separately. A new control
 inside an existing file may keep both its class and its tool ID. Review
 changed behaviours, input methods, screen sizes and output separately.
 

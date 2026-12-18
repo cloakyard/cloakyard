@@ -5,6 +5,9 @@ Status: **active — Air 1.15.1 is enabled on seven web review builds. Physical-
 ### Air Glass for web · design review
 
 - [x] Apply the [1.15 web profile](docs/air/validation.md#air-glass-115-on-the-web) to the seven review builds. Check the scroll transition in the built sites, equal-width highlights, primary contrast, menus, dialogs and installed update states.
+- [x] Review the [401 web inventory entries](docs/air/validation.md#web-review-and-remaining-checks) and separate document preservation from editor styling.
+- [x] Check all seven sites and three editor handoffs at [200% and 400% browser zoom](docs/air/validation.md#high-zoom-and-short-editors).
+- [ ] Match the 334 pending web validation records to feature, output and device evidence before marking individual entries accepted.
 - [ ] Repeat the release checks on physical phones and tablets, including Safari, the standalone keyboard, reduced transparency, screen readers and split view.
 
 - [x] Limit [glass to overlapping tools](design/air/glass-web.md#glass-where-surfaces-overlap). Check tint, solid appearance, image framing and menus as the [export example](docs/air/validation.md#alpine-lake-export) resizes.
@@ -1600,14 +1603,14 @@ interiors, custom controls, canvas chrome and less-visible states.
 
 ## Phase 8 — family-wide regression and completion
 
-- [ ] Compare all landing pages together at the same widths/themes.
-- [ ] Compare controls, editors/canvases, tool panels and overlays across the three web apps.
-- [ ] Review every surface inventory entry; none may remain unreviewed without a named reason.
+- [x] Compare all landing pages together at the same widths/themes.
+- [x] Compare controls, editors/canvases, tool panels and overlays across the three web apps.
+- [x] Review every surface inventory entry; none may remain unreviewed without a named reason.
 - [ ] Re-run affected feature suites after shared corrections and inspect generated outputs.
 - [ ] Check all contract/token hashes and eliminate stale authoritative Workbench instructions.
 - [ ] Validate new-app adoption from the portable bundle in an independent directory.
 - [ ] Check fonts/assets/privacy requests, startup/build budgets and shader fallbacks.
-- [ ] Confirm KERR is unchanged and its main-site listing has no preview.
+- [ ] Verify the KERR app remains unchanged. Its homepage link now uses [local scroll-reactive artwork](AGENTS.md).
 - [ ] Final per-app checks/builds, visual evidence, clean git state and commit ledger.
 - [ ] Mark the persistent goal complete only after every required item is verified.
 

@@ -48,10 +48,19 @@ function sourceEntries(dir, family) {
 
 function checkSources(dir, product) {
   const inventory = JSON.parse(readFileSync(join(dir, "docs/air/surfaces.json"), "utf8"));
-  const paths = inventory.surfaces
-    .map(({ path }) => path)
-    .filter((path) => !path.startsWith("apps/macos/"))
-    .sort();
+  const web = inventory.surfaces.filter(({ path }) => !path.startsWith("apps/macos/"));
+  const paths = web.map(({ path }) => path).sort();
+  const incomplete = web.filter(
+    (entry) => !entry.sourceReviewed || !entry.airImplemented || !entry.evidence?.length,
+  );
+  assert.deepEqual(
+    incomplete.map(({ path }) => path),
+    [],
+    "Review web sources and record implementation or preservation evidence in " + dir,
+  );
+  // A source review cannot establish every input, device and output state.
+  const pending = web.filter((entry) => !entry.validated).length;
+  console.log(dir, web.length, "web sources reviewed,", pending, "pending validation.");
   assert.equal(paths.length, product.inventoryEntries, "Review changed inventory in " + dir);
   assert.equal(
     createHash("sha256").update(paths.join("\n")).digest("hex"),

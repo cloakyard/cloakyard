@@ -1,5 +1,92 @@
 # Air refresh — validation evidence
 
+## Web review and remaining checks
+
+18 December 2026 · [Zoom measurements](evidence/air-glass/web-zoom.csv) · [Editor screenshots](evidence/air-glass/web-zoom.webp) · [Physical device checks](#physical-device-checks)
+
+**All 401 web inventory entries have a source review and implementation
+or preservation record.** This pass resolved 27 missing reviews in
+CloakPDF, CloakRésumé, CloakDrop and CloakRoll. The 334 open validation
+records are a checklist for matching evidence to each applicable state.
+Several files can contribute to one workflow. These counts do not measure
+defects or user journeys. No validation flag was promoted by a source audit.
+
+| Web product | Sources reviewed | Validation recorded | Pending validation |
+| ----------- | ---------------: | ------------------: | -----------------: |
+| Cloakyard   |               23 |                   3 |                 20 |
+| CloakIMG    |              106 |                   1 |                105 |
+| CloakPDF    |              111 |                   9 |                102 |
+| CloakRésumé |              103 |                  17 |                 86 |
+| CloakDrop   |               21 |                   8 |                 13 |
+| CloakRoll   |               15 |                   7 |                  8 |
+| CloakTools  |               22 |                  22 |                  0 |
+| **Total**   |          **401** |              **67** |            **334** |
+
+Run `node scripts/check-air-glass.mjs --family /path/to/checkouts` to
+compare the inventories with the [view registry](evidence/air-glass/views.json).
+It lists ten extra sources separately. Eight HTML entry, privacy and
+recovery files belong to the public route checks. CloakTools also has
+two SVG sources, `ActionStudy.astro` and `GlassSamples.astro`, for named
+illustrations and hidden material definitions. The three native installer
+backgrounds are outside these web counts.
+
+### High zoom and short editors
+
+[![CloakPDF Metadata, CloakIMG Watermark and CloakRésumé Profile at 400% zoom in light and dark. Each field has a visible label. The first two headers pair Cancel with Apply and the third has only Close.](evidence/air-glass/web-zoom.webp)](evidence/air-glass/web-zoom.webp)
+
+At 400% browser zoom the Watermark panel previously had no space to
+scroll. The Profile editor allowed 40.6px for a 42px field. The fixed
+Metadata heading could obscure its field label. The short layout now
+reserves a complete input row before assigning the remaining height to
+the preview. CloakIMG keeps Tools in the heading while the dock is
+hidden. Each focused field had 30px clear above it and 6–7px below it in
+the 320 × 240 desktop viewport. These measurements describe the desktop
+zoom test. Keep the touch targets from the [layout rules](../../design/air/glass-web.md#phone-and-tablet-layouts).
+
+Run [the zoom check](../../scripts/test-air-web-zoom.mjs) against local
+production builds. Use the [public route test](../../scripts/test-air-glass-surfaces.mjs)
+order for `AIR_FAMILY_URLS`. The defaults use localhost ports 8470–8476
+for Yard, PDF, Drop, Résumé, Roll, IMG and Tools. Supply `CHROME_PATH`,
+`PLAYWRIGHT_MODULE`, `AIR_PDF_FIXTURE` and a fresh `AIR_EVIDENCE_DIR`.
+The image fixture is CloakIMG’s `scripts/fixtures/orange.webp`.
+
+- Four disposable Chromium profiles separate light and dark at 200% and
+  400%. The script checks the CSS viewport, pixel ratio and visual scale
+  to distinguish browser zoom from text enlargement and pinch zoom.
+- All 100 page layouts fit without horizontal overflow. Tab reached 392
+  links in 92 menus. Escape returned focus to the trigger. The remaining
+  eight layouts are PDF and Résumé recovery pages without a menu.
+- Twelve editor runs opened Actions, checked return focus, edited a field
+  and checked dismissal. PDF and IMG also checked the paired header,
+  restored tool access and reached Download and Close in Export.
+- The ordinary layout pass covered 200 public layouts, 42 editor layouts
+  and 192 simulated keyboard and inset cases. These runs used Chromium.
+
+### Résumé print isolation
+
+Browser Print could include the editor name and writing help alongside
+the résumé. Hide the editor controls, remove the preview frame and start
+the first page at the paper origin in both compact and wide layouts. Keep
+document typography, artwork and paper colours independent of the UI.
+
+The [browser PDF check](evidence/air-glass/browser-print.csv) used the
+compact draft with every template on A4 and Letter. All 34 PDFs kept the
+expected page counts. Across 68 pages, extracted text contained the sample
+name and availability in each file with no editor labels. With print layout
+isolated, all 68 compact pages matched the original paper colour values
+pixel for pixel in Chromium. The template
+suite separately checks 170 combinations of content and paper size. Browser
+Print and the in-app PDF exporter have independent acceptance checks.
+
+### Remaining acceptance
+
+Start with the PDF and image editors and the résumé preview. Reconcile
+existing feature and browser evidence with the pending rows in each
+product’s `docs/air/surfaces.json`. Retest changed behaviour, record
+hardware and assistive results in the [device checklist](#physical-device-checks)
+and obtain owner verification of exported files, platform behaviour and
+release metadata. The web review does not approve a release.
+
 ## Air Glass 1.15 on the web
 
 18 December 2026 · [Current web spec](../../design/air/glass-web.md#one-place-to-close) · [Corner measurements](../../design/air/glass-proportions.md#corner-actions) · [Header examples](evidence/air-glass/close-placement.webp)

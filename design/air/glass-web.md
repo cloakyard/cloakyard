@@ -314,6 +314,13 @@ footer actions across 48px. Keep touch targets when a hardware keyboard is attac
   thumbnail, metadata and Preview together beside format and quality.
   The two columns need at least 400px of usable width in this example.
   Keep a single column with internal scrolling when space or text requires it.
+- **Browser zoom.** A narrow window can be short without a keyboard.
+  Keep the field label, input and focus ring together below the fixed
+  heading. Take the extra space from the preview before shrinking touch
+  targets. When the dock no longer fits, keep Tools in the heading and
+  restore the dock on dismissal. Preserve Cancel on the left and Apply on
+  the right, or a lone Close on the right. Mirror the header in RTL.
+  [Compare the three editors at 400%](../../docs/air/validation.md#high-zoom-and-short-editors).
 - **Keyboard and cutouts.** Apply safe insets once. Count overlapping
   keyboard and bottom inset space once as well. In a very short window
   reduce padding first. Keep the focused field and a complete 44px row
