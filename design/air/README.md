@@ -38,7 +38,7 @@ Start with the [component guide](glass-states.md),
 [export picker](glass-web.md#popups-menus-and-modals) and [recovery example](glass-web.md#recovering-an-export).
 The [coverage checklist](glass-coverage.md) connects all 21 families to their
 shared styles. The [app scenarios](glass-scenarios.md) trace individual tools,
-utilities, writing sections and site interactions. See the [rendering study](glass-rendering.md) for measurements. [Air 1.15.1](contract.md) enables the web profile in the gallery and the seven
+utilities, writing sections and site interactions. See the [rendering study](glass-rendering.md) for measurements. [Air 1.15.2](contract.md) enables the web profile in the gallery and the seven
 review builds. See the [browser and device checks](../../docs/air/validation.md#air-glass-115-on-the-web).
 
 For a product landing page, start with the [shared page structure](contract.md#landing-pages) and its [six-product rollout plan](../../docs/air/product-landing-rollout.md).

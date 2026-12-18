@@ -1,4 +1,4 @@
-/* Cloakyard Air 1.15.1 — portable family foundations and opt-in component shells.
+/* Cloakyard Air 1.15.2 — portable family foundations and opt-in component shells.
  * Source: cloakyard/design/air/air.css. Never override --air-* in product styles.
  * Document templates, image pixels and PDF content keep their own styles. */
 :root {
@@ -1552,7 +1552,7 @@ textarea.air-field {
     --air-arrow-offset: translateY(-2px);
   }
 }
-:is(.air-page-header details, details.air-contents)[open] > summary svg {
+details.air-contents[open] > summary svg {
   rotate: 180deg;
 }
 .air-page-header details nav {
@@ -2155,7 +2155,7 @@ input.air-colour-brightness {
   }
 }
 @container (max-width: 22rem) {
-  .air-page-header .air-page-brand span {
+  .air-page-header:not(:has(> details)) .air-page-brand span {
     display: none;
   }
 }
@@ -2748,10 +2748,10 @@ header.air-editor-header--compact {
       pointer-events: none;
       interactivity: inert;
     }
-    :is(.air-page-header details, details.air-contents) > summary svg {
+    details.air-contents > summary svg {
       transition: rotate var(--air-motion-exit) var(--air-ease-out);
     }
-    :is(.air-page-header details, details.air-contents)[open] > summary svg {
+    details.air-contents[open] > summary svg {
       transition-duration: var(--air-motion-popover);
     }
   }
@@ -3222,12 +3222,139 @@ header.air-editor-header--compact {
     box-shadow: var(--air-glass-edge), var(--air-glass-contact);
   }
 }
+/* Public and workspace headers align the 36px faces to a 16px gutter.
+   The lens belongs to the scrolling header. Its controls need no extra blur. */
+@container (max-width: 40rem) {
+  [data-air-glass] .air-page-header:has(> details) {
+    min-block-size: 64px;
+    min-height: 64px;
+    padding-block: 10px;
+  }
+  [data-air-glass] .air-page-header:has(> details) .air-page-brand {
+    gap: 8px;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
+@container (width < 17rem) {
+  [data-air-glass] .air-page-header:has(> details) .air-page-brand span {
+    display: none;
+  }
+}
+[data-air-glass] header [data-air-header-action] {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--air-ink);
+}
+[data-air-glass] header summary[data-air-header-action="menu"] {
+  /* Align the visible edge with the gutter while retaining a 44px hit area. */
+  display: flex;
+  margin-inline: auto -4px;
+  list-style: none;
+}
+[data-air-glass] header [data-air-header-action="menu"] > svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+[data-air-glass] header [data-air-header-action="menu"] path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-air-glass] header [data-air-header-action="menu"] path:last-child {
+  transform: translateX(2px) scaleX(0.75);
+}
+[data-air-glass] header details[open] [data-air-header-action="menu"] path:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+[data-air-glass] header details[open] [data-air-header-action="menu"] path:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+@media screen and (forced-colors: none) {
+  /* The face supplies press feedback inside the larger square hit area. */
+  [data-air-glass] header [data-air-header-action] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-air-glass] header [data-air-header-action]::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(160deg, var(--air-surface), var(--air-surface-soft));
+    box-shadow:
+      inset 0 1px 0 light-dark(#fff, #ffffff1a),
+      inset 0 -1px 0 light-dark(#19244109, #ffffff06),
+      var(--air-glass-edge),
+      var(--air-glass-contact);
+  }
+  [data-air-glass] header [data-air-header-action="export"] {
+    color: var(--air-action);
+  }
+  [data-air-glass] header [data-air-header-action="export"]::before {
+    background: linear-gradient(
+      160deg,
+      var(--air-surface),
+      color-mix(in srgb, var(--air-action) 10%, var(--air-surface))
+    );
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-air-glass]
+      header
+      [data-air-header-action]:hover:not(:disabled):not([aria-disabled="true"]) {
+      background: transparent;
+    }
+    [data-air-glass] header [data-air-header-action]:hover::before {
+      background: var(--air-surface-hover);
+    }
+  }
+  [data-air-glass] header [data-air-header-action]:is(:active, [aria-expanded="true"])::before,
+  [data-air-glass] header details[open] [data-air-header-action="menu"]::before {
+    background: var(--air-surface-hover);
+    box-shadow: var(--air-glass-edge);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-air-glass] header [data-air-header-action="menu"] path {
+    transition: transform var(--air-motion-exit) var(--air-ease-out);
+  }
+  [data-air-glass] header details[open] [data-air-header-action="menu"] path {
+    transition-duration: var(--air-motion-popover);
+  }
+  [data-air-glass] header [data-air-header-action]::before {
+    transition: scale var(--air-motion-press) var(--air-ease-out);
+  }
+  [data-air-glass] header [data-air-header-action]:active:not(:disabled)::before {
+    scale: 0.94;
+  }
+}
+
 /* Leave the navigation unboxed at the top. Collect the background only
    when the page scrolls underneath. Short windows keep normal flow. */
 @supports (animation-timeline: scroll(root)) {
   @media screen and (min-width: 20rem) and (min-height: 34rem) {
     :root[data-air-glass]:has([data-air-navigation]) {
       scroll-padding-top: calc(var(--air-header) + 16px + env(safe-area-inset-top, 0px));
+    }
+    @media (max-width: 40rem) {
+      :root[data-air-glass]:has([data-air-navigation]) {
+        /* Section anchors already supply their own reading margin. */
+        scroll-padding-top: calc(64px + 8px + env(safe-area-inset-top, 0px));
+      }
     }
     [data-air-glass] [data-air-navigation] {
       position: sticky;

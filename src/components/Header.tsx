@@ -1,6 +1,6 @@
 import { closeNavigationMenu } from "../../docs/air/motion.mjs";
 import { useRef } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Brand } from "./Brand";
 
 const navigation = [
@@ -47,8 +47,25 @@ export function Header({ reading = false }: { reading?: boolean }) {
             }
           }}
         >
-          <summary className="air-button air-button--quiet">
-            Menu <ChevronDown size={16} aria-hidden="true" />
+          <summary
+            className="air-icon-button air-button--quiet"
+            data-air-header-action="menu"
+            aria-label="Menu"
+            title="Menu"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M2 7h16" />
+              <path d="M2 13h16" />
+            </svg>
           </summary>
           <nav
             className="air-page-nav"

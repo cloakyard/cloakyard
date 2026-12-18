@@ -352,10 +352,16 @@ try {
           { locator: field, kind: "field", name: "Editor text field" },
           {
             locator: exportButton,
-            kind: compactHeader ? "quiet" : "primary",
+            kind: compactHeader ? "header-export" : "primary",
             name: "Editor export",
           },
         ];
+        if (compactHeader)
+          editorControls.push({
+            locator: p.getByRole("button", { name: "More actions", exact: true }),
+            kind: "header-more",
+            name: "Editor actions",
+          });
         if (app === "resume")
           editorControls.push({
             locator: p.getByRole("button", { name: "Add photo", exact: true }),

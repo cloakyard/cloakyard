@@ -149,13 +149,36 @@ function inspectShell(p) {
     near(icon.top + icon.height / 2, target.top + target.height / 2),
     "brand mark centred vertically",
   );
+  const trigger = frame.querySelector("details summary");
+  const compact = trigger && visible(trigger);
+  if (compact) {
+    const button = trigger.getBoundingClientRect();
+    const iconBox = trigger.querySelector("svg").getBoundingClientRect();
+    const face = getComputedStyle(trigger, "::before");
+    check(near(button.width, 44) && near(button.height, 44), "compact menu target");
+    check(near(iconBox.width, 20) && near(iconBox.height, 20), "compact menu symbol");
+    check(
+      near(button.right - 4, header.right - parseFloat(getComputedStyle(frame).paddingRight)),
+      "menu face follows trailing gutter",
+    );
+    check(near(icon.top + 18, button.top + 22), "compact controls share one axis");
+    check(near(header.height, 64), "single compact header row");
+    check(
+      near(parseFloat(face.width), 36) && near(parseFloat(face.height), 36),
+      "compact menu face",
+    );
+    check(trigger.getAttribute("aria-label") === "Menu", "native menu name");
+    check(Boolean(visible(word)) === innerWidth >= 17 * root, "wordmark reflow");
+  }
   if (visible(word)) {
     const label = word.getBoundingClientRect();
-    check(near(label.left - icon.right, 12), "rendered mark-to-wordmark gap");
+    check(near(label.left - icon.right, compact ? 8 : 12), "rendered mark-to-wordmark gap");
     check(near(target.right, label.right), "brand target fits the wordmark");
     const w = style(word);
     check(
-      near(w.size, 1.125 * root) && w.weight === "500" && near(w.tracking, -0.03 * w.size),
+      near(w.size, (compact ? 1.0625 : 1.125) * root) &&
+        w.weight === "500" &&
+        near(w.tracking, -0.03 * w.size),
       "wordmark typography",
     );
   } else check(near(target.width, 44), "compact icon-only brand target width");
@@ -320,7 +343,7 @@ const browser = await puppeteer.launch({
   executablePath:
     engine === "firefox"
       ? "/Applications/Firefox.app/Contents/MacOS/firefox"
-      : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      : process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   headless: true,
   ...(engine === "firefox"
     ? {
@@ -576,13 +599,30 @@ try {
               links: [...n.querySelectorAll("a")].filter((a) => a.getClientRects().length).length,
               bottom: n.getBoundingClientRect().bottom,
               headerBottom: n.closest("header").getBoundingClientRect().bottom,
-              chevron: getComputedStyle(n.querySelector("summary svg")).rotate,
+              // The two lines must form a centred cross even with motion reduced.
+              strokes: [...n.querySelectorAll("summary svg path")].map((path) => {
+                const { a, b } = path.getCTM();
+                const { x, y, width, height } = path.getBoundingClientRect();
+                const button = n.querySelector("summary").getBoundingClientRect();
+                return [
+                  Math.round((Math.atan2(b, a) * 180) / Math.PI),
+                  Math.round(x + width / 2 - button.x),
+                  Math.round(y + height / 2 - button.y),
+                ];
+              }),
             }));
             assert.ok(
               menu.open && menu.links > 0 && menu.bottom <= menu.headerBottom + 1,
               "Compact menu must expand in flow",
             );
-            assert.equal(menu.chevron, "180deg", `${product.name}: open menu chevron`);
+            assert.deepEqual(
+              menu.strokes,
+              [
+                [45, 22, 22],
+                [-45, 22, 22],
+              ],
+              `${product.name}: centred close symbol`,
+            );
             const rows = await page.$eval(`${product.menu} nav`, (nav) => {
               const style = getComputedStyle(nav);
               return {

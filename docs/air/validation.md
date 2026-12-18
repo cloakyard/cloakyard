@@ -1,5 +1,48 @@
 # Air refresh — validation evidence
 
+## Mobile headers
+
+Air Glass 1.15.2 · 18 December 2026 · [Header contract](../../design/air/contract.md#mobile-headers) · [Measurements](evidence/air-glass/mobile-headers.csv)
+
+[![Seven public headers followed by the PDF, image and résumé editors, captured at 390px in light and dark appearances](evidence/air-glass/mobile-headers.webp)](evidence/air-glass/mobile-headers.webp)
+
+At 320px the product name now fits beside the mark at default text size.
+When text enlargement leaves less than 17rem of container width, the mark
+keeps its full accessible name. Menu opens below the row. Its two lines
+meet in a cross at the centre of the existing target. The compact editors
+keep their task controls and end with Export and More.
+
+| Surface                                                                         | What remains visible                                        | What the checks cover                                                                                |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Cloakyard, CloakPDF, CloakIMG, CloakRésumé, CloakDrop, CloakRoll and CloakTools | Product identity and one Menu control                       | 42 closed header measurements and tap cycles at 320, 390 and 430px across both appearances           |
+| Public pages                                                                    | Existing destinations, keyboard focus and section targets   | 840 home and 360 secondary layouts. The link checks also cover the four additional CloakTools pages. |
+| Phone navigation                                                                | The safe area above the row and space around the open links | 224 layouts with simulated insets at 100% and 200% text size, plus 34 navigation motion checks       |
+| CloakPDF editor                                                                 | Page navigation                                             | 320, 390, 430, 568 and 768px in both appearances                                                     |
+| CloakIMG editor                                                                 | Document name and undo / redo                               | The same five widths and both appearances                                                            |
+| CloakRésumé editor                                                              | Preview                                                     | The same five widths and both appearances                                                            |
+| Editor action sheets                                                            | The original focus target on dismissal                      | 148 layouts including 74 animated and 12 static round trips                                          |
+
+The 72 measured rows were 64px tall without insets. The 36px mark and
+trailing control sat 16px from their respective edges. Export and More
+had 44px targets on 48px centres. The tablet checks caught a wider gap in
+CloakPDF and a 4px shift of the CloakRésumé mark when its name returned.
+The enlarged text check caught excess line height in the public wordmark.
+All three measurements now match the contract.
+
+Use [the header test](../../scripts/test-air-mobile-headers.mjs) with
+`AIR_FAMILY_URLS` in the order Cloakyard, PDF, Drop, Résumé, Roll, IMG,
+Tools. Supply `AIR_PDF_FIXTURE` and `AIR_EVIDENCE_DIR`. The [family](../../scripts/test-air-family.mjs),
+[phone inset](../../scripts/test-air-mobile-navigation.mjs),
+[menu motion](../../scripts/test-air-menu-motion.mjs) and
+[editor](../../scripts/test-air-editors.mjs) checks exercise the built pages.
+The isolated editor reference checks the app-coloured Export symbol, neutral
+More symbol and both circular faces in default, hover and keyboard focus states.
+
+These results use Chromium and emulated touch input. Repeat on physical
+phones and tablets in Safari, Android browsers and installed windows.
+Device gestures, screen readers and individual tool workflows remain
+separate acceptance checks.
+
 ## Web review and remaining checks
 
 18 December 2026 · [Zoom measurements](evidence/air-glass/web-zoom.csv) · [Editor screenshots](evidence/air-glass/web-zoom.webp) · [Physical device checks](#physical-device-checks)

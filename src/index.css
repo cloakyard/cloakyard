@@ -475,11 +475,6 @@ summary:focus-visible {
     margin-top: var(--air-space-24);
   }
 }
-@container (width < 22em) {
-  .brand-word {
-    display: none;
-  }
-}
 @media (max-height: 500px) and (orientation: landscape) {
   .hero {
     padding-top: var(--air-space-24);

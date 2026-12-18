@@ -1,6 +1,6 @@
 # Cloakyard Air design contract
 
-Version: **1.15.1 — Air Glass for web** · Direction: **Air Glass** · Updated: **2026-12-18**
+Version: **1.15.2 — Air Glass for web** · Direction: **Air Glass** · Updated: **2026-12-18**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -56,6 +56,32 @@ it open. Diffuse passing content over the first 48px of scroll, with one
 soft lower edge. Keep short or narrow windows in normal flow and leave
 room for anchored headings and keyboard focus. Browsers without scroll
 timelines retain static navigation. The effect never changes exported files.
+
+### Mobile headers
+
+Give the product and its actions one clear row, 64px tall at default
+text size, below the safe area. Keep the page or canvas visible between
+them. Only the public header needs a backdrop as content scrolls under
+it. Leave the desktop navigation and editor layout intact.
+
+- On narrow public pages, lead with the 36px mark and a 1.0625rem,
+  medium-weight name, 8px apart. At the opposite edge, use a 36px
+  circular face inside a 44px target. Align both visible edges with the
+  16px content gutters. Keep the whole name when there is space.
+- Give the native Menu summary two horizontal strokes. On expansion,
+  turn them into a single × in the same spot. Retain the accessible
+  name and native expanded state. Keep the chevron for page contents.
+- In compact workspaces, keep the home mark, then task context and a
+  trailing pair of Export and More actions with 4px between targets.
+  Use the app colour for the download symbol and neutral ink for the
+  horizontal ellipsis. Keep secondary controls quiet. Preserve edits
+  and focus when the context changes or an action opens a sheet.
+- Use `data-air-header-action` values `menu`, `export` and `more` on
+  these three targets. Give the face one light edge and a soft contact
+  shadow without another blur. Keep the 44px targets still on press.
+  Reduced motion settles immediately and forced colours use system ink.
+
+### Selection and feedback
 
 Short single-choice rows use `air-segments--track` with `air-segments`.
 Move one equal-width face over 180ms. Keep the marker and focus tied to the
@@ -1114,10 +1140,13 @@ directory. Each product below has its own subject and useful action.
 ### Landing navigation and text resilience
 
 The portable `air-page-*` shells own public header/footer geometry. Product classes
-only arrange destinations and content: 36px marks; 12px mark/wordmark gap;
-1.125rem/500 wordmarks with −.03em tracking; 72px wide/at least 64px narrow
-headers; 44px brand and navigation targets; 14px-relative/500 navigation, 16px
-icons and 8px icon gaps. Footers use 32px block padding, one top rule, 14px-relative
+only arrange destinations and content. Use 36px marks and 500-weight
+wordmarks with −.03em tracking. The standard wordmark is 1.125rem with a
+12px gap. [Mobile headers](#mobile-headers) use 1.0625rem/1.25 and an 8px gap.
+Allow 72px for wide headers and at least 64px for narrow ones. Brand and
+navigation targets are at least 44px. Text links in navigation use 14px-relative
+type at weight 500 with 16px icons and 8px icon gaps.
+Footers use 32px block padding, one top rule, 14px-relative
 neutral copy, 8px/24px navigation gaps and 16px/32px group gaps. Public headers and
 footers normalize macOS font smoothing to antialiased/grayscale; document output
 keeps its existing rendering. Inline credit links
@@ -1213,10 +1242,11 @@ Public shell content follows the same recipe across the family:
   padding. Each link has 8px block/12px inline padding, at least 44px height and
   left-aligned content with the normal 8px icon gap. Compare menu mode and row
   geometry across apps; product link counts may change the open height.
-  The summary chevron turns with the disclosure, pointing up while open and down
-  while closed. Use a 44×44px minimum brand/summary target independently of pointer type.
-- Below 22rem of content width, use the family mark with the complete accessible
-  home-link name. Do not fragment the wordmark across lines. The mark and chevron
+  The Menu strokes cross on opening and separate on closing. Keep the
+  brand and summary targets at least 44×44px independently of pointer type.
+- Below 17rem of container width in compact navigation, use the mark alone
+  with its complete home-link name. Recovery headers with text links keep
+  the 22rem fallback. Never split the name across lines. The mark and icon
   render without JavaScript. Native Enter/Space activation and Tab order work;
   an enhanced Escape closes the disclosure and returns focus to its summary.
   Link activation closes it when scripts run. Without scripts it stays in flow,

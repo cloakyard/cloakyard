@@ -1,6 +1,6 @@
 # Air Glass for web
 
-**[Air 1.15.1](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-115-on-the-web)**
+**[Air 1.15.2](contract.md) · Web controls on the review branches · [Validation](../../docs/air/validation.md#air-glass-115-on-the-web)**
 
 ## Glass where surfaces overlap
 
@@ -267,6 +267,12 @@ keep native HTML or their existing accessible primitives. No Rust, GPU renderer
 or shared runtime is required.
 
 ## Phone and tablet layouts
+
+The [mobile header](contract.md#mobile-headers) keeps the app mark on the left
+and a round Menu control on the right. In the editor the mark stays in place.
+Export and More share the same baseline as the task controls. The glass behind
+a public header appears only as content passes underneath. [Compare the
+seven sites and three editors](../../docs/air/validation.md#mobile-headers).
 
 **Size the visible controls for the window and the targets for the hand.**
 Use [four control scales](glass-proportions.md#the-scale) across the family.

@@ -22,7 +22,10 @@ const properties = [
 ];
 function appearance(element, keys) {
   const style = getComputedStyle(element);
-  return Object.fromEntries(keys.map((key) => [key, style[key]]));
+  const face = getComputedStyle(element, "::before");
+  return Object.fromEntries(
+    keys.map((key) => [key, key.startsWith("face.") ? face[key.slice(5)] : style[key]]),
+  );
 }
 export async function compareControlStates(page, controls) {
   const reference = await page
@@ -43,6 +46,10 @@ export async function compareControlStates(page, controls) {
       <button data-kind="secondary" class="air-button">Secondary</button>
       <button data-kind="primary" class="air-button air-button--primary">Primary</button>
       <button data-kind="quiet" class="air-button air-button--quiet">Quiet</button>
+      <header class="air-editor-header--compact">
+        <button data-kind="header-export" data-air-header-action="export" class="air-icon-button air-button--quiet" aria-label="Export"></button>
+        <button data-kind="header-more" data-air-header-action="more" class="air-icon-button air-button--quiet" aria-label="More actions"></button>
+      </header>
       <input data-kind="field" class="air-field" value="Air field">
       <button data-kind="dismiss" class="air-icon-button air-button--quiet air-dismiss" aria-label="Close">×</button>`);
     const product = await page.locator("html").getAttribute("data-air-glass");
@@ -59,6 +66,15 @@ export async function compareControlStates(page, controls) {
           state === "focus"
             ? [...properties, "outlineWidth", "outlineStyle", "outlineColor", "outlineOffset"]
             : properties;
+        const compared = kind.startsWith("header-")
+          ? [
+              ...keys,
+              "face.backgroundImage",
+              "face.backgroundColor",
+              "face.boxShadow",
+              "face.borderRadius",
+            ]
+          : keys;
         async function capture(surface, control) {
           await surface.bringToFront();
           await surface.mouse.move(0, 0);
@@ -88,11 +104,11 @@ export async function compareControlStates(page, controls) {
             )
               throw new Error(`${name}: keyboard focus was not established`);
           }
-          return control.evaluate(appearance, keys);
+          return control.evaluate(appearance, compared);
         }
         const actual = await capture(page, locator);
         const expected = await capture(reference, standard);
-        const differences = keys
+        const differences = compared
           .filter((key) => actual[key] !== expected[key])
           .map((key) => ({ property: key, actual: actual[key], expected: expected[key] }));
         states.push({ state, actual, differences });

@@ -33,6 +33,7 @@ Shared design commands:
   Set `AIR_TOUCH=1` for a touch device or `AIR_TOUCH=0` for a mouse at any width.
   Editable text uses the larger size on touch devices and at widths up to 640px.
 - `node scripts/test-air-family.mjs` compares built Yard/PDF/Drop/Resume/Roll/IMG/Tools public pages and secondary reading/recovery shells.
+- `node scripts/test-air-mobile-headers.mjs` compares the public Menu, editor Export and More targets, brand position and row size in both themes. Use the same seven `AIR_FAMILY_URLS` as the family check, plus `AIR_PDF_FIXTURE`. Set `AIR_EVIDENCE_DIR` to save measurements and screenshots.
 - `node scripts/test-air-menu-motion.mjs` checks compact headers and reading menus in Chrome and WebKit with the same `AIR_FAMILY_URLS` order. Set `PLAYWRIGHT_MODULE` for external tooling and `CHROME_PATH` for an installed Chrome. Run `AIR_ACTION_MENUS=1 node scripts/test-air-presence.mjs` to check the three compact editor action sheets.
 - `node scripts/test-air-compact-actions.mjs` checks real menu motion, reduced motion, forced colours, enlarged labels, scrolling and focus return across phone and tablet widths. Supply the PDF, IMG and Resume builds in `AIR_EDITOR_URLS`, plus `PLAYWRIGHT_MODULE`, `CHROME_PATH` and `AIR_PDF_FIXTURE`.
 - `node scripts/test-air-docks.mjs` checks mobile toolbar entry, inspector direction, exit, interruption, focus and reduced motion in the three editors. Supply `AIR_PDF_FIXTURE` or generate the demo PDF. Both menu and dock checks accept `AIR_BROWSER=chromium` or `webkit` for a single-engine run.

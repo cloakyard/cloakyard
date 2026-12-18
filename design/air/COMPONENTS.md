@@ -4,6 +4,9 @@ The main Cloakyard repository owns these patterns. The portable contract is
 normative; this matrix records coverage, not separate appearance rules. A reference
 pass does not mean product adoption, cross-engine approval or user visual sign-off.
 Component coverage must include custom implementations inside every editor.
+Compare [mobile headers](../../docs/air/validation.md#mobile-headers) on public
+pages and in the workspace. Check the resting and expanded positions of Menu
+and the spacing, colour and focus of Export and More.
 For each dismissible surface, check [paired and standalone header actions](glass-web.md#one-place-to-close)
 in the full and compact layouts, including when a nested decision is open.
 

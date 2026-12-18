@@ -1,6 +1,6 @@
 # Air Glass landing pages
 
-**Air 1.15 · 18 December 2026 · [Current build checks](../../docs/air/validation.md#air-glass-115-on-the-web)**
+**Air 1.15.2 · 18 December 2026 · [Current build checks](../../docs/air/validation.md#air-glass-115-on-the-web)**
 
 The seven builds keep each page’s links and artwork. At rest the header shares
 the page background. Over the first 48 CSS pixels of scroll its backdrop
@@ -13,7 +13,7 @@ If the menu opens a sheet, transfer focus into that sheet and return it to
 the same trigger on dismissal.
 The following studies illustrate the wider landing concepts.
 
-[Watch the header on scroll](../../docs/air/evidence/air-glass/landing/navigation.mp4) · [Try the study](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/navigation-layouts.webp) · [Audit](../../docs/air/validation.md#air-glass-product-headers)
+[Watch the original scroll study](../../docs/air/evidence/air-glass/landing/navigation.mp4) · [Try the study](#try-the-scroll-study) · [Compare screen sizes](../../docs/air/evidence/air-glass/landing/navigation-layouts.webp) · [Audit](../../docs/air/validation.md#air-glass-product-headers)
 
 **Let the visitor start immediately. Give the person who scrolls a reason to keep going.** On Cloakyard, the six hanging marks find their places in the directory. On CloakResume, one sample résumé becomes two useful files. The movement should answer a question the visitor has about the product.
 
@@ -21,16 +21,25 @@ The seven current pages already have that structure. The earlier [platform and s
 
 ## Product navigation
 
-[![CloakRoll in light appearance and CloakPDF in dark. The app mark and name sit directly on the page between the back and source icons.](../../docs/air/evidence/air-glass/landing/navigation.webp)](../../docs/air/evidence/air-glass/landing/navigation.mp4)
+[![Seven public headers and three editor headers at 390px in light and dark appearance](../../docs/air/evidence/air-glass/mobile-headers.webp)](../../docs/air/validation.md#mobile-headers)
 
-**Leave the top of the page clear.** Centre the app mark and name on the same grid as the opening illustration. Place **All apps** and **Source** at the outer margins. The page colour continues behind them, with no enclosing shape, shadow or divider. The primary action is the first filled control.
+**Leave the top of the page clear.** Keep the product mark and name at the
+leading edge. Start the page artwork below the header. A visitor can always
+find the same menu in the same corner, even on a privacy or recovery page.
 
-- **Phone.** Below 28rem of usable width, show a back chevron and a branch icon. Keep both action names available to assistive technology. Use a 20px icon in a 44px target. Keep the 36px product mark beside a 1.0625rem name at weight 500.
-- **Tablet and laptop.** At 28rem and above, show the two labels with their arrows. Use a 1.125rem name. Give each side the same column width so the name stays centred when the labels differ. Align the outer actions with the page gutters, including the wide layout’s 1200px limit.
-- **Scrolling.** Reserve 64px below the safe area. As the first heading approaches, soften the content passing behind the links. Bring in [one continuous layer of glass](glass-rendering.md#one-lens-per-surface) over the first 48px of scroll. Feather the lower edge. Keep the app mark and controls sharp and still. Reverse the effect all the way to clear when scrolling back.
-- **Limited space.** Below 34rem of height or 20rem of window width, scroll the header away with the page. When text enlargement leaves less than 17rem inside the gutters, put the name on the next line, restore the back label and let both lines scroll. Keep a visible focus ring around each keyboard target.
+- **Phone.** A single round Menu control balances the 36px mark. Keep both
+  faces 16px from the edge, centred on the same line. Use a 44px target.
+  On opening, the two strokes turn into a cross and the links expand below
+  the row. The brand, control and focus stay in place.
+- **Tablet and laptop.** Above 40rem of container width, let the links sit
+  alongside the wordmark. Retain the compact menu in narrow split views.
+- **Larger text.** Below 17rem of container width, keep the mark and the
+  accessible home-link name. Never wrap the name or shrink the touch targets.
 
-[Before and after](../../docs/air/evidence/air-glass/landing/navigation-compare.webp) · [All six products](../../docs/air/evidence/air-glass/landing/navigation-family.webp) · [Phone, tablet and laptop](../../docs/air/evidence/air-glass/landing/navigation-layouts.webp)
+See the [mobile header contract](contract.md#mobile-headers) and
+[measurements](../../docs/air/evidence/air-glass/mobile-headers.csv).
+The original [centred navigation study](../../docs/air/evidence/air-glass/landing/navigation.webp)
+explores the scroll effect. Use the leading alignment above for production.
 
 ## The first screen
 

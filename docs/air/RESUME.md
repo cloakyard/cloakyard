@@ -7,7 +7,13 @@ implementation history and evidence. Older “Next” suggestions are historical
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
 
-### Air Glass web controls · 1.15.1
+### Air Glass web controls · 1.15.2
+
+Compare the [mobile headers](validation.md#mobile-headers) in both appearances.
+The seven sites use one native disclosure. The three editors retain their
+own task controls between the home mark and Export and More.
+Use the [header checks](../../scripts/test-air-mobile-headers.mjs) with local
+production builds. Repeat touch and safe-area checks on physical devices.
 
 Start with the [web review and remaining checks](validation.md#web-review-and-remaining-checks).
 All 401 web sources have review records. Reconcile the 334 pending
