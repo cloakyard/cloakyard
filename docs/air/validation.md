@@ -171,6 +171,54 @@ in forced colours.
 These checks add evidence for the open workflows. The register still
 contains 270 sources in 56 workflows. No device result was inferred.
 
+### Writing across layouts
+
+CloakRésumé keeps unfinished text in the focused field. The résumé,
+autosave and logo results continue to use the last committed value.
+Escape cancels the candidate. Accepting it updates the draft. Keep the
+same editor mounted when a tablet switches between split and wide layouts
+so the selected range stays available to the formatting toolbar.
+
+The [60 writing checks](evidence/air-glass/resume-composition.csv) cover
+15 fields in 13 sections. The phone and laptop layouts used light mode
+at 390×844 and 1280×720. The tablet and desktop used dark mode at
+768×1024 and 1440×900. Each row compares the stored value during input,
+after cancellation and after reopening a committed edit. Before the fix,
+pausing could save the unfinished sequence `u00e9` in the draft.
+
+To repeat the check, start with a disposable draft in Chromium on Linux
+using GTK 3 simple input. At the end of each field press Ctrl+Shift+U,
+type `00e9` and wait 540 ms, longer than the autosave delay. Check the
+stored value, press Escape and check it again after the same delay.
+Repeat, accept with Enter and reopen the draft. Only the final edit should
+add `é`. Verify that the template, paper size and existing bullets survive.
+
+In Summary, select the new character and apply bold. The same selection
+kept focus across 390 → 844, 768 → 1024, 1280 → 720 and 1440 → 900px.
+In logo search, entering `c` and composing `o` kept all 80 results until
+commit. Completing `code` returned three matches. Clearing restored the
+full list and Escape returned focus to the opener at all four widths.
+
+At double text size, the focused line could move below the pane. Scroll
+the writing pane only when the active line falls outside it. A second
+[selection check](evidence/air-glass/resume-selection.csv) kept the same
+range visible through 12 layouts at normal text size and 12 at double
+size, including 320×568 and 844×390. Both runs also checked the section
+picker, preview and skip link. Browser printing at the four original sizes
+kept the sample name and summary without editor controls.
+
+All 170 unit checks passed. In a separate Chromium run, both the
+previous build and the revised build exceeded 15 seconds on contact
+entry and rapid typing. With a 90-second limit in disposable test copies,
+both passed the same assertions. Elapsed times were 30.1 and 15.5 seconds
+on the previous build and 27.8 and 16.6 seconds on the revision. These
+include startup and automation. The checked-in deadline remains 15 seconds.
+
+The composition run used XTest key events through the Linux input method. Screen sizes
+and touch were simulated. Verify rotation with an open software keyboard,
+spoken field names, validation messages and recovery on the
+[physical devices](#physical-device-checks).
+
 ## Mobile headers
 
 Air Glass 1.15.2 · 18 December 2026 · [Header contract](../../design/air/contract.md#mobile-headers) · [Measurements](evidence/air-glass/mobile-headers.csv)

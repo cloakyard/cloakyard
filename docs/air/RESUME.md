@@ -14,6 +14,11 @@ The compact menu closes when the wide row appears. The active destination
 stays focused. All seven review builds include this fix. Keep device checks
 open until their required inputs and platforms have been tested.
 
+For [writing across layouts](validation.md#writing-across-layouts), check
+that an unfinished input never reaches the saved résumé. Repeat the
+Linux composition and selection checks with the device keyboard and
+screen reader before accepting the corresponding sources.
+
 Review [web typography](validation.md#web-typography) at normal and doubled
 text size. The three editors share the title and first-line inset. Check
 the stacked image export actions at 320px. The [validation register](validation.md#validation-register)

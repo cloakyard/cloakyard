@@ -1,0 +1,61 @@
+width_px,height_px,theme,section,field,saved_during_composition,saved_after_escape,reopened_after_commit,caret_utf16,field_height_px,font_px
+390,844,light,Profile,profile.name,Mara Chen,Mara Chen,Mara Chené,10,44,16
+390,844,light,Profile,profile.summary,Built accessible tools.,Built accessible tools.,Built accessible tools.é,24,210,16
+390,844,light,Contact,contact.0.value,https://example.org/me,https://example.org/me,https://example.org/meé,23,44,16
+390,844,light,Experience,experience.0.title,Engineer,Engineer,Engineeré,9,44,16
+390,844,light,Skills,skills.0.label,Engineering,Engineering,Engineeringé,12,44,16
+390,844,light,Projects,projects.0.name,Atlas,Atlas,Atlasé,6,44,16
+390,844,light,Projects,projects.0.stack.0,Rust,Rust,Rusté,5,44,16
+390,844,light,Education,education.0.school,State University,State University,State Universityé,17,44,16
+390,844,light,Certifications,certifications.0.name,Design certificate,Design certificate,Design certificateé,19,44,16
+390,844,light,Awards,awards.0.title,Community award,Community award,Community awardé,16,44,16
+390,844,light,Languages,languages.0.name,English,English,Englishé,8,44,16
+390,844,light,Interests & tools,interestsLabel,Interests outside work,Interests outside work,Interests outside worké,23,44,16
+390,844,light,Quick stats,quickStats.0.label,Projects shipped,Projects shipped,Projects shippedé,17,44,16
+390,844,light,Custom,custom.0.header,Volunteer work,Volunteer work,Volunteer worké,15,44,16
+390,844,light,Job description,jobDescription,Seeking a designer with TypeScript experience,Seeking a designer with TypeScript experience,Seeking a designer with TypeScript experienceé,46,306,16
+768,1024,dark,Profile,profile.name,Mara Chen,Mara Chen,Mara Chené,10,44,16
+768,1024,dark,Profile,profile.summary,Built accessible tools.,Built accessible tools.,Built accessible tools.é,24,210,16
+768,1024,dark,Contact,contact.0.value,https://example.org/me,https://example.org/me,https://example.org/meé,23,44,16
+768,1024,dark,Experience,experience.0.title,Engineer,Engineer,Engineeré,9,44,16
+768,1024,dark,Skills,skills.0.label,Engineering,Engineering,Engineeringé,12,44,16
+768,1024,dark,Projects,projects.0.name,Atlas,Atlas,Atlasé,6,44,16
+768,1024,dark,Projects,projects.0.stack.0,Rust,Rust,Rusté,5,44,16
+768,1024,dark,Education,education.0.school,State University,State University,State Universityé,17,44,16
+768,1024,dark,Certifications,certifications.0.name,Design certificate,Design certificate,Design certificateé,19,44,16
+768,1024,dark,Awards,awards.0.title,Community award,Community award,Community awardé,16,44,16
+768,1024,dark,Languages,languages.0.name,English,English,Englishé,8,44,16
+768,1024,dark,Interests & tools,interestsLabel,Interests outside work,Interests outside work,Interests outside worké,23,44,16
+768,1024,dark,Quick stats,quickStats.0.label,Projects shipped,Projects shipped,Projects shippedé,17,44,16
+768,1024,dark,Custom,custom.0.header,Volunteer work,Volunteer work,Volunteer worké,15,44,16
+768,1024,dark,Job description,jobDescription,Seeking a designer with TypeScript experience,Seeking a designer with TypeScript experience,Seeking a designer with TypeScript experienceé,46,306,16
+1280,720,light,Profile,profile.name,Mara Chen,Mara Chen,Mara Chené,10,40,14
+1280,720,light,Profile,profile.summary,Built accessible tools.,Built accessible tools.,Built accessible tools.é,24,186,14
+1280,720,light,Contact,contact.0.value,https://example.org/me,https://example.org/me,https://example.org/meé,23,40,14
+1280,720,light,Experience,experience.0.title,Engineer,Engineer,Engineeré,9,40,14
+1280,720,light,Skills,skills.0.label,Engineering,Engineering,Engineeringé,12,40,14
+1280,720,light,Projects,projects.0.name,Atlas,Atlas,Atlasé,6,40,14
+1280,720,light,Projects,projects.0.stack.0,Rust,Rust,Rusté,5,40,14
+1280,720,light,Education,education.0.school,State University,State University,State Universityé,17,40,14
+1280,720,light,Certifications,certifications.0.name,Design certificate,Design certificate,Design certificateé,19,40,14
+1280,720,light,Awards,awards.0.title,Community award,Community award,Community awardé,16,40,14
+1280,720,light,Languages,languages.0.name,English,English,Englishé,8,40,14
+1280,720,light,Interests & tools,interestsLabel,Interests outside work,Interests outside work,Interests outside worké,23,40,14
+1280,720,light,Quick stats,quickStats.0.label,Projects shipped,Projects shipped,Projects shippedé,17,40,14
+1280,720,light,Custom,custom.0.header,Volunteer work,Volunteer work,Volunteer worké,15,40,14
+1280,720,light,Job description,jobDescription,Seeking a designer with TypeScript experience,Seeking a designer with TypeScript experience,Seeking a designer with TypeScript experienceé,46,270,14
+1440,900,dark,Profile,profile.name,Mara Chen,Mara Chen,Mara Chené,10,40,14
+1440,900,dark,Profile,profile.summary,Built accessible tools.,Built accessible tools.,Built accessible tools.é,24,186,14
+1440,900,dark,Contact,contact.0.value,https://example.org/me,https://example.org/me,https://example.org/meé,23,40,14
+1440,900,dark,Experience,experience.0.title,Engineer,Engineer,Engineeré,9,40,14
+1440,900,dark,Skills,skills.0.label,Engineering,Engineering,Engineeringé,12,40,14
+1440,900,dark,Projects,projects.0.name,Atlas,Atlas,Atlasé,6,40,14
+1440,900,dark,Projects,projects.0.stack.0,Rust,Rust,Rusté,5,40,14
+1440,900,dark,Education,education.0.school,State University,State University,State Universityé,17,40,14
+1440,900,dark,Certifications,certifications.0.name,Design certificate,Design certificate,Design certificateé,19,40,14
+1440,900,dark,Awards,awards.0.title,Community award,Community award,Community awardé,16,40,14
+1440,900,dark,Languages,languages.0.name,English,English,Englishé,8,40,14
+1440,900,dark,Interests & tools,interestsLabel,Interests outside work,Interests outside work,Interests outside worké,23,40,14
+1440,900,dark,Quick stats,quickStats.0.label,Projects shipped,Projects shipped,Projects shippedé,17,40,14
+1440,900,dark,Custom,custom.0.header,Volunteer work,Volunteer work,Volunteer worké,15,40,14
+1440,900,dark,Job description,jobDescription,Seeking a designer with TypeScript experience,Seeking a designer with TypeScript experience,Seeking a designer with TypeScript experienceé,46,270,14
