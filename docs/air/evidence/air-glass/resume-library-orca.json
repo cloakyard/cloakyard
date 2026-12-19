@@ -1,0 +1,58 @@
+{
+  "product": "cloakresume",
+  "version": "1.15.4",
+  "date": "2026-12-19",
+  "platform": "Debian 13, Chromium 156.0.8078.79, Orca 48.1, Speech Dispatcher 0.12.0 and eSpeak NG 1.52.0. X11 keyboard input through XTest on an isolated virtual display. Reduced motion.",
+  "method": "Start with a synthetic ATS Plain résumé on A4. Open the template library with Enter, using More actions first in compact mode. Tab to search, type prism and tab twice to the result. Press Escape. Open the library again, find the same preview and press Enter. Reopen, focus the selected result, dismiss, reload and reopen the draft.",
+  "limits": "These are excerpts from Orca output. Speech synthesis ran into a private audio file. No listening-quality assessment was made. Focus after cancelling was checked in the DOM. Linux does not establish mobile speech, touch or software keyboard behaviour.",
+  "layouts": [
+    {
+      "width": 390,
+      "height": 844,
+      "appearance": "light",
+      "search": "Search templates entry.",
+      "results": "1 template",
+      "preview": "Prism template. Solid accent sidebar · Crisp sans. Product · Engineering · Data · 3–12 years. New toggle button not pressed.",
+      "afterApply": "More actions collapsed button.",
+      "afterReopeningLibrary": "Prism template. Solid accent sidebar · Crisp sans. Product · Engineering · Data · 3–12 years. New toggle button pressed.",
+      "afterCancel": "Original ATS Plain content retained and focus returned to opener.",
+      "afterReload": "Prism applied. Content, A4 paper and original primary colour retained."
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "appearance": "dark",
+      "search": "Search templates entry.",
+      "results": "1 template",
+      "preview": "Prism template. Solid accent sidebar · Crisp sans. Product · Engineering · Data · 3–12 years. New toggle button not pressed.",
+      "afterApply": "More actions collapsed button.",
+      "afterReopeningLibrary": "Prism template. Solid accent sidebar · Crisp sans. Product · Engineering · Data · 3–12 years. New toggle button pressed.",
+      "afterCancel": "Original ATS Plain content retained and focus returned to opener.",
+      "afterReload": "Prism applied. Content, A4 paper and original primary colour retained."
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "appearance": "light",
+      "search": "Search templates entry.",
+      "results": "1 template",
+      "preview": "Prism template. Solid accent sidebar · Crisp sans. Product · Engineering · Data · 3–12 years. New toggle button not pressed.",
+      "afterApply": "Template: Prism button.",
+      "afterReopeningLibrary": "Prism template. Solid accent sidebar · Crisp sans. Product · Engineering · Data · 3–12 years. New toggle button pressed.",
+      "afterCancel": "Original ATS Plain content retained and focus returned to opener.",
+      "afterReload": "Prism applied. Content, A4 paper and original primary colour retained."
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "appearance": "dark",
+      "search": "Search templates entry.",
+      "results": "1 template",
+      "preview": "Prism template. Solid accent sidebar · Crisp sans. Product · Engineering · Data · 3–12 years. New toggle button not pressed.",
+      "afterApply": "Template: Prism button.",
+      "afterReopeningLibrary": "Prism template. Solid accent sidebar · Crisp sans. Product · Engineering · Data · 3–12 years. New toggle button pressed.",
+      "afterCancel": "Original ATS Plain content retained and focus returned to opener.",
+      "afterReload": "Prism applied. Content, A4 paper and original primary colour retained."
+    }
+  ]
+}

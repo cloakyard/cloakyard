@@ -14,6 +14,7 @@ Status: **active — Air 1.15.4 is enabled on seven web review builds. Physical-
 - [x] Check all seven sites and three editor handoffs at [200% and 400% browser zoom](docs/air/validation.md#high-zoom-and-short-editors).
 - [x] [Review all 334 entries](docs/air/evidence/air-glass/validation-review-1.15.3.csv) against product evidence. Closed 64 and recorded the next check for each remaining entry.
 - [x] Verify [composition and saved drafts](docs/air/validation.md#writing-across-layouts) across all 13 résumé sections at four sizes, including cancellation, logo search and selection across compact and wide layouts.
+- [x] Verify the [500 résumé checks](docs/air/evidence/air-glass/resume-browser-checks.csv), including targeted reruns, and compare all 17 blank-draft previews at five widths in both themes.
 - [ ] Complete the [270 open validations](docs/air/evidence/air-glass/validation-register.csv) by workflow and record the device and output results in each product.
 - [ ] Repeat the release checks on physical phones and tablets, including Safari, the standalone keyboard, reduced transparency, screen readers and split view.
 

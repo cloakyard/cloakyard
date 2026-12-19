@@ -17,7 +17,16 @@ open until their required inputs and platforms have been tested.
 For [writing across layouts](validation.md#writing-across-layouts), check
 that an unfinished input never reaches the saved résumé. Repeat the
 Linux composition and selection checks with the device keyboard and
-screen reader before accepting the corresponding sources.
+screen reader before accepting the corresponding sources. In the template
+library, compare [Orca’s recorded output](evidence/air-glass/resume-library-orca.json)
+with VoiceOver and TalkBack. Check the result count, selection, focus
+after Cancel and Apply, and preservation of the draft after reopening.
+
+The [résumé case log](evidence/air-glass/resume-browser-checks.csv) includes
+the full run and targeted reruns. All 500 cases have a passing result.
+When reviewing templates, start blank and then use a populated draft.
+Only the blank gallery uses the shorter example. The full sample remains
+available separately.
 
 Review [web typography](validation.md#web-typography) at normal and doubled
 text size. The three editors share the title and first-line inset. Check

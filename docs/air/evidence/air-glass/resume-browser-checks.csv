@@ -1,0 +1,501 @@
+test_file,case,initial_ms,initial_result,reruns_with_elapsed_ms,final_result
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps the focused writing field and section controls inside a shortened visual viewport,6609,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > can tab into the document and scroll its pages at 1440px,4597,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing profile / profile.summary at 1440px",6530,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing experience / experience.0.bullets.0 at 1440px",5195,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing projects / projects.0.description at 1440px",6490,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing projects / projects.0.roles.0 at 1440px",4900,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing custom / custom.0.bullets.0 at 1440px",4253,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > can tab into the document and scroll its pages at 390px,3193,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing profile / profile.summary at 390px",5766,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing experience / experience.0.bullets.0 at 390px",5440,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing projects / projects.0.description at 390px",4188,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing projects / projects.0.roles.0 at 390px",4641,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus, caret, and scroll when editing custom / custom.0.bullets.0 at 390px",4498,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > disables the end picker for a current job, restores the date, and persists Present",9416,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps the template loading message legible on its white paper in dark mode,2937,pass,gallery pass 2952,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > restores a document language chosen before entering résumé text,4563,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > copies one role as clean application text and keeps keyboard focus,2861,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > copies paste-ready profile text using its header icon,2916,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > copies paste-ready skills text using its header icon,2606,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > copies paste-ready projects text using its header icon,3020,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > copies paste-ready certifications text using its header icon,3058,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > shows reorder controls only while there is more than one role,4113,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > offers selectable education text when clipboard access is denied on a phone,3067,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > paints PDF stat symbols with the preview's font metrics in classic-impact,9922,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > paints PDF stat symbols with the preview's font metrics in ledger,10334,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > paints PDF stat symbols with the preview's font metrics in horizon,9368,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > paints PDF stat symbols with the preview's font metrics in aurora,10888,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > paints PDF stat symbols with the preview's font metrics in bauhaus,8985,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > paints PDF stat symbols with the preview's font metrics in prism,10416,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > paints PDF stat symbols with the preview's font metrics in classic-sidebar,10746,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > paints PDF stat symbols with the preview's font metrics in monograph,12847,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > fits Classic Impact stats with descriptive labels on a4,3415,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > fits Classic Impact stats with long values on a4,3342,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > fits Classic Impact stats with wide characters in short values on a4,3519,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > fits Classic Impact stats with compact metrics on a4,4026,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > fits Classic Impact stats with descriptive labels on letter,3519,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > fits Classic Impact stats with long values on letter,3028,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > fits Classic Impact stats with wide characters in short values on letter,2948,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > fits Classic Impact stats with compact metrics on letter,3025,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Classic Sidebar / a4,6802,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Classic Sidebar / letter,4959,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Classic Impact / a4,4912,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Classic Impact / letter,6331,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Ledger / a4,5082,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Ledger / letter,4546,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Executive Serif / a4,4456,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Executive Serif / letter,4188,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Monograph / a4,5244,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Monograph / letter,6241,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in ATS Professional / a4,5463,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in ATS Professional / letter,5674,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in ATS Plain / a4,9901,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in ATS Plain / letter,6341,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Modern Minimal / a4,6627,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Modern Minimal / letter,6103,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Aurora / a4,5006,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Aurora / letter,5227,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Prism / a4,7570,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Prism / letter,5209,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Horizon / a4,5992,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Horizon / letter,4993,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Minimalist / a4,4259,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Minimalist / letter,4669,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Compact Timeline / a4,4340,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Compact Timeline / letter,4136,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Typographic / a4,4262,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Typographic / letter,5326,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Bauhaus / a4,4719,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Bauhaus / letter,4577,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Gradient Header / a4,9358,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Gradient Header / letter,7695,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Academic CV / a4,8091,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves four title lines and flags wrapped overflow in Academic CV / letter,7432,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > retires the removed active writing field without resurrecting its bullet,4959,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps Air fields readable with one focus contour on a touch tablet in light,3723,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps Air fields readable with one focus contour on a touch tablet in dark,3431,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > toggles underline using the toolbar and keyboard at 1440px,7252,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > toggles underline using the toolbar and keyboard at 320px,5794,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps formatting and bullet actions inside the profile editor at 320px,3446,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps formatting and bullet actions inside the experience editor at 320px,2857,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps formatting and bullet actions inside the projects editor at 320px,4172,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps formatting and bullet actions inside the custom editor at 320px,3728,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > opens all PDF choices from a single toolbar button at 390px,4749,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > opens all PDF choices from a single toolbar button at 1024px,4516,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > opens all PDF choices from a single toolbar button at 1440px,3594,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > previews before downloading and shows the previous file’s checks only on request,16032,timeout,isolated-1 pass 13730,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps extra title lines editable and blocks a truncated PDF,4512,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves manual title breaks and Professional language proficiency after reloading on mobile,9587,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > merges a stale tab name with the newer headline and keeps idle tabs read-only,9326,timeout,isolated-2 pass 10922,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > serializes simultaneous writes and preserves both sides of a conflicting edit,11527,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > saves repeated edits in a lockless browser and restores the original record,7174,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps application copies independent, clears posting-specific review, and removes a copy across tabs",15999,timeout,isolated-3 pass 14250,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves a new revision from another tab while a file replacement is pending,7713,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps the base and the requested name when an application copy exceeds storage quota,3208,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > recovers fresh edits when the base record is malformed without changing other local drafts,5970,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps an open application's edits when its saved value has an invalid shape,5897,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Contact",5589,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Experience",4646,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Skills",5647,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Projects",5311,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Education",5205,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Certifications",5188,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Awards",4690,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Languages",4130,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Quick stats",3448,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > adds, edits, reorders, and confirms deletion in Custom",8983,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps outer entry focus at a move boundary and announces the new position,4517,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > focuses entry actions when pointer activation has no browser focus default,4001,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps duplicate bullets and their selected field identity through a move,6763,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps pending removal on the moved bullet and focuses the surviving field,4460,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > cancels removal and recovers focus after the last bullet and entry,7183,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > contains live announcements inside the scrolling writing pane,4646,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > leaves external text drops to the editable field,4638,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > drags a nested experience bullet without moving its parent role,5716,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > adds extras without requiring an unrelated quick stat,7321,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves imported year strings when editing and reloading awards,7675,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves imported year strings when editing and reloading certifications,6271,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps stats and extras independent through edits, moves, cancellation and reload",6991,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > analyzes the saved Job description and returns to editing at 1440px,8729,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > analyzes the saved Job description and returns to editing at 1024px,8590,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves comma entry, custom labels, and both interests and tools on reload",10573,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps a newly focused editor field focused after dismissing a confirmation,11560,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > starts a blank résumé with one replacement confirmation at 390px,5564,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > starts a blank résumé with one replacement confirmation at 1440px,4600,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps draft replacement open on backdrop press and cancels safely with Escape,4393,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > searches the real template library and saves a filtered selection at 1440px,11933,pass,gallery pass 9811,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > searches the real template library and saves a filtered selection at 390px,14184,pass,gallery pass 8345,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps template search composition stable and clears results with focus and modal containment,8263,pass,gallery pass 5719,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > previews a name-only draft instead of substituting sample content,5813,pass,gallery pass 3286,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > previews a headline-only draft instead of substituting sample content,5113,pass,gallery pass 3446,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > previews a stats-only draft instead of substituting sample content,5292,pass,gallery pass 3110,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > previews a extras-only draft instead of substituting sample content,4571,pass,gallery pass 4166,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > previews a custom-only draft instead of substituting sample content,4749,pass,gallery pass 4084,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > previews a interests-only draft instead of substituting sample content,6734,pass,gallery pass 3479,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > previews a tools-only draft instead of substituting sample content,5085,pass,gallery pass 3743,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > shows sample layouts for a fresh draft without writing the sample into it,16325,timeout,isolated-4 fail 16270 | shellHints fail 15480 | ready fail 17556 | gallery fail 6363 | galleryFinal pass 9373,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps template search through 1440 to 390px reflow and returns to visible chrome,7209,pass,gallery pass 4341,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps template search through 390 to 1440px reflow and returns to visible chrome,7002,pass,gallery pass 4380,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > cancels a library handle drag and dismisses with the compact swipe alternative,5242,pass,gallery pass 4030,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > returns library focus to visible chrome when a compact handoff loses its opener,4739,pass,gallery pass 3639,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps the template picker open when dismissing a nested save-failure notice,6679,pass,gallery pass 4779,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves every contact kind, value, validation and browser field semantics (email)",4710,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves every contact kind, value, validation and browser field semantics (phone)",4022,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves every contact kind, value, validation and browser field semantics (location)",3859,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves every contact kind, value, validation and browser field semantics (website)",5750,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves every contact kind, value, validation and browser field semantics (linkedin)",6319,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves every contact kind, value, validation and browser field semantics (github)",5378,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves every contact kind, value, validation and browser field semantics (medium)",5932,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves every contact kind, value, validation and browser field semantics (twitter)",5613,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves every contact kind, value, validation and browser field semantics (other)",4411,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps one contact editable through all nine kind changes without reopening,4423,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps contact reorder and remove controls inside the entry at 320px,3691,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps Air writing and contact focus contours unclipped at 1920px in light mode,5075,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps Air writing and contact focus contours unclipped at 320px in light mode,4891,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps Air writing and contact focus contours unclipped at 1920px in dark mode,5040,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps Air writing and contact focus contours unclipped at 320px in dark mode,4646,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus rings inside scrolling icon and year grids at 1920px,4442,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps focus rings inside scrolling icon and year grids at 320px,6150,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > selects and clears a logo and an education month/year,5301,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves unknown logo values and restores focus across empty search, Escape and clear",8929,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > opens the logo surface on touch without focusing search, and saves skill icons",3914,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves photo bytes on cancel and invalid replacement, and returns focus after removal",2710,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves imported partial dates until selection and returns focus through year, clear and Present",4383,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > dismisses the year grid before its date popup, leaves by Tab and keeps closing controls inert",4779,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves the exact primary colour when opening, dismissing and restoring at 1440px",5636,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > preserves the exact primary colour when opening, dismissing and restoring at 390px",5954,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps hue and saturation through black, and hue through grey, with native precision keys",3516,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > retains invalid hex drafts and the last output, and preserves all ten preset shortcuts",5294,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > owns one wheel pointer, restores cancelled drags exactly, and keeps brightness on selection",3738,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > preserves mobile colour swipe dismissal and cancellation without changing the colour,4016,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > leaves the desktop colour popup by Tab and dismisses it on a compact breakpoint,4107,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > Options hands off Template immediately and restores the compact opener,4475,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > Options hands off Primary colour immediately and restores the compact opener,3331,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > Options hands off Scan résumé immediately and restores the compact opener,4150,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > Options hands off New résumé immediately and restores the compact opener,2868,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > Options preserves paper state through resizing and restores a visible desktop action,3861,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > shows a preview readiness error in Export and returns focus to its toolbar button,3085,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > Export at 390px prevents premature downloads and retries a real render failure,8561,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > Export at 1920px prevents premature downloads and retries a real render failure,7699,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > Options native file cancellation, invalid data, replacement cancellation and same-file retry preserve the draft",4742,pass,,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > Options traps keyboard focus, scrolls every command into view and supports swipe cancellation/dismissal",3696,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > Options recovers from a JSON save failure without discarding the draft,3335,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > cancels New without clearing work and imports a saved document with all settings,3516,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > downloads a JSON save with the document and selected settings,2769,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > links and marks requirement evidence with keyboard and touch layouts at 320px,6419,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > links and marks requirement evidence with keyboard and touch layouts at 390px,7061,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > links and marks requirement evidence with keyboard and touch layouts at 768px,7042,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > links and marks requirement evidence with keyboard and touch layouts at 1024px,6619,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > links and marks requirement evidence with keyboard and touch layouts at 1280px,7407,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > links and marks requirement evidence with keyboard and touch layouts at 1440px,6883,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > checks UK and US spelling with the chosen dialect and clears stale writing results,15279,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > returns from mobile preview to the job description editor through ATS keywords,7262,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > recovers malformed stored settings and nested resume rows,2694,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > retains the active writing selection across the compact breakpoint,3503,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps IME candidates out of draft saves until committed,5313,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > flushes the last keystroke when reloading before the autosave delay,5935,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps every character during rapid typing without a render update loop,10106,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > shows a useful error when local storage cannot save the draft,4270,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > rejects oversized and invalid photo files without changing the existing draft,2504,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps newer profile edits when a photo finishes loading,5962,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > offers to resume a draft containing only a job description,2578,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > applies writing hints in profile.summary without changing rich text or later occurrences,15783,timeout,isolated-5 fail 15893 | shellHints fail 15342 | ready pass 15041,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > applies writing hints in experience.0.bullets.0 without changing rich text or later occurrences,15643,timeout,isolated-6 fail 16057 | shellHints fail 15330 | ready pass 14544,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > applies writing hints in projects.0.description without changing rich text or later occurrences,25665,timeout,isolated-7 fail 15669 | shellHints pass 14764 | ready pass 14554,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > applies writing hints in projects.0.roles.0 without changing rich text or later occurrences,15757,timeout,isolated-8 fail 16031 | shellHints pass 14509 | ready pass 16250,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > applies writing hints in awards.0.detail without changing rich text or later occurrences,15570,timeout,isolated-9 fail 16017 | shellHints fail 15259 | ready pass 13946,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > applies writing hints in custom.0.bullets.0 without changing rich text or later occurrences,15629,timeout,isolated-10 fail 15952 | shellHints pass 15120 | ready pass 14113,pass
+tests/editor-browser.spec.ts,"editor browser regressions (requires Chrome or CHROME_PATH) > keeps hint keyboard traversal, touch dismissal and disappearing-trigger focus predictable",15807,timeout,isolated-11 pass 15495 | shellHints pass 12917,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > jumps from a writing review to the named field and leaves Job description outside the hint scan,14372,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > reports honest known engine progress and completion while surviving close/reopen,11832,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > reports honest unknown engine progress and completion while surviving close/reopen,12887,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > reports honest encoded engine progress and completion while surviving close/reopen,14261,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > restores review focus to current chrome before a media-query notification arrives,3678,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps review tab keyboard navigation and focus through compact reflow,9124,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > cancels a review handle drag and dismisses with the compact swipe alternative,4661,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > resumes the review after a nested save-failure notice closes,4758,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps review dismissal and background isolation available during lazy loading,4959,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > scans edits made while the writing engine is still downloading,19793,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > retries a failed writing-engine download instead of caching the failure,12950,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps long education details and project lists inside classic-sidebar pages,3157,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps long education details and project lists inside monograph pages,3075,pass,,pass
+tests/editor-browser.spec.ts,editor browser regressions (requires Chrome or CHROME_PATH) > keeps long education details and project lists inside compact-timeline pages,3286,pass,,pass
+tests/design-system.spec.ts,CloakResume family contract > pins the current TypeScript and Vite+ toolchain,23,pass,designFinal pass 19,pass
+tests/design-system.spec.ts,CloakResume family contract > keeps the pinned Air tokens authoritative and compatibility values isolated,261,pass,designFinal pass 213,pass
+tests/design-system.spec.ts,CloakResume family contract > keeps CSS bridges token-driven instead of introducing another palette,4,pass,designFinal pass 5,pass
+tests/design-system.spec.ts,CloakResume family contract > uses the Air editor identity without changing the original mark,6,pass,designFinal pass 8,pass
+tests/design-system.spec.ts,CloakResume family contract > uses Air for entry and policy while retaining provenance and the complete policy,4,pass,designFinal pass 5,pass
+tests/design-system.spec.ts,CloakResume family contract > uses Air editor geometry and keeps the date popover viewport aware,11,pass,designFinal pass 7,pass
+tests/design-system.spec.ts,CloakResume family contract > uses the canonical landing directly and preserves browser zoom,10,pass,designFinal pass 5,pass
+tests/design-system.spec.ts,CloakResume family contract > does not let the selected resume palette mutate product chrome,2,pass,designFinal pass 4,pass
+tests/design-system.spec.ts,CloakResume family contract > keeps persistent mobile preview and one lower-pane task with a landscape layout,5,pass,designFinal pass 5,pass
+tests/design-system.spec.ts,CloakResume family contract > preserves natural word wrapping in every résumé document,63,pass,designFinal pass 47,pass
+tests/design-system.spec.ts,CloakResume family contract > routes common overlays through the shared semantic shells,9,pass,designFinal pass 10,pass
+tests/design-system.spec.ts,CloakResume family contract > uses accessible family notices and viewport-safe mobile sheets,21,pass,designFinal pass 14,pass
+tests/design-system.spec.ts,CloakResume family contract > keeps muted and status text legible and preserves keyboard focus cues,1,pass,designFinal pass 7,pass
+tests/design-system.spec.ts,"CloakResume family contract > locks preview fidelity, editor hierarchy, viewport safety, and family motion",133,pass,designFinal pass 364,pass
+tests/design-system.spec.ts,CloakResume family contract > documents every live TSX surface and makes output boundaries explicit,7,pass,designFinal pass 18,pass
+tests/design-system.spec.ts,"CloakResume family contract > keeps active product components free of glass, broad transitions, and raw chrome colors",57,pass,designFinal pass 110,pass
+tests/design-system.spec.ts,CloakResume family contract > does not encode sub-40px targets on active interactive elements,56,pass,designFinal pass 111,pass
+tests/pagination.spec.ts,measured resume pagination > leaves the measurement DOM untouched for a fitting edit,48,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps a complete credential together (nested: false),65,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps a complete credential together (nested: true),28,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > allows an explicitly kept record taller than a page to continue,97,pass,,pass
+tests/pagination.spec.ts,"measured resume pagination > flows oversized rich text without dropping characters, emphasis or links",110,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > retains the narrative column after repeated splits,203,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > preserves every cell of a dense grid and long cells,487,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps a heading with its first item and accounts for fractional heights,117,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > makes identical page breaks at different preview zoom levels,204,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > wraps and paginates long education details in Classic Sidebar,244,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > wraps and paginates long education details in Monograph,169,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > wraps and paginates long education details in Executive Serif,105,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > wraps and paginates long education details in ATS Professional,129,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > wraps and paginates long education details in Modern Minimal,115,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > wraps and paginates long education details in Gradient Header,57,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > grows the Bauhaus header for a long headline and all contacts,319,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps every word in the PDF text layer at its rendered line position,40,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > preserves inline separator spaces and keeps mixed-size stats on one line,179,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps a stats row together when it fits on the next page,18,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > moves compact avoided cards intact but still splits oversized cards,108,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps exact breaks across zoom for short facts inside long cards,487,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps values and labels associated across a 50-stat grid,237,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps nested project titles and subheadings with their first content,76,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps compact flex facts and nested avoided award records intact,24,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > keeps nested skill labels attached to their list,17,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > uses actual section markers and collective context for mixed section grids,69,pass,,pass
+tests/pagination.spec.ts,measured resume pagination > gives Gradient Header extras its own section heading,9,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > keeps offline and update notices independent and preserves focus on dismissal,8862,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > flushes the final keystroke and reloads once after real activation,5873,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > keeps the draft when storage fails before starting an update,4230,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > keeps a busy action and its focus outline visible after short-screen resize,4255,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > checks edits made during activation and offers a real storage retry,5978,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > recovers from a failed update message without losing focus or duplicating work,5029,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > does not reload this tab when another tab activates the worker,5545,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > survives a failed worker install and offers the next valid version,3614,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > offers the observed update after it activates on a first visit without a controller,6449,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > offers a retry after a stalled activation and requires fresh consent for a late completion,5996,pass,,pass
+tests/pwa-browser.spec.ts,"PWA recovery on production assets > checks on a foreground return and coalesces interval, focus and visibility checks",3448,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > serves a standalone noindex 404 with safe text and working no-script recovery,1752,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > exports and reads back both Unicode PDFs on the first offline export,20245,pass,,pass
+tests/pwa-browser.spec.ts,PWA recovery on production assets > keeps root offline caching while cached missing routes still return 404,6735,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Classic Sidebar / a4: contains all populated fields,13951,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Classic Sidebar / letter: contains all populated fields,9876,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Classic Impact / a4: contains all populated fields,8787,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Classic Impact / letter: contains all populated fields,8859,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Ledger / a4: contains all populated fields,8742,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Ledger / letter: contains all populated fields,8941,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Executive Serif / a4: contains all populated fields,9319,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Executive Serif / letter: contains all populated fields,9202,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Monograph / a4: contains all populated fields,9439,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Monograph / letter: contains all populated fields,10091,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > ATS Professional / a4: contains all populated fields,9001,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > ATS Professional / letter: contains all populated fields,8712,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > ATS Plain / a4: contains all populated fields,7930,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > ATS Plain / letter: contains all populated fields,8080,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Modern Minimal / a4: contains all populated fields,10068,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Modern Minimal / letter: contains all populated fields,9169,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Aurora / a4: contains all populated fields,9933,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Aurora / letter: contains all populated fields,11424,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Prism / a4: contains all populated fields,12347,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Prism / letter: contains all populated fields,10390,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Horizon / a4: contains all populated fields,11855,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Horizon / letter: contains all populated fields,11972,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Minimalist / a4: contains all populated fields,9249,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Minimalist / letter: contains all populated fields,9052,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Compact Timeline / a4: contains all populated fields,9501,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Compact Timeline / letter: contains all populated fields,9520,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Typographic / a4: contains all populated fields,9131,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Typographic / letter: contains all populated fields,9728,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Bauhaus / a4: contains all populated fields,9127,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Bauhaus / letter: contains all populated fields,10019,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Gradient Header / a4: contains all populated fields,9189,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Gradient Header / letter: contains all populated fields,9550,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Academic CV / a4: contains all populated fields,9583,pass,,pass
+tests/template-layouts.spec.ts,template container and content matrix > Academic CV / letter: contains all populated fields,9717,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Classic Sidebar / a4,8291,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Classic Sidebar / letter,9685,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Classic Impact / a4,8435,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Classic Impact / letter,9148,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Ledger / a4,7637,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Ledger / letter,7786,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Executive Serif / a4,8013,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Executive Serif / letter,8057,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Monograph / a4,8195,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Monograph / letter,7746,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for ATS Professional / a4,7777,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for ATS Professional / letter,7893,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for ATS Plain / a4,7952,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for ATS Plain / letter,8605,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Modern Minimal / a4,8407,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Modern Minimal / letter,9028,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Aurora / a4,8301,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Aurora / letter,8699,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Prism / a4,7752,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Prism / letter,10581,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Horizon / a4,9675,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Horizon / letter,7992,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Minimalist / a4,8483,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Minimalist / letter,7909,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Compact Timeline / a4,7070,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Compact Timeline / letter,8305,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Typographic / a4,6889,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Typographic / letter,10127,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Bauhaus / a4,9851,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Bauhaus / letter,8794,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Gradient Header / a4,7183,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Gradient Header / letter,8086,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Academic CV / a4,8454,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > uses real template pagination for Academic CV / letter,8664,pass,,pass
+tests/page-fit-browser.spec.ts,page-limit workflows > preserves newer page choices saved by another tab during an open review,15381,pass,,pass
+tests/page-fit-browser.spec.ts,"page-limit workflows > exports visible bullets to PDF, retains editable JSON and includes a hidden bullet after editing",15787,pass,,pass
+tests/page-fit-browser.spec.ts,"page-limit workflows > restores cuts, displays lost evidence, and explains an unreachable page limit on a phone",14180,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 320×568 in light,6211,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 320×568 in dark,7981,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 390×844 in light,6463,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 390×844 in dark,7610,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 768×1024 in light,5671,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 768×1024 in dark,5086,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 844×390 in light,4630,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 844×390 in dark,5066,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 1024×768 in light,4549,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 1024×768 in dark,4688,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 1280×800 in light,4893,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 1280×800 in dark,4806,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 1440×900 in light,4330,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 1440×900 in dark,4702,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 1920×1080 in light,5233,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > updates only the checked copy at 1920×1080 in dark,5923,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > removes the inline prompt when the last eligible copy changes in another tab and skips library scans while typing,8904,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > honors a concurrent application edit and rechecks the base after review,9767,pass,,pass
+tests/fact-corrections-browser.spec.ts,selective fact corrections in a real browser > loads employment and credential corrections after reload and retries a partially failed batch,7738,pass,,pass
+tests/brand-assets.spec.ts,"brand, social, and install asset contracts > keeps Open Graph and Twitter metadata on one canonical 1200x630 image",21,pass,,pass
+tests/brand-assets.spec.ts,"brand, social, and install asset contracts > keeps preview generation documented and README sources theme-aware",11,pass,,pass
+tests/brand-assets.spec.ts,"brand, social, and install asset contracts > uses one named Cloakyard-family mark as the canonical brand source",13,pass,,pass
+tests/brand-assets.spec.ts,"brand, social, and install asset contracts > keeps the Android launcher glyph inside the complete maskable safe zone",523,pass,,pass
+tests/brand-assets.spec.ts,"brand, social, and install asset contracts > keeps PWA manifest declarations, generators, and documentation in agreement",91,pass,,pass
+tests/brand-assets.spec.ts,"brand, social, and install asset contracts > keeps template count metadata equal to the live registry",23,pass,,pass
+tests/brand-assets.spec.ts,"brand, social, and install asset contracts > ships the exact declared OG, install icon, and PWA screenshot dimensions",20,pass,,pass
+tests/brand-assets.spec.ts,"brand, social, and install asset contracts > keeps launcher PNGs in full-colour RGB instead of a dithered indexed palette",16,pass,,pass
+tests/data-boundaries.spec.ts,"saved document boundaries > keeps photo, logo, and custom-label drafts available to resume",8,pass,,pass
+tests/data-boundaries.spec.ts,saved document boundaries > recovers usable text from malformed nested data without exposing invalid values,26,pass,,pass
+tests/data-boundaries.spec.ts,saved document boundaries > normalizes an invalid root null to an independent blank draft,3,pass,,pass
+tests/data-boundaries.spec.ts,saved document boundaries > normalizes an invalid root undefined to an independent blank draft,0,pass,,pass
+tests/data-boundaries.spec.ts,saved document boundaries > normalizes an invalid root false to an independent blank draft,4,pass,,pass
+tests/data-boundaries.spec.ts,saved document boundaries > normalizes an invalid root 12 to an independent blank draft,2,pass,,pass
+tests/data-boundaries.spec.ts,"saved document boundaries > normalizes an invalid root ""text"" to an independent blank draft",1,pass,,pass
+tests/data-boundaries.spec.ts,saved document boundaries > rejects array-shaped resume files,7,pass,,pass
+tests/data-boundaries.spec.ts,saved document boundaries > normalizes imported theme values before they reach template CSS,2,pass,,pass
+tests/data-boundaries.spec.ts,analysis and validation > keeps ATS scoring and keywords unchanged when body text is underlined,20,pass,,pass
+tests/data-boundaries.spec.ts,"analysis and validation > matches keywords in custom sections, quick stats, and extras",2,pass,,pass
+tests/data-boundaries.spec.ts,"analysis and validation > counts keyword occurrences in custom sections, stats, and extras consistently",32,pass,,pass
+tests/data-boundaries.spec.ts,analysis and validation > includes every prose section in the document text preview without Markdown markers,4,pass,,pass
+tests/data-boundaries.spec.ts,analysis and validation > distinguishes a completed short writing scan from a pending scan,10,pass,,pass
+tests/data-boundaries.spec.ts,analysis and validation > accepts common phone formatting: (415) 555-0123,0,pass,,pass
+tests/data-boundaries.spec.ts,analysis and validation > accepts common phone formatting: +91 98765 43210,1,pass,,pass
+tests/data-boundaries.spec.ts,analysis and validation > accepts common phone formatting: 415-555-0123,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #047857,1,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #2563EB,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #7C3AED,2,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #E11D48,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #D97706,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #334155,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #0D9488,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #4F46E5,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #B91C1C,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #111827,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #777777,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #7a7a7a,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #ffffff,0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > keeps primary-background text readable on #000000,0,pass,,pass
+tests/data-boundaries.spec.ts,"template text and dates > formats partial dates """" / ""Present""",0,pass,,pass
+tests/data-boundaries.spec.ts,"template text and dates > formats partial dates ""2020"" / """"",0,pass,,pass
+tests/data-boundaries.spec.ts,"template text and dates > formats partial dates """" / """"",0,pass,,pass
+tests/data-boundaries.spec.ts,"template text and dates > formats partial dates ""2020"" / ""2025""",0,pass,,pass
+tests/data-boundaries.spec.ts,template text and dates > preserves identifiers and applies the same formatting rules to analysis text,0,pass,,pass
+tests/review.spec.tsx,"review report fidelity > retains repeated findings, complete phrases and field context while capping the visible list",111,pass,,pass
+tests/review.spec.tsx,review report fidelity > preserves keyword match counts and distinguishes an absent JD from one without keywords,13,pass,,pass
+tests/review.spec.tsx,review report fidelity > renders all-clear and no-insights states without inventing fixes,10,pass,,pass
+tests/review.spec.tsx,review report fidelity > retains plain-text parsing of rich text and every auxiliary section,1,pass,,pass
+tests/review.spec.tsx,requirements and document language > matches short skills and punctuation on boundaries and cites an actual project passage,9,pass,,pass
+tests/review.spec.tsx,requirements and document language > preserves embedded phrases and individual terms in pasted skill lists,6,pass,,pass
+tests/review.spec.tsx,"requirements and document language > keeps manual evidence through save, reordering, and rich-text formatting; flags edited or removed sources",8,pass,,pass
+tests/review.spec.tsx,requirements and document language > reviews Spanish and Japanese content structurally and keeps writing scores disabled,11,pass,,pass
+tests/review.spec.tsx,requirements and document language > credits populated structural entries and identifies real placeholder prose,1,pass,,pass
+tests/rich-text.spec.tsx,resume body text > renders underline with nested formatting and removes only supported markup from analysis,29,pass,,pass
+tests/rich-text.spec.tsx,"resume body text > preserves paragraphs with ""\n"" line endings",2,pass,,pass
+tests/rich-text.spec.tsx,"resume body text > preserves paragraphs with ""\r\n"" line endings",4,pass,,pass
+tests/rich-text.spec.tsx,"resume body text > preserves paragraphs with ""\r"" line endings",1,pass,,pass
+tests/rich-text.spec.tsx,resume body text > preserves leading and trailing blank lines and entered spacing,1,pass,,pass
+tests/rich-text.spec.tsx,resume body text > keeps inline formatting on separate lines,6,pass,,pass
+tests/rich-text.spec.tsx,resume body text > keeps HTML input as text and incomplete formatting markers visible,3,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > toggles underline around selections and at a caret with accurate active state,6,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > applies and removes ** across lines without eating blank lines or indentation,1,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > applies and removes * across lines without eating blank lines or indentation,4,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > applies and removes ` across lines without eating blank lines or indentation,1,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > applies and removes __ across lines without eating blank lines or indentation,2,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > applies and removes _ across lines without eating blank lines or indentation,0,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > applies and removes <u> across lines without eating blank lines or indentation,0,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > formats a selection across partial lines without changing surrounding text,0,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > does not insert placeholder text into blank selected lines,0,pass,,pass
+tests/rich-text.spec.tsx,formatting a text selection > retains single-line selection and cursor toggle behavior,0,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > survives saving and loading without losing paragraph boundaries,1,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/Academic.tsx,31,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/AtsPlain.tsx,17,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/AtsProfessional.tsx,14,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/Aurora.tsx,26,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/Bauhaus.tsx,12,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/ClassicImpact.tsx,15,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/ClassicSidebar.tsx,9,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/CompactTimeline.tsx,12,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/ExecutiveSerif.tsx,9,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/GradientHeader.tsx,7,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/Horizon.tsx,5,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/Ledger.tsx,11,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/Minimalist.tsx,10,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/ModernMinimal.tsx,26,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/Monograph.tsx,63,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/Prism.tsx,33,pass,,pass
+tests/rich-text.spec.tsx,multiline text throughout the resume > preserves each editable body field in ../src/templates/Typographic.tsx,21,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > keeps 0 stats in rows of at most four after the summary,102,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > keeps 1 stats in rows of at most four after the summary,10,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > keeps 3 stats in rows of at most four after the summary,18,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > keeps 4 stats in rows of at most four after the summary,13,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > keeps 5 stats in rows of at most four after the summary,18,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > keeps 8 stats in rows of at most four after the summary,18,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > keeps 9 stats in rows of at most four after the summary,14,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > keeps 17 stats in rows of at most four after the summary,14,pass,,pass
+tests/new-templates.spec.tsx,"Classic Impact > renders every populated section, custom headings, and credential/contact links",15,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > keeps experience and project paragraphs separate for safe page breaks,5,pass,,pass
+tests/new-templates.spec.tsx,Classic Impact > omits empty section headings and still supports stats without a summary,3,pass,,pass
+tests/new-templates.spec.tsx,Ledger > keeps 0 stats in rows of at most four after the summary,8,pass,,pass
+tests/new-templates.spec.tsx,Ledger > keeps 1 stats in rows of at most four after the summary,4,pass,,pass
+tests/new-templates.spec.tsx,Ledger > keeps 3 stats in rows of at most four after the summary,7,pass,,pass
+tests/new-templates.spec.tsx,Ledger > keeps 4 stats in rows of at most four after the summary,6,pass,,pass
+tests/new-templates.spec.tsx,Ledger > keeps 5 stats in rows of at most four after the summary,15,pass,,pass
+tests/new-templates.spec.tsx,Ledger > keeps 8 stats in rows of at most four after the summary,8,pass,,pass
+tests/new-templates.spec.tsx,Ledger > keeps 9 stats in rows of at most four after the summary,11,pass,,pass
+tests/new-templates.spec.tsx,Ledger > keeps 17 stats in rows of at most four after the summary,11,pass,,pass
+tests/new-templates.spec.tsx,"Ledger > renders every populated section, custom headings, and credential/contact links",6,pass,,pass
+tests/new-templates.spec.tsx,Ledger > keeps experience and project paragraphs separate for safe page breaks,9,pass,,pass
+tests/new-templates.spec.tsx,Ledger > omits empty section headings and still supports stats without a summary,1,pass,,pass
+tests/new-templates.spec.tsx,keeps public template metadata synchronized with the lazy registry,1,pass,,pass
+tests/new-templates.spec.tsx,preserves education locations in Compact Timeline,15,pass,,pass
+tests/anonymous-export-browser.spec.ts,"anonymous privacy verification > rejects text, metadata, attachments and hidden or encoded links in the finished bytes",10247,timeout,isolated-12 fail 10213 | ready pass 15070,pass
+tests/anonymous-export-browser.spec.ts,anonymous privacy verification > carries the chosen output settings into anonymous export before the first download,13225,pass,ready pass 9751,pass
+tests/anonymous-export-browser.spec.ts,anonymous privacy verification > blocks the download if the preview acquires a photo or if the independent reader is unavailable,11483,pass,ready pass 10009,pass
+tests/fact-corrections.spec.ts,selective corrections to application facts > keeps a real previously used value through an empty field and several paused typing edits,12,pass,,pass
+tests/fact-corrections.spec.ts,"selective corrections to application facts > matches stable IDs, original values and context across reordered and tailored entries",3,pass,,pass
+tests/fact-corrections.spec.ts,"selective corrections to application facts > updates one certification fact at a time without copying its entire row, another section or review notes",5,pass,,pass
+tests/fact-corrections.spec.ts,selective corrections to application facts > preserves concurrent tailoring in an identified role while a date correction lands,6,pass,,pass
+tests/fact-corrections.spec.ts,selective corrections to application facts > can review a cleared fact and never applies a new employer's dates to a previous job,0,pass,,pass
+tests/fact-corrections.spec.ts,"selective corrections to application facts > does not build history on ordinary tailoring, imports of a different contact, or previously missing fields",1,pass,,pass
+tests/anonymous-export.spec.ts,"isolates the projected data and removes repeated private text, photo, identifiers and links",41,pass,,pass
+tests/anonymous-export.spec.ts,preserves selected public information and excludes identifiers discovered in the full draft,3,pass,,pass
+tests/anonymous-export.spec.ts,accepts a genuinely sparse proof and preserves ordinary words sharing part of a short name,2,pass,,pass
+tests/anonymous-export.spec.ts,removing contacts keeps a chosen name and common public section headings,5,pass,,pass
+tests/anonymous-export.spec.ts,checks encoded international domains while preserving unrelated international links,17,pass,,pass
+tests/page-fit.spec.ts,"non-destructive page fitting > preserves source text, pins, formatting and field links through rearrangement and JSON load",20,pass,,pass
+tests/page-fit.spec.ts,non-destructive page fitting > keeps duplicate occurrences distinct and restores ambiguous references after removal,3,pass,,pass
+tests/page-fit.spec.ts,non-destructive page fitting > removes the heading and its evidence when a custom section's last bullet is hidden,11,pass,,pass
+tests/page-fit.spec.ts,non-destructive page fitting > puts unique supporting evidence after optional cuts and excludes pins from suggestions,8,pass,,pass

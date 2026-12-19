@@ -207,12 +207,49 @@ size, including 320×568 and 844×390. Both runs also checked the section
 picker, preview and skip link. Browser printing at the four original sizes
 kept the sample name and summary without editor controls.
 
-All 170 unit checks passed. In a separate Chromium run, both the
-previous build and the revised build exceeded 15 seconds on contact
-entry and rapid typing. With a 90-second limit in disposable test copies,
-both passed the same assertions. Elapsed times were 30.1 and 15.5 seconds
-on the previous build and 27.8 and 16.6 seconds on the revision. These
-include startup and automation. The checked-in deadline remains 15 seconds.
+The editor now inserts a temporary measurement element only when a
+page split needs it. In one [71-character typing comparison](evidence/air-glass/resume-typing.csv)
+at 1440×1000, browser layout passes fell from 355 to 142 in Contact and
+from 500 to 286 in Summary. These counts describe the two test runs.
+They do not predict input latency on a device.
+
+All nine contact types passed validation and reload checks. A separate
+test changed the same contact through all nine types in 4.4 seconds.
+The rapid typing test checked the order of all 1,080 keyboard and input
+events and kept all 360 characters in 10.1 seconds. Both tests used
+the original 15-second deadline.
+
+On a blank draft, all 17 template cards used to render the full
+multi-page demonstration résumé. The gallery now uses one short example
+for comparison. A draft with any content still uses that content. Opening
+the separate demo still creates the full sample. In one paired Chromium
+run at 1440×900, the time from launching the browser to choosing Prism
+and verifying an empty draft fell from 17.6 to 7.0 seconds. These figures
+include startup and automation. The earlier sample was randomly generated.
+
+In the [template library speech check](evidence/air-glass/resume-library-orca.json),
+Orca announced search, the single matching template and whether Prism
+was selected. Applying the template returned focus to More actions in
+compact layouts and to the template button in wide layouts. Escape
+restored focus to the opener in all four layouts. That last check
+used browser focus because the spoken response varied.
+
+The [case log](evidence/air-glass/resume-browser-checks.csv) covers 500
+CloakRésumé checks in 16 files. The first run passed 488. Twelve timed out
+during setup, an interaction or teardown. All 12 passed on targeted
+reruns after the gallery and test setup changes. The tests still require
+the real writing engine, saved edits after reload and anonymous PDF
+inspection. No test or hook deadline changed. Durations include setup
+and teardown. The results span multiple invocations.
+
+To repeat, build with `pnpm run build`, set `CHROME_PATH` to Chromium and
+`CLOAKRESUME_BROWSER_BUILD=production`, then run
+`vp test run --no-file-parallelism --reporter=verbose`. The initial run
+used Chromium 156 on Linux. Reruns also used its matching Headless Shell.
+The PDF inspector uses its own Vite server. On the final build, the
+gallery showed all 17 cards with one selection, focus inside the dialog
+and no horizontal overflow at 320, 390, 768, 1280 and 1440px in both themes.
+Escape left storage empty. Selecting Prism kept the draft blank.
 
 The composition run used XTest key events through the Linux input method. Screen sizes
 and touch were simulated. Verify rotation with an open software keyboard,
