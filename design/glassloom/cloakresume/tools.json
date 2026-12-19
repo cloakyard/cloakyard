@@ -1,0 +1,93 @@
+[
+  {
+    "id": "profile",
+    "label": "Profile",
+    "icon": "User",
+    "group": "Personal",
+    "aliases": ["Name, headline, logo, and summary"]
+  },
+  {
+    "id": "contact",
+    "label": "Contact",
+    "icon": "Mail",
+    "group": "Personal",
+    "aliases": ["Email, phone, location, social links"]
+  },
+  {
+    "id": "experience",
+    "label": "Experience",
+    "icon": "Briefcase",
+    "group": "Work",
+    "aliases": ["Roles, companies, dates, achievements"]
+  },
+  {
+    "id": "skills",
+    "label": "Skills",
+    "icon": "Sparkles",
+    "group": "Work",
+    "aliases": ["Technical expertise grouped by category"]
+  },
+  {
+    "id": "projects",
+    "label": "Projects",
+    "icon": "Folder",
+    "group": "Work",
+    "aliases": ["Notable work with description, role, and stack"]
+  },
+  {
+    "id": "education",
+    "label": "Education",
+    "icon": "GraduationCap",
+    "group": "Education",
+    "aliases": ["Degrees, schools, dates, and CGPA"]
+  },
+  {
+    "id": "certifications",
+    "label": "Certifications",
+    "icon": "BadgeCheck",
+    "group": "Education",
+    "aliases": ["Professional certifications and licences"]
+  },
+  {
+    "id": "awards",
+    "label": "Awards",
+    "icon": "Award",
+    "group": "Education",
+    "aliases": ["Honours, recognition, and achievements"]
+  },
+  {
+    "id": "languages",
+    "label": "Languages",
+    "icon": "Globe",
+    "group": "Additional",
+    "aliases": ["Languages you speak and proficiency level"]
+  },
+  {
+    "id": "interests",
+    "label": "Interests & tools",
+    "icon": "Heart",
+    "group": "Additional",
+    "aliases": ["Personal interests and daily tools"]
+  },
+  {
+    "id": "stats",
+    "label": "Quick stats",
+    "icon": "BarChart3",
+    "group": "Additional",
+    "aliases": ["Headline stats plus miscellaneous fields"]
+  },
+  {
+    "id": "custom",
+    "label": "Custom",
+    "icon": "Layers",
+    "group": "Additional",
+    "aliases": ["Your own sections — volunteering, publications, anything personal"]
+  },
+  {
+    "id": "jd",
+    "label": "Job description",
+    "icon": "Target",
+    "group": "Tailoring",
+    "aliases": ["Compare a job description with your résumé keywords"]
+  }
+]

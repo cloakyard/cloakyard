@@ -1,0 +1,184 @@
+[
+  {
+    "id": "move",
+    "label": "Move",
+    "icon": "Move",
+    "group": "Framing",
+    "aliases": ["Move"]
+  },
+  {
+    "id": "tapfix",
+    "label": "Tap to fix",
+    "icon": "WandSparkles",
+    "group": "Framing",
+    "aliases": ["Wand"]
+  },
+  {
+    "id": "crop",
+    "label": "Crop & rotate",
+    "icon": "Crop",
+    "group": "Framing",
+    "aliases": ["Crop"]
+  },
+  {
+    "id": "perspective",
+    "label": "Perspective",
+    "icon": "Scan",
+    "group": "Framing",
+    "aliases": ["Perspective"]
+  },
+  {
+    "id": "adjust",
+    "label": "Adjust",
+    "icon": "SlidersVertical",
+    "group": "Tone",
+    "aliases": ["Sliders"]
+  },
+  {
+    "id": "tod",
+    "label": "Time of day",
+    "icon": "Sun",
+    "group": "Tone",
+    "aliases": ["Sunburst"]
+  },
+  {
+    "id": "relight",
+    "label": "Relight",
+    "icon": "Lightbulb",
+    "group": "Tone",
+    "aliases": ["Lightbulb"]
+  },
+  {
+    "id": "filter",
+    "label": "Filters",
+    "icon": "Blend",
+    "group": "Tone",
+    "aliases": ["Wand"]
+  },
+  {
+    "id": "levels",
+    "label": "Levels",
+    "icon": "ChartNoAxesCombined",
+    "group": "Tone",
+    "aliases": ["Levels"]
+  },
+  {
+    "id": "hsl",
+    "label": "Selective color",
+    "icon": "Palette",
+    "group": "Tone",
+    "aliases": ["Hsl"]
+  },
+  {
+    "id": "spot",
+    "label": "Spot heal",
+    "icon": "Eraser",
+    "group": "Retouch",
+    "aliases": ["Eraser"]
+  },
+  {
+    "id": "bgblur",
+    "label": "Portrait blur",
+    "icon": "Focus",
+    "group": "Retouch",
+    "aliases": ["Focus"]
+  },
+  {
+    "id": "bgrm",
+    "label": "Remove BG",
+    "icon": "Layers",
+    "group": "Retouch",
+    "aliases": ["Layers"]
+  },
+  {
+    "id": "redact",
+    "label": "Redact",
+    "icon": "EyeOff",
+    "group": "Privacy",
+    "aliases": ["EyeOff"]
+  },
+  {
+    "id": "text",
+    "label": "Text",
+    "icon": "Type",
+    "group": "Markup",
+    "aliases": ["Type"]
+  },
+  {
+    "id": "shapes",
+    "label": "Shapes",
+    "icon": "Shapes",
+    "group": "Markup",
+    "aliases": ["Square"]
+  },
+  {
+    "id": "draw",
+    "label": "Draw",
+    "icon": "Brush",
+    "group": "Markup",
+    "aliases": ["Brush"]
+  },
+  {
+    "id": "emoji",
+    "label": "Emoji",
+    "icon": "Smile",
+    "group": "Markup",
+    "aliases": ["Smile"]
+  },
+  {
+    "id": "mark",
+    "label": "Watermark",
+    "icon": "Stamp",
+    "group": "Markup",
+    "aliases": ["Stamp"]
+  },
+  {
+    "id": "pen",
+    "label": "Pen",
+    "icon": "PenTool",
+    "group": "Markup",
+    "aliases": ["Pen"]
+  },
+  {
+    "id": "image",
+    "label": "Place image",
+    "icon": "ImagePlus",
+    "group": "Markup",
+    "aliases": ["FileImage"]
+  },
+  {
+    "id": "color",
+    "label": "Color picker",
+    "icon": "Pipette",
+    "group": "Sampling",
+    "aliases": ["Pipette"]
+  },
+  {
+    "id": "resize",
+    "label": "Resize",
+    "icon": "Scaling",
+    "group": "Output",
+    "aliases": ["Resize"]
+  },
+  {
+    "id": "idphoto",
+    "label": "ID photo sheet",
+    "icon": "Contact",
+    "group": "Output",
+    "aliases": ["IdPhoto"]
+  },
+  {
+    "id": "frame",
+    "label": "Frame",
+    "icon": "Frame",
+    "group": "Output",
+    "aliases": ["Frame"]
+  },
+  {
+    "id": "border",
+    "label": "Border",
+    "icon": "RectangleHorizontal",
+    "group": "Output",
+    "aliases": ["Border"]
+  }
+]

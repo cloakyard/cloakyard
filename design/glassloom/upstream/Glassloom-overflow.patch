@@ -1,0 +1,31 @@
+diff --git a/ports/web/toolbar.mjs b/ports/web/toolbar.mjs
+--- a/ports/web/toolbar.mjs
++++ b/ports/web/toolbar.mjs
+@@ -60,6 +60,9 @@
+   more.after(dialog);
+   let groups = [], branch;
+   const entries = new Map();
++  // A command can stay focusable in the toolbar while unavailable.
++  // Its proxy uses native disabled behavior and rechecks on activation.
++  const unavailable = command => command?.disabled || command?.getAttribute?.("aria-disabled") === "true";
+   function rows(group) {
+     branch = group;
+     entries.clear();
+@@ -73,7 +76,7 @@
+       if (toggle) button.setAttribute("aria-checked", toggle);
+       button.textContent = text;
+       if (item?.commands) button.setAttribute("aria-haspopup", "menu");
+-      if (item?.disabled) button.disabled = true;
++      if (unavailable(item)) button.disabled = true;
+       if (!item) button.dataset.back = "";
+       entries.set(button, item);
+       menu.append(button);
+@@ -104,7 +107,7 @@
+     if (item === undefined) return;
+     if (item === null) back();
+     else if (item.commands) enter(item);
+-    else if (!item.disabled && item.isConnected) {
++    else if (item.isConnected && !unavailable(item)) {
+       popup.dismiss();
+       item.click();
+     }

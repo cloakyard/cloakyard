@@ -1,0 +1,156 @@
+[
+  {
+    "id": "annotate-pdf",
+    "label": "Annotate",
+    "icon": "Highlighter",
+    "group": "Annotation",
+    "aliases": ["Highlighter"]
+  },
+  {
+    "id": "signature",
+    "label": "Signature",
+    "icon": "PenTool",
+    "group": "Annotation",
+    "aliases": ["PenTool"]
+  },
+  {
+    "id": "fill-pdf-form",
+    "label": "Fill form",
+    "icon": "ClipboardList",
+    "group": "Annotation",
+    "aliases": ["ClipboardList"]
+  },
+  {
+    "id": "select-text",
+    "label": "Select text",
+    "icon": "TextCursor",
+    "group": "Annotation",
+    "aliases": ["TextCursor"]
+  },
+  {
+    "id": "auto-fill",
+    "label": "Auto-fill",
+    "icon": "Sparkles",
+    "group": "Annotation",
+    "aliases": ["Sparkles"]
+  },
+  {
+    "id": "organize-pages",
+    "label": "Organize",
+    "icon": "Grid2x2",
+    "group": "Pages",
+    "aliases": ["Grid2x2"]
+  },
+  {
+    "id": "redact-pdf",
+    "label": "Redact",
+    "icon": "EyeOff",
+    "group": "Privacy",
+    "aliases": ["EyeOff"]
+  },
+  {
+    "id": "find-act",
+    "label": "Find & Act",
+    "icon": "Search",
+    "group": "Privacy",
+    "aliases": ["Search"]
+  },
+  {
+    "id": "pdf-scrub",
+    "label": "Scrub",
+    "icon": "Eraser",
+    "group": "Privacy",
+    "aliases": ["Eraser"]
+  },
+  {
+    "id": "metadata",
+    "label": "Metadata",
+    "icon": "FileText",
+    "group": "Privacy",
+    "aliases": ["FileText"]
+  },
+  {
+    "id": "crop-pages",
+    "label": "Crop",
+    "icon": "Crop",
+    "group": "Transform",
+    "aliases": ["Crop"]
+  },
+  {
+    "id": "strip-furniture",
+    "label": "Trim headers & footers",
+    "icon": "AlignVerticalSpaceAround",
+    "group": "Transform",
+    "aliases": ["AlignVerticalSpaceAround"]
+  },
+  {
+    "id": "smart-erase",
+    "label": "Erase",
+    "icon": "SprayCan",
+    "group": "Transform",
+    "aliases": ["SprayCan"]
+  },
+  {
+    "id": "ocr",
+    "label": "OCR",
+    "icon": "ScanText",
+    "group": "Transform",
+    "aliases": ["ScanText"]
+  },
+  {
+    "id": "nup-pages",
+    "label": "N-up",
+    "icon": "LayoutGrid",
+    "group": "Transform",
+    "aliases": ["LayoutGrid"]
+  },
+  {
+    "id": "stamp-pdf",
+    "label": "Stamp",
+    "icon": "Stamp",
+    "group": "Stamps",
+    "aliases": ["Stamp"]
+  },
+  {
+    "id": "add-page-numbers",
+    "label": "Page numbers",
+    "icon": "Hash",
+    "group": "Stamps",
+    "aliases": ["Hash"]
+  },
+  {
+    "id": "header-footer",
+    "label": "Header & footer",
+    "icon": "AlignCenter",
+    "group": "Stamps",
+    "aliases": ["AlignCenter"]
+  },
+  {
+    "id": "bates-numbering",
+    "label": "Bates",
+    "icon": "Scale",
+    "group": "Stamps",
+    "aliases": ["Scale"]
+  },
+  {
+    "id": "qr-stamp",
+    "label": "QR / barcode",
+    "icon": "QrCode",
+    "group": "Stamps",
+    "aliases": ["QrCode"]
+  },
+  {
+    "id": "add-bookmarks",
+    "label": "Bookmarks",
+    "icon": "BookMarked",
+    "group": "Document",
+    "aliases": ["BookMarked"]
+  },
+  {
+    "id": "file-attachment",
+    "label": "Attach",
+    "icon": "Paperclip",
+    "group": "Document",
+    "aliases": ["Paperclip"]
+  }
+]

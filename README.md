@@ -143,7 +143,7 @@ Promote tested work through a `dev` → `main` PR, then update `dev` from `main`
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) and [DESIGN.md](DESIGN.md) before changes. Keep changes bounded, preserve features and output, remove obsolete references, and record actual verification. Compare all applicable views in phone, tablet, laptop and desktop layouts, both themes.
+Read [AGENTS.md](AGENTS.md) for contributor instructions and [DESIGN.md](DESIGN.md) for the current production contract. The proposed [Glassloom web design system](design/glassloom/README.md) has separate studies for each editor. Keep changes bounded, preserve features and output, remove obsolete references, and record actual verification. Compare all applicable views in phone, tablet, laptop and desktop layouts, both themes.
 
 The [family README standard](https://github.com/cloakyard/cloakyard/blob/main/docs/README_STANDARD.md) defines this document's section order. Support the project through [Buy me a coffee](https://ko-fi.com/sumitsahoo21).
 

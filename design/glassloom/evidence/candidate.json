@@ -1,0 +1,23 @@
+{
+  "bundle": "glassloom-3605f06631a1030b",
+  "version": "156.0.8078.79",
+  "opaqueCallbacksAtMountUpdateDestroy": [1, 2, 2],
+  "outputHidden": true,
+  "menu": [
+    ["Undo", true, null],
+    ["Redo", true, null]
+  ],
+  "disabledForward": 0,
+  "staleForward": 0,
+  "enabledForward": 1,
+  "matched": 26,
+  "rendered": 8,
+  "touch": {
+    "initial": "40",
+    "preview": "77",
+    "restored": "40",
+    "cancelCommits": 0,
+    "final": "83",
+    "commits": ["83"]
+  }
+}

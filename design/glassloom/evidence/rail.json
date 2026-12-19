@@ -1,0 +1,29 @@
+{
+  "img": {
+    "count": 26,
+    "hover": "Adjust",
+    "focusThenActivate": "Time of day",
+    "searchThenActivate": "Border",
+    "dismissAndReturnFocus": true,
+    "teardown": true,
+    "errors": []
+  },
+  "resume": {
+    "count": 13,
+    "hover": "Experience",
+    "focusThenActivate": "Skills",
+    "searchThenActivate": "Job description",
+    "dismissAndReturnFocus": true,
+    "teardown": true,
+    "errors": []
+  },
+  "pdf": {
+    "count": 22,
+    "hover": "Annotate",
+    "focusThenActivate": "Signature",
+    "searchThenActivate": "Attach",
+    "dismissAndReturnFocus": true,
+    "teardown": true,
+    "errors": []
+  }
+}

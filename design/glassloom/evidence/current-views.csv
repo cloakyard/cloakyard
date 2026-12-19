@@ -1,0 +1,804 @@
+Product,Snapshot,Coverage type,View,Width,Height,Theme,Proof,Root scroll width excess in CSS px if measured,Visible DOM controls in sampled region if measured
+CloakDrop,dbd2c4cd,Public route,404.html,390,844,dark,"Local static build, browser and DOM",0,14
+CloakDrop,dbd2c4cd,Public route,404.html,390,844,light,"Local static build, browser and DOM",0,14
+CloakDrop,dbd2c4cd,Public route,404.html,820,1180,dark,"Local static build, browser and DOM",0,14
+CloakDrop,dbd2c4cd,Public route,404.html,820,1180,light,"Local static build, browser and DOM",0,14
+CloakDrop,dbd2c4cd,Public route,404.html,1280,800,dark,"Local static build, browser and DOM",0,14
+CloakDrop,dbd2c4cd,Public route,404.html,1280,800,light,"Local static build, browser and DOM",0,14
+CloakDrop,dbd2c4cd,Public route,404.html,1440,900,dark,"Local static build, browser and DOM",0,14
+CloakDrop,dbd2c4cd,Public route,404.html,1440,900,light,"Local static build, browser and DOM",0,14
+CloakDrop,dbd2c4cd,Public route,home,390,844,dark,"Local static build, browser and DOM",0,21
+CloakDrop,dbd2c4cd,Public route,home,390,844,light,"Local static build, browser and DOM",0,21
+CloakDrop,dbd2c4cd,Public route,home,820,1180,dark,"Local static build, browser and DOM",0,21
+CloakDrop,dbd2c4cd,Public route,home,820,1180,light,"Local static build, browser and DOM",0,21
+CloakDrop,dbd2c4cd,Public route,home,1280,800,dark,"Local static build, browser and DOM",0,21
+CloakDrop,dbd2c4cd,Public route,home,1280,800,light,"Local static build, browser and DOM",0,21
+CloakDrop,dbd2c4cd,Public route,home,1440,900,dark,"Local static build, browser and DOM",0,21
+CloakDrop,dbd2c4cd,Public route,home,1440,900,light,"Local static build, browser and DOM",0,21
+CloakDrop,dbd2c4cd,Public route,privacy,390,844,dark,"Local static build, browser and DOM",0,30
+CloakDrop,dbd2c4cd,Public route,privacy,390,844,light,"Local static build, browser and DOM",0,30
+CloakDrop,dbd2c4cd,Public route,privacy,820,1180,dark,"Local static build, browser and DOM",0,30
+CloakDrop,dbd2c4cd,Public route,privacy,820,1180,light,"Local static build, browser and DOM",0,30
+CloakDrop,dbd2c4cd,Public route,privacy,1280,800,dark,"Local static build, browser and DOM",0,30
+CloakDrop,dbd2c4cd,Public route,privacy,1280,800,light,"Local static build, browser and DOM",0,30
+CloakDrop,dbd2c4cd,Public route,privacy,1440,900,dark,"Local static build, browser and DOM",0,30
+CloakDrop,dbd2c4cd,Public route,privacy,1440,900,light,"Local static build, browser and DOM",0,30
+CloakIMG,090bd979,Editor,panel-adjust,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-adjust,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-adjust,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-adjust,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-adjust,1280,800,dark,Activated tool and read panel,0,34
+CloakIMG,090bd979,Editor,panel-adjust,1280,800,light,Activated tool and read panel,0,34
+CloakIMG,090bd979,Editor,panel-adjust,1440,900,dark,Activated tool and read panel,0,34
+CloakIMG,090bd979,Editor,panel-adjust,1440,900,light,Activated tool and read panel,0,34
+CloakIMG,090bd979,Editor,panel-bgblur,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-bgblur,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-bgblur,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-bgblur,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-bgblur,1280,800,dark,Activated tool and read panel,0,5
+CloakIMG,090bd979,Editor,panel-bgblur,1280,800,light,Activated tool and read panel,0,5
+CloakIMG,090bd979,Editor,panel-bgblur,1440,900,dark,Activated tool and read panel,0,5
+CloakIMG,090bd979,Editor,panel-bgblur,1440,900,light,Activated tool and read panel,0,5
+CloakIMG,090bd979,Editor,panel-bgrm,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-bgrm,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-bgrm,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-bgrm,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-bgrm,1280,800,dark,Activated tool and read panel,0,13
+CloakIMG,090bd979,Editor,panel-bgrm,1280,800,light,Activated tool and read panel,0,13
+CloakIMG,090bd979,Editor,panel-bgrm,1440,900,dark,Activated tool and read panel,0,13
+CloakIMG,090bd979,Editor,panel-bgrm,1440,900,light,Activated tool and read panel,0,13
+CloakIMG,090bd979,Editor,panel-border,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-border,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-border,820,1180,dark,Activated tool and read panel,0,8
+CloakIMG,090bd979,Editor,panel-border,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-border,1280,800,dark,Activated tool and read panel,0,8
+CloakIMG,090bd979,Editor,panel-border,1280,800,light,Activated tool and read panel,0,8
+CloakIMG,090bd979,Editor,panel-border,1440,900,dark,Activated tool and read panel,0,8
+CloakIMG,090bd979,Editor,panel-border,1440,900,light,Activated tool and read panel,0,8
+CloakIMG,090bd979,Editor,panel-color,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-color,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-color,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-color,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-color,1280,800,dark,Activated tool and read panel,0,8
+CloakIMG,090bd979,Editor,panel-color,1280,800,light,Activated tool and read panel,0,8
+CloakIMG,090bd979,Editor,panel-color,1440,900,dark,Activated tool and read panel,0,8
+CloakIMG,090bd979,Editor,panel-color,1440,900,light,Activated tool and read panel,0,8
+CloakIMG,090bd979,Editor,panel-crop,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-crop,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-crop,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-crop,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-crop,1280,800,dark,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-crop,1280,800,light,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-crop,1440,900,dark,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-crop,1440,900,light,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-draw,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-draw,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-draw,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-draw,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-draw,1280,800,dark,Activated tool and read panel,0,7
+CloakIMG,090bd979,Editor,panel-draw,1280,800,light,Activated tool and read panel,0,7
+CloakIMG,090bd979,Editor,panel-draw,1440,900,dark,Activated tool and read panel,0,7
+CloakIMG,090bd979,Editor,panel-draw,1440,900,light,Activated tool and read panel,0,7
+CloakIMG,090bd979,Editor,panel-emoji,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-emoji,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-emoji,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-emoji,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-emoji,1280,800,dark,Activated tool and read panel,0,108
+CloakIMG,090bd979,Editor,panel-emoji,1280,800,light,Activated tool and read panel,0,108
+CloakIMG,090bd979,Editor,panel-emoji,1440,900,dark,Activated tool and read panel,0,108
+CloakIMG,090bd979,Editor,panel-emoji,1440,900,light,Activated tool and read panel,0,108
+CloakIMG,090bd979,Editor,panel-filter,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-filter,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-filter,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-filter,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-filter,1280,800,dark,Activated tool and read panel,0,50
+CloakIMG,090bd979,Editor,panel-filter,1280,800,light,Activated tool and read panel,0,50
+CloakIMG,090bd979,Editor,panel-filter,1440,900,dark,Activated tool and read panel,0,50
+CloakIMG,090bd979,Editor,panel-filter,1440,900,light,Activated tool and read panel,0,50
+CloakIMG,090bd979,Editor,panel-frame,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-frame,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-frame,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-frame,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-frame,1280,800,dark,Activated tool and read panel,0,13
+CloakIMG,090bd979,Editor,panel-frame,1280,800,light,Activated tool and read panel,0,13
+CloakIMG,090bd979,Editor,panel-frame,1440,900,dark,Activated tool and read panel,0,13
+CloakIMG,090bd979,Editor,panel-frame,1440,900,light,Activated tool and read panel,0,13
+CloakIMG,090bd979,Editor,panel-hsl,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-hsl,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-hsl,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-hsl,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-hsl,1280,800,dark,Activated tool and read panel,0,21
+CloakIMG,090bd979,Editor,panel-hsl,1280,800,light,Activated tool and read panel,0,21
+CloakIMG,090bd979,Editor,panel-hsl,1440,900,dark,Activated tool and read panel,0,21
+CloakIMG,090bd979,Editor,panel-hsl,1440,900,light,Activated tool and read panel,0,21
+CloakIMG,090bd979,Editor,panel-idphoto,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-idphoto,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-idphoto,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-idphoto,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-idphoto,1280,800,dark,Activated tool and read panel,0,14
+CloakIMG,090bd979,Editor,panel-idphoto,1280,800,light,Activated tool and read panel,0,14
+CloakIMG,090bd979,Editor,panel-idphoto,1440,900,dark,Activated tool and read panel,0,14
+CloakIMG,090bd979,Editor,panel-idphoto,1440,900,light,Activated tool and read panel,0,14
+CloakIMG,090bd979,Editor,panel-image,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-image,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-image,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-image,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-image,1280,800,dark,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-image,1280,800,light,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-image,1440,900,dark,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-image,1440,900,light,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-levels,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-levels,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-levels,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-levels,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-levels,1280,800,dark,Activated tool and read panel,0,16
+CloakIMG,090bd979,Editor,panel-levels,1280,800,light,Activated tool and read panel,0,16
+CloakIMG,090bd979,Editor,panel-levels,1440,900,dark,Activated tool and read panel,0,16
+CloakIMG,090bd979,Editor,panel-levels,1440,900,light,Activated tool and read panel,0,16
+CloakIMG,090bd979,Editor,panel-mark,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-mark,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-mark,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-mark,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-mark,1280,800,dark,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-mark,1280,800,light,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-mark,1440,900,dark,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-mark,1440,900,light,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-move,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-move,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-move,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-move,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-move,1280,800,dark,Activated tool and read panel,0,0
+CloakIMG,090bd979,Editor,panel-move,1280,800,light,Activated tool and read panel,0,0
+CloakIMG,090bd979,Editor,panel-move,1440,900,dark,Activated tool and read panel,0,0
+CloakIMG,090bd979,Editor,panel-move,1440,900,light,Activated tool and read panel,0,0
+CloakIMG,090bd979,Editor,panel-pen,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-pen,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-pen,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-pen,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-pen,1280,800,dark,Activated tool and read panel,0,6
+CloakIMG,090bd979,Editor,panel-pen,1280,800,light,Activated tool and read panel,0,6
+CloakIMG,090bd979,Editor,panel-pen,1440,900,dark,Activated tool and read panel,0,6
+CloakIMG,090bd979,Editor,panel-pen,1440,900,light,Activated tool and read panel,0,6
+CloakIMG,090bd979,Editor,panel-perspective,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-perspective,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-perspective,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-perspective,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-perspective,1280,800,dark,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-perspective,1280,800,light,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-perspective,1440,900,dark,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-perspective,1440,900,light,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-redact,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-redact,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-redact,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-redact,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-redact,1280,800,dark,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-redact,1280,800,light,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-redact,1440,900,dark,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-redact,1440,900,light,Activated tool and read panel,0,18
+CloakIMG,090bd979,Editor,panel-relight,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-relight,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-relight,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-relight,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-relight,1280,800,dark,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-relight,1280,800,light,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-relight,1440,900,dark,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-relight,1440,900,light,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-resize,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-resize,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-resize,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-resize,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-resize,1280,800,dark,Activated tool and read panel,0,14
+CloakIMG,090bd979,Editor,panel-resize,1280,800,light,Activated tool and read panel,0,14
+CloakIMG,090bd979,Editor,panel-resize,1440,900,dark,Activated tool and read panel,0,14
+CloakIMG,090bd979,Editor,panel-resize,1440,900,light,Activated tool and read panel,0,14
+CloakIMG,090bd979,Editor,panel-shapes,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-shapes,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-shapes,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-shapes,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-shapes,1280,800,dark,Activated tool and read panel,0,35
+CloakIMG,090bd979,Editor,panel-shapes,1280,800,light,Activated tool and read panel,0,35
+CloakIMG,090bd979,Editor,panel-shapes,1440,900,dark,Activated tool and read panel,0,35
+CloakIMG,090bd979,Editor,panel-shapes,1440,900,light,Activated tool and read panel,0,35
+CloakIMG,090bd979,Editor,panel-spot,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-spot,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-spot,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-spot,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-spot,1280,800,dark,Activated tool and read panel,0,6
+CloakIMG,090bd979,Editor,panel-spot,1280,800,light,Activated tool and read panel,0,6
+CloakIMG,090bd979,Editor,panel-spot,1440,900,dark,Activated tool and read panel,0,6
+CloakIMG,090bd979,Editor,panel-spot,1440,900,light,Activated tool and read panel,0,6
+CloakIMG,090bd979,Editor,panel-tapfix,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-tapfix,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-tapfix,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-tapfix,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-tapfix,1280,800,dark,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-tapfix,1280,800,light,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-tapfix,1440,900,dark,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-tapfix,1440,900,light,Activated tool and read panel,0,3
+CloakIMG,090bd979,Editor,panel-text,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-text,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-text,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-text,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-text,1280,800,dark,Activated tool and read panel,0,27
+CloakIMG,090bd979,Editor,panel-text,1280,800,light,Activated tool and read panel,0,27
+CloakIMG,090bd979,Editor,panel-text,1440,900,dark,Activated tool and read panel,0,27
+CloakIMG,090bd979,Editor,panel-text,1440,900,light,Activated tool and read panel,0,27
+CloakIMG,090bd979,Editor,panel-tod,390,844,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-tod,390,844,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-tod,820,1180,dark,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-tod,820,1180,light,Completed tool case in product sweep before timeout,,
+CloakIMG,090bd979,Editor,panel-tod,1280,800,dark,Activated tool and read panel,0,9
+CloakIMG,090bd979,Editor,panel-tod,1280,800,light,Activated tool and read panel,0,9
+CloakIMG,090bd979,Editor,panel-tod,1440,900,dark,Activated tool and read panel,0,9
+CloakIMG,090bd979,Editor,panel-tod,1440,900,light,Activated tool and read panel,0,9
+CloakIMG,090bd979,Public route,404.html,390,844,dark,"Local static build, browser and DOM",0,12
+CloakIMG,090bd979,Public route,404.html,390,844,light,"Local static build, browser and DOM",0,12
+CloakIMG,090bd979,Public route,404.html,820,1180,dark,"Local static build, browser and DOM",0,12
+CloakIMG,090bd979,Public route,404.html,820,1180,light,"Local static build, browser and DOM",0,12
+CloakIMG,090bd979,Public route,404.html,1280,800,dark,"Local static build, browser and DOM",0,12
+CloakIMG,090bd979,Public route,404.html,1280,800,light,"Local static build, browser and DOM",0,12
+CloakIMG,090bd979,Public route,404.html,1440,900,dark,"Local static build, browser and DOM",0,12
+CloakIMG,090bd979,Public route,404.html,1440,900,light,"Local static build, browser and DOM",0,12
+CloakIMG,090bd979,Public route,home,390,844,dark,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,home,390,844,light,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,home,820,1180,dark,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,home,820,1180,light,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,home,1280,800,dark,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,home,1280,800,light,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,home,1440,900,dark,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,home,1440,900,light,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,privacy,390,844,dark,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,privacy,390,844,light,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,privacy,820,1180,dark,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,privacy,820,1180,light,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,privacy,1280,800,dark,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,privacy,1280,800,light,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,privacy,1440,900,dark,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Public route,privacy,1440,900,light,"Local static build, browser and DOM",0,19
+CloakIMG,090bd979,Selected workflow,all-tools,390,844,dark,Opened and captured. See workflow results for deeper checks,0,40
+CloakIMG,090bd979,Selected workflow,all-tools,1440,900,light,Opened and captured. See workflow results for deeper checks,0,66
+CloakIMG,090bd979,Selected workflow,batch,1440,900,light,Opened and captured. See workflow results for deeper checks,0,23
+CloakIMG,090bd979,Selected workflow,export,390,844,dark,Opened and captured. See workflow results for deeper checks,0,32
+CloakIMG,090bd979,Selected workflow,export,1440,900,light,Opened and captured. See workflow results for deeper checks,0,55
+CloakIMG,090bd979,Selected workflow,invalid,1440,900,dark,Opened and captured. See workflow results for deeper checks,0,39
+CloakPDF,cc0fbca6,Editor,panel-add-bookmarks,390,844,dark,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-add-bookmarks,390,844,light,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-add-bookmarks,820,1180,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-add-bookmarks,820,1180,light,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-add-bookmarks,1280,800,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-add-bookmarks,1280,800,light,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-add-bookmarks,1440,900,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-add-bookmarks,1440,900,light,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-add-page-numbers,390,844,dark,Activated tool and read panel,0,21
+CloakPDF,cc0fbca6,Editor,panel-add-page-numbers,390,844,light,Activated tool and read panel,0,21
+CloakPDF,cc0fbca6,Editor,panel-add-page-numbers,820,1180,dark,Activated tool and read panel,0,20
+CloakPDF,cc0fbca6,Editor,panel-add-page-numbers,820,1180,light,Activated tool and read panel,0,20
+CloakPDF,cc0fbca6,Editor,panel-add-page-numbers,1280,800,dark,Activated tool and read panel,0,20
+CloakPDF,cc0fbca6,Editor,panel-add-page-numbers,1280,800,light,Activated tool and read panel,0,20
+CloakPDF,cc0fbca6,Editor,panel-add-page-numbers,1440,900,dark,Activated tool and read panel,0,20
+CloakPDF,cc0fbca6,Editor,panel-add-page-numbers,1440,900,light,Activated tool and read panel,0,20
+CloakPDF,cc0fbca6,Editor,panel-annotate-pdf,390,844,dark,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-annotate-pdf,390,844,light,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-annotate-pdf,820,1180,dark,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-annotate-pdf,820,1180,light,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-annotate-pdf,1280,800,dark,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-annotate-pdf,1280,800,light,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-annotate-pdf,1440,900,dark,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-annotate-pdf,1440,900,light,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-auto-fill,390,844,dark,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-auto-fill,390,844,light,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-auto-fill,820,1180,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-auto-fill,820,1180,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-auto-fill,1280,800,dark,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-auto-fill,1280,800,light,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-auto-fill,1440,900,dark,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-auto-fill,1440,900,light,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-bates-numbering,390,844,dark,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-bates-numbering,390,844,light,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-bates-numbering,820,1180,dark,Activated tool and read panel,0,23
+CloakPDF,cc0fbca6,Editor,panel-bates-numbering,820,1180,light,Activated tool and read panel,0,23
+CloakPDF,cc0fbca6,Editor,panel-bates-numbering,1280,800,dark,Activated tool and read panel,0,23
+CloakPDF,cc0fbca6,Editor,panel-bates-numbering,1280,800,light,Activated tool and read panel,0,23
+CloakPDF,cc0fbca6,Editor,panel-bates-numbering,1440,900,dark,Activated tool and read panel,0,23
+CloakPDF,cc0fbca6,Editor,panel-bates-numbering,1440,900,light,Activated tool and read panel,0,23
+CloakPDF,cc0fbca6,Editor,panel-crop-pages,390,844,dark,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-crop-pages,390,844,light,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-crop-pages,820,1180,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-crop-pages,820,1180,light,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-crop-pages,1280,800,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-crop-pages,1280,800,light,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-crop-pages,1440,900,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-crop-pages,1440,900,light,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-file-attachment,390,844,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-file-attachment,390,844,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-file-attachment,820,1180,dark,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-file-attachment,820,1180,light,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-file-attachment,1280,800,dark,Activated tool and read panel,0,1
+CloakPDF,cc0fbca6,Editor,panel-file-attachment,1280,800,light,Activated tool and read panel,0,1
+CloakPDF,cc0fbca6,Editor,panel-file-attachment,1440,900,dark,Activated tool and read panel,0,1
+CloakPDF,cc0fbca6,Editor,panel-file-attachment,1440,900,light,Activated tool and read panel,0,1
+CloakPDF,cc0fbca6,Editor,panel-fill-pdf-form,390,844,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-fill-pdf-form,390,844,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-fill-pdf-form,820,1180,dark,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-fill-pdf-form,820,1180,light,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-fill-pdf-form,1280,800,dark,Activated tool and read panel,0,1
+CloakPDF,cc0fbca6,Editor,panel-fill-pdf-form,1280,800,light,Activated tool and read panel,0,1
+CloakPDF,cc0fbca6,Editor,panel-fill-pdf-form,1440,900,dark,Activated tool and read panel,0,1
+CloakPDF,cc0fbca6,Editor,panel-fill-pdf-form,1440,900,light,Activated tool and read panel,0,1
+CloakPDF,cc0fbca6,Editor,panel-find-act,390,844,dark,Activated tool and read panel,0,15
+CloakPDF,cc0fbca6,Editor,panel-find-act,390,844,light,Activated tool and read panel,0,15
+CloakPDF,cc0fbca6,Editor,panel-find-act,820,1180,dark,Activated tool and read panel,0,14
+CloakPDF,cc0fbca6,Editor,panel-find-act,820,1180,light,Activated tool and read panel,0,14
+CloakPDF,cc0fbca6,Editor,panel-find-act,1280,800,dark,Activated tool and read panel,0,14
+CloakPDF,cc0fbca6,Editor,panel-find-act,1280,800,light,Activated tool and read panel,0,14
+CloakPDF,cc0fbca6,Editor,panel-find-act,1440,900,dark,Activated tool and read panel,0,14
+CloakPDF,cc0fbca6,Editor,panel-find-act,1440,900,light,Activated tool and read panel,0,14
+CloakPDF,cc0fbca6,Editor,panel-header-footer,390,844,dark,Activated tool and read panel,0,25
+CloakPDF,cc0fbca6,Editor,panel-header-footer,390,844,light,Activated tool and read panel,0,25
+CloakPDF,cc0fbca6,Editor,panel-header-footer,820,1180,dark,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-header-footer,820,1180,light,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-header-footer,1280,800,dark,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-header-footer,1280,800,light,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-header-footer,1440,900,dark,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-header-footer,1440,900,light,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-metadata,390,844,dark,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-metadata,390,844,light,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-metadata,820,1180,dark,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-metadata,820,1180,light,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-metadata,1280,800,dark,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-metadata,1280,800,light,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-metadata,1440,900,dark,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-metadata,1440,900,light,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-nup-pages,390,844,dark,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-nup-pages,390,844,light,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-nup-pages,820,1180,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-nup-pages,820,1180,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-nup-pages,1280,800,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-nup-pages,1280,800,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-nup-pages,1440,900,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-nup-pages,1440,900,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-ocr,390,844,dark,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-ocr,390,844,light,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-ocr,820,1180,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-ocr,820,1180,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-ocr,1280,800,dark,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-ocr,1280,800,light,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-ocr,1440,900,dark,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-ocr,1440,900,light,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-organize-pages,390,844,dark,Activated tool and read panel,0,8
+CloakPDF,cc0fbca6,Editor,panel-organize-pages,390,844,light,Activated tool and read panel,0,8
+CloakPDF,cc0fbca6,Editor,panel-organize-pages,820,1180,dark,Activated tool and read panel,0,7
+CloakPDF,cc0fbca6,Editor,panel-organize-pages,820,1180,light,Activated tool and read panel,0,7
+CloakPDF,cc0fbca6,Editor,panel-organize-pages,1280,800,dark,Activated tool and read panel,0,7
+CloakPDF,cc0fbca6,Editor,panel-organize-pages,1280,800,light,Activated tool and read panel,0,7
+CloakPDF,cc0fbca6,Editor,panel-organize-pages,1440,900,dark,Activated tool and read panel,0,7
+CloakPDF,cc0fbca6,Editor,panel-organize-pages,1440,900,light,Activated tool and read panel,0,7
+CloakPDF,cc0fbca6,Editor,panel-pdf-scrub,390,844,dark,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-pdf-scrub,390,844,light,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-pdf-scrub,820,1180,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-pdf-scrub,820,1180,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-pdf-scrub,1280,800,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-pdf-scrub,1280,800,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-pdf-scrub,1440,900,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-pdf-scrub,1440,900,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-qr-stamp,390,844,dark,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-qr-stamp,390,844,light,Activated tool and read panel,0,12
+CloakPDF,cc0fbca6,Editor,panel-qr-stamp,820,1180,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-qr-stamp,820,1180,light,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-qr-stamp,1280,800,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-qr-stamp,1280,800,light,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-qr-stamp,1440,900,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-qr-stamp,1440,900,light,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-redact-pdf,390,844,dark,Activated tool and read panel,0,26
+CloakPDF,cc0fbca6,Editor,panel-redact-pdf,390,844,light,Activated tool and read panel,0,26
+CloakPDF,cc0fbca6,Editor,panel-redact-pdf,820,1180,dark,Activated tool and read panel,0,25
+CloakPDF,cc0fbca6,Editor,panel-redact-pdf,820,1180,light,Activated tool and read panel,0,25
+CloakPDF,cc0fbca6,Editor,panel-redact-pdf,1280,800,dark,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-redact-pdf,1280,800,light,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-redact-pdf,1440,900,dark,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-redact-pdf,1440,900,light,Activated tool and read panel,0,24
+CloakPDF,cc0fbca6,Editor,panel-select-text,390,844,dark,Activated tool and read panel,0,11
+CloakPDF,cc0fbca6,Editor,panel-select-text,390,844,light,Activated tool and read panel,0,5
+CloakPDF,cc0fbca6,Editor,panel-select-text,820,1180,dark,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-select-text,820,1180,light,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-select-text,1280,800,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-select-text,1280,800,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-select-text,1440,900,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-select-text,1440,900,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-signature,390,844,dark,Activated tool and read panel,0,14
+CloakPDF,cc0fbca6,Editor,panel-signature,390,844,light,Activated tool and read panel,0,14
+CloakPDF,cc0fbca6,Editor,panel-signature,820,1180,dark,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-signature,820,1180,light,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-signature,1280,800,dark,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-signature,1280,800,light,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-signature,1440,900,dark,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-signature,1440,900,light,Activated tool and read panel,0,13
+CloakPDF,cc0fbca6,Editor,panel-smart-erase,390,844,dark,Activated tool and read panel,0,6
+CloakPDF,cc0fbca6,Editor,panel-smart-erase,390,844,light,Activated tool and read panel,0,6
+CloakPDF,cc0fbca6,Editor,panel-smart-erase,820,1180,dark,Activated tool and read panel,0,5
+CloakPDF,cc0fbca6,Editor,panel-smart-erase,820,1180,light,Activated tool and read panel,0,5
+CloakPDF,cc0fbca6,Editor,panel-smart-erase,1280,800,dark,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-smart-erase,1280,800,light,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-smart-erase,1440,900,dark,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-smart-erase,1440,900,light,Activated tool and read panel,0,4
+CloakPDF,cc0fbca6,Editor,panel-stamp-pdf,390,844,dark,Activated tool and read panel,0,29
+CloakPDF,cc0fbca6,Editor,panel-stamp-pdf,390,844,light,Activated tool and read panel,0,29
+CloakPDF,cc0fbca6,Editor,panel-stamp-pdf,820,1180,dark,Activated tool and read panel,0,28
+CloakPDF,cc0fbca6,Editor,panel-stamp-pdf,820,1180,light,Activated tool and read panel,0,28
+CloakPDF,cc0fbca6,Editor,panel-stamp-pdf,1280,800,dark,Activated tool and read panel,0,28
+CloakPDF,cc0fbca6,Editor,panel-stamp-pdf,1280,800,light,Activated tool and read panel,0,28
+CloakPDF,cc0fbca6,Editor,panel-stamp-pdf,1440,900,dark,Activated tool and read panel,0,28
+CloakPDF,cc0fbca6,Editor,panel-stamp-pdf,1440,900,light,Activated tool and read panel,0,28
+CloakPDF,cc0fbca6,Editor,panel-strip-furniture,390,844,dark,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-strip-furniture,390,844,light,Activated tool and read panel,0,3
+CloakPDF,cc0fbca6,Editor,panel-strip-furniture,820,1180,dark,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-strip-furniture,820,1180,light,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-strip-furniture,1280,800,dark,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-strip-furniture,1280,800,light,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-strip-furniture,1440,900,dark,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Editor,panel-strip-furniture,1440,900,light,Activated tool and read panel,0,2
+CloakPDF,cc0fbca6,Public route,404.html,390,844,dark,"Local static build, browser and DOM",0,12
+CloakPDF,cc0fbca6,Public route,404.html,390,844,light,"Local static build, browser and DOM",0,12
+CloakPDF,cc0fbca6,Public route,404.html,820,1180,dark,"Local static build, browser and DOM",0,12
+CloakPDF,cc0fbca6,Public route,404.html,820,1180,light,"Local static build, browser and DOM",0,12
+CloakPDF,cc0fbca6,Public route,404.html,1280,800,dark,"Local static build, browser and DOM",0,12
+CloakPDF,cc0fbca6,Public route,404.html,1280,800,light,"Local static build, browser and DOM",0,12
+CloakPDF,cc0fbca6,Public route,404.html,1440,900,dark,"Local static build, browser and DOM",0,12
+CloakPDF,cc0fbca6,Public route,404.html,1440,900,light,"Local static build, browser and DOM",0,12
+CloakPDF,cc0fbca6,Public route,home,390,844,dark,"Local static build, browser and DOM",0,28
+CloakPDF,cc0fbca6,Public route,home,390,844,light,"Local static build, browser and DOM",0,28
+CloakPDF,cc0fbca6,Public route,home,820,1180,dark,"Local static build, browser and DOM",0,28
+CloakPDF,cc0fbca6,Public route,home,820,1180,light,"Local static build, browser and DOM",0,28
+CloakPDF,cc0fbca6,Public route,home,1280,800,dark,"Local static build, browser and DOM",0,28
+CloakPDF,cc0fbca6,Public route,home,1280,800,light,"Local static build, browser and DOM",0,28
+CloakPDF,cc0fbca6,Public route,home,1440,900,dark,"Local static build, browser and DOM",0,28
+CloakPDF,cc0fbca6,Public route,home,1440,900,light,"Local static build, browser and DOM",0,28
+CloakPDF,cc0fbca6,Public route,privacy,390,844,dark,"Local static build, browser and DOM",0,20
+CloakPDF,cc0fbca6,Public route,privacy,390,844,light,"Local static build, browser and DOM",0,20
+CloakPDF,cc0fbca6,Public route,privacy,820,1180,dark,"Local static build, browser and DOM",0,20
+CloakPDF,cc0fbca6,Public route,privacy,820,1180,light,"Local static build, browser and DOM",0,20
+CloakPDF,cc0fbca6,Public route,privacy,1280,800,dark,"Local static build, browser and DOM",0,20
+CloakPDF,cc0fbca6,Public route,privacy,1280,800,light,"Local static build, browser and DOM",0,20
+CloakPDF,cc0fbca6,Public route,privacy,1440,900,dark,"Local static build, browser and DOM",0,20
+CloakPDF,cc0fbca6,Public route,privacy,1440,900,light,"Local static build, browser and DOM",0,20
+CloakPDF,cc0fbca6,Selected workflow,ask-empty,390,844,light,Opened and captured. See workflow results for deeper checks,0,13
+CloakPDF,cc0fbca6,Selected workflow,ask-empty,1440,900,dark,Opened and captured. See workflow results for deeper checks,0,13
+CloakPDF,cc0fbca6,Selected workflow,invalid,1440,900,dark,Opened and captured. See workflow results for deeper checks,0,28
+CloakResume,94b77089,Editor,section-Awards,390,844,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Awards,390,844,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Awards,820,1180,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Awards,820,1180,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Awards,1280,800,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Awards,1280,800,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Awards,1440,900,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Awards,1440,900,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Certifications,390,844,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Certifications,390,844,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Certifications,820,1180,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Certifications,820,1180,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Certifications,1280,800,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Certifications,1280,800,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Certifications,1440,900,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Certifications,1440,900,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Contact,390,844,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Contact,390,844,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Contact,820,1180,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Contact,820,1180,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Contact,1280,800,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Contact,1280,800,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Contact,1440,900,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Contact,1440,900,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Custom,390,844,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Custom,390,844,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Custom,820,1180,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Custom,820,1180,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Custom,1280,800,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Custom,1280,800,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Custom,1440,900,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Custom,1440,900,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Education,390,844,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Education,390,844,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Education,820,1180,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Education,820,1180,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Education,1280,800,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Education,1280,800,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Education,1440,900,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Education,1440,900,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Experience,390,844,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Experience,390,844,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Experience,820,1180,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Experience,820,1180,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Experience,1280,800,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Experience,1280,800,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Experience,1440,900,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Experience,1440,900,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Interests & tools,390,844,dark,Selected section and read body,0,4
+CloakResume,94b77089,Editor,section-Interests & tools,390,844,light,Selected section and read body,0,4
+CloakResume,94b77089,Editor,section-Interests & tools,820,1180,dark,Selected section and read body,0,4
+CloakResume,94b77089,Editor,section-Interests & tools,820,1180,light,Selected section and read body,0,4
+CloakResume,94b77089,Editor,section-Interests & tools,1280,800,dark,Selected section and read body,0,4
+CloakResume,94b77089,Editor,section-Interests & tools,1280,800,light,Selected section and read body,0,4
+CloakResume,94b77089,Editor,section-Interests & tools,1440,900,dark,Selected section and read body,0,4
+CloakResume,94b77089,Editor,section-Interests & tools,1440,900,light,Selected section and read body,0,4
+CloakResume,94b77089,Editor,section-Job description,390,844,dark,Selected section and read body,0,3
+CloakResume,94b77089,Editor,section-Job description,390,844,light,Selected section and read body,0,3
+CloakResume,94b77089,Editor,section-Job description,820,1180,dark,Selected section and read body,0,3
+CloakResume,94b77089,Editor,section-Job description,820,1180,light,Selected section and read body,0,3
+CloakResume,94b77089,Editor,section-Job description,1280,800,dark,Selected section and read body,0,3
+CloakResume,94b77089,Editor,section-Job description,1280,800,light,Selected section and read body,0,3
+CloakResume,94b77089,Editor,section-Job description,1440,900,dark,Selected section and read body,0,3
+CloakResume,94b77089,Editor,section-Job description,1440,900,light,Selected section and read body,0,3
+CloakResume,94b77089,Editor,section-Languages,390,844,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Languages,390,844,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Languages,820,1180,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Languages,820,1180,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Languages,1280,800,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Languages,1280,800,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Languages,1440,900,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Languages,1440,900,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Profile,390,844,dark,Selected section and read body,0,10
+CloakResume,94b77089,Editor,section-Profile,390,844,light,Selected section and read body,0,10
+CloakResume,94b77089,Editor,section-Profile,820,1180,dark,Selected section and read body,0,10
+CloakResume,94b77089,Editor,section-Profile,820,1180,light,Selected section and read body,0,10
+CloakResume,94b77089,Editor,section-Profile,1280,800,dark,Selected section and read body,0,10
+CloakResume,94b77089,Editor,section-Profile,1280,800,light,Selected section and read body,0,10
+CloakResume,94b77089,Editor,section-Profile,1440,900,dark,Selected section and read body,0,10
+CloakResume,94b77089,Editor,section-Profile,1440,900,light,Selected section and read body,0,10
+CloakResume,94b77089,Editor,section-Projects,390,844,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Projects,390,844,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Projects,820,1180,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Projects,820,1180,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Projects,1280,800,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Projects,1280,800,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Projects,1440,900,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Projects,1440,900,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Quick stats,390,844,dark,Selected section and read body,0,2
+CloakResume,94b77089,Editor,section-Quick stats,390,844,light,Selected section and read body,0,2
+CloakResume,94b77089,Editor,section-Quick stats,820,1180,dark,Selected section and read body,0,2
+CloakResume,94b77089,Editor,section-Quick stats,820,1180,light,Selected section and read body,0,2
+CloakResume,94b77089,Editor,section-Quick stats,1280,800,dark,Selected section and read body,0,2
+CloakResume,94b77089,Editor,section-Quick stats,1280,800,light,Selected section and read body,0,2
+CloakResume,94b77089,Editor,section-Quick stats,1440,900,dark,Selected section and read body,0,2
+CloakResume,94b77089,Editor,section-Quick stats,1440,900,light,Selected section and read body,0,2
+CloakResume,94b77089,Editor,section-Skills,390,844,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Skills,390,844,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Skills,820,1180,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Skills,820,1180,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Skills,1280,800,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Skills,1280,800,light,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Skills,1440,900,dark,Selected section and read body,0,1
+CloakResume,94b77089,Editor,section-Skills,1440,900,light,Selected section and read body,0,1
+CloakResume,94b77089,Public route,404.html,390,844,dark,"Local static build, browser and DOM",0,12
+CloakResume,94b77089,Public route,404.html,390,844,light,"Local static build, browser and DOM",0,12
+CloakResume,94b77089,Public route,404.html,820,1180,dark,"Local static build, browser and DOM",0,12
+CloakResume,94b77089,Public route,404.html,820,1180,light,"Local static build, browser and DOM",0,12
+CloakResume,94b77089,Public route,404.html,1280,800,dark,"Local static build, browser and DOM",0,12
+CloakResume,94b77089,Public route,404.html,1280,800,light,"Local static build, browser and DOM",0,12
+CloakResume,94b77089,Public route,404.html,1440,900,dark,"Local static build, browser and DOM",0,12
+CloakResume,94b77089,Public route,404.html,1440,900,light,"Local static build, browser and DOM",0,12
+CloakResume,94b77089,Public route,home,390,844,dark,"Local static build, browser and DOM",0,21
+CloakResume,94b77089,Public route,home,390,844,light,"Local static build, browser and DOM",0,21
+CloakResume,94b77089,Public route,home,820,1180,dark,"Local static build, browser and DOM",0,21
+CloakResume,94b77089,Public route,home,820,1180,light,"Local static build, browser and DOM",0,21
+CloakResume,94b77089,Public route,home,1280,800,dark,"Local static build, browser and DOM",0,21
+CloakResume,94b77089,Public route,home,1280,800,light,"Local static build, browser and DOM",0,21
+CloakResume,94b77089,Public route,home,1440,900,dark,"Local static build, browser and DOM",0,21
+CloakResume,94b77089,Public route,home,1440,900,light,"Local static build, browser and DOM",0,21
+CloakResume,94b77089,Public route,privacy,390,844,dark,"Local static build, browser and DOM",0,22
+CloakResume,94b77089,Public route,privacy,390,844,light,"Local static build, browser and DOM",0,22
+CloakResume,94b77089,Public route,privacy,820,1180,dark,"Local static build, browser and DOM",0,22
+CloakResume,94b77089,Public route,privacy,820,1180,light,"Local static build, browser and DOM",0,22
+CloakResume,94b77089,Public route,privacy,1280,800,dark,"Local static build, browser and DOM",0,22
+CloakResume,94b77089,Public route,privacy,1280,800,light,"Local static build, browser and DOM",0,22
+CloakResume,94b77089,Public route,privacy,1440,900,dark,"Local static build, browser and DOM",0,22
+CloakResume,94b77089,Public route,privacy,1440,900,light,"Local static build, browser and DOM",0,22
+CloakResume,94b77089,Selected workflow,anonymous,1440,900,dark,Opened and captured. See workflow results for deeper checks,0,15
+CloakResume,94b77089,Selected workflow,application,1440,900,light,Opened and captured. See workflow results for deeper checks,0,47
+CloakResume,94b77089,Selected workflow,colour,1440,900,light,Opened and captured. See workflow results for deeper checks,0,62
+CloakResume,94b77089,Selected workflow,edit,390,844,dark,Opened and captured. See workflow results for deeper checks,0,23
+CloakResume,94b77089,Selected workflow,export,1440,900,light,Opened and captured. See workflow results for deeper checks,0,6
+CloakResume,94b77089,Selected workflow,fit,1280,800,dark,Opened and captured. See workflow results for deeper checks,0,94
+CloakResume,94b77089,Selected workflow,library,1440,900,light,Opened and captured. See workflow results for deeper checks,0,4
+CloakResume,94b77089,Selected workflow,overflow,390,844,dark,Opened and captured. See workflow results for deeper checks,0,14
+CloakResume,94b77089,Selected workflow,preview,390,844,dark,Opened and captured. See workflow results for deeper checks,0,16
+CloakResume,94b77089,Selected workflow,print-review,1280,800,dark,Opened and captured. See workflow results for deeper checks,0,13
+CloakResume,94b77089,Selected workflow,return,1440,900,light,Opened and captured. See workflow results for deeper checks,0,21
+CloakResume,94b77089,Selected workflow,return-export,1440,900,dark,Opened and captured. See workflow results for deeper checks,0,47
+CloakResume,94b77089,Selected workflow,review,1440,900,light,Opened and captured. See workflow results for deeper checks,0,7
+CloakResume,94b77089,Selected workflow,sample,390,844,dark,Opened and captured. See workflow results for deeper checks,0,16
+CloakResume,94b77089,Selected workflow,sample,1440,900,light,Opened and captured. See workflow results for deeper checks,0,47
+CloakResume,94b77089,Selected workflow,saved,1440,900,light,Opened and captured. See workflow results for deeper checks,0,6
+CloakResume,94b77089,Selected workflow,templates,1440,900,light,Opened and captured. See workflow results for deeper checks,0,19
+CloakRoll,c2c2448d,Public route,404.html,390,844,dark,"Local static build, browser and DOM",0,14
+CloakRoll,c2c2448d,Public route,404.html,390,844,light,"Local static build, browser and DOM",0,14
+CloakRoll,c2c2448d,Public route,404.html,820,1180,dark,"Local static build, browser and DOM",0,14
+CloakRoll,c2c2448d,Public route,404.html,820,1180,light,"Local static build, browser and DOM",0,14
+CloakRoll,c2c2448d,Public route,404.html,1280,800,dark,"Local static build, browser and DOM",0,14
+CloakRoll,c2c2448d,Public route,404.html,1280,800,light,"Local static build, browser and DOM",0,14
+CloakRoll,c2c2448d,Public route,404.html,1440,900,dark,"Local static build, browser and DOM",0,14
+CloakRoll,c2c2448d,Public route,404.html,1440,900,light,"Local static build, browser and DOM",0,14
+CloakRoll,c2c2448d,Public route,home,390,844,dark,"Local static build, browser and DOM",0,21
+CloakRoll,c2c2448d,Public route,home,390,844,light,"Local static build, browser and DOM",0,21
+CloakRoll,c2c2448d,Public route,home,820,1180,dark,"Local static build, browser and DOM",0,21
+CloakRoll,c2c2448d,Public route,home,820,1180,light,"Local static build, browser and DOM",0,21
+CloakRoll,c2c2448d,Public route,home,1280,800,dark,"Local static build, browser and DOM",0,21
+CloakRoll,c2c2448d,Public route,home,1280,800,light,"Local static build, browser and DOM",0,21
+CloakRoll,c2c2448d,Public route,home,1440,900,dark,"Local static build, browser and DOM",0,21
+CloakRoll,c2c2448d,Public route,home,1440,900,light,"Local static build, browser and DOM",0,21
+CloakRoll,c2c2448d,Public route,privacy,390,844,dark,"Local static build, browser and DOM",0,20
+CloakRoll,c2c2448d,Public route,privacy,390,844,light,"Local static build, browser and DOM",0,20
+CloakRoll,c2c2448d,Public route,privacy,820,1180,dark,"Local static build, browser and DOM",0,20
+CloakRoll,c2c2448d,Public route,privacy,820,1180,light,"Local static build, browser and DOM",0,20
+CloakRoll,c2c2448d,Public route,privacy,1280,800,dark,"Local static build, browser and DOM",0,20
+CloakRoll,c2c2448d,Public route,privacy,1280,800,light,"Local static build, browser and DOM",0,20
+CloakRoll,c2c2448d,Public route,privacy,1440,900,dark,"Local static build, browser and DOM",0,20
+CloakRoll,c2c2448d,Public route,privacy,1440,900,light,"Local static build, browser and DOM",0,20
+CloakTools,7dd9d7bc,Public route,404.html,390,844,dark,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,404.html,390,844,light,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,404.html,820,1180,dark,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,404.html,820,1180,light,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,404.html,1280,800,dark,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,404.html,1280,800,light,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,404.html,1440,900,dark,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,404.html,1440,900,light,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,home,390,844,dark,"Local static build, browser and DOM",0,22
+CloakTools,7dd9d7bc,Public route,home,390,844,light,"Local static build, browser and DOM",0,22
+CloakTools,7dd9d7bc,Public route,home,820,1180,dark,"Local static build, browser and DOM",0,22
+CloakTools,7dd9d7bc,Public route,home,820,1180,light,"Local static build, browser and DOM",0,22
+CloakTools,7dd9d7bc,Public route,home,1280,800,dark,"Local static build, browser and DOM",0,22
+CloakTools,7dd9d7bc,Public route,home,1280,800,light,"Local static build, browser and DOM",0,22
+CloakTools,7dd9d7bc,Public route,home,1440,900,dark,"Local static build, browser and DOM",0,22
+CloakTools,7dd9d7bc,Public route,home,1440,900,light,"Local static build, browser and DOM",0,22
+CloakTools,7dd9d7bc,Public route,install,390,844,dark,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,install,390,844,light,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,install,820,1180,dark,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,install,820,1180,light,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,install,1280,800,dark,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,install,1280,800,light,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,install,1440,900,dark,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,install,1440,900,light,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,license,390,844,dark,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,license,390,844,light,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,license,820,1180,dark,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,license,820,1180,light,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,license,1280,800,dark,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,license,1280,800,light,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,license,1440,900,dark,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,license,1440,900,light,"Local static build, browser and DOM",0,14
+CloakTools,7dd9d7bc,Public route,privacy,390,844,dark,"Local static build, browser and DOM",0,36
+CloakTools,7dd9d7bc,Public route,privacy,390,844,light,"Local static build, browser and DOM",0,36
+CloakTools,7dd9d7bc,Public route,privacy,820,1180,dark,"Local static build, browser and DOM",0,36
+CloakTools,7dd9d7bc,Public route,privacy,820,1180,light,"Local static build, browser and DOM",0,36
+CloakTools,7dd9d7bc,Public route,privacy,1280,800,dark,"Local static build, browser and DOM",0,36
+CloakTools,7dd9d7bc,Public route,privacy,1280,800,light,"Local static build, browser and DOM",0,36
+CloakTools,7dd9d7bc,Public route,privacy,1440,900,dark,"Local static build, browser and DOM",0,36
+CloakTools,7dd9d7bc,Public route,privacy,1440,900,light,"Local static build, browser and DOM",0,36
+CloakTools,7dd9d7bc,Public route,source,390,844,dark,"Local static build, browser and DOM",0,26
+CloakTools,7dd9d7bc,Public route,source,390,844,light,"Local static build, browser and DOM",0,26
+CloakTools,7dd9d7bc,Public route,source,820,1180,dark,"Local static build, browser and DOM",0,26
+CloakTools,7dd9d7bc,Public route,source,820,1180,light,"Local static build, browser and DOM",0,26
+CloakTools,7dd9d7bc,Public route,source,1280,800,dark,"Local static build, browser and DOM",0,26
+CloakTools,7dd9d7bc,Public route,source,1280,800,light,"Local static build, browser and DOM",0,26
+CloakTools,7dd9d7bc,Public route,source,1440,900,dark,"Local static build, browser and DOM",0,26
+CloakTools,7dd9d7bc,Public route,source,1440,900,light,"Local static build, browser and DOM",0,26
+CloakTools,7dd9d7bc,Public route,support,390,844,dark,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,support,390,844,light,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,support,820,1180,dark,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,support,820,1180,light,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,support,1280,800,dark,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,support,1280,800,light,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,support,1440,900,dark,"Local static build, browser and DOM",0,52
+CloakTools,7dd9d7bc,Public route,support,1440,900,light,"Local static build, browser and DOM",0,52
+Cloakyard,5e11b152,Public route,404.html,390,844,dark,"Local static build, browser and DOM",0,13
+Cloakyard,5e11b152,Public route,404.html,390,844,light,"Local static build, browser and DOM",0,13
+Cloakyard,5e11b152,Public route,404.html,820,1180,dark,"Local static build, browser and DOM",0,13
+Cloakyard,5e11b152,Public route,404.html,820,1180,light,"Local static build, browser and DOM",0,13
+Cloakyard,5e11b152,Public route,404.html,1280,800,dark,"Local static build, browser and DOM",0,13
+Cloakyard,5e11b152,Public route,404.html,1280,800,light,"Local static build, browser and DOM",0,13
+Cloakyard,5e11b152,Public route,404.html,1440,900,dark,"Local static build, browser and DOM",0,13
+Cloakyard,5e11b152,Public route,404.html,1440,900,light,"Local static build, browser and DOM",0,13
+Cloakyard,5e11b152,Public route,home,390,844,dark,"Local static build, browser and DOM",0,32
+Cloakyard,5e11b152,Public route,home,390,844,light,"Local static build, browser and DOM",0,32
+Cloakyard,5e11b152,Public route,home,820,1180,dark,"Local static build, browser and DOM",0,32
+Cloakyard,5e11b152,Public route,home,820,1180,light,"Local static build, browser and DOM",0,32
+Cloakyard,5e11b152,Public route,home,1280,800,dark,"Local static build, browser and DOM",0,32
+Cloakyard,5e11b152,Public route,home,1280,800,light,"Local static build, browser and DOM",0,32
+Cloakyard,5e11b152,Public route,home,1440,900,dark,"Local static build, browser and DOM",0,32
+Cloakyard,5e11b152,Public route,home,1440,900,light,"Local static build, browser and DOM",0,32
+Cloakyard,5e11b152,Public route,privacy,390,844,dark,"Local static build, browser and DOM",0,19
+Cloakyard,5e11b152,Public route,privacy,390,844,light,"Local static build, browser and DOM",0,19
+Cloakyard,5e11b152,Public route,privacy,820,1180,dark,"Local static build, browser and DOM",0,19
+Cloakyard,5e11b152,Public route,privacy,820,1180,light,"Local static build, browser and DOM",0,19
+Cloakyard,5e11b152,Public route,privacy,1280,800,dark,"Local static build, browser and DOM",0,19
+Cloakyard,5e11b152,Public route,privacy,1280,800,light,"Local static build, browser and DOM",0,19
+Cloakyard,5e11b152,Public route,privacy,1440,900,dark,"Local static build, browser and DOM",0,19
+Cloakyard,5e11b152,Public route,privacy,1440,900,light,"Local static build, browser and DOM",0,19
+Glassloom,c58ee61b,Public route,404.html,390,844,dark,"Local static build, browser and DOM",0,15
+Glassloom,c58ee61b,Public route,404.html,390,844,light,"Local static build, browser and DOM",0,15
+Glassloom,c58ee61b,Public route,404.html,820,1180,dark,"Local static build, browser and DOM",0,15
+Glassloom,c58ee61b,Public route,404.html,820,1180,light,"Local static build, browser and DOM",0,15
+Glassloom,c58ee61b,Public route,404.html,1280,800,dark,"Local static build, browser and DOM",0,15
+Glassloom,c58ee61b,Public route,404.html,1280,800,light,"Local static build, browser and DOM",0,15
+Glassloom,c58ee61b,Public route,404.html,1440,900,dark,"Local static build, browser and DOM",0,15
+Glassloom,c58ee61b,Public route,404.html,1440,900,light,"Local static build, browser and DOM",0,15
+Glassloom,c58ee61b,Public route,components,390,844,dark,"Local static build, browser and DOM",0,731
+Glassloom,c58ee61b,Public route,components,390,844,light,"Local static build, browser and DOM",0,731
+Glassloom,c58ee61b,Public route,components,820,1180,dark,"Local static build, browser and DOM",0,731
+Glassloom,c58ee61b,Public route,components,820,1180,light,"Local static build, browser and DOM",0,731
+Glassloom,c58ee61b,Public route,components,1280,800,dark,"Local static build, browser and DOM",0,731
+Glassloom,c58ee61b,Public route,components,1280,800,light,"Local static build, browser and DOM",0,731
+Glassloom,c58ee61b,Public route,components,1440,900,dark,"Local static build, browser and DOM",0,731
+Glassloom,c58ee61b,Public route,components,1440,900,light,"Local static build, browser and DOM",0,731
+Glassloom,c58ee61b,Public route,guide,390,844,dark,"Local static build, browser and DOM",0,794
+Glassloom,c58ee61b,Public route,guide,390,844,light,"Local static build, browser and DOM",0,794
+Glassloom,c58ee61b,Public route,guide,820,1180,dark,"Local static build, browser and DOM",0,794
+Glassloom,c58ee61b,Public route,guide,820,1180,light,"Local static build, browser and DOM",0,794
+Glassloom,c58ee61b,Public route,guide,1280,800,dark,"Local static build, browser and DOM",0,794
+Glassloom,c58ee61b,Public route,guide,1280,800,light,"Local static build, browser and DOM",0,794
+Glassloom,c58ee61b,Public route,guide,1440,900,dark,"Local static build, browser and DOM",0,794
+Glassloom,c58ee61b,Public route,guide,1440,900,light,"Local static build, browser and DOM",0,794
+Glassloom,c58ee61b,Public route,home,390,844,dark,"Local static build, browser and DOM",0,66
+Glassloom,c58ee61b,Public route,home,390,844,light,"Local static build, browser and DOM",0,66
+Glassloom,c58ee61b,Public route,home,820,1180,dark,"Local static build, browser and DOM",0,66
+Glassloom,c58ee61b,Public route,home,820,1180,light,"Local static build, browser and DOM",0,66
+Glassloom,c58ee61b,Public route,home,1280,800,dark,"Local static build, browser and DOM",0,66
+Glassloom,c58ee61b,Public route,home,1280,800,light,"Local static build, browser and DOM",0,66
+Glassloom,c58ee61b,Public route,home,1440,900,dark,"Local static build, browser and DOM",0,66
+Glassloom,c58ee61b,Public route,home,1440,900,light,"Local static build, browser and DOM",0,66
+Glassloom,c58ee61b,Public route,privacy,390,844,dark,"Local static build, browser and DOM",0,16
+Glassloom,c58ee61b,Public route,privacy,390,844,light,"Local static build, browser and DOM",0,16
+Glassloom,c58ee61b,Public route,privacy,820,1180,dark,"Local static build, browser and DOM",0,16
+Glassloom,c58ee61b,Public route,privacy,820,1180,light,"Local static build, browser and DOM",0,16
+Glassloom,c58ee61b,Public route,privacy,1280,800,dark,"Local static build, browser and DOM",0,16
+Glassloom,c58ee61b,Public route,privacy,1280,800,light,"Local static build, browser and DOM",0,16
+Glassloom,c58ee61b,Public route,privacy,1440,900,dark,"Local static build, browser and DOM",0,16
+Glassloom,c58ee61b,Public route,privacy,1440,900,light,"Local static build, browser and DOM",0,16
+Glassloom,c58ee61b,Public route,roadmap,390,844,dark,"Local static build, browser and DOM",0,478
+Glassloom,c58ee61b,Public route,roadmap,390,844,light,"Local static build, browser and DOM",0,478
+Glassloom,c58ee61b,Public route,roadmap,820,1180,dark,"Local static build, browser and DOM",0,478
+Glassloom,c58ee61b,Public route,roadmap,820,1180,light,"Local static build, browser and DOM",0,478
+Glassloom,c58ee61b,Public route,roadmap,1280,800,dark,"Local static build, browser and DOM",0,478
+Glassloom,c58ee61b,Public route,roadmap,1280,800,light,"Local static build, browser and DOM",0,478
+Glassloom,c58ee61b,Public route,roadmap,1440,900,dark,"Local static build, browser and DOM",0,478
+Glassloom,c58ee61b,Public route,roadmap,1440,900,light,"Local static build, browser and DOM",0,478
+Glassloom,c58ee61b,Public route,showcase,390,844,dark,"Local static build, browser and DOM",0,57
+Glassloom,c58ee61b,Public route,showcase,390,844,light,"Local static build, browser and DOM",0,57
+Glassloom,c58ee61b,Public route,showcase,820,1180,dark,"Local static build, browser and DOM",0,57
+Glassloom,c58ee61b,Public route,showcase,820,1180,light,"Local static build, browser and DOM",0,57
+Glassloom,c58ee61b,Public route,showcase,1280,800,dark,"Local static build, browser and DOM",0,57
+Glassloom,c58ee61b,Public route,showcase,1280,800,light,"Local static build, browser and DOM",0,57
+Glassloom,c58ee61b,Public route,showcase,1440,900,dark,"Local static build, browser and DOM",0,57
+Glassloom,c58ee61b,Public route,showcase,1440,900,light,"Local static build, browser and DOM",0,57
+Glassloom,c58ee61b,Showcase,example-adaptive,1280,800,light,Route loaded and DOM inspected at one size,0,22
+Glassloom,c58ee61b,Showcase,example-almanac,1280,800,light,Route loaded and DOM inspected at one size,0,92
+Glassloom,c58ee61b,Showcase,example-atlas,1280,800,light,Route loaded and DOM inspected at one size,0,27
+Glassloom,c58ee61b,Showcase,example-calibration,1280,800,light,Route loaded and DOM inspected at one size,0,32
+Glassloom,c58ee61b,Showcase,example-collections,1280,800,light,Route loaded and DOM inspected at one size,0,111
+Glassloom,c58ee61b,Showcase,example-daybreak,1280,800,light,Route loaded and DOM inspected at one size,0,33
+Glassloom,c58ee61b,Showcase,example-dispatch,1280,800,light,Route loaded and DOM inspected at one size,0,24
+Glassloom,c58ee61b,Showcase,example-drawing,1280,800,light,Route loaded and DOM inspected at one size,0,25
+Glassloom,c58ee61b,Showcase,example-folders,1280,800,light,Route loaded and DOM inspected at one size,0,41
+Glassloom,c58ee61b,Showcase,example-folio,1280,800,light,Route loaded and DOM inspected at one size,0,33
+Glassloom,c58ee61b,Showcase,example-interaction,1280,800,light,Route loaded and DOM inspected at one size,0,22
+Glassloom,c58ee61b,Showcase,example-layers,1280,800,light,Route loaded and DOM inspected at one size,0,25
+Glassloom,c58ee61b,Showcase,example-layout,1280,800,light,Route loaded and DOM inspected at one size,0,34
+Glassloom,c58ee61b,Showcase,example-library,1280,800,light,Route loaded and DOM inspected at one size,0,31
+Glassloom,c58ee61b,Showcase,example-lightbox,1280,800,light,Route loaded and DOM inspected at one size,0,26
+Glassloom,c58ee61b,Showcase,example-materials,1280,800,light,Route loaded and DOM inspected at one size,0,25
+Glassloom,c58ee61b,Showcase,example-navigation,1280,800,light,Route loaded and DOM inspected at one size,0,23
+Glassloom,c58ee61b,Showcase,example-notebook,1280,800,light,Route loaded and DOM inspected at one size,0,26
+Glassloom,c58ee61b,Showcase,example-palette,1280,800,light,Route loaded and DOM inspected at one size,0,22
+Glassloom,c58ee61b,Showcase,example-paths,1280,800,light,Route loaded and DOM inspected at one size,0,22
+Glassloom,c58ee61b,Showcase,example-postcard,1280,800,light,Route loaded and DOM inspected at one size,0,22
+Glassloom,c58ee61b,Showcase,example-preview,1280,800,light,Route loaded and DOM inspected at one size,0,66
+Glassloom,c58ee61b,Showcase,example-quill,1280,800,light,Route loaded and DOM inspected at one size,0,43
+Glassloom,c58ee61b,Showcase,example-scroll-bars,1280,800,light,Route loaded and DOM inspected at one size,0,34
+Glassloom,c58ee61b,Showcase,example-search,1280,800,light,Route loaded and DOM inspected at one size,0,17
+Glassloom,c58ee61b,Showcase,example-shapes,1280,800,light,Route loaded and DOM inspected at one size,0,28
+Glassloom,c58ee61b,Showcase,example-splits,1280,800,light,Route loaded and DOM inspected at one size,0,30
+Glassloom,c58ee61b,Showcase,example-studies,1280,800,light,Route loaded and DOM inspected at one size,0,1175
+Glassloom,c58ee61b,Showcase,example-studio,1280,800,light,Route loaded and DOM inspected at one size,0,25
+Glassloom,c58ee61b,Showcase,example-table,1280,800,light,Route loaded and DOM inspected at one size,0,30
+Glassloom,c58ee61b,Showcase,example-toolbar,1280,800,light,Route loaded and DOM inspected at one size,0,23
+Glassloom,c58ee61b,Showcase,example-waypoints,1280,800,light,Route loaded and DOM inspected at one size,0,31
+Glassloom,c58ee61b,Showcase,example-web,1280,800,light,Route loaded and DOM inspected at one size,0,36
