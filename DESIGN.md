@@ -1,19 +1,19 @@
 ---
 name: Cloakyard — Cloakyard Air
-version: 1.15.3
+version: 1.15.4
 status: approved
-date: 2026-12-18
+date: 2026-12-19
 scope: complete-web-product
 source-repository: https://github.com/cloakyard/cloakyard
 source-directory: design/air
-family-contract-sha256: 8a57cbd1c00644fc7db9c933102114d17256b7f3973852bd692ee13bf8fea1f2
+family-contract-sha256: a0729198d892a723ef1db0fa7b1ba8e7ab28e593d160bb8eab035fade5d7c08e
 ---
 
 <!-- BEGIN CLOAKYARD AIR CONTRACT -->
 
 # Cloakyard Air design contract
 
-Version: **1.15.3 — Air Glass for web** · Direction: **Air Glass** · Updated: **2026-12-18**
+Version: **1.15.4 — Air Glass for web** · Direction: **Air Glass** · Updated: **2026-12-19**
 
 The detailed Air system is **locked for implementation**. On 2026-10-13 the user
 authorized one final agent review followed by implementation; that review is
@@ -92,6 +92,10 @@ it. Leave the desktop navigation and editor layout intact.
 - Give the native Menu summary two horizontal strokes. On expansion,
   turn them into a single × in the same spot. Retain the accessible
   name and native expanded state. Keep the chevron for page contents.
+- When the header widens, close the menu and move focus from a hidden
+  link to the same destination in the wide row. Use the home link for
+  the disappearing Menu control. When links collapse, return their focus
+  to Menu without opening it. Preserve focus outside the header.
 - In compact workspaces, keep the home mark, then task context and a
   trailing pair of Export and More actions with 4px between targets.
   Use the app colour for the download symbol and neutral ink for the

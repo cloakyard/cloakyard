@@ -1,6 +1,6 @@
 # Air Glass landing pages
 
-**Air 1.15.3 · 18 December 2026 · [Current build checks](../../docs/air/validation.md#air-glass-115-on-the-web)**
+**Air 1.15.4 · 19 December 2026 · [Current build checks](../../docs/air/validation.md#air-glass-115-on-the-web)**
 
 The seven builds keep each page’s links and artwork. At rest the header shares
 the page background. Over the first 48 CSS pixels of scroll its backdrop

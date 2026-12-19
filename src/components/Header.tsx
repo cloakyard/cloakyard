@@ -1,5 +1,5 @@
-import { closeNavigationMenu } from "../../docs/air/motion.mjs";
-import { useRef } from "react";
+import { watchNavigationFocus, closeNavigationMenu } from "../../docs/air/motion.mjs";
+import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Brand } from "./Brand";
 
@@ -11,6 +11,7 @@ const navigation = [
 
 export function Header({ reading = false }: { reading?: boolean }) {
   const disclosure = useRef<HTMLDetailsElement>(null);
+  useEffect(() => watchNavigationFocus(disclosure.current), []);
   return (
     <>
       <a className="air-page-skip air-button" href="#main">

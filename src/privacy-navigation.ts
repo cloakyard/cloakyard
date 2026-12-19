@@ -1,3 +1,5 @@
+import { watchNavigationFocus } from "../docs/air/motion.mjs";
+
 /** Progressive navigation on prerendered reading pages; no React runtime. */
 for (const details of document.querySelectorAll<HTMLDetailsElement>("details")) {
   details.addEventListener("keydown", (event) => {
@@ -9,6 +11,7 @@ for (const details of document.querySelectorAll<HTMLDetailsElement>("details")) 
   });
 }
 const menu = document.querySelector<HTMLDetailsElement>("header details");
+watchNavigationFocus(menu);
 menu?.addEventListener("click", (event) => {
   if (!(event.target instanceof Element) || !event.target.closest("a")) return;
   menu.open = false;

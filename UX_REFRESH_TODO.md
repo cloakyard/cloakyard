@@ -1,9 +1,10 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.15.3 is enabled on seven web review builds. Physical-device acceptance remains open** · Direction: **Air Glass for web** · Started: **2026-10-11**
+Status: **active — Air 1.15.4 is enabled on seven web review builds. Physical-device acceptance remains open** · Direction: **Air Glass for web** · Started: **2026-10-11**
 
 ### Air Glass for web · design review
 
+- [x] Preserve [navigation focus](docs/air/validation.md#focus-across-layout-changes) when links collapse into Menu or return to the wide row. Check both directions on public and reading pages.
 - [x] Check [web typography](docs/air/validation.md#web-typography) across seven roles, both appearances, compact windows, tablets and pointer-only screens. Align editor titles with Close and reflow enlarged labels.
 - [x] Link the original 334 open web sources to local evidence in the [validation register](docs/air/validation.md#validation-register) and fill missing state and viewport details.
 - [x] Align [mobile navigation and editor actions](docs/air/validation.md#mobile-headers) across the family, including tablet widths, enlarged text and the open menu.

@@ -1,13 +1,18 @@
 # Air refresh — current handoff
 
-## Start here in a new conversation — saved 2026-12-18
+## Start here in a new conversation — saved 2026-12-19
 
 This section is the current entry point. The dated checkpoints below preserve the
 implementation history and evidence. Older “Next” suggestions are historical;
 resolve them against the latest checkpoint and source before repeating work.
 `UX_REFRESH_TODO.md` remains the exhaustive scope, including acceptance still open.
 
-### Air Glass web controls · 1.15.3
+### Air Glass web controls · 1.15.4
+
+Check [focus across layout changes](validation.md#focus-across-layout-changes).
+The compact menu closes when the wide row appears. The active destination
+stays focused. All seven review builds include this fix. Keep device checks
+open until their required inputs and platforms have been tested.
 
 Review [web typography](validation.md#web-typography) at normal and doubled
 text size. The three editors share the title and first-line inset. Check

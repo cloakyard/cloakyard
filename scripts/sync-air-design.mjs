@@ -108,9 +108,12 @@ ${appendix}${nativeProducts.has(slug) ? `\n\n${installerGuidance}` : ""}
         ["privacy-worker.js", "scripts"],
         ["privacy-navigation.ts", "src"],
       ]) {
+        const text = await readFile(resolve(repository, "design/air", file), "utf8");
         await sync(
           resolve(product, destination, file),
-          await readFile(resolve(repository, "design/air", file), "utf8"),
+          file === "privacy-navigation.ts"
+            ? text.replace('from "./motion.mjs"', 'from "../docs/air/motion.mjs"')
+            : text,
         );
       }
     }

@@ -103,6 +103,74 @@ the actual results in each product before changing its `validated` flag.
 Use `--write` to refresh the live CSV after an inventory change. Keep the
 dated decision log unchanged. A test result never changes an inventory flag.
 
+## Focus across layout changes
+
+Air Glass 1.15.4 · 19 December 2026 · [Header contract](../../design/air/contract.md#mobile-headers) · [Route results](evidence/air-glass/navigation-focus.csv)
+
+**The menu stays closed after the header expands and contracts.** Previously
+the browser moved focus to the document when it hid the menu. Switching
+back reopened it. This happened on 19 home, privacy and recovery pages.
+The two recovery pages with a direct home link have no menu.
+
+Use `watchNavigationFocus` from the portable motion module with the header’s
+native disclosure. Keep its cleanup function for unmount. The observer
+follows the rendered layout so each app can keep its own breakpoint.
+
+| Before the change in width  | Focus after the change                     |
+| --------------------------- | ------------------------------------------ |
+| A link in the open menu     | The visible link with the same destination |
+| Menu itself                 | The home link                              |
+| A wide link that disappears | The closed Menu control                    |
+| A link in the footer        | The same footer link                       |
+
+Chromium 156 on Linux passed 46 round trips across 23 routes, including
+Install, Support, Source and License in CloakTools. Each route ran at
+390 → 1024 → 390px in light appearance with normal motion and at
+320 → 1440 → 320px in dark appearance with doubled text and reduced
+motion. Each run included Enter, Tab, Space, Escape and a simulated tap.
+The direct links in CloakPDF and CloakRésumé recovery also took focus.
+
+[Orca output](evidence/air-glass/orca-navigation.json) records the
+screen reader’s generated words for expansion, the first link and Escape
+on the seven homepages. Orca 48.1 used Chromium’s accessibility tree in a
+private Linux desktop session with automatic page reading off. The test
+read the speech log with synthesis disabled. It did not evaluate audio
+quality, VoiceOver or TalkBack.
+
+CloakRésumé also passed composition cancellation with Japanese text and
+a separate composition committed after a width change. The search kept
+focus, filtered to Prism, dismissed without applying and then saved the
+chosen template with the original draft, colour and paper size intact.
+The starting widths were 390, 768 and 1440px. Chromium supplied the
+composition events. A physical keyboard, OS input method and software
+keyboard still need [device review](#physical-device-checks).
+
+Run the following commands with the seven built origins in `AIR_FAMILY_URLS`
+and a fresh `AIR_EVIDENCE_DIR`. Set `AIR_EDITOR_URLS` to the PDF, image and
+résumé origins in that order and `AIR_FAMILY_ROOT` to the checkout directory.
+For the last command, start Orca in a separate English-language desktop
+session. Set `AIR_ORCA_LOG` to its live, line-buffered debug log. Use a
+dedicated test profile and keep raw logs private.
+
+```sh
+node scripts/test-air-navigation-focus.mjs
+node scripts/test-air-template-composition.mjs
+node scripts/test-air-orca-navigation.mjs
+```
+
+The [mobile navigation run](../../scripts/test-air-mobile-navigation.mjs)
+passed 224 phone layouts across all seven products with simulated safe
+areas and touch. The [installed app run](../../scripts/test-air-installed.mjs)
+used fresh Linux Chromium profiles. Each of the three PWAs restarted
+offline twice. All 24 home layouts and 24 update layouts passed at 390,
+820, 1280 and 1440px in both appearances. PDF and image editing deferred
+updates and retained work through download. The résumé editor recovered
+the saved draft after applying its update. The checks also covered focus
+in forced colours.
+
+These checks add evidence for the open workflows. The register still
+contains 270 sources in 56 workflows. No device result was inferred.
+
 ## Mobile headers
 
 Air Glass 1.15.2 · 18 December 2026 · [Header contract](../../design/air/contract.md#mobile-headers) · [Measurements](evidence/air-glass/mobile-headers.csv)

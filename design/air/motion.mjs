@@ -43,6 +43,39 @@ export function prepareSectionScroll(event) {
   win.requestAnimationFrame(() => delete doc.documentElement.dataset.airSectionScroll);
 }
 
+/** Follow the CSS layout, including split view and text zoom. A browser can
+ * blur a hidden link before ResizeObserver reports the layout change. */
+export function watchNavigationFocus(menu) {
+  const header = menu?.closest("header");
+  if (!header || typeof ResizeObserver === "undefined") return;
+  const visible = (node) => node.getClientRects().length > 0;
+  let previous;
+  const onBlur = (event) => {
+    previous = !event.relatedTarget && !visible(event.target) ? event.target : null;
+  };
+  const observer = new ResizeObserver(() => {
+    const active = document.activeElement;
+    const from = active === document.body ? previous : active;
+    previous = null;
+    const compact = visible(menu);
+    if (!compact) menu.open = false;
+    if (!from || !header.contains(from) || visible(from)) return;
+    // Some engines report rects for links inside a closed disclosure.
+    const target = compact
+      ? menu.querySelector("summary")
+      : ([...header.querySelectorAll("a[href]:not(.air-page-brand)")].find(
+          (node) => node.href === from.href && !menu.contains(node) && visible(node),
+        ) ?? header.querySelector("a[href]"));
+    target?.focus({ preventScroll: true });
+  });
+  header.addEventListener("focusout", onBlur);
+  observer.observe(menu);
+  return () => {
+    header.removeEventListener("focusout", onBlur);
+    observer.disconnect();
+  };
+}
+
 /** Resolve fragment offsets against the collapsed header, including in WebKit
  * where scroll anchoring cannot compensate for an outgoing menu. */
 export function closeNavigationMenu(menu, link) {

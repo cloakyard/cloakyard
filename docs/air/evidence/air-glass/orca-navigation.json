@@ -1,0 +1,44 @@
+[
+  {
+    "product": "cloakyard",
+    "expand": "Menu toggle button expanded.",
+    "destination": "The tools link.",
+    "escape": "Menu toggle button collapsed."
+  },
+  {
+    "product": "cloakpdf",
+    "expand": "Menu toggle button expanded.",
+    "destination": "Editor link.",
+    "escape": "Menu toggle button collapsed."
+  },
+  {
+    "product": "cloakdrop",
+    "expand": "Menu toggle button expanded.",
+    "destination": "Product link.",
+    "escape": "Menu toggle button collapsed."
+  },
+  {
+    "product": "cloakresume",
+    "expand": "Menu toggle button expanded.",
+    "destination": "Get started link.",
+    "escape": "Menu toggle button collapsed."
+  },
+  {
+    "product": "cloakroll",
+    "expand": "Menu toggle button expanded.",
+    "destination": "Product link.",
+    "escape": "Menu toggle button collapsed."
+  },
+  {
+    "product": "cloakimg",
+    "expand": "Menu toggle button expanded.",
+    "destination": "Start editing link.",
+    "escape": "Menu toggle button collapsed."
+  },
+  {
+    "product": "cloaktools",
+    "expand": "Menu toggle button expanded.",
+    "destination": "Product link.",
+    "escape": "Menu toggle button collapsed."
+  }
+]

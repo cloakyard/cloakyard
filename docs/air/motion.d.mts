@@ -1,4 +1,5 @@
 export function prepareSectionScroll(event: MouseEvent): void;
+export function watchNavigationFocus(menu: HTMLDetailsElement | null): (() => void) | undefined;
 export function closeNavigationMenu(menu: HTMLDetailsElement, link: HTMLAnchorElement): void;
 export function motionMilliseconds(value: string): number;
 export function createDialogMotion(dialog: HTMLDialogElement): {
