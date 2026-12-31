@@ -773,7 +773,7 @@ All actions affect an in-memory sample; product files and processing are untouch
   trigger offset and 16px viewport clearance. Menus have inset 40px fine / 44px
   coarse rows, neutral highlight, blue checked marker, visible disabled commands
   and a separated danger action. Relative typography wraps within available space.
-- Unstyled Base UI 1.9.0 owns navigation, positioning, dismissal and focus. Air
+- Unstyled Base UI 1.10.0 owns navigation, positioning, dismissal and focus. Air
   owns the appearance. A small Shift+F10/ContextMenu trigger adapter bridges the
   embedded browser's missing synthesized contextmenu event; it does not implement
   menu navigation. More and contextual menus expose the same actions.

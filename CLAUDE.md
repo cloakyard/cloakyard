@@ -99,7 +99,7 @@ completion, and do not push or deploy without authorization.
 
 ## Dead-code audit
 
-Run `npx --yes knip@6.55.0` for the declared web graph in `knip.json`. The pinned
+Run `npx --yes knip@6.59.0` for the declared web graph in `knip.json`. The pinned
 CLI can also be supplied externally; no runtime package is required. Manual audit
 commands and portable Air library entries are deliberate public entry points.
 

@@ -83,7 +83,7 @@ Recovery uses a local sample note: session storage and text download are real,
 while the preview and unavailable-storage controls are explicitly simulated.
 Neither page replaces a product policy or its actual persistence/error lifecycle.
 
-The floating-control and collection studies each bundle pinned Base UI 1.9.0 and
+The floating-control and collection studies each bundle pinned Base UI 1.10.0 and
 React into a self-contained local module with a shared license inventory. Each page
 lazily loads only its own study; the 150 kB gzip ceiling is enforced per module. Air CSS owns every visible part; the unstyled
 library owns focus, navigation, dismissal and collision handling. The module loads

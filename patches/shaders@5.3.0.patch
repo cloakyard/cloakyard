@@ -1,8 +1,7 @@
-diff --git a/dist/core/transformations-BJOGLXXG.js b/dist/core/transformations-BJOGLXXG.js
-index 65ffebbfb7755dc2d2881bba317e12b24ccaa3cc..1cf8a317c2590cb14587f8e045f2069b12be8b24 100644
---- a/dist/core/transformations-BJOGLXXG.js
-+++ b/dist/core/transformations-BJOGLXXG.js
-@@ -557,7 +557,7 @@ var units = {
+diff --git a/dist/core/_vendor/colorjs.io/dist/color.js b/dist/core/_vendor/colorjs.io/dist/color.js
+--- a/dist/core/_vendor/colorjs.io/dist/color.js
++++ b/dist/core/_vendor/colorjs.io/dist/color.js
+@@ -447,7 +447,7 @@ var units = {
  	turn: 360
  };
  var regex = {
