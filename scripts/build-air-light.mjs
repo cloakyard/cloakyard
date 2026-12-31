@@ -11,16 +11,16 @@ const check = process.argv.includes("--check");
 // The core registers its built-in preset catalog. Air registers one custom
 // generator directly and omits that unused catalog from the portable build.
 // A dependency upgrade must review this exact module and its exported interface.
-const catalog = resolve(root, "node_modules/shaders/dist/core/shaderRegistry-Chb8QBUm.js");
+const catalog = resolve(root, "node_modules/shaders/dist/core/shaderRegistry.js");
 const catalogSource = await readFile(catalog, "utf8");
 if (
   createHash("sha256").update(catalogSource).digest("hex") !==
-  "1ec6c81bb61193193642deb48effefd0b23533e50b9aae9e5372d1faa6dfc286"
+  "e9b7b4ce9de8d7320bf8d81fd076bf9f61ae4bc06cd3aa3dac3a3478b28d9e9a"
 )
   throw new Error("Shaders catalog changed; review the pinned custom-only adapter");
 if (
   !catalogSource.endsWith(
-    "export { shaderRegistry as a, getShadersByCategory as i, getShaderByName as n, getShaderCategories as r, getAllShaders as t };\n",
+    "export { deprecatedShaderNames, getAllShaders, getShaderByName, getShaderCategories, getShadersByCategory, resolveShaderName, shaderRegistry };\n",
   )
 )
   throw new Error("Shaders catalog interface changed; review the custom-only build adapter");
@@ -33,8 +33,11 @@ const result = await build({
     {
       name: "air-custom-generator-only",
       load(id) {
-        if (id.endsWith("/shaders/dist/core/shaderRegistry-Chb8QBUm.js"))
-          return "export const a={}; export const i=()=>[]; export const n=()=>undefined; export const r=()=>[]; export const t=()=>[];";
+        if (id.endsWith("/shaders/dist/core/shaderRegistry.js"))
+          return `export const shaderRegistry = {}, deprecatedShaderNames = {};
+            export const resolveShaderName = name => name;
+            export const getShaderByName = () => undefined;
+            export const getAllShaders = () => [], getShaderCategories = () => [], getShadersByCategory = () => [];`;
       },
     },
   ],
@@ -50,9 +53,9 @@ const output = (Array.isArray(result) ? result[0] : result).output;
 if (output.length !== 1 || output[0].type !== "chunk")
   throw new Error("Expected one self-contained shader bundle");
 const code =
-  "/* Air light / Shaders 5.0.1. Generated; see THIRD_PARTY_LICENSES.txt. */\n" + output[0].code;
+  "/* Air light / Shaders 5.3.0. Generated; see THIRD_PARTY_LICENSES.txt. */\n" + output[0].code;
 const compressed = gzipSync(code).byteLength;
-// Measured custom-only engine floor is ~371 kB. This is a lazy design-study
+// Measured custom-only engine floor is ~339 kB. This is a lazy design-study
 // ceiling, not a waiver of production startup/device-performance validation.
 if (compressed > 400_000) throw new Error(`Lazy shader exceeds 400 kB gzip budget: ${compressed}`);
 const path = resolve(root, "design/air/assets/air-light-shader.js");

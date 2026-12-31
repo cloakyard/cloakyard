@@ -695,11 +695,13 @@ async function verifyCubeAssembly(page, url, direct) {
       const count = Math.round((duration * fps) / 1000);
       const animation = image.getAnimations().find((a) => a.effect.getKeyframes()[0].transform);
       const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = 128;
+      // Compare at the source tile resolution. Downsampling both inputs to
+      // 128px adds engine-dependent interpolation along the glass edges.
+      canvas.width = canvas.height = size;
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       function sample(frame) {
-        ctx.clearRect(0, 0, 128, 128);
-        if (frame === undefined) ctx.drawImage(poster, 0, 0, 128, 128);
+        ctx.clearRect(0, 0, size, size);
+        if (frame === undefined) ctx.drawImage(poster, 0, 0, size, size);
         else
           ctx.drawImage(
             image,
@@ -709,10 +711,10 @@ async function verifyCubeAssembly(page, url, direct) {
             size,
             0,
             0,
-            128,
-            128,
+            size,
+            size,
           );
-        return ctx.getImageData(0, 0, 128, 128).data;
+        return ctx.getImageData(0, 0, size, size).data;
       }
       function difference(a, b) {
         let sum = 0;

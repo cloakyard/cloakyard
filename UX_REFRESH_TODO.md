@@ -1,6 +1,11 @@
 # Cloakyard Air — full UX refresh
 
-Status: **active — Air 1.11.4 covers phone and tablet menus, drawers and install screenshots. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+Status: **active — Air 1.11.5 updates the reference libraries. Physical-device acceptance remains open** · Direction: **Air** · Started: **2026-10-11**
+
+### Dependency maintenance · 2026-12-31
+
+- [x] Refresh the reference libraries and verify the seven sites.
+      See the [dependency checks and captures](docs/air/evidence/2026-12-31-dependencies.md).
 
 ### Compact motion · 2026-12-15
 

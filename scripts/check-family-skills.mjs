@@ -5,11 +5,10 @@ import { resolve } from "node:path";
 
 const family = resolve(process.argv[2] ?? resolve(import.meta.dirname, "../.."));
 const common = [
-  "animate",
-  "find-animation-opportunities",
+  "emil-design-eng",
   "hallmark",
   "modern-web-guidance",
-  "review-animations",
+  "improve-animations",
   "web-design-guidelines",
 ];
 const react = ["vercel-react-best-practices", "vercel-react-view-transitions"];
@@ -28,7 +27,7 @@ for (const [repo, extra] of Object.entries(required)) {
   const cwd = resolve(family, repo);
   const lock = JSON.parse(await readFile(resolve(cwd, "skills-lock.json"), "utf8"));
   const installed = JSON.parse(
-    execFileSync("npx", ["--yes", "skills@1.10.0", "list", "--json"], {
+    execFileSync("npx", ["--yes", "skills@1.13.1", "list", "--json"], {
       cwd,
       encoding: "utf8",
       env: { ...process.env, DISABLE_TELEMETRY: "1" },
